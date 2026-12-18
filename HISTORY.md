@@ -20,9 +20,13 @@ number, which is usually the case size, so parts with different values scored as
 - `ResistorValueExtractor`: Vishay CRCW, Yageo RC, Panasonic ERJ part numbers and bare RKM / EIA value codes.
 - `CapacitorPartNumberDecoder`: Murata GRM and KEMET C-series capacitance, voltage and dielectric.
 - Formats that are not decoded give "unknown". Unknown on a critical spec counts as a mismatch.
-- A wrong capacitance alone scores about 0.71, just under the 0.75 REPLACEMENT threshold, because the score is a
-  weighted average. Whether a critical mismatch should cap the score lower is an open design question.
-- Tests were written first; 102 tests added.
+- Spec scoring is gated as `SpecImportance` documents: a mismatch on a mandatory spec (resistance, capacitance,
+  voltage, dielectric) gives 0.0, and a case size mismatch is held below the REPLACEMENT threshold. Shared by both
+  calculators in `GatedSpecScore`. The voltage rule is directional: the second part number is the replacement.
+- Part numbers in a format that is not decoded score at most 0.4 (string similarity), never "equivalent".
+- Decode tables were checked against the manufacturers' documents by an independent review, which also found
+  sub-10 pF KEMET codes and low-resistance Panasonic parts that the first version read wrongly.
+- Tests were written first.
 
 ## January 2026
 

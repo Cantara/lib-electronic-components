@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * interchangeable. Part numbers are built from the manufacturers' published numbering schemes.
  *
  * <p>"Not interchangeable" means the score is below the minimum of the REPLACEMENT profile, the library's own
- * acceptance threshold. The score is a weighted average over package, capacitance, voltage and dielectric, so a
- * wrong capacitance alone lands just under that threshold (about 0.71) rather than near zero.</p>
+ * acceptance threshold. A mismatch on a mandatory spec (capacitance, voltage, dielectric) gives 0.0; a case size
+ * mismatch is held just below the threshold.</p>
  */
 class CapacitorValueExtractionTest {
 
@@ -70,16 +70,37 @@ class CapacitorValueExtractionTest {
         double lowerVoltageReplacement = score("GRM188R71H104KA93D", "GRM188R71C104KA93D");   // 50 V -> 16 V
         double higherVoltageReplacement = score("GRM188R71C104KA93D", "GRM188R71H104KA93D"); // 16 V -> 50 V
         assertEquals(1.0, same, 1e-9);
-        assertTrue(lowerVoltageReplacement < same, "50 V -> 16 V scored " + lowerVoltageReplacement);
-        assertTrue(higherVoltageReplacement > lowerVoltageReplacement,
-                "16 V -> 50 V scored " + higherVoltageReplacement);
+        assertEquals(0.0, lowerVoltageReplacement, 1e-9, "50 V -> 16 V");
+        assertTrue(higherVoltageReplacement >= 0.95, "16 V -> 50 V scored " + higherVoltageReplacement);
     }
 
     @Test
     @DisplayName("X7R and X5R are not the same dielectric")
     void dielectricMismatch() {
         double x7rVsX5r = score("GRM188R71H104KA93D", "GRM188R61H104KA93D");
-        assertTrue(x7rVsX5r < 1.0, "X7R vs X5R scored " + x7rVsX5r);
+        assertEquals(0.0, x7rVsX5r, 1e-9, "X7R vs X5R");
+    }
+
+    @Test
+    @DisplayName("Different case sizes are not the same part, even with the same value and voltage")
+    void differentCaseSizes() {
+        assertFalse(SimilarityProfile.REPLACEMENT.meetsThreshold(score("C0603C104K5RACTU", "C0402C104K5RACTU")));
+        assertFalse(SimilarityProfile.REPLACEMENT.meetsThreshold(score("GRM188R71H104KA93D", "GRM21BR71H104KA01L")));
+    }
+
+    @Test
+    @DisplayName("Sub-10 pF KEMET values keep their magnitude")
+    void kemetSubTenPicofarad() {
+        assertEquals(1.0, score("C0603C109C5GACTU", "GRM1885C1H1R0BA01D"), 1e-9);   // both 1.0 pF 50 V C0G 0603
+        assertFalse(SimilarityProfile.REPLACEMENT.meetsThreshold(score("C0603C109C5GACTU", "C0603C229C5GACTU")));
+    }
+
+    @Test
+    @DisplayName("Part numbers in a format we cannot decode never score above the cap, and are not 0 when nearly identical")
+    void undecodedNeverAboveCap() {
+        double samePartOtherPackaging = score("CL10B104KB8NNNC", "CL10B104KB8NNND");   // Samsung: not decoded
+        assertTrue(samePartOtherPackaging > 0.0 && samePartOtherPackaging <= UndecodedPartScore.CAP,
+                "scored " + samePartOtherPackaging);
     }
 
     @Test

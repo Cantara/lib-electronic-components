@@ -1,6 +1,7 @@
 package no.cantara.electronic.component.lib.componentsimilaritycalculators;
 
 import no.cantara.electronic.component.lib.PatternRegistry;
+import no.cantara.electronic.component.lib.similarity.config.SimilarityProfile;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -8,6 +9,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -72,6 +74,30 @@ class ResistorValueExtractionTest {
     void unknownFormatIsNotEquivalent() {
         double s = score("XYZ-1234-A", "XYZ-5678-B");
         assertTrue(s < NOT_EQUIVALENT_BELOW, "scored " + s);
+    }
+
+    @Test
+    @DisplayName("Different case sizes are not the same part, even with the same value")
+    void differentCaseSizes() {
+        // 0603 vs 0805: not accepted as a form/fit/function replacement
+        assertFalse(SimilarityProfile.REPLACEMENT.meetsThreshold(score("CRCW060310K0FKEA", "ERJ-6ENF1002V")));
+        assertFalse(SimilarityProfile.REPLACEMENT.meetsThreshold(score("RC0603FR-0710KL", "RC0805FR-0710KL")));
+    }
+
+    @Test
+    @DisplayName("Low-resistance Panasonic parts keep their value")
+    void lowResistance() {
+        assertTrue(score("ERJ-8RQFR102V", "ERJ-8ENF1001V") < NOT_EQUIVALENT_BELOW);       // 0.102 ohm vs 1 kohm
+        assertTrue(score("ERJ2BWGR047X", "ERJ2BWGR047X") >= EQUIVALENT_AT_LEAST);
+    }
+
+    @Test
+    @DisplayName("Part numbers in a format we cannot decode never score above the cap")
+    void undecodedNeverAboveCap() {
+        double samePartOtherPackaging = score("XYZ-1234-A", "XYZ-1234-B");
+        assertTrue(samePartOtherPackaging > 0.0 && samePartOtherPackaging <= UndecodedPartScore.CAP,
+                "scored " + samePartOtherPackaging);
+        assertTrue(score("XYZ-1234-A", "QQQ-9999-Z") < samePartOtherPackaging);
     }
 
     @Test

@@ -53,74 +53,45 @@ public class ResistorSimilarityCalculator implements ComponentSimilarityCalculat
         SimilarityProfile profile = metadata.getDefaultProfile();
 
         // Extract specs for both MPNs
-        String size1 = extractPackageSize(mpn1);
-        String size2 = extractPackageSize(mpn2);
+        Optional<String> size1 = ResistorValueExtractor.caseSize(mpn1);
+        Optional<String> size2 = ResistorValueExtractor.caseSize(mpn2);
         OptionalDouble ohms1 = ResistorValueExtractor.ohms(mpn1);
         OptionalDouble ohms2 = ResistorValueExtractor.ohms(mpn2);
 
         logger.trace("Size1: {}, Size2: {}", size1, size2);
         logger.trace("Ohms1: {}, Ohms2: {}", ohms1, ohms2);
 
-        double totalScore = 0.0;
-        double maxPossibleScore = 0.0;
-
-        // 1. Package comparison (HIGH importance)
-        ComponentTypeMetadata.SpecConfig packageConfig = metadata.getSpecConfig("package");
-        if (packageConfig != null && size1 != null && size2 != null) {
-            ToleranceRule packageRule = packageConfig.getToleranceRule();
-            SpecValue<String> origPackage = new SpecValue<>(size1, SpecUnit.NONE);
-            SpecValue<String> candPackage = new SpecValue<>(size2, SpecUnit.NONE);
-
-            double packageScore = packageRule.compare(origPackage, candPackage);
-            double packageWeight = profile.getEffectiveWeight(packageConfig.getImportance());
-
-            logger.trace("Package score: {}, weight: {}", packageScore, packageWeight);
-            totalScore += packageScore * packageWeight;
-            maxPossibleScore += packageWeight;
+        // Neither part number is in a format we decode: nothing is known about the values
+        if (ohms1.isEmpty() && ohms2.isEmpty() && size1.isEmpty() && size2.isEmpty()) {
+            return UndecodedPartScore.score(mpn1, mpn2);
         }
 
-        // 2. Resistance value comparison (CRITICAL importance)
-        ComponentTypeMetadata.SpecConfig resistanceConfig = metadata.getSpecConfig("resistance");
-        if (resistanceConfig != null) {
-            ToleranceRule resistanceRule = resistanceConfig.getToleranceRule();
-            double resistanceWeight = profile.getEffectiveWeight(resistanceConfig.getImportance());
+        GatedSpecScore score = new GatedSpecScore(profile);
+        score.add(metadata.getSpecConfig("package"),
+                size1.isPresent() && size2.isPresent() ? new SpecValue<>(size1.get(), SpecUnit.NONE) : null,
+                size1.isPresent() && size2.isPresent() ? new SpecValue<>(size2.get(), SpecUnit.NONE) : null);
+        score.add(metadata.getSpecConfig("resistance"),
+                ohms1.isPresent() && ohms2.isPresent() ? new SpecValue<>(ohms1.getAsDouble(), SpecUnit.OHMS) : null,
+                ohms1.isPresent() && ohms2.isPresent() ? new SpecValue<>(ohms2.getAsDouble(), SpecUnit.OHMS) : null);
 
-            if (ohms1.isPresent() && ohms2.isPresent()) {
-                SpecValue<Double> origResistance = new SpecValue<>(ohms1.getAsDouble(), SpecUnit.OHMS);
-                SpecValue<Double> candResistance = new SpecValue<>(ohms2.getAsDouble(), SpecUnit.OHMS);
-
-                double resistanceScore = resistanceRule.compare(origResistance, candResistance);
-                logger.trace("Resistance score: {}, weight: {}", resistanceScore, resistanceWeight);
-                totalScore += resistanceScore * resistanceWeight;
-            } else {
-                // A value that cannot be read is not evidence of a match: it counts as a mismatch
-                logger.trace("Resistance not readable from {} or {}", mpn1, mpn2);
-            }
-            maxPossibleScore += resistanceWeight;
-        }
-
-        // Normalize to [0.0, 1.0]
-        double normalizedSimilarity = maxPossibleScore > 0 ? totalScore / maxPossibleScore : 0.0;
-
-        logger.debug("Total score: {}, Max possible: {}, Normalized similarity: {}",
-                     totalScore, maxPossibleScore, normalizedSimilarity);
-
-        return normalizedSimilarity;
+        double similarity = score.result();
+        logger.debug("Resistor similarity: {}", similarity);
+        return similarity;
     }
 
     /**
      * Legacy similarity calculation for backward compatibility if metadata unavailable.
      */
     private double calculateLegacySimilarity(String mpn1, String mpn2) {
-        String size1 = extractPackageSize(mpn1);
-        String size2 = extractPackageSize(mpn2);
+        Optional<String> size1 = ResistorValueExtractor.caseSize(mpn1);
+        Optional<String> size2 = ResistorValueExtractor.caseSize(mpn2);
         OptionalDouble ohms1 = ResistorValueExtractor.ohms(mpn1);
         OptionalDouble ohms2 = ResistorValueExtractor.ohms(mpn2);
 
         double similarity = 0.0;
 
         // Same package size
-        if (size1 != null && size2 != null && size1.equals(size2)) {
+        if (size1.isPresent() && size2.isPresent() && size1.equals(size2)) {
             similarity += 0.3;
         }
 
@@ -131,32 +102,5 @@ public class ResistorSimilarityCalculator implements ComponentSimilarityCalculat
         }
 
         return similarity;
-    }
-
-    private String extractPackageSize(String mpn) {
-        // Common chip resistor sizes
-        if (mpn.contains("0603")) return "0603";
-        if (mpn.contains("0805")) return "0805";
-        if (mpn.contains("1206")) return "1206";
-        if (mpn.contains("2512")) return "2512";
-
-        // For Vishay CRCW format
-        if (mpn.startsWith("CRCW")) {
-            try {
-                return mpn.substring(4, 8);
-            } catch (IndexOutOfBoundsException e) {
-                return null;
-            }
-        }
-
-        // For Yageo RC format
-        if (mpn.startsWith("RC")) {
-            String[] parts = mpn.split("-");
-            if (parts.length > 0 && parts[0].length() > 2) {
-                return parts[0].substring(2);
-            }
-        }
-
-        return null;
     }
 }

@@ -83,8 +83,9 @@ class ResistorSimilarityCalculatorTest {
         void samePackageDifferentValueShouldHaveLowSimilarity() {
             double similarity = calculator.calculateSimilarity(
                     "CRCW0603100RFKEA", "CRCW060310K0FKEA", registry);
-            // Only package matches: 0.49 / 1.49 = 0.329, values are different (100R vs 10K)
-            assertEquals(0.33, similarity, 0.02, "Same package, different value should score ~0.33 (package weight only)");
+            // The package matches but the resistance differs (100R vs 10K). Resistance is a mandatory spec:
+            // a mismatch gives zero similarity, however well the package matches.
+            assertEquals(0.0, similarity, 1e-9, "Different resistance must give zero similarity");
         }
 
         @Test

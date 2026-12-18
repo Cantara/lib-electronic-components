@@ -16,10 +16,8 @@ class ResistorValueExtractorTest {
             // bare RKM codes
             "10K, 10000", "4K7, 4700", "10K0, 10000", "100R, 100", "R100, 0.1", "4R70, 4.7", "1M, 1000000",
             "0R, 0", "1K5, 1500", "2M2, 2200000", "47K, 47000",
-            // bare EIA codes
-            "103, 10000", "1002, 10000", "1003, 100000", "471, 470", "4701, 4700", "000, 0", "0000, 0",
             // with unit text and case
-            "10k, 10000", "10 kΩ, 10000", "4.7k, ",
+            "10k, 10000", "10 kΩ, 10000", "R047, 0.047", "R22, 0.22",
             // Vishay CRCW
             "CRCW060310K0FKEA, 10000", "CRCW06034K70FKEA, 4700", "CRCW0603100RFKEA, 100",
             "CRCW06031M00FKEA, 1000000", "CRCW06030000Z0EA, 0", "CRCW080549R9FKEA, 49.9",
@@ -28,6 +26,9 @@ class ResistorValueExtractorTest {
             "RC0603FR-074K7L, 4700", "RC0603FR-07100RL, 100", "RC0603FR-070RL, 0", "RC0402JR-07100KL, 100000",
             // Panasonic ERJ
             "ERJ-3EKF1002V, 10000", "ERJ-3GEYJ103V, 10000", "ERJ-3EKF1003V, 100000", "ERJ-2RKF1001X, 1000",
+            // Panasonic low-resistance parts: the value starts with R (Panasonic's own example is ERJ2BWGR047X)
+            "ERJ2BWGR047X, 0.047", "ERJ-3BWFR020V, 0.02", "ERJ-8BWFR010V, 0.01", "ERJ-6BWFR100V, 0.1",
+            "ERJ-8RQFR102V, 0.102", "ERJ-3LWFR005V, 0.005", "ERJ-3RQFR22V, 0.22", "ERJ-3GEY0R00V, 0",
     })
     void decodes(String input, Double expectedOhms) {
         var result = ResistorValueExtractor.ohms(input);
@@ -41,9 +42,29 @@ class ResistorValueExtractorTest {
 
     @ParameterizedTest
     @NullAndEmptySource
-    @ValueSource(strings = {" ", "LM358", "GRM188R71H104KA93D", "XYZ-1234-A", "0603", "10-pin", "ABC", "RC", "CRCW0603"})
+    @ValueSource(strings = {" ", "LM358", "GRM188R71H104KA93D", "XYZ-1234-A", "0603", "10-pin", "ABC", "RC", "CRCW0603",
+            // bare digits are never read as a value (case sizes, part number fragments, EIA codes without a vendor)
+            "7805", "555", "1608", "0075", "103", "1002", "100", "000",
+            // no digit, or milli
+            "R", "K", "M", "ROHM", "R2512", "10m", "10mΩ"})
     void unreadableInputGivesEmpty(String input) {
         assertTrue(ResistorValueExtractor.ohms(input).isEmpty(), "gave a value for: " + input);
+    }
+
+    @ParameterizedTest(name = "{0} is case size {1}")
+    @CsvSource({
+            "CRCW060310K0FKEA, 0603", "CRCW080549R9FKEA, 0805", "RC0402JR-07100KL, 0402", "RC0603FR-0710KL, 0603",
+            "ERJ-3EKF1002V, 0603", "ERJ2BWGR047X, 0402", "ERJ-6ENF1002V, 0805", "ERJ-8ENF1001V, 1206",
+    })
+    void caseSize(String mpn, String size) {
+        assertEquals(size, ResistorValueExtractor.caseSize(mpn).orElse(null), mpn);
+    }
+
+    @Test
+    void caseSizeIsEmptyForUnknownFormats() {
+        assertTrue(ResistorValueExtractor.caseSize("XYZ-1234").isEmpty());
+        assertTrue(ResistorValueExtractor.caseSize("ERJ-1GNF1002C").isEmpty()); // 0201 size code not decoded
+        assertTrue(ResistorValueExtractor.caseSize(null).isEmpty());
     }
 
     @Test

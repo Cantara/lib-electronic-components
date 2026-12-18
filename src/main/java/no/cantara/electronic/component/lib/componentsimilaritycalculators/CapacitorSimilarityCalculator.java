@@ -52,98 +52,52 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
         SimilarityProfile profile = metadata.getDefaultProfile();
 
         // Extract specs for both MPNs
-        String size1 = extractPackageSize(mpn1);
-        String size2 = extractPackageSize(mpn2);
         CapacitorPartNumberDecoder.Decoded spec1 = CapacitorPartNumberDecoder.decode(mpn1);
         CapacitorPartNumberDecoder.Decoded spec2 = CapacitorPartNumberDecoder.decode(mpn2);
 
-        logger.trace("Size1: {}, Size2: {}", size1, size2);
         logger.trace("Spec1: {}, Spec2: {}", spec1, spec2);
 
-        double totalScore = 0.0;
-        double maxPossibleScore = 0.0;
-
-        // 1. Package comparison (HIGH importance)
-        ComponentTypeMetadata.SpecConfig packageConfig = metadata.getSpecConfig("package");
-        if (packageConfig != null && size1 != null && size2 != null) {
-            ToleranceRule packageRule = packageConfig.getToleranceRule();
-            SpecValue<String> origPackage = new SpecValue<>(size1, SpecUnit.NONE);
-            SpecValue<String> candPackage = new SpecValue<>(size2, SpecUnit.NONE);
-
-            double packageScore = packageRule.compare(origPackage, candPackage);
-            double packageWeight = profile.getEffectiveWeight(packageConfig.getImportance());
-
-            logger.trace("Package score: {}, weight: {}", packageScore, packageWeight);
-            totalScore += packageScore * packageWeight;
-            maxPossibleScore += packageWeight;
+        // Neither part number is in a format we decode: nothing is known about the values
+        if (spec1.isEmpty() && spec2.isEmpty()) {
+            return UndecodedPartScore.score(mpn1, mpn2);
         }
 
-        // A critical spec that cannot be read from either part number counts as a mismatch, not as a match
+        boolean sizes = spec1.size().isPresent() && spec2.size().isPresent();
+        boolean farads = spec1.farads().isPresent() && spec2.farads().isPresent();
+        boolean volts = spec1.volts().isPresent() && spec2.volts().isPresent();
+        boolean dielectrics = spec1.dielectric().isPresent() && spec2.dielectric().isPresent();
 
-        // 2. Capacitance value comparison (CRITICAL importance)
-        ComponentTypeMetadata.SpecConfig capacitanceConfig = metadata.getSpecConfig("capacitance");
-        if (capacitanceConfig != null) {
-            double weight = profile.getEffectiveWeight(capacitanceConfig.getImportance());
-            if (spec1.farads().isPresent() && spec2.farads().isPresent()) {
-                double score = capacitanceConfig.getToleranceRule().compare(
-                        new SpecValue<>(spec1.farads().getAsDouble(), SpecUnit.FARADS),
-                        new SpecValue<>(spec2.farads().getAsDouble(), SpecUnit.FARADS));
-                logger.trace("Capacitance score: {}, weight: {}", score, weight);
-                totalScore += score * weight;
-            }
-            maxPossibleScore += weight;
-        }
+        GatedSpecScore score = new GatedSpecScore(profile);
+        score.add(metadata.getSpecConfig("package"),
+                sizes ? new SpecValue<>(spec1.size().get(), SpecUnit.NONE) : null,
+                sizes ? new SpecValue<>(spec2.size().get(), SpecUnit.NONE) : null);
+        score.add(metadata.getSpecConfig("capacitance"),
+                farads ? new SpecValue<>(spec1.farads().getAsDouble(), SpecUnit.FARADS) : null,
+                farads ? new SpecValue<>(spec2.farads().getAsDouble(), SpecUnit.FARADS) : null);
+        // The replacement (second argument) must be rated for at least the original's voltage
+        score.add(metadata.getSpecConfig("voltage"),
+                volts ? new SpecValue<>(spec1.volts().getAsDouble(), SpecUnit.VOLTS) : null,
+                volts ? new SpecValue<>(spec2.volts().getAsDouble(), SpecUnit.VOLTS) : null);
+        score.add(metadata.getSpecConfig("dielectric"),
+                dielectrics ? new SpecValue<>(spec1.dielectric().get(), SpecUnit.NONE) : null,
+                dielectrics ? new SpecValue<>(spec2.dielectric().get(), SpecUnit.NONE) : null);
 
-        // 3. Voltage comparison (CRITICAL importance): the replacement must have at least the original's rating
-        ComponentTypeMetadata.SpecConfig voltageConfig = metadata.getSpecConfig("voltage");
-        if (voltageConfig != null) {
-            double weight = profile.getEffectiveWeight(voltageConfig.getImportance());
-            if (spec1.volts().isPresent() && spec2.volts().isPresent()) {
-                double score = voltageConfig.getToleranceRule().compare(
-                        new SpecValue<>(spec1.volts().getAsDouble(), SpecUnit.VOLTS),
-                        new SpecValue<>(spec2.volts().getAsDouble(), SpecUnit.VOLTS));
-                logger.trace("Voltage score: {}, weight: {}", score, weight);
-                totalScore += score * weight;
-            }
-            maxPossibleScore += weight;
-        }
-
-        // 4. Dielectric comparison (CRITICAL importance)
-        ComponentTypeMetadata.SpecConfig dielectricConfig = metadata.getSpecConfig("dielectric");
-        if (dielectricConfig != null) {
-            double weight = profile.getEffectiveWeight(dielectricConfig.getImportance());
-            if (spec1.dielectric().isPresent() && spec2.dielectric().isPresent()) {
-                double score = dielectricConfig.getToleranceRule().compare(
-                        new SpecValue<>(spec1.dielectric().get(), SpecUnit.NONE),
-                        new SpecValue<>(spec2.dielectric().get(), SpecUnit.NONE));
-                logger.trace("Dielectric score: {}, weight: {}", score, weight);
-                totalScore += score * weight;
-            }
-            maxPossibleScore += weight;
-        }
-
-        // Normalize to [0.0, 1.0]
-        double normalizedSimilarity = maxPossibleScore > 0 ? totalScore / maxPossibleScore : 0.0;
-
-        logger.debug("Total score: {}, Max possible: {}, Normalized similarity: {}",
-                     totalScore, maxPossibleScore, normalizedSimilarity);
-
-        return normalizedSimilarity;
+        double similarity = score.result();
+        logger.debug("Capacitor similarity: {}", similarity);
+        return similarity;
     }
 
     /**
      * Legacy similarity calculation for backward compatibility if metadata unavailable.
      */
     private double calculateLegacySimilarity(String mpn1, String mpn2) {
-        String size1 = extractPackageSize(mpn1);
-        String size2 = extractPackageSize(mpn2);
         CapacitorPartNumberDecoder.Decoded spec1 = CapacitorPartNumberDecoder.decode(mpn1);
         CapacitorPartNumberDecoder.Decoded spec2 = CapacitorPartNumberDecoder.decode(mpn2);
 
         double similarity = 0.0;
 
         // Same package size
-        if (size1 != null && size2 != null && size1.equals(size2)) {
+        if (spec1.size().isPresent() && spec1.size().equals(spec2.size())) {
             similarity += 0.3;
         }
 
@@ -161,22 +115,5 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
         }
 
         return similarity;
-    }
-
-    private String extractPackageSize(String mpn) {
-        // Murata GRM format (e.g., GRM188)
-        if (mpn.startsWith("GRM")) {
-            // 188 -> 0603
-            if (mpn.contains("188")) return "0603";
-            if (mpn.contains("216")) return "0805";
-            if (mpn.contains("316")) return "1206";
-        }
-
-        // KEMET format (e.g., C0603)
-        if (mpn.contains("0603")) return "0603";
-        if (mpn.contains("0805")) return "0805";
-        if (mpn.contains("1206")) return "1206";
-
-        return null;
     }
 }
