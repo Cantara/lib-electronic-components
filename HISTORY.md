@@ -29,6 +29,11 @@ No production code changed.
 - `GoldenMasterTest` compares with the committed baseline and prints the first 40 differing rows;
   `GOLDEN_UPDATE=1` rewrites the baseline. See `src/test/resources/golden/README.md`.
 - The baseline records wrong answers too. It is not a statement that they are right.
+### Build and test on every pull request
+
+`.github/workflows/build.yml` runs `mvn -B -ntp verify` on Java 21 for every pull request and every push to main.
+Before this, no workflow ran the tests. The first run of the workflow is the first Maven run recorded for this
+repository; until then test results came from `javac` plus the JUnit launcher outside Maven.
 
 ### Resistor and capacitor values read from the part number
 
