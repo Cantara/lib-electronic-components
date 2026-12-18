@@ -17,7 +17,7 @@ statement that the answers are right. It covers only the committed corpus.
 |------|------|---------|
 | `baseline/columns-pure.txt` | one per part number | manufacturer (`MPNUtils.getManufacturer`, `ComponentManufacturer.fromMPN`), `normalize`, the types `MPNUtils.matchesType` accepts, `ComponentTypeDetector.determineComponentType` / `determineSpecificType`, `ComponentType.fromMPN`, `MPNUtils.getComponentType`, `getMatchingTypes`, the predicates (`isAnalogIC`, `isDigitalIC`, `isMosfet` in both classes, `isResistor` ... `isCrystal`), `stripPackageSuffix`, `getPackageSuffix`, manufacturer package and series, `findMPNInText` |
 | `baseline/columns-cursor.txt` | one per part number | columns that go through `getManufacturerHandler` and so move the shared cursor: handler, `getPackageCode`, series, and the type, matching types and text search computed after the cursor moved |
-| `baseline/pairs.txt` | one per pair in `corpus-pairs.txt` | `MPNUtils.calculateSimilarity` as 6 decimals in both directions, `isEquivalentMPN`, and the direct score of every public calculator that applies to a candidate type of either part |
+| `baseline/pairs.txt` | one per pair in `corpus-pairs.txt` | `MPNUtils.calculateSimilarity` as 6 decimals in both directions, `isEquivalentMPN`, and the direct score of every public calculator that applies to a candidate type of either part. The `calc.Resistor` and `calc.Capacitor` columns carry the decoded values: `ResistorValueExtractor` (Vishay CRCW, Yageo RC, Panasonic ERJ, RKM and EIA codes, jumpers, case sizes) and `CapacitorPartNumberDecoder` (every Murata GRM size, voltage and temperature code, the R-decimal and 3-digit capacitance codes, every KEMET voltage code, dielectric and multiplier digit, including 9 and 8) through `GatedSpecScore` |
 | `baseline/handlers.txt` | one per handler | the declared component types and manufacturer types |
 | `baseline/bom-json.txt` | one per fixture | the JSON of five `BOMEntry` / `BOM` / `PCBABOM` fixtures built in code, and whether a read-back gives the same JSON. Catches class names, property names and ordering in persisted data |
 
@@ -77,8 +77,15 @@ that removes the cursor will show as a large explained diff in that file only.
   sorted source list of part numbers and similar literals found in the tests, except every fourth entry (a size cut so
   the baseline stays under 4 MB). The file is committed so that adding a test elsewhere does not move unrelated rows.
 - `corpus-pairs.txt`: tab separated pairs, generated from the corpus by `make-pairs.py` (same-family neighbours,
-  skip-one neighbours, cross-type pairs by a fixed stride, and the hostile pairs from the independent review probe and
-  the survey notes). The header of the file says how many of each. Regenerate with
+  skip-one neighbours, cross-type pairs by a fixed stride, the hostile pairs from the independent review probe and
+  the survey notes, and the decoder pairs). The header of the file says how many of each.
+- Decoder coverage: `make-pairs.py` builds resistor and capacitor part numbers from small tables (every code in the
+  decoders' tables, every notation, unreadable and truncated inputs, other vendors such as Samsung CL, tantalum T491,
+  TDK) and pairs them: same value across vendors and notations, one decade apart, adjacent EIA values, other sizes,
+  voltage in both directions, other dielectric, decoded vs undecoded, undecoded vs undecoded. The part numbers are in
+  `corpus-mpns.txt`; `python3 make-pairs.py --decoder-mpns` prints them and the script stops if one is missing.
+  To extend the decoders, extend the tables in `make-pairs.py`, merge the part numbers into the corpus, regenerate the
+  pairs and the baseline. Regenerate with
   `python3 make-pairs.py > corpus-pairs.txt` from this directory.
 
 ## How to run
