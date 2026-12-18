@@ -26,6 +26,12 @@ mvn install -DskipTests
 mvn package -DskipTests
 ```
 
+## Testing: golden master
+
+`GoldenMasterTest` compares current behaviour over a committed corpus with `src/test/resources/golden/baseline`.
+A refactor PR must show zero diff; a behaviour change must explain every changed row and update the baseline in
+the same PR (`GOLDEN_UPDATE=1 mvn test -Dtest=GoldenMasterTest`). Details: `src/test/resources/golden/README.md`.
+
 ## Git Workflow
 
 **Always use Pull Requests** - never commit directly to main.
