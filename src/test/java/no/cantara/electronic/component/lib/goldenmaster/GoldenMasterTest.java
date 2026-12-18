@@ -37,7 +37,7 @@ class GoldenMasterTest {
     }
 
     /**
-     * Runs the capture in a fresh JVM started with {@link GoldenMasterCapture#JVM_OPTIONS}. The library's answers depend
+     * Runs the capture in a fresh JVM. The library's answers depend
      * on JVM state a shared test JVM cannot control: identity-hash order, which registry initialised first, where the
      * shared handler cursor stands, what other tests did. A fresh JVM makes the capture independent of all that.
      */
@@ -46,8 +46,6 @@ class GoldenMasterTest {
         try {
             List<String> cmd = new ArrayList<>();
             cmd.add(Path.of(System.getProperty("java.home"), "bin", "java").toString());
-            cmd.addAll(GoldenMasterCapture.JVM_OPTIONS);
-            cmd.add("-D" + GoldenMasterCapture.PINNED_PROPERTY + "=true");
             cmd.add("-cp");
             cmd.add(classPath());
             cmd.add(GoldenMasterCapture.class.getName());

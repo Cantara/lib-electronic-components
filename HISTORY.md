@@ -11,6 +11,13 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Golden master no longer pins the identity hash
+
+The capture was started with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=2` because four handlers took the first
+element of a `HashSet<Pattern>`. After `PatternRegistry` iterates in registration order (S04), the capture gives the
+same files without the option, and the option is removed. A JDK that rejects the experimental flag can no longer fail
+the test. The baseline is unchanged.
+
 ### Deterministic type detection: one tie-break rule (behaviour change)
 
 Several lookups returned the first match of an unordered collection. Handlers declare their types with `Set.of`, whose

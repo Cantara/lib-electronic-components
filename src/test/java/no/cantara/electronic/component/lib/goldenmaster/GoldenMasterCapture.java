@@ -76,12 +76,11 @@ import java.util.concurrent.Callable;
  *
  * <p>Identity-hash order: {@code PatternRegistry} used to keep patterns in {@code HashSet<Pattern>} and
  * {@code HashMap<Class|ComponentType, ...>}, whose iteration order follows identity hash codes, and four handlers
- * (TE, LogicIC, Murata, TDK) take {@code registry.getPattern(type)}, the first pattern. The capture pinned that order
- * with {@code -XX:+UnlockExperimentalVMOptions -XX:hashCode=2}. The registry now iterates in registration order, and
- * a capture without the option gave the same files (see golden/README.md). The option is still passed so that this
- * step changes one thing at a time; removing it is a separate decision. The capture runs in a fresh JVM either way.
+ * (TE, LogicIC, Murata, TDK) take {@code registry.getPattern(type)}, the first pattern. The capture used to pin that
+ * order with an experimental JVM option. The registry now iterates in registration order, so the capture needs no
+ * JVM options (see golden/README.md). It still runs in a fresh JVM.
  *
- * <p>Usage: {@code java -XX:+UnlockExperimentalVMOptions -XX:hashCode=2 GoldenMasterCapture <output-dir> [stride [reverse]]}.
+ * <p>Usage: {@code java GoldenMasterCapture <output-dir> [stride [reverse]]}.
  */
 public final class GoldenMasterCapture {
 
@@ -98,21 +97,13 @@ public final class GoldenMasterCapture {
     private GoldenMasterCapture() {
     }
 
-    /** JVM options the capture must run with; see the class comment. */
-    public static final List<String> JVM_OPTIONS = List.of("-XX:+UnlockExperimentalVMOptions", "-XX:hashCode=2");
 
-    /** Set by the launcher to say the JVM was started with {@link #JVM_OPTIONS}. */
-    public static final String PINNED_PROPERTY = "golden.pinned";
 
     public static void main(String[] args) throws Exception {
         if (args.length < 1 || args.length > 3) {
             System.err.println("usage: GoldenMasterCapture <output-dir> [stride [reverse]]");
-            System.err.println("run with: java " + String.join(" ", JVM_OPTIONS) + " -cp <test+main+deps> ...");
+            System.err.println("run with: java -cp <test+main+deps> ...");
             System.exit(2);
-        }
-        if (!Boolean.getBoolean(PINNED_PROPERTY)) {
-            System.err.println("WARNING: not started with " + String.join(" ", JVM_OPTIONS)
-                    + " (the launcher sets -D" + PINNED_PROPERTY + "=true): rows that depend on identity-hash order of HashSet/HashMap keys may differ from the baseline");
         }
         Path dir = Path.of(args[0]);
         Files.createDirectories(dir);
