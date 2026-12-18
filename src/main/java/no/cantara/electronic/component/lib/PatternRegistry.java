@@ -4,11 +4,19 @@ import java.util.*;
 import java.util.regex.Pattern;
 
 /**
- * Registry for component patterns
+ * Registry for component patterns.
+ *
+ * <p><b>Iteration order is defined, so "first match" lookups give the same answer in every JVM:</b>
+ * component types iterate in {@link ComponentType} declaration order, the handler classes of a type in the order
+ * they first registered a pattern for it, and the patterns of a handler in registration order
+ * ({@link #addPattern(ComponentType, String)} call order). Before this the registry used {@code HashMap} and
+ * {@code HashSet} keyed by objects without {@code hashCode}, whose order follows identity hash codes and changes
+ * between runs. The rule for tied component types is in {@link TypeTieBreak}.
  */
 public class PatternRegistry {
     // ComponentType -> (Class<?> handlerClass -> Set<Pattern>)
-    private final Map<ComponentType, Map<Class<?>, Set<Pattern>>> patterns = new HashMap<>();
+    // EnumMap / LinkedHashMap / LinkedHashSet: see the class comment on iteration order
+    private final Map<ComponentType, Map<Class<?>, Set<Pattern>>> patterns = new EnumMap<>(ComponentType.class);
     private Class<?> currentHandlerClass;
 
     /**
@@ -27,8 +35,8 @@ public class PatternRegistry {
             currentHandlerClass = getCallingHandlerClass();
         }
 
-        patterns.computeIfAbsent(type, k -> new HashMap<>())
-                .computeIfAbsent(currentHandlerClass, k -> new HashSet<>())
+        patterns.computeIfAbsent(type, k -> new LinkedHashMap<>())
+                .computeIfAbsent(currentHandlerClass, k -> new LinkedHashSet<>())
                 .add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));
     }
 
@@ -86,10 +94,15 @@ public class PatternRegistry {
     }
 
     /**
-     * Get a pattern for a component type (for backward compatibility)
+     * Get a pattern for a component type (for backward compatibility).
+     *
+     * <p>Returns the first pattern registered for the type: the first pattern of the first handler class that
+     * registered one. A type can have many patterns; this method ignores all but that one, so prefer
+     * {@link #matches(String, ComponentType)}. The choice is deterministic (registration order), which it was
+     * not while the patterns were kept in a {@code HashSet}.
      */
     public Pattern getPattern(ComponentType type) {
-        // Get the first pattern found for this type
+        // The first registered pattern for this type
         return patterns.getOrDefault(type, Collections.emptyMap()).values().stream()
                 .flatMap(Set::stream)
                 .findFirst()
@@ -100,6 +113,9 @@ public class PatternRegistry {
     /**
      * Gets the handler for a specific MPN.
      * Will try to match each handler with each component type.
+     *
+     * <p>"First" is defined: component types are tried in {@link ComponentType} declaration order, and for the
+     * first type with a matching pattern the handler class that registered a pattern for it first is returned.
      *
      * @param mpn The MPN to find a handler for
      * @return The first matching handler, or null if none found
@@ -123,7 +139,7 @@ public class PatternRegistry {
      * @return Set of handlers for this type, empty if none found
      */
     public Set<ManufacturerHandler> getHandlersForType(ComponentType type) {
-        Set<ManufacturerHandler> handlers = new HashSet<>();
+        Set<ManufacturerHandler> handlers = new LinkedHashSet<>();
         Map<Class<?>, Set<Pattern>> typeHandlers = patterns.get(type);
 
         if (typeHandlers != null) {
@@ -144,7 +160,7 @@ public class PatternRegistry {
      * @return Set of all unique handlers
      */
     public Set<ManufacturerHandler> getAllHandlers() {
-        Set<ManufacturerHandler> handlers = new HashSet<>();
+        Set<ManufacturerHandler> handlers = new LinkedHashSet<>();
 
         for (Map<Class<?>, Set<Pattern>> typeHandlers : patterns.values()) {
             for (Class<?> handlerClass : typeHandlers.keySet()) {
@@ -183,7 +199,8 @@ public class PatternRegistry {
     }
 
     /**
-     * Gets the handler for a specific component type and MPN.
+     * Gets the handler for a specific component type and MPN: the first handler class (in the order the classes
+     * registered patterns for the type) that has a matching pattern.
      */
     public ManufacturerHandler getHandlerForType(ComponentType type, String mpn) {
         Map<Class<?>, Set<Pattern>> typeHandlers = patterns.get(type);

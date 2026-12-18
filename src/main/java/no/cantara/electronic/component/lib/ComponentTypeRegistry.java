@@ -12,7 +12,8 @@ public class ComponentTypeRegistry {
     private final Map<ComponentType, Map<String, Pattern>> fallbackPatterns;
 
     public ComponentTypeRegistry() {
-        this.fallbackPatterns = new HashMap<>();
+        // Declaration order, so the first matching fallback type is the same in every JVM
+        this.fallbackPatterns = new java.util.EnumMap<>(ComponentType.class);
         initializeFallbackPatterns();
     }
 

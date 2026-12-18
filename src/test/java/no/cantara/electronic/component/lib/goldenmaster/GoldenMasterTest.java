@@ -85,7 +85,7 @@ class GoldenMasterTest {
      * launcher jar, so the entries are also collected from the class loader chain, surefire's own property, and the
      * code sources of the classes the library needs.
      */
-    private static String classPath() throws Exception {
+    static String classPath() throws Exception {
         java.util.LinkedHashSet<String> entries = new java.util.LinkedHashSet<>();
         for (String prop : List.of("java.class.path", "jdk.module.path", "surefire.test.class.path")) {
             String v = System.getProperty(prop);

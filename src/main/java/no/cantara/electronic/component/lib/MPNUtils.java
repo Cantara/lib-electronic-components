@@ -426,6 +426,7 @@ public class MPNUtils {
     /**
      * Gets the component type for an MPN by checking all handlers.
      * Returns the most specific matching type (manufacturer-specific types before base types).
+     * When several types of the winning handler share the top score, {@link TypeTieBreak} picks one by rule.
      *
      * @param mpn The manufacturer part number
      * @return The component type, or null if not determined
@@ -437,8 +438,11 @@ public class MPNUtils {
 
         logger.debug("Determining component type for MPN: {}", mpn);
 
-        // Collect all matching types, then return the most specific one
-        ComponentType mostSpecificType = null;
+        // Collect the types with the top specificity score. The first handler (class-name order) that reaches
+        // the top score owns the answer; several of its types can share that score, and TypeTieBreak picks one
+        // of them by rule, so the answer does not depend on the iteration order of getSupportedTypes().
+        List<ComponentType> topTypes = new ArrayList<>();
+        ManufacturerHandler topHandler = null;
         int mostSpecificScore = -1;
 
         Set<ManufacturerHandler> handlers = ManufacturerHandlerFactory.getHandlers();
@@ -450,12 +454,17 @@ public class MPNUtils {
                             handler.getClass().getSimpleName(), type, score);
                     if (score > mostSpecificScore) {
                         mostSpecificScore = score;
-                        mostSpecificType = type;
+                        topHandler = handler;
+                        topTypes.clear();
+                        topTypes.add(type);
+                    } else if (score == mostSpecificScore && handler == topHandler) {
+                        topTypes.add(type);
                     }
                 }
             }
         }
 
+        ComponentType mostSpecificType = TypeTieBreak.pick(topTypes);
         if (mostSpecificType != null) {
             logger.debug("Returning most specific type: {}", mostSpecificType);
             return mostSpecificType;
@@ -517,7 +526,8 @@ public class MPNUtils {
             return Collections.emptySet();
         }
 
-        Set<ComponentType> matchingTypes = new HashSet<>();
+        // EnumSet: iterates in declaration order, the same in every JVM
+        Set<ComponentType> matchingTypes = EnumSet.noneOf(ComponentType.class);
 
         // Check manufacturer-specific types
         Set<ManufacturerHandler> handlers = ManufacturerHandlerFactory.getHandlers();

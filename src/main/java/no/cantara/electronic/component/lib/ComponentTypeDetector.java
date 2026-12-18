@@ -3,14 +3,22 @@ package no.cantara.electronic.component.lib;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 
 public class ComponentTypeDetector {
     private static final Logger logger = LoggerFactory.getLogger(ComponentTypeDetector.class);
 
     /**
-        * Determines the specific ComponentType for an MPN.
-            */
+     * Determines the specific ComponentType for an MPN.
+     *
+     * <p>The answer is a function of the part number only. When the manufacturer's handler matches several
+     * types, the types that no other matched type is more specific than are the candidates, and
+     * {@link TypeTieBreak} picks one of them by a documented rule. Before that rule existed the first
+     * candidate in {@code Set.of} iteration order won, and that order changes between JVM runs.
+     */
     public static ComponentType determineComponentType(String mpn) {
         if (mpn == null || mpn.isEmpty()) {
             return null;
@@ -40,35 +48,22 @@ public class ComponentTypeDetector {
         ManufacturerHandler handler = manufacturer.getHandler();
         Set<ComponentType> supportedTypes = handler.getSupportedTypes();
 
-        // Special case for LM358 - always identify as op-amp
+        // Special case for LM358 - always identify as op-amp.
+        // Several op-amp types can be declared (OPAMP and OPAMP_TI); TypeTieBreak picks one by rule.
         if (mpn.startsWith("LM358")) {
+            List<ComponentType> opAmpTypes = new ArrayList<>();
             for (ComponentType type : supportedTypes) {
                 if (isOpAmp(type)) {
-                    return type;
+                    opAmpTypes.add(type);
                 }
+            }
+            if (!opAmpTypes.isEmpty()) {
+                return TypeTieBreak.pick(opAmpTypes);
             }
         }
 
-        // Special case for LM358 - always identify as op-amp
-        if (mpn.startsWith("LM358")) {
-            for (ComponentType type : supportedTypes) {
-                if (isOpAmp(type)) {
-                    return type;
-                }
-            }
-        }
-
-        // Start with most specific types first
-        ComponentType matchedType = null;
-        for (ComponentType type : supportedTypes) {
-            if (handler.matches(mpn, type, manufacturer.getPatterns())) {
-                logger.trace("Matched type: {}", type);
-                if (matchedType == null ||
-                        isMoreSpecific(type, matchedType)) {
-                    matchedType = type;
-                }
-            }
-        }
+        // Collect every matching type, then choose by rule (not by the order the set happens to iterate in)
+        ComponentType matchedType = mostSpecific(matchedTypes(mpn, manufacturer, handler));
         // If we matched LOGIC_IC for a 74-series, return IC instead
         if (matchedType == ComponentType.LOGIC_IC && mpn.matches("^74.*")) {
             return ComponentType.IC;
@@ -167,7 +162,50 @@ public class ComponentTypeDetector {
     }
 
     /**
-     * Returns the most specific type for an MPN.
+     * Every type the manufacturer's handler declares and matches for this MPN, in declaration order.
+     */
+    private static List<ComponentType> matchedTypes(String mpn, ComponentManufacturer manufacturer,
+                                                    ManufacturerHandler handler) {
+        EnumSet<ComponentType> matched = EnumSet.noneOf(ComponentType.class);
+        for (ComponentType type : handler.getSupportedTypes()) {
+            if (handler.matches(mpn, type, manufacturer.getPatterns())) {
+                logger.trace("Matched type: {}", type);
+                matched.add(type);
+            }
+        }
+        return new ArrayList<>(matched);
+    }
+
+    /**
+     * The winner among matched types, independent of the order they are given in.
+     * Candidates are the types that no other matched type {@link #isMoreSpecific is more specific} than;
+     * {@link TypeTieBreak} decides between them. Returns null for an empty list.
+     */
+    private static ComponentType mostSpecific(List<ComponentType> matched) {
+        if (matched.size() <= 1) {
+            return matched.isEmpty() ? null : matched.get(0);
+        }
+        List<ComponentType> candidates = new ArrayList<>();
+        for (ComponentType candidate : matched) {
+            boolean beaten = false;
+            for (ComponentType other : matched) {
+                if (other != candidate && isMoreSpecific(other, candidate)) {
+                    beaten = true;
+                    break;
+                }
+            }
+            if (!beaten) {
+                candidates.add(candidate);
+            }
+        }
+        // isMoreSpecific is not a total order; if every type is beaten by another, all of them are candidates.
+        return TypeTieBreak.pick(candidates.isEmpty() ? matched : candidates);
+    }
+
+    /**
+     * Returns the most specific type for an MPN: the same choice among the handler's matching types as
+     * {@link #determineComponentType(String)} makes, without that method's special cases
+     * (78xx/79xx, LM317, 74-series, LM358).
      */
     public static ComponentType determineSpecificType(String mpn) {
         if (mpn == null || mpn.isEmpty()) {
@@ -176,16 +214,7 @@ public class ComponentTypeDetector {
 
         ComponentManufacturer manufacturer = ComponentManufacturer.fromMPN(mpn);
         ManufacturerHandler handler = manufacturer.getHandler();
-        Set<ComponentType> supportedTypes = handler.getSupportedTypes();
-
-        // Return the most specific matching type
-        for (ComponentType type : supportedTypes) {
-            if (handler.matches(mpn, type, manufacturer.getPatterns())) {
-                return type;
-            }
-        }
-
-        return null;
+        return mostSpecific(matchedTypes(mpn, manufacturer, handler));
     }
 
 

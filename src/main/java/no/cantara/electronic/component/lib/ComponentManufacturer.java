@@ -1,7 +1,7 @@
 package no.cantara.electronic.component.lib;
 
 import java.util.Arrays;
-import java.util.HashSet;
+import java.util.EnumSet;
 import java.util.Set;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
@@ -450,10 +450,12 @@ public enum ComponentManufacturer {
         }
 
         String upperMpn = mpn.toUpperCase();
-        Set<ComponentManufacturer> matches = new HashSet<>();
-        Set<ComponentManufacturer> highConfidence = new HashSet<>();
-        Set<ComponentManufacturer> mediumConfidence = new HashSet<>();
-        Set<ComponentManufacturer> lowConfidence = new HashSet<>();
+        // EnumSet: inside a confidence level the result is in declaration order, the same in every JVM
+        // (a HashSet of enum constants iterates in identity-hash order, which changes between runs)
+        Set<ComponentManufacturer> matches = EnumSet.noneOf(ComponentManufacturer.class);
+        Set<ComponentManufacturer> highConfidence = EnumSet.noneOf(ComponentManufacturer.class);
+        Set<ComponentManufacturer> mediumConfidence = EnumSet.noneOf(ComponentManufacturer.class);
+        Set<ComponentManufacturer> lowConfidence = EnumSet.noneOf(ComponentManufacturer.class);
 
         // Microcontroller special cases - Highest priority
         if (upperMpn.startsWith("DSPIC") || upperMpn.startsWith("dsPIC") || upperMpn.startsWith("PIC")) {
