@@ -275,7 +275,7 @@ public class MeanWellHandler extends AbstractManufacturerHandler {
         }
 
         // Use handler-specific patterns to avoid cross-handler false matches
-        return registry.matchesForCurrentHandler(upperMpn, type);
+        return registry.matchesForHandler(upperMpn, type, getClass());
     }
 
     @Override

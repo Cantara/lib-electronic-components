@@ -400,7 +400,7 @@ public class HoneywellHandler implements ManufacturerHandler {
                        upperMpn.matches("^HLC[0-9].*");
 
             default:
-                return patterns.matchesForCurrentHandler(upperMpn, type);
+                return patterns.matchesForHandler(upperMpn, type, getClass());
         }
     }
 

@@ -369,6 +369,6 @@ public class SemtechHandler implements ManufacturerHandler {
         }
 
         // Fall back to pattern registry
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 }

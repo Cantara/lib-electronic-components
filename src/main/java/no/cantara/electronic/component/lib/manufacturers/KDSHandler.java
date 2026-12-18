@@ -88,7 +88,7 @@ public class KDSHandler implements ManufacturerHandler {
         }
 
         // Fall back to pattern registry
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     @Override

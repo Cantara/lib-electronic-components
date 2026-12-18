@@ -532,7 +532,7 @@ All handlers documented with bugs have been fixed in previous work:
 - Has MPX pressure sensor patterns
 - Package extraction comprehensive (LPC, Kinetis, iMX, MOSFETs, transistors)
 - Series extraction complete (audio codecs, sensors, all product lines)
-- Uses matchesForCurrentHandler() to prevent cross-handler matching
+- Uses matchesForHandler() to prevent cross-handler matching
 
 *OnSemiHandler* ✅ (119 tests passing):
 - Uses Set.of()

@@ -282,7 +282,7 @@ public class SiTimeHandler implements ManufacturerHandler {
             return upperMpn.matches("^SIT1[567][0-9]{2}.*-32\\.768.*");
         }
 
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     @Override

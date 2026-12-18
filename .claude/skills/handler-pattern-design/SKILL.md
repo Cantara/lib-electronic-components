@@ -76,11 +76,13 @@ for (Map.Entry<String, ComponentSeriesInfo> entry : COMPONENT_SERIES.entrySet())
 
 ---
 
-### 3. matches() Override Strategy: matchesForCurrentHandler() NOT getPattern()
+### 3. matches() Override Strategy: matchesForHandler() NOT getPattern()
 
-**Pattern: Use `matchesForCurrentHandler()` to prevent cross-handler false matches.**
+**Pattern: Use `matchesForHandler()` to prevent cross-handler false matches.**
 
 **Why:** Using `patterns.matches()` or `patterns.getPattern()` searches ALL handlers' patterns, causing false positives when another manufacturer shares a prefix.
+
+`matchesForHandler(mpn, type, getClass())` reads only the patterns this handler registered and no shared state. The older `matchesForCurrentHandler()` depended on a shared "current handler" and is deprecated; do not use it.
 
 ```java
 @Override
@@ -94,8 +96,8 @@ public boolean matches(String mpn, ComponentType type, PatternRegistry patterns)
         return type == ComponentType.MICROCONTROLLER || type == ComponentType.MICROCONTROLLER_ST;
     }
 
-    // 2. ✅ CORRECT: Use matchesForCurrentHandler() for fallback
-    return patterns.matchesForCurrentHandler(upperMpn, type);
+    // 2. ✅ CORRECT: Use matchesForHandler() for fallback
+    return patterns.matchesForHandler(upperMpn, type, getClass());
 
     // 3. ❌ WRONG: Don't use patterns.matches() - searches ALL handlers!
     // return patterns.matches(upperMpn, type);  // Cross-handler contamination!
@@ -105,7 +107,7 @@ public boolean matches(String mpn, ComponentType type, PatternRegistry patterns)
 **NXPHandler example (line 180):**
 ```java
 // Use handler-specific patterns for other matches (avoid cross-handler false matches)
-return patterns.matchesForCurrentHandler(upperMpn, type);
+return patterns.matchesForHandler(upperMpn, type, getClass());
 ```
 
 **Critical bug example (PR #89):** AtmelHandler used `patterns.matches()` and incorrectly matched PIC microcontrollers (Microchip), STM32 (ST), and NXP parts as Atmel because it returned true for base `MICROCONTROLLER` type from other handlers' patterns.
@@ -437,10 +439,10 @@ if (upperMpn.endsWith("T")) return "TO-220";
 if (upperMpn.endsWith("DT")) return "SOT-223";  // Never reached!
 ```
 
-### 5. Use matchesForCurrentHandler() instead of matches()
+### 5. Use matchesForHandler() instead of matches()
 ```java
 // ✅ CORRECT
-return patterns.matchesForCurrentHandler(upperMpn, type);
+return patterns.matchesForHandler(upperMpn, type, getClass());
 
 // ❌ WRONG: Searches all handlers' patterns
 return patterns.matches(upperMpn, type);
@@ -475,7 +477,7 @@ mvn test                             # Full suite
 |-------------|---------|----------|
 | **Using HashSet instead of Set.of()** | Mutable set, less efficient | Use `Set.of(...)` for immutable sets |
 | **Only registering manufacturer-specific types** | Users searching for base type get 0 results | Register BOTH base and specific types |
-| **Using patterns.matches() in matches()** | Cross-handler false matches | Use `patterns.matchesForCurrentHandler()` |
+| **Using patterns.matches() in matches()** | Cross-handler false matches | Use `patterns.matchesForHandler(upperMpn, type, getClass())` |
 | **Suffix ordering: short before long** | "T" matches before "DT", never checks "DT" | Check longer suffixes first (DT → CT → T) |
 | **Not uppercasing MPN before charAt()** | Fails on lowercase MPNs | Always `String upperMpn = mpn.toUpperCase()` |
 | **Test in manufacturers package** | Classpath shadowing breaks handler loading | Put tests in `handlers` package, not `manufacturers` |
@@ -515,7 +517,7 @@ mvn test                             # Full suite
 - Handles: LPC/Kinetis/i.MX MCUs, memory, MOSFETs, transistors, sensors
 - Complex package extraction with position tracking
 - Specific prefix ordering (MPXV → MPXA → MPX)
-- Uses `matchesForCurrentHandler()` correctly
+- Uses `matchesForHandler()` correctly
 - Use as template for: Diversified semiconductor manufacturers
 
 ### Complex Handlers (~400+ lines)

@@ -23,7 +23,7 @@ public final class ElectronicComponentManufacturer {
         this.name = Objects.requireNonNull(name, "name must not be null");
         this.handler = Objects.requireNonNull(handler, "handler must not be null");
         this.patterns = new PatternRegistry();
-        this.patterns.setCurrentHandlerClass(handler.getClass());
+        this.patterns.registerPatternsFor(handler.getClass());
         this.manufacturerTypes = handler.getManufacturerTypes();
         handler.initializePatterns(this.patterns);
     }
