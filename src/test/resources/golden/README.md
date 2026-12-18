@@ -51,7 +51,7 @@ turns `{A|B}` into `A` for those rows.
 `TieBreakDeterminismTest` checks the same property without the baseline: it starts three JVMs with default options and
 requires the same documented answers from all of them for part numbers of every measured tie family.
 
-## Hermetic capture: a fresh JVM (and a pinned identity hash that is no longer needed)
+## Hermetic capture: a fresh JVM, no JVM options
 
 `PatternRegistry` used to keep patterns in `HashSet<Pattern>` and `HashMap<Class|ComponentType, ...>`, which iterate
 in identity-hash order. Four handlers (TE, LogicIC, Murata, TDK) use `registry.getPattern(type)`, the *first* pattern,
@@ -59,11 +59,11 @@ in `matches`, so their answers depended on how the JVM hands out identity hash c
 defined order (types in declaration order, handler classes and patterns in registration order), and `getPattern`
 returns the first registered pattern.
 
-The capture is still started with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=2` (every identity hash is 1), as
-before that change. Measured when the registry order was fixed: 12 captures in fresh JVMs **without** the option were
-byte-identical to each other and to the pinned baseline, for all five files. So the option no longer changes any row of
-this corpus. It is kept for now so that one step changes one thing; removing it is a follow-up decision. If the JVM
-rejects the option, the test fails with the JVM's message.
+The capture used to be started with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=2` (every identity hash is 1) to pin
+that order. After the registry order was fixed, 12 captures in fresh JVMs without the option were byte-identical to
+each other and to the pinned baseline, for all five files, so the option changed no row of this corpus. It has been
+removed: the capture now runs with default JVM options, and a JDK that rejects an experimental flag can no longer
+fail the test.
 
 A fresh JVM is still needed: static state from other tests in the same JVM (which registry initialised first, where
 the shared handler cursor stands) changed 17 rows in a full test-root run when the harness was written.
@@ -112,7 +112,7 @@ removed.
 ```bash
 mvn test -Dtest=GoldenMasterTest                     # compare with the baseline (takes a few minutes)
 GOLDEN_UPDATE=1 mvn test -Dtest=GoldenMasterTest     # rewrite baseline/ (or -Dgolden.update=true)
-java -XX:+UnlockExperimentalVMOptions -XX:hashCode=2 -cp <test-classes:classes:dependencies> \
+java -cp <test-classes:classes:dependencies> \
   no.cantara.electronic.component.lib.goldenmaster.GoldenMasterCapture /tmp/gm-out
 ```
 
