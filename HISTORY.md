@@ -39,6 +39,16 @@ No production code changed.
 - `GoldenMasterTest` compares with the committed baseline and prints the first 40 differing rows;
   `GOLDEN_UPDATE=1` rewrites the baseline. See `src/test/resources/golden/README.md`.
 - The baseline records wrong answers too. It is not a statement that they are right.
+### Golden master covers the resistor and capacitor decoders (test scope only)
+
+The first harness recorded only 54 `calc.Resistor` pair rows, so a change of the `M` multiplier or
+of the default for bare `R` codes in `ResistorValueExtractor` was not caught. The corpus now holds part numbers for every
+branch of `ResistorValueExtractor` and `CapacitorPartNumberDecoder` (Vishay CRCW, Yageo RC, Panasonic ERJ, Murata GRM,
+KEMET C-series, every code in their tables, hostile, truncated and undecoded part numbers) and `make-pairs.py` puts every
+decoded value through `calculateSimilarity` in pairs (across vendors, one decade apart, adjacent EIA values, other sizes,
+voltage both ways, other dielectric, decoded vs undecoded). Mutations of the decoders and of `GatedSpecScore` now fail the
+test. No production code changed. See `src/test/resources/golden/README.md`.
+
 ### Build and test on every pull request
 
 `.github/workflows/build.yml` runs `mvn -B -ntp verify` on Java 21 for every pull request and every push to main.
