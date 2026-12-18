@@ -11,6 +11,22 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Handler tests for the untested handlers, wiring pins, Coilcraft crash pin (tests and docs only)
+
+Step S08 of the refactor plan. No production code changed and the golden baseline is untouched.
+
+- `RichtekHandlerTest`, `SGMicroHandlerTest`, `UnknownHandlerTest` and `AbstractManufacturerHandlerTest` pin today's
+  behaviour with value assertions: declared types, `matches`, package code, series, replacement and the public helpers.
+  Where the behaviour looks wrong (Richtek and SG Micro overrides disagree with their own registered patterns; the
+  Unknown 74-series pattern misses 74HC595; `UnknownHandler.isOfficialReplacement` throws on null; Richtek throws on a
+  short RTQ string) the test says so and asserts the current value.
+- `ManufacturerHandlerWiringTest` pins that `NichiconHandler` and `SpansionHandler` are not wired to the
+  `ComponentManufacturer` enum, and fails for any other handler class that is neither wired nor in its allow-list.
+  Step S07 wires the two and empties the list.
+- `CoilcraftExtractSeriesCrashTest` pins `StringIndexOutOfBoundsException` from `CoilcraftHandler.extractSeries("MSS1048")`.
+  Step S09 fixes it and flips the test.
+- `knowledge.yaml` has a `golden-master` unit that points at `src/test/resources/golden/README.md`.
+
 ### Valid KCP manifest
 
 `kcp validate knowledge.yaml` reported 7 errors: the required `project` field was missing, and the three units had
