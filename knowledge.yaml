@@ -76,6 +76,13 @@ units:
     intent: "Which bipolar transistor types are read from a part number, from which datasheets, how is NPN or PNP known, and what comes back when a part number is not in the table?"
     description: "Type table with polarity, VCEO, collector current, package and gain groups, each with its datasheet URL; JIS polarity letters; empty for anything else."
     audience: [developer, agent]
+  - id: diode-part-number-decoding
+    name: Diode part number decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/DiodePartNumberDecoder.java
+    intent: "How are function, voltage, current and package read from a diode part number, which families and ordering suffixes are decoded from which manufacturer document, and what comes back for anything else?"
+    description: "Tables per family with the cited data sheets; the Javadoc lists what is not decoded."
+    audience: [developer, agent]
   - id: similarity-scoring
     name: Gated similarity scoring
     type: knowledge

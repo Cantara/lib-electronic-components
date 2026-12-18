@@ -110,6 +110,34 @@ BD140, TIP31C / TIP32C and 2SC945 / 2SA733, which are NPN / PNP pairs.
   answered 0.0 before and after. The facade assertions pin 0.0 for the day detection is fixed.
 - Parts that lost a high score because no datasheet was found for one side: 2N2222 / 2N2222A, 2N2907 / 2N2907A,
   PN2222 / PN2222A, 2N3904 / PN3904, 2N3904 / 2N3904-TP.
+### Diode similarity reads documented type numbers only (behaviour change, S12)
+
+`DiodeSimilarityCalculator` guessed: a base-part regex that turned `1N5819` into `1` (so the Schottky voltage table
+never matched), a default current per prefix, a package from the last letter with `DO-41` as fallback, and a loop that
+skipped every spec it could not read. `1N5819` to `1N5817` (40 V replaced by 20 V), `BAT46` to `BAT43` and `MUR160`
+to `MUR1100` scored 1.000.
+
+- **New `DiodePartNumberDecoder`**: function, voltage, current (zener: power) and package for the type numbers and
+  ordering suffixes a manufacturer document lists; each table cites its document (onsemi, Vishay, Diodes Inc.,
+  STMicroelectronics, Micro Commercial Components). Families: 1N4001..7, 1N5400..8, RL201..7, 1N5817..22, BAT42/43/46/48,
+  BAT54/A/C/S, MUR1xx/4xx/8xx, UF4001..7, 1N914, 1N4148, 1N4728A..61A, 1N5221..67, BZX55, BZX85, BZX84. Anything else
+  is empty: no guess, no default.
+- **Scoring**: `GatedSpecScore`. Another function, a lower voltage or current, another zener voltage, or a part number
+  that cannot be read gives 0.0. Another package (for BAT54 also another circuit) stays below the profile minimum
+  (0.74). When neither part number decodes: `UndecodedPartScore`, at most 0.4. The first argument is the original, the
+  second the candidate: `1N4001` to `1N4007` scores 0.986, `1N4007` to `1N4001` scores 0.0.
+- **Removed**: the family-matching fallback, the 100 V / 200 mA / 500 mA / 1000 mA / 3000 mA and `DO-41` defaults, the
+  1N4148/1N914 and 1N400x/RL20x boosts.
+- **No longer equivalent**: `1N4007` and `RL207` (MCC data sheet: RL207 is 2 A in DO-15; scores 0.74 and 0.0),
+  `BAT54` and `BAT54S`. Not decoded and therefore low: `1N4733` without the A, `BZX84-C5V1` (hyphenated), `1N4148W`,
+  `1N4148-TR`, BAV/BAS, SS/SB/MBR, BZX79, BZT52, MUR15xx.
+- **Tests**: `DiodeHostilePairTest` asserts every pair on the calculator and on `MPNUtils.calculateSimilarity`
+  (99 cases; 55 of the 95 written first failed on the old calculator). `DiodePartNumberDecoderTest` asserts every table
+  entry as an absolute value (379 entries, 48 suffix forms, 74 part numbers that must stay empty).
+- **Golden master**: 259 diode part numbers and 474 diode pairs added to the corpus (`make-pairs.py`). On the new
+  corpus 370 of 4695 pair rows change, all in `calc.Diode`: 150 hostile pairs fixed, 62 equivalent pairs kept, 152
+  other (unknown or already low), 6 worse (same part with a suffix or grade no read document lists). The other four
+  baseline files are unchanged.
 
 ### Golden master no longer pins the identity hash
 

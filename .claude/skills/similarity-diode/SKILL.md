@@ -19,124 +19,64 @@ Guidance for working with `DiodeSimilarityCalculator` in the lib-electronic-comp
 
 ## Overview
 
-The `DiodeSimilarityCalculator` compares diodes based on:
-- **Diode type** - Signal, rectifier, zener, Schottky
-- **Equivalent groups** - Known interchangeable parts
-- **Voltage ratings** - For rectifier and zener diodes
+`DiodeSimilarityCalculator.calculateSimilarity(original, candidate, registry)` answers "can the candidate replace the
+original". It is not symmetric.
+
+1. `DiodePartNumberDecoder.decode` reads function, voltage, current (zener: power) and package from each part number.
+   It only knows type numbers and ordering suffixes that a manufacturer document lists; each table in the class cites
+   its document. Anything else is `Decoded.EMPTY`: no guess, no default.
+2. Neither part decodes: `UndecodedPartScore` (string similarity, never above 0.4), or 0.0 when a part number does not
+   start with a diode prefix.
+3. Otherwise `GatedSpecScore` with the `DIODE` metadata:
+
+| Spec | Importance | Rule | Mismatch gives |
+|------|------------|------|----------------|
+| `type` (SIGNAL, RECTIFIER, ULTRAFAST_RECTIFIER, SCHOTTKY, ZENER) | CRITICAL | exact | 0.0 |
+| `voltageRating` | CRITICAL | candidate >= original; zener: exact | 0.0 |
+| `currentRating` (zener: power, since IZ = Ptot / VZ) | CRITICAL | candidate >= original | 0.0 |
+| `package` (for BAT54 also the circuit: single, common anode, common cathode, series) | HIGH | exact | below the profile minimum (0.74) |
+
+One part decoded and the other not is a mismatch on every spec: 0.0.
 
 ## Applicable Types
 
-```java
-ComponentType.DIODE
-// Any type starting with "DIODE_"
-```
+`ComponentType.DIODE`, any type starting with `DIODE_`, any type whose base type is `DIODE`. `null` gives `false`.
 
-Returns `false` for `null` type.
+## What is decoded
 
-## Similarity Thresholds
+| Family | Document |
+|--------|----------|
+| 1N4001..1N4007 | onsemi 1N4001/D, Vishay 88503, Diodes Inc. ds28002 |
+| 1N5400..1N5408 | Vishay 88516, onsemi 1N5400/D |
+| RL201..RL207 (2 A, DO-15) | MCC RL201 THRU RL207 |
+| 1N5817..1N5819, 1N5820..1N5822 | onsemi 1N5817/D and 1N5820/D, Vishay 88525, Diodes Inc. ds23001 |
+| BAT42, BAT43, BAT46, BAT48 | Vishay 85660 and 85662, ST BAT48 |
+| BAT54, BAT54A, BAT54C, BAT54S | Diodes Inc. ds11005, onsemi BAT54SLT1/D |
+| MUR105..MUR160, MUR180E, MUR1100E, MUR405..MUR460, MUR805..MUR860 | onsemi MUR120/D, MUR180E/D, MUR420/D, MUR820/D |
+| UF4001..UF4007 | Vishay 88755 |
+| 1N914, 1N4148 | onsemi 1N914/D, Vishay 81857 and 85622 |
+| 1N4728A..1N4761A, 1N5221..1N5267 (B, C) | Vishay 85816 and 85588 |
+| BZX55B/C, BZX85C, BZX84C (onsemi LT1G, Diodes Inc. -7-F), BZX84B (onsemi) | Vishay 85604 and 85607, onsemi BZX84C2V4LT1/D, Diodes Inc. ds18001 |
 
-```java
-HIGH_SIMILARITY = 0.9;   // Equivalent parts
-MEDIUM_SIMILARITY = 0.7; // Same family, compatible
-LOW_SIMILARITY = 0.3;    // Same type, different specs
-```
+Not decoded, so capped or 0.0: BAV/BAS/BAW, BAT41/BAT85, SS/SB/SR/MBR, FR10x, MUR15xx, BZX79, BZX384, BZT52, the
+hyphenated `BZX84-C5V1` form, `1N4733` without the A, the surface-mount `1N4148W` variants, 1N914A/B, 1N4448 and any
+ordering suffix the cited documents do not list (`1N4148-TR`, `1N4007W`).
 
-## Signal Diode Equivalents
-
-| Group | Members | Notes |
-|-------|---------|-------|
-| 1N4148/1N914 | 1N4148, 1N914 | Classic signal diodes, equivalent |
-
-```java
-calculator.calculateSimilarity("1N4148", "1N914", registry);
-// Returns 0.9 (equivalent signal diodes)
-```
-
-## Rectifier Diode Equivalents
-
-### 1N400x Series (1A Rectifiers)
-| Part | Voltage | Equivalent |
-|------|---------|------------|
-| 1N4001 | 50V | RL201 |
-| 1N4002 | 100V | RL202 |
-| 1N4003 | 200V | RL203 |
-| 1N4004 | 400V | RL204 |
-| 1N4005 | 600V | RL205 |
-| 1N4006 | 800V | RL206 |
-| 1N4007 | 1000V | RL207 |
+## Examples (measured)
 
 ```java
-// Same voltage equivalents
-calculator.calculateSimilarity("1N4007", "RL207", registry);
-// Returns 0.9 (both 1000V rectifiers)
-
-// Same family, different voltage
-calculator.calculateSimilarity("1N4001", "1N4007", registry);
-// Returns 0.9 (same family, all rectifiers)
-
-calculator.calculateSimilarity("1N4001", "1N4004", registry);
-// Returns >= 0.7 (same family)
+calculator.calculateSimilarity("1N5819", "1N5817", registry);  // 0.0   40 V replaced by 20 V
+calculator.calculateSimilarity("1N5817", "1N5819", registry);  // 0.986 20 V replaced by 40 V
+calculator.calculateSimilarity("1N4148", "1N914", registry);   // 1.0   same ratings, one onsemi data sheet
+calculator.calculateSimilarity("1N4148", "1N4007", registry);  // 0.0   signal diode vs rectifier
+calculator.calculateSimilarity("1N4007", "RL207", registry);   // 0.74  DO-41 vs DO-15
+calculator.calculateSimilarity("BAT54A", "BAT54S", registry);  // 0.74  common anode vs series
+calculator.calculateSimilarity("1N4733A", "1N4742A", registry); // 0.0  5.1 V vs 12 V zener
+calculator.calculateSimilarity("1N4733A", "BZX85C5V1", registry); // 1.0
+calculator.calculateSimilarity("SS14", "SS16", registry);      // 0.3   not decoded, capped
 ```
 
-## Zener Diode Rules
-
-Zener diodes are compared by voltage rating:
-
-| Part | Voltage |
-|------|---------|
-| 1N4728 | 3.3V |
-| 1N4733 | 5.1V |
-| 1N4742 | 12V |
-| 1N4744 | 15V |
-
-```java
-// Same voltage zener
-calculator.calculateSimilarity("1N4733", "1N4733", registry);
-// Returns 0.9
-
-// Different voltage zeners
-calculator.calculateSimilarity("1N4733", "1N4742", registry);
-// Returns 0.3 (5.1V vs 12V - not interchangeable)
-```
-
-## Schottky Diode Equivalents
-
-| Group | Members |
-|-------|---------|
-| BAT54 | BAT54, BAT54S (series dual) |
-
-```java
-calculator.calculateSimilarity("BAT54", "BAT54S", registry);
-// Returns 0.9 (same Schottky, different configuration)
-```
-
-## Test Examples
-
-```java
-// Equivalent signal diodes
-calculator.calculateSimilarity("1N4148", "1N914", registry);
-// Returns 0.9
-
-// Same rectifier diode
-calculator.calculateSimilarity("1N4007", "1N4007", registry);
-// Returns 0.9
-
-// Cross-manufacturer rectifier
-calculator.calculateSimilarity("1N4007", "RL207", registry);
-// Returns 0.9
-
-// Same zener voltage
-calculator.calculateSimilarity("1N4733", "1N4733", registry);
-// Returns 0.9
-
-// Different zener voltage
-calculator.calculateSimilarity("1N4733", "1N4742", registry);
-// Returns 0.3
-
-// Non-diode parts
-calculator.calculateSimilarity("LM358", "LM324", registry);
-// Returns 0.0
-```
+Tests: `DiodeHostilePairTest` (calculator and facade), `DiodePartNumberDecoderTest` (every table entry).
 
 ---
 
@@ -148,15 +88,15 @@ calculator.calculateSimilarity("LM358", "LM324", registry);
 - x = voltage code (1=50V through 7=1000V)
 
 ### Zener Voltage Codes
-- 1N47xx series: xx roughly indicates voltage
-- Need lookup table for exact voltage
+- 1N47xxA and 1N52xx are registered numbers: the voltage comes from the tables in `DiodePartNumberDecoder`
+- BZX55/BZX84/BZX85 spell the voltage (`5V1` = 5.1 V); only the voltages the series document lists are accepted
 
 ### Schottky Configurations
 - BAT54 = Single diode
 - BAT54S = Series dual (2 diodes in series)
 - BAT54A = Common anode
 - BAT54C = Common cathode
-- These are same diode, different configurations
+- Same die and ratings, different circuit in the same SOT-23 body: not interchangeable
 
 ### Signal vs Rectifier
 - Signal diodes (1N4148): Fast switching, low current
