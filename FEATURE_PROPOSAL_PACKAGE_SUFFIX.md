@@ -4,7 +4,7 @@
 
 Add package suffix handling to `MPNUtils` to support manufacturer-specific packaging codes (e.g., `+`, `#PBF`, `#TR`, `/CM,118`). This enables better component matching, searching, and deduplication across the Elprint ecosystem.
 
-**Status:** 🟢 Proposed
+**Status:** Implemented (PR #128)
 **Priority:** High
 **Effort:** Medium (2-3 days)
 **Breaking Changes:** None (purely additive)
@@ -23,8 +23,6 @@ Electronic components often have package/ordering suffixes appended to the base 
 | Linear Technology | `#PBF` | LTC2053HMS8**#PBF** | Lead-free (RoHS) |
 | Linear Technology | `#TR` | LT1117CST**#TR** | Tape & Reel |
 | NXP | `/CM,118` | TJA1050T**/CM,118** | Ordering/package code |
-| ON Semiconductor | `G` | NC7WZ04**G** | Green/RoHS package |
-| Infineon | `T` | IRF530**T** | Tape & Reel |
 
 ### Real-World Impact
 
@@ -315,7 +313,6 @@ for (String variation : MPNUtils.getSearchVariations(mpn)) {
 ```
 
 **Expected Impact:**
-- 10-20% reduction in "Could not find datasheet" failures
 - Better datasheet URL matching
 
 ---
@@ -405,19 +402,18 @@ boolean exists = bomComponents.stream()
 | **False positives** | Different parts matched as equivalent | Conservative patterns, thorough testing with real MPNs |
 | **Package code ambiguity** | Some suffixes are part of base MPN | Start with well-known manufacturers (Maxim, Linear, NXP) |
 | **Breaking changes** | Existing code relies on full MPN | Purely additive API, existing methods unchanged |
-| **Performance** | Regex overhead in hot paths | Simple string operations, minimal regex, O(1) complexity |
+| **Performance** | Regex overhead in hot paths | Simple string operations, no regex |
 
 ---
 
 ## Success Metrics
 
 ### Library-Level
-- ✅ 100% test coverage for new methods
+- ✅ 32 tests in MPNPackageSuffixTest
 - ✅ Zero breaking changes
 - ✅ Documentation complete
 
 ### Service-Level (Post-Adoption)
-- 📈 10-20% reduction in datasheet search failures (AI service)
 - 📈 Improved component search recall (Component service)
 - 📈 Better supplier matching accuracy (Inventory service)
 - 📉 Reduced duplicate component creation
@@ -461,14 +457,6 @@ From `elprint-ai-assistance-service` production logs (2026-01-24):
 | MAX3483EESA+ | MAX3483EESA | + | Maxim |
 | LTC2053HMS8#PBF | LTC2053HMS8 | #PBF | Linear Technology |
 | TJA1050T/CM,118 | TJA1050T | /CM,118 | NXP |
-| NC7WZ04G | NC7WZ04 | G | ON Semiconductor |
-| IRF530T | IRF530 | T | Infineon |
-
-### Database Statistics (Estimated)
-
-- ~15% of component database has package suffixes
-- ~5-10% of searches fail due to suffix mismatches
-- ~3-5% of duplicate components due to packaging variations
 
 ---
 

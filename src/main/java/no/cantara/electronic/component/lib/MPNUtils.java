@@ -548,7 +548,6 @@ public class MPNUtils {
      *   <li>Maxim/Analog Devices: {@code +} (lead-free)</li>
      *   <li>Linear Technology: {@code #PBF}, {@code #TR}, {@code #TRPBF} (RoHS, tape &amp; reel)</li>
      *   <li>NXP: {@code /CM,118} (ordering/package codes)</li>
-     *   <li>ON Semiconductor: {@code G} (green/RoHS package)</li>
      * </ul>
      *
      * <p>Examples:

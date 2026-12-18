@@ -178,7 +178,6 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
      * Parse capacitance value string to double in farads.
      * Examples:
      * - "0.1µF" → 1.0e-7 (100nF)
-     * - "104" (via convertMurataCode) → "100000.0pF" → 1.0e-7 F
      */
     private Double parseCapacitanceValue(String value) {
         if (value == null || value.isEmpty()) {

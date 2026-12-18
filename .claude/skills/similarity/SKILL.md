@@ -196,7 +196,7 @@ mvn test -Dtest=TransistorSimilarityCalculatorTest
 
 The similarity system now uses a **metadata-driven architecture** for configurable, type-specific similarity rules.
 
-**Conversion Status**: 12 of 17 calculators converted (71% complete)
+**Conversion Status**: 14 of 17 calculator classes converted
 
 | Calculator | Status | PR | Conversion Date |
 |-----------|--------|-----|-----------------|

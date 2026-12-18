@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to lib-electronic-components will be documented in this file.
+Changes up to 1.0.0 are documented in this file. Later releases (latest tag 10.8.2) are in the git history and HISTORY.md.
 
 For detailed technical notes, implementation patterns, bug analyses, and learnings, see:
 - **[HISTORY.md](HISTORY.md)** - Chronological timeline with technical details
@@ -62,8 +62,7 @@ Updated to latest versions:
 
 ### Test Improvements
 
-- 1414 tests total (up from ~500 in 0.8.x)
-- All manufacturer handlers now have comprehensive test coverage
+- 21 of 58 handler classes have a test class
 - Tests use documentation pattern (System.out.println) for behavior that varies
 - Tests use assertions for stable methods (extractPackageCode, extractSeries, null handling)
 

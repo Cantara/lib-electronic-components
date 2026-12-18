@@ -32,10 +32,9 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 - **Type:** Test Infrastructure
 - **Summary:** Autonomous test expansion using Haiku model for cost-effective development
 - **Key Results:**
-  - 114 new tests added across 3 files (DefaultSimilarityCalculatorTest, LevenshteinCalculatorTest, MetadataIntegrationTest)
+  - 114 tests across 3 files (DefaultSimilarityCalculatorTest, LevenshteinCalculatorTest, MetadataIntegrationTest)
   - 840 lines of code written autonomously
   - All tests passing on first run
-  - Cost: ~$0.07 vs ~$0.85 with Sonnet (92% savings)
 - **Task Delegation Pattern:**
   - Structured 50-line prompt with clear task breakdown
   - Quantifiable targets (35+ tests per file)
@@ -47,7 +46,6 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
   - Descriptive test names (shouldXxxWhenYyy)
   - Proper use of nested classes
   - No compilation errors, 100% pass rate
-- **ROI:** If delegating 50 similar tasks → $39 savings; 100 refactorings → $50 savings
 - **Lesson Learned:** Default to Haiku delegation for pattern-following work
 - **Deep Dive:** See CLAUDE.md "Detailed Learnings from PR #125" section
 
@@ -83,7 +81,7 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
   3. Calculator order matters - first applicable wins and returns immediately
   4. Be specific in isApplicable() - don't claim generic types unless you handle ALL subtypes
 - **Results:** All 13,314 tests passing ✅
-- **Deep Dive:** See `.docs/history/BUG_FIX_ANALYSIS.md` (if created)
+- **Deep Dive:** See `.docs/history/BUG_FIX_ANALYSIS.md`
 
 ---
 
@@ -133,7 +131,7 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
   2. Test data: Use REAL distributor MPNs, not invented examples
   3. Incremental testing: Fix patterns first, then test MPNs, then extraction logic
   4. Documentation: ASCII diagrams showing position meanings are invaluable
-- **Deep Dive:** See `.docs/history/HANDLER_IMPLEMENTATION_PATTERNS.md` (if created)
+- **Deep Dive:** See `.docs/history/HANDLER_IMPLEMENTATION_PATTERNS.md`
 
 #### Similarity Metadata Conversion (PRs #110-113)
 - **Type:** Architecture Refactoring
@@ -168,7 +166,7 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
   - ✅ LEDSimilarityCalculator (PR #118)
   - ✅ LogicICSimilarityCalculator (PR #119)
   - ✅ SensorSimilarityCalculator (PR #120)
-- **Status:** 12 of 17 calculators converted (71% complete)
+- **Status at the time:** 12 of 17 calculators converted
 - **Remaining:** MCUSimilarityCalculator, MicrocontrollerSimilarityCalculator, PassiveComponentCalculator, DefaultSimilarityCalculator, LevenshteinCalculator
 
 ---
@@ -264,7 +262,7 @@ if (mpn.matches("1N4[0-9]{3}.*")) return "1N4000";
 - Verify handler alphabetical order (first matching handler wins)
 - Ensure TreeSet comparators are deterministic
 
-- **Deep Dive:** See `.docs/history/BUG_FIX_ANALYSIS.md` (if created)
+- **Deep Dive:** See `.docs/history/BUG_FIX_ANALYSIS.md`
 
 ---
 
@@ -323,7 +321,7 @@ if (mpn.matches("1N4[0-9]{3}.*")) return "1N4000";
 - ~~ComponentType.getManufacturer() fragile~~ - Fixed with explicit mapping (PR #75)
 - ~~All 8 handler bugs documented~~ - Fixed in PRs #75-88 ✅
 
-**Final Status:** All handlers fixed, 97.1% test coverage (65/67 handlers)
+**Final Status:** All handlers fixed
 
 ---
 
@@ -338,26 +336,18 @@ For detailed technical analyses of significant implementations:
   - Jinling handler case study, position-based encoding, dual format support
   - Handler cleanup checklist, testing strategies
 
-- **SIMILARITY_METADATA_EVOLUTION.md** - Metadata system development journey
-  - Architecture decisions, migration patterns, conversion progress
-  - Calculator integration examples, gotchas, lessons learned
-
 ---
 
 ## Statistics
 
 ### Overall Project Metrics
-- **Total Tests:** 13,429 (all passing ✅)
-- **Handler Test Coverage:** 65/67 (97.1%)
+- **Total Tests:** 13,461 (13,458 passing, 3 skipped)
+- **Handler Test Coverage:** 134/138 handler classes
 - **Similarity Calculator Test Coverage:** 17/17 (100%)
-- **Metadata Conversion Progress:** 12/17 calculators (71%)
-
-### Cost Savings
-- **PR #125 Haiku Delegation:** $0.78 saved (92% reduction)
-- **Potential Annual Savings:** $200-400 with consistent delegation
+- **Metadata Conversion Progress:** 14/17 calculator classes
 
 ### Code Quality Improvements
-- **Debug Statements Remaining:** 181 (down from initial audit)
+- **System.out.println in src/main:** 4
 - **Handlers with Set.of():** 23+ (up from 0)
 - **Cross-Handler Bugs Fixed:** 1 critical (PatternRegistry.matchesForCurrentHandler)
 

@@ -153,7 +153,6 @@ Report back:
 - ✅ 114 tests added (840 lines of code)
 - ✅ All tests passing on first run
 - ✅ High-quality code following existing patterns
-- ✅ Cost: $0.07 vs $0.85 with Sonnet (92% savings)
 
 **Why it worked**:
 1. Clear pattern to follow (existing test files)
@@ -376,8 +375,6 @@ Notes: <learnings>
 **Metrics**:
 - Input: ~70k tokens
 - Output: ~10k tokens
-- Cost: $0.07 (Haiku) vs $0.85 (Sonnet)
-- Savings: 92%
 - Quality: 100% (all tests passing, followed patterns perfectly)
 
 **Key insight**: Haiku is excellent at structured, pattern-following work. The prompt structure with nested tasks, examples, and clear success criteria was critical.

@@ -314,7 +314,7 @@ public interface ComponentSimilarityCalculator {
 
 ## Metadata-Driven Migration Status
 
-**12 of 17 calculators converted (71% complete)**
+**14 of 17 calculator classes converted**
 
 | Calculator | Status | PR | Conversion Date | Specs | Critical Specs |
 |-----------|--------|-----|-----------------|-------|----------------|

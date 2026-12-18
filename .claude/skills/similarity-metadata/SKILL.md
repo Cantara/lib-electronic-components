@@ -484,7 +484,7 @@ if (normalized.contains("UF")) { // Matches both µF and plain UF
 
 ## Conversion Status (January 2026)
 
-**12 of 17 calculators converted (71% complete)**
+**14 of 17 calculator classes converted**
 
 | Calculator | Status | Specs | Critical Specs |
 |-----------|--------|-------|----------------|

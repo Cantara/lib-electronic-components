@@ -12,7 +12,7 @@ This skill provides architectural guidance for enhancing and cleaning up the lib
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                    ComponentType (Enum)                         │
-│                    ~200 component types                         │
+│                    309 component types                          │
 │         Base types (RESISTOR) + Specific (RESISTOR_CHIP_VISHAY) │
 └────────────────────────┬────────────────────────────────────────┘
                          │ matched by

@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 /**
  * Similarity calculator for sensor components.
  *
- * Handles temperature, accelerometer, gyroscope, humidity, pressure, and combined sensors.
+ * Handles temperature sensors, accelerometers and SENSOR_* types.
  * Uses family matching and equivalent sensor groups for comparison.
  * Metadata infrastructure available for spec-based comparison when characteristics are known.
  */

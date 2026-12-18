@@ -1,8 +1,7 @@
 # Manufacturer Database for Electronic Components Library
 # ======================================================
 #
-# This file defines manufacturers and their MPN patterns for automated
-# handler generation and maintenance.
+# This file defines 16 manufacturers and their MPN patterns.
 #
 # SCHEMA DOCUMENTATION
 # ====================
@@ -443,11 +442,10 @@ manufacturers:
     website: "allegromicro.com"
     tier: tier_1
     status:
-      handler_exists: false
-      has_tests: false
+      handler_exists: true
+      has_tests: true
       has_skill: false
       uses_set_of: false
-      quality: stub
     detection:
       primary_pattern: "(?:ACS|A[0-9]{3,4}|AH|AL)"
       prefixes:
@@ -506,11 +504,10 @@ manufacturers:
     website: "littelfuse.com"
     tier: tier_1
     status:
-      handler_exists: false
-      has_tests: false
+      handler_exists: true
+      has_tests: true
       has_skill: false
       uses_set_of: false
-      quality: stub
     detection:
       primary_pattern: "(?:SP[0-9]|TVS|SMAJ|SMBJ|SMCJ|P[0-9]KE|1.5KE|0603|0805)"
       prefixes:
@@ -569,11 +566,10 @@ manufacturers:
     website: "aosmd.com"
     tier: tier_1
     status:
-      handler_exists: false
-      has_tests: false
+      handler_exists: true
+      has_tests: true
       has_skill: false
       uses_set_of: false
-      quality: stub
     detection:
       primary_pattern: "(?:AO[0-9]|AON|AOD|AOP|AOT|AOS)"
       prefixes:
@@ -616,7 +612,7 @@ manufacturers:
     tier: tier_1
     status:
       handler_exists: true
-      has_tests: false
+      has_tests: true
       has_skill: false
       uses_set_of: false
       quality: low
@@ -671,11 +667,10 @@ manufacturers:
     website: "kingbrightusa.com"
     tier: tier_2
     status:
-      handler_exists: false
-      has_tests: false
+      handler_exists: true
+      has_tests: true
       has_skill: false
       uses_set_of: false
-      quality: stub
     detection:
       primary_pattern: "(?:WP|AP|AA|KP|KA)[0-9]"
       prefixes:
@@ -711,11 +706,10 @@ manufacturers:
     website: "omron.com"
     tier: tier_2
     status:
-      handler_exists: false
-      has_tests: false
+      handler_exists: true
+      has_tests: true
       has_skill: false
       uses_set_of: false
-      quality: stub
     detection:
       primary_pattern: "(?:G[0-9]|B[0-9]|D[0-9]|EE-)[A-Z0-9]"
       prefixes:
@@ -759,11 +753,10 @@ manufacturers:
     website: "cuidevices.com"
     tier: tier_2
     status:
-      handler_exists: false
-      has_tests: false
+      handler_exists: true
+      has_tests: true
       has_skill: false
       uses_set_of: false
-      quality: stub
     detection:
       primary_pattern: "(?:SJ|PJ|CMI|CMS|CES|CP[0-9])"
       prefixes:
@@ -803,11 +796,10 @@ manufacturers:
     website: "jae.com"
     tier: tier_2
     status:
-      handler_exists: false
-      has_tests: false
+      handler_exists: true
+      has_tests: true
       has_skill: false
       uses_set_of: false
-      quality: stub
     detection:
       primary_pattern: "(?:FI|DX|MX|IL)"
       prefixes:
@@ -835,11 +827,10 @@ manufacturers:
     website: "wima.de"
     tier: tier_2
     status:
-      handler_exists: false
-      has_tests: false
+      handler_exists: true
+      has_tests: true
       has_skill: false
       uses_set_of: false
-      quality: stub
     detection:
       primary_pattern: "(?:MKS|MKP|FKS|FKP|FKC)"
       prefixes:
