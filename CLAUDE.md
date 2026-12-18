@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Agent navigation: `knowledge.yaml` (KCP manifest) lists where each question is answered.
+
 ## Build Commands
 
 ```bash

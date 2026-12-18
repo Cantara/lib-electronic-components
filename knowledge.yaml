@@ -1,39 +1,102 @@
 kcp_version: "0.26"
-updated: "2026-06-20"
+updated: "2026-12-18"
 language: en
 license: "Apache-2.0"
 indexing: private
 temporal:
   valid_from: "2026-03-10"
+# Re-signed by .github/workflows/sign-kcp.yml on push to main; knowledge.yaml.sig is not edited by hand.
 signing:
   scheme: ed25519
   scope: this-manifest
   public_key: "MCowBQYDK2VwAyEAuipgusnqU9vjf3p2yPVLD/DmERT6tBbLOqEETdxAhMU="
-  signature: "https://raw.githubusercontent.com/Cantara/lib-electronic-components/main/knowledge.yaml.sig"
-not_for: []
+  signature: "knowledge.yaml.sig"
 
-id: lib-electronics-components
+version: "1.0.0"
+project: lib-electronic-components
 name: lib-electronic-components
-version: 10.8.4-SNAPSHOT
 description: |
   Java library for electronic component part numbers: MPN normalization,
   manufacturer and type detection, similarity scoring, and a BOM model.
+  Each unit below points at one file that answers its question.
 units:
-  - id: component-model
-    name: Component Model
-    type: library
-    description: Component type hierarchy — base types and specialisations for each component family.
-    path: src/main/java/no/cantara/electronic
-  - id: attributes
-    name: Attributes
-    type: component
-    description: Component spec classes with validation.
-    path: src/main/java/no/cantara/electronic/component/lib/specs
-  - id: search
-    name: Search
-    type: component
-    description: Parametric filtering of caller-supplied part lists.
-    path: src/main/java/no/cantara/electronic/component/lib/ParametricSearch.java
+  - id: build-and-test
+    name: Build and test
+    type: knowledge
+    path: CLAUDE.md
+    intent: "How do I build this library and run all tests, one test class or one test method?"
+    description: "Maven commands for build, test, single-class and single-method runs. CI runs the same build in .github/workflows/build.yml."
+    audience: [developer, agent]
+  - id: contributor-rules
+    name: Contributor and agent rules
+    type: knowledge
+    path: CLAUDE.md
+    intent: "What are the repository rules for contributors and agents: pull requests only, documentation before commit, and how to delegate work?"
+    description: "Git workflow and working agreements, plus project conventions and known quirks."
+    audience: [developer, agent]
+  - id: library-usage
+    name: Using the library from Java
+    type: knowledge
+    path: README.md
+    intent: "How do I use the library from Java to normalise part numbers, detect types, score similarity and build a BOM?"
+    description: "Installation, BOM classes, MPNUtils usage examples, similarity thresholds, component types."
+    audience: [human, developer]
+  - id: mpn-normalisation
+    name: Part number normalisation and matching
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/MPNUtils.java
+    intent: "How is a part number normalised, stripped of package suffixes, and compared for equivalence?"
+    description: "MPNUtils: normalize, stripPackageSuffix, getSearchVariations, isEquivalentMPN, type detection entry points."
+    audience: [developer, agent]
+  - id: resistor-value-decoding
+    name: Resistor value decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/ResistorValueExtractor.java
+    intent: "How is a resistance read from a part number or value text, which vendor formats are decoded, and what comes back when it cannot be read?"
+    description: "Javadoc lists the decoded schemes, the RKM and EIA notations and the empty result for anything else."
+    audience: [developer, agent]
+  - id: capacitor-value-decoding
+    name: Capacitor value decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/CapacitorPartNumberDecoder.java
+    intent: "How are capacitance, voltage and dielectric read from a ceramic capacitor part number, which vendor formats are decoded, and what comes back when a code is unknown?"
+    description: "Javadoc lists the decoded schemes and the capacitance code rules."
+    audience: [developer, agent]
+  - id: similarity-scoring
+    name: Gated similarity scoring
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/GatedSpecScore.java
+    intent: "How is a similarity score computed from specs, importance levels and profiles, and what happens when a spec cannot be read or mismatches?"
+    description: "Weighted spec score with the critical-mismatch and high-mismatch gates."
+    audience: [developer, agent]
+  - id: add-manufacturer-handler
+    name: Add a manufacturer handler
+    type: knowledge
+    path: CLAUDE.md
+    intent: "How do I add a new manufacturer handler and register it?"
+    description: "Key Patterns section: handler class, enum entry, type patterns; handler test gotchas further down."
+    audience: [developer, agent]
+  - id: handler-patterns-and-tests
+    name: Handler design patterns and tests
+    type: knowledge
+    path: .claude/skills/handler-pattern-design/SKILL.md
+    intent: "Which design patterns, test layout and cleanup checklist apply when writing or refactoring a manufacturer handler?"
+    description: "Patterns and anti-patterns, handler testing strategy, cleanup checklist."
+    audience: [developer, agent]
+  - id: manufacturer-data
+    name: Manufacturer data file
+    type: knowledge
+    path: data/manufacturers.yaml
+    intent: "What is the schema of the manufacturer data file and how does an entry describe a manufacturer and its part number patterns?"
+    description: "Documented schema at the top of the file, followed by the entries."
+    audience: [developer, agent]
+  - id: change-history
+    name: Change history
+    type: knowledge
+    path: HISTORY.md
+    intent: "What changed in which release or pull request, and why?"
+    description: "Chronological project history, newest entries first."
+    audience: [human, developer]
 
 # Serving Endpoint Binding (KCP SPEC v0.26 §3.12): authoritative manifest URL
 # and authorized MCP representative. Ignored by pre-0.26 verifiers.
