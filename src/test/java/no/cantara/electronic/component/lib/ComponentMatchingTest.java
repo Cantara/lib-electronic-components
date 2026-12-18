@@ -180,12 +180,14 @@ public class ComponentMatchingTest {
     void testMemoryAlternatives() {
         // EEPROM
         assertHighSimilarity("24LC256-I/P", "24LC256-I/SN", "Same EEPROM different packages");
-        assertHighSimilarity("AT24C256C", "24LC256", "Compatible EEPROMs different manufacturers");
+        // The replacement (second part) must cover the original's supply range: AT24C256C 1.7-5.5 V, 24LC256 2.5-5.5 V
+        assertHighSimilarity("24LC256", "AT24C256C", "Compatible EEPROMs different manufacturers");
 
         // Flash
         assertHighSimilarity("W25Q32JVSSIQ", "W25Q32JVSIQ", "Same flash with/without suffix");
-        // Metadata-driven: larger capacity can replace smaller (same type + interface = compatible)
-        assertHighSimilarity("W25Q32", "W25Q64", "Different capacities (larger can replace smaller)");
+        // Capacity must match. These two names carry no generation or voltage letter and are not decoded: capped score
+        assertLowSimilarity("W25Q32", "W25Q64", "Different capacities");
+        assertLowSimilarity("W25Q32JVSSIQ", "W25Q64JVSSIQ", "Different capacities, full part numbers");
     }
 
     @Disabled

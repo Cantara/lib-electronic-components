@@ -17,7 +17,7 @@ statement that the answers are right. It covers only the committed corpus.
 |------|------|---------|
 | `baseline/columns-pure.txt` | one per part number | manufacturer (`MPNUtils.getManufacturer`, `ComponentManufacturer.fromMPN`), `normalize`, the types `MPNUtils.matchesType` accepts, `ComponentTypeDetector.determineComponentType` / `determineSpecificType`, `ComponentType.fromMPN`, `MPNUtils.getComponentType`, `getMatchingTypes`, the predicates (`isAnalogIC`, `isDigitalIC`, `isMosfet` in both classes, `isResistor` ... `isCrystal`), `stripPackageSuffix`, `getPackageSuffix`, manufacturer package and series, `findMPNInText` |
 | `baseline/columns-cursor.txt` | one per part number | columns that go through `getManufacturerHandler`, which used to move the shared cursor: handler, `getPackageCode`, series, the cursor after each call, and the type, matching types and text search computed after the lookup. Kept as a regression guard, see "The cursor" below |
-| `baseline/pairs.txt` | one per pair in `corpus-pairs.txt` | `MPNUtils.calculateSimilarity` as 6 decimals in both directions, `isEquivalentMPN`, and the direct score of every public calculator that applies to a type the detector matched for either part at top specificity (the detected type and the candidates the tie-break rule did not pick, so those calculators stay covered). The `calc.Resistor` and `calc.Capacitor` columns carry the decoded values: `ResistorValueExtractor` (Vishay CRCW, Yageo RC, Panasonic ERJ, RKM and EIA codes, jumpers, case sizes) and `CapacitorPartNumberDecoder` (every Murata GRM size, voltage and temperature code, the R-decimal and 3-digit capacitance codes, every KEMET voltage code, dielectric and multiplier digit, including 9 and 8) through `GatedSpecScore`. The `calc.Diode` column carries `DiodePartNumberDecoder`: neighbours inside every rectifier, Schottky, signal and registered zener table, the same voltage across families, spelled zener voltages across BZX55, BZX84 and BZX85, ordering suffixes, decoded against undecoded |
+| `baseline/pairs.txt` | one per pair in `corpus-pairs.txt` | `MPNUtils.calculateSimilarity` as 6 decimals in both directions, `isEquivalentMPN`, and the direct score of every public calculator that applies to a type the detector matched for either part at top specificity (the detected type and the candidates the tie-break rule did not pick, so those calculators stay covered). The `calc.Resistor` and `calc.Capacitor` columns carry the decoded values: `ResistorValueExtractor` (Vishay CRCW, Yageo RC, Panasonic ERJ, RKM and EIA codes, jumpers, case sizes) and `CapacitorPartNumberDecoder` (every Murata GRM size, voltage and temperature code, the R-decimal and 3-digit capacitance codes, every KEMET voltage code, dielectric and multiplier digit, including 9 and 8) through `GatedSpecScore`. The `calc.Diode` column carries `DiodePartNumberDecoder`: neighbours inside every rectifier, Schottky, signal and registered zener table, the same voltage across families, spelled zener voltages across BZX55, BZX84 and BZX85, ordering suffixes, decoded against undecoded. The `calc.Memory` column carries `MemoryPartNumberDecoder` (Microchip 24/25/93, Atmel AT24C/AT25, Winbond W25Q, Macronix MX25: every device, package, voltage and option code of its tables) through `GatedSpecScore` |
 | `baseline/handlers.txt` | one per handler | the declared component types and manufacturer types |
 | `baseline/bom-json.txt` | one per fixture | the JSON of five `BOMEntry` / `BOM` / `PCBABOM` fixtures built in code, and whether a read-back gives the same JSON. Catches class names, property names and ordering in persisted data |
 
@@ -94,15 +94,19 @@ removed.
 
 - `corpus-mpns.txt`: one part number per line, sorted, no duplicates, ASCII, no personal data. It is every entry of the
   sorted source list of part numbers and similar literals found in the tests, except every fourth entry (a size cut so
-  the baseline stays under 4 MB). The file is committed so that adding a test elsewhere does not move unrelated rows.
+  the baseline stays under about 5 MB). The file is committed so that adding a test elsewhere does not move unrelated rows.
 - `corpus-pairs.txt`: tab separated pairs, generated from the corpus by `make-pairs.py` (same-family neighbours,
   skip-one neighbours, cross-type pairs by a fixed stride, the hostile pairs from the independent review probe and
-  the survey notes, the decoder pairs and the transistor pairs). The header of the file says how many of each.
+  the survey notes, the decoder pairs, the transistor pairs and the memory decoder pairs). The header of the file says how many of each.
 - Decoder coverage: `make-pairs.py` builds resistor and capacitor part numbers from small tables (every code in the
   decoders' tables, every notation, unreadable and truncated inputs, other vendors such as Samsung CL, tantalum T491,
   TDK) and pairs them: same value across vendors and notations, one decade apart, adjacent EIA values, other sizes,
   voltage in both directions, other dielectric, decoded vs undecoded, undecoded vs undecoded. The part numbers are in
   `corpus-mpns.txt`; `python3 make-pairs.py --decoder-mpns` prints them and the script stops if one is missing.
+  The memory section (`memory_pairs`) does the same for `MemoryPartNumberDecoder`: supply range in both directions,
+  neighbouring capacities, address pins, page size, package, factory option, cross-vendor, decoded vs undecoded. The
+  memory part numbers added for it are left out of the neighbour and cross-type strides (`MEMORY_BEFORE` lists the ones
+  that were in the corpus already), so adding them moved no other pair.
 - MOSFET coverage: `make-pairs.py` lists every device and order code of `MosfetPartNumberDecoder` (a datasheet table)
   and part numbers it must not know (other devices with the same prefix, other packages, logic-level variants,
   suffixes no cited datasheet prints, other vendors) and pairs them: order code against device, every device against
