@@ -58,12 +58,13 @@ import java.util.concurrent.Callable;
  * Golden-master capture for lib-electronic-components (test scope only, no production code changes).
  *
  * <p>Writes plain-text, line-oriented, sorted files that are byte-identical across JVM runs.
- * Where a result is "the first match of an unordered set" ({@code Set.of} iteration order changes
- * between JVMs) the capture does NOT record the first-wins answer. It records the sorted set of tied
- * candidates, written {@code {A|B}}; a row whose answer does not depend on set order records one value.
- * The tied sets are computed by mirroring the production loops (see {@link #mpnUtilsCandidates},
- * {@link #detectorCandidates}); every real answer is checked to be a member of the mirrored set, and the
- * capture fails loudly if it is not (the mirror has diverged from production and must be updated).
+ * Type lookups that used to return "the first match of an unordered set" ({@code Set.of} iteration order changes
+ * between JVMs) now collect their tied candidates and let {@code TypeTieBreak} pick one by rule, so the capture
+ * records the real, single answer. For each of them the capture mirrors the candidate collection
+ * ({@link Capture#mpnUtilsCandidates}, {@link Capture#detectorExpected}), applies the same rule, and fails loudly
+ * with "mirror diverged" if production answers differently, or answers something the order-dependent code could
+ * never have answered. The tied-set notation {@code {A|B}} is left only for three handler extractors that still
+ * return the first match of a {@code Map.ofEntries} (see {@link Capture#extracted}).
  *
  * <p>Cursor: {@code PatternRegistry} holds one mutable "current handler class". Until handlers were matched with
  * {@code PatternRegistry.matchesForHandler}, {@code MPNUtils.getManufacturerHandler} (and so {@code getPackageCode})
@@ -73,12 +74,12 @@ import java.util.concurrent.Callable;
  * brings the dependence back shows as a diff: {@code curHandler} and {@code curPkg} must stay at the reset value and
  * the {@code *After} columns must equal their pure counterparts.
  *
- * <p>Identity-hash order: {@code PatternRegistry} keeps patterns in {@code HashSet<Pattern>} and
+ * <p>Identity-hash order: {@code PatternRegistry} used to keep patterns in {@code HashSet<Pattern>} and
  * {@code HashMap<Class|ComponentType, ...>}, whose iteration order follows identity hash codes, and four handlers
- * (TE, LogicIC, Murata, TDK) take {@code registry.getPattern(type)}, the first pattern of that set. Their answers
- * therefore depend on JVM hash-code generation (thread, CPU count, call history), not on the input only. The capture
- * pins this with {@code -XX:+UnlockExperimentalVMOptions -XX:hashCode=2} (every identity hash is 1, so such
- * collections iterate in insertion order). The capture must run in a fresh JVM with these options; the test starts one.
+ * (TE, LogicIC, Murata, TDK) take {@code registry.getPattern(type)}, the first pattern. The capture pinned that order
+ * with {@code -XX:+UnlockExperimentalVMOptions -XX:hashCode=2}. The registry now iterates in registration order, and
+ * a capture without the option gave the same files (see golden/README.md). The option is still passed so that this
+ * step changes one thing at a time; removing it is a separate decision. The capture runs in a fresh JVM either way.
  *
  * <p>Usage: {@code java -XX:+UnlockExperimentalVMOptions -XX:hashCode=2 GoldenMasterCapture <output-dir> [stride [reverse]]}.
  */
@@ -166,8 +167,7 @@ public final class GoldenMasterCapture {
         private final Class<?> initialCursor;
         private final Method score;
         private final Method moreSpecific;
-        private final List<ComponentSimilarityCalculator> mpnUtilsCalculators;
-        private final Method defaultSimilarity;
+        private final Method tieBreakPick;
         private final List<ComponentSimilarityCalculator> directCalculators = List.of(
                 new VoltageRegulatorSimilarityCalculator(), new LEDSimilarityCalculator(),
                 new OpAmpSimilarityCalculator(), new LogicICSimilarityCalculator(),
@@ -221,12 +221,9 @@ public final class GoldenMasterCapture {
             moreSpecific = ComponentTypeDetector.class.getDeclaredMethod("isMoreSpecific",
                     ComponentType.class, ComponentType.class);
             moreSpecific.setAccessible(true);
-            Field calcs = MPNUtils.class.getDeclaredField("calculators");
-            calcs.setAccessible(true);
-            mpnUtilsCalculators = (List<ComponentSimilarityCalculator>) calcs.get(null);
-            defaultSimilarity = MPNUtils.class.getDeclaredMethod("calculateDefaultSimilarity",
-                    String.class, String.class, ComponentType.class, ComponentType.class);
-            defaultSimilarity.setAccessible(true);
+            tieBreakPick = Class.forName("no.cantara.electronic.component.lib.TypeTieBreak")
+                    .getDeclaredMethod("pick", Collection.class);
+            tieBreakPick.setAccessible(true);
         }
 
         private static List<String> readLines(String resource, boolean keepDuplicates) throws IOException {
@@ -314,12 +311,22 @@ public final class GoldenMasterCapture {
         }
 
         // ---- tie mirrors ---------------------------------------------------------------------
+        //
+        // Production collects tied candidates and lets TypeTieBreak pick one. The mirrors below compute the
+        // candidates independently of the production loops, apply the same TypeTieBreak rule, and require the
+        // real answer to be equal. They also keep the pre-tie-break "every answer some Set.of order could give"
+        // sets, and require the real answer to be a member: the rule narrowed the answers, it added none.
+
+        /** {@code TypeTieBreak.pick} (package-private in the library). */
+        private ComponentType pick(Collection<ComponentType> candidates) throws Exception {
+            return (ComponentType) tieBreakPick.invoke(null, candidates);
+        }
 
         /**
-         * Mirrors {@code MPNUtils.getComponentType}: the winner is the first handler (TreeSet order, stable)
-         * that reaches the top specificity score, and inside that handler the first type in
-         * {@code getSupportedTypes()} order (unstable) with that score. Returns the set of types that can win.
-         * Empty means "no handler type matched"; the generic fall-through is returned as a one-element set.
+         * Mirrors the candidate collection of {@code MPNUtils.getComponentType}: the first handler (TreeSet order,
+         * stable) that reaches the top specificity score owns the answer, and the candidates are the types of that
+         * handler with that score. Empty means "no handler type matched"; the generic fall-through is returned as a
+         * one-element set.
          */
         Set<ComponentType> mpnUtilsCandidates(String x) throws Exception {
             int best = -1;
@@ -356,22 +363,87 @@ public final class GoldenMasterCapture {
                     || type == ComponentType.OPAMP_ON || (type != null && type.name().startsWith("OPAMP_"));
         }
 
+        /** The types the resolved manufacturer's handler declares and matches, sorted by name. */
+        private List<ComponentType> matched(String x) {
+            ComponentManufacturer mf = ComponentManufacturer.fromMPN(x);
+            ManufacturerHandler handler = mf.getHandler();
+            List<ComponentType> matched = new ArrayList<>();
+            for (ComponentType t : handler.getSupportedTypes()) {
+                if (handler.matches(x, t, mf.getPatterns())) {
+                    matched.add(t);
+                }
+            }
+            matched.sort(Comparator.comparing(ComponentType::name));
+            return matched;
+        }
+
         /**
-         * Mirrors {@code ComponentTypeDetector.determineComponentType}: fixed early returns, the LM358
-         * "first op-amp type in set order" rule, and the fold over matched types with the non-total
-         * {@code isMoreSpecific}. Returns every type any iteration order can produce (empty = null result).
+         * Mirrors the detector's choice among matched types: the candidates are the types no other matched type
+         * {@code isMoreSpecific} than (all of them if every type is beaten), and TypeTieBreak picks one.
          */
-        Set<ComponentType> detectorCandidates(String x) {
+        private ComponentType mostSpecific(List<ComponentType> matched) throws Exception {
+            List<ComponentType> candidates = new ArrayList<>();
+            for (ComponentType c : matched) {
+                boolean beaten = false;
+                for (ComponentType o : matched) {
+                    if (o != c && (boolean) moreSpecific.invoke(null, o, c)) {
+                        beaten = true;
+                    }
+                }
+                if (!beaten) {
+                    candidates.add(c);
+                }
+            }
+            return pick(candidates.isEmpty() ? matched : candidates);
+        }
+
+        /**
+         * Mirrors {@code ComponentTypeDetector.determineComponentType}: fixed early returns, the LM358 rule
+         * (TypeTieBreak among the declared op-amp types), then {@link #mostSpecific} over the matched types.
+         */
+        ComponentType detectorExpected(String x) throws Exception {
+            if (x == null || x.isEmpty()) {
+                return null;
+            }
+            ComponentManufacturer mf = ComponentManufacturer.fromMPN(x);
+            if (x.matches("^(?:LM|MC)?(?:78|79)\\d{2}.*") || x.matches("^LM317.*")) {
+                return ComponentType.VOLTAGE_REGULATOR_LINEAR_TI;
+            }
+            if (x.matches("^74.*")) {
+                return ComponentType.IC;
+            }
+            if (x.startsWith("LM358")) {
+                List<ComponentType> opAmps = new ArrayList<>();
+                for (ComponentType t : mf.getHandler().getSupportedTypes()) {
+                    if (isOpAmp(t)) {
+                        opAmps.add(t);
+                    }
+                }
+                if (!opAmps.isEmpty()) {
+                    return pick(opAmps);
+                }
+            }
+            ComponentType t = mostSpecific(matched(x));
+            return t == ComponentType.LOGIC_IC && x.matches("^74.*") ? ComponentType.IC : t;
+        }
+
+        /**
+         * Every type the detector could return before the tie-break rule existed, when the answer was the result of
+         * an order-dependent fold over the matched types (empty = null result). Kept for two purposes: the real answer
+         * must be a member, and the pair file records the direct score of every calculator that applies to one of
+         * these types, so the calculators stay covered whichever candidate the rule picks.
+         */
+        Set<ComponentType> detectorPossible(String x) {
             return detectorCache.computeIfAbsent(x, k -> {
                 try {
-                    return computeDetectorCandidates(k);
+                    return computeDetectorPossible(k);
                 } catch (Exception e) {
                     throw new IllegalStateException("detector mirror failed for " + k, e);
                 }
             });
         }
 
-        private Set<ComponentType> computeDetectorCandidates(String x) throws Exception {
+        private Set<ComponentType> computeDetectorPossible(String x) throws Exception {
             Set<ComponentType> res = new TreeSet<>();
             if (x == null || x.isEmpty()) {
                 return res;
@@ -385,10 +457,8 @@ public final class GoldenMasterCapture {
                 res.add(ComponentType.IC);
                 return res;
             }
-            ManufacturerHandler handler = mf.getHandler();
-            Set<ComponentType> supported = handler.getSupportedTypes();
             if (x.startsWith("LM358")) {
-                for (ComponentType t : supported) {
+                for (ComponentType t : mf.getHandler().getSupportedTypes()) {
                     if (isOpAmp(t)) {
                         res.add(t);
                     }
@@ -397,16 +467,10 @@ public final class GoldenMasterCapture {
                     return res;
                 }
             }
-            List<ComponentType> matched = new ArrayList<>();
-            for (ComponentType t : supported) {
-                if (handler.matches(x, t, mf.getPatterns())) {
-                    matched.add(t);
-                }
-            }
+            List<ComponentType> matched = matched(x);
             if (matched.isEmpty()) {
                 return res;
             }
-            matched.sort(Comparator.comparing(ComponentType::name));
             for (ComponentType t : foldResults(matched)) {
                 res.add(t == ComponentType.LOGIC_IC && x.matches("^74.*") ? ComponentType.IC : t);
             }
@@ -475,114 +539,26 @@ public final class GoldenMasterCapture {
             return out;
         }
 
-        /** Real answer and mirrored candidate set; returns the value or the tied set, verifying membership. */
-        String tied(String what, String x, Callable<?> real, Callable<Set<ComponentType>> cands) throws Exception {
+        /**
+         * The real answer of a tie-broken lookup. It must equal what the mirror expects (same candidates, same
+         * TypeTieBreak rule) and be a member of {@code possible}, the answers the order-dependent code could give.
+         */
+        String ruled(String what, String x, Callable<?> real, Callable<ComponentType> expected,
+                     Callable<? extends Collection<ComponentType>> possible) throws Exception {
             Object r;
             try {
                 r = real.call();
             } catch (Throwable e) {
                 return err(e);
             }
-            Set<ComponentType> c = cands.call();
-            String rs = String.valueOf(r);
-            if (c.isEmpty()) {
-                if (r != null) {
-                    throw diverged(what, x, rs, c);
-                }
-                return "null";
+            ComponentType e = expected.call();
+            Set<ComponentType> c = new TreeSet<>(possible.call());
+            if (r != e || (c.isEmpty() ? r != null : !c.contains(r))) {
+                throw new IllegalStateException("golden-master mirror diverged from production for " + what + " on '"
+                        + x + "': real=" + r + " mirror expects=" + e + " possible before the tie-break rule=" + c
+                        + " (update the mirror in GoldenMasterCapture)");
             }
-            if (!names(c).contains(rs)) {
-                throw diverged(what, x, rs, c);
-            }
-            return fmtSet(names(c));
-        }
-
-        private static IllegalStateException diverged(String what, String x, String real, Set<ComponentType> c) {
-            return new IllegalStateException("golden-master mirror diverged from production for " + what + " on '"
-                    + x + "': real=" + real + " mirrored candidates=" + c
-                    + " (update the mirror in GoldenMasterCapture)");
-        }
-
-        /** Predicate evaluated on every candidate type (tied rows) or called directly (single-valued rows). */
-        String pred(String what, String x, Set<ComponentType> cands, Callable<Boolean> real,
-                    java.util.function.Function<ComponentType, Boolean> mirror) throws Exception {
-            boolean r;
-            try {
-                r = real.call();
-            } catch (Throwable e) {
-                return err(e);
-            }
-            if (cands.size() <= 1) {
-                return String.valueOf(r);
-            }
-            Set<String> outcomes = new TreeSet<>();
-            for (ComponentType t : cands) {
-                outcomes.add(String.valueOf(mirror.apply(t)));
-            }
-            if (!outcomes.contains(String.valueOf(r))) {
-                throw new IllegalStateException("golden-master predicate mirror diverged: " + what + " on '" + x + "'");
-            }
-            return fmtSet(outcomes);
-        }
-
-        private static boolean detAnalog(ComponentType type) {
-            if (type == null) {
-                return false;
-            }
-            boolean known = type == ComponentType.TEMPERATURE_SENSOR || type == ComponentType.OPAMP
-                    || type == ComponentType.OPAMP_TI || type == ComponentType.OPAMP_ON || type.name().startsWith("OPAMP_");
-            if (known) {
-                return true;
-            }
-            return type == ComponentType.ANALOG_IC || type == ComponentType.OPAMP || type == ComponentType.VOLTAGE_REGULATOR
-                    || (type.getBaseType() != null && (type.getBaseType() == ComponentType.OPAMP
-                    || type.getBaseType() == ComponentType.VOLTAGE_REGULATOR
-                    || type.getBaseType() == ComponentType.ANALOG_IC));
-        }
-
-        private static boolean mpnAnalog(ComponentType type) {
-            return type != null && (type == ComponentType.OPAMP || type == ComponentType.VOLTAGE_REGULATOR
-                    || type.getBaseType() == ComponentType.OPAMP || type.getBaseType() == ComponentType.VOLTAGE_REGULATOR);
-        }
-
-        /** isDigitalIC makes two independent determineComponentType calls: evaluate all pairs. */
-        String digitalPred(String what, String x, Set<ComponentType> cands, Callable<Boolean> real,
-                           boolean mpnUtilsVariant) throws Exception {
-            boolean r;
-            try {
-                r = real.call();
-            } catch (Throwable e) {
-                return err(e);
-            }
-            if (cands.size() <= 1) {
-                return String.valueOf(r);
-            }
-            Set<String> outcomes = new TreeSet<>();
-            for (ComponentType t1 : cands) {
-                for (ComponentType t2 : cands) {
-                    boolean v;
-                    if (mpnUtilsVariant) {
-                        if (x.startsWith("74") || x.startsWith("CD4")) {
-                            v = true;
-                        } else {
-                            v = t1 == ComponentType.IC && !mpnAnalog(t2);
-                        }
-                    } else {
-                        if (detAnalog(t1)) {
-                            v = false;
-                        } else if (x.startsWith("74") || x.startsWith("CD4")) {
-                            v = true;
-                        } else {
-                            v = t2 == ComponentType.DIGITAL_IC || (t2 == ComponentType.IC && !detAnalog(t2));
-                        }
-                    }
-                    outcomes.add(String.valueOf(v));
-                }
-            }
-            if (!outcomes.contains(String.valueOf(r))) {
-                throw new IllegalStateException("golden-master predicate mirror diverged: " + what + " on '" + x + "'");
-            }
-            return fmtSet(outcomes);
+            return String.valueOf(r);
         }
 
         // ---- pure columns -----------------------------------------------------------------------
@@ -590,31 +566,33 @@ public final class GoldenMasterCapture {
         String pure() throws Exception {
             StringBuilder sb = new StringBuilder();
             sb.append("# golden master: pure columns, one row per part number (tab separated key=value).\n");
-            sb.append("# {A|B} = sorted set of tied candidates (result depends on Set.of iteration order); a single value = order independent.\n");
+            sb.append("# det, specific and mpnType are single values: tied candidate types are decided by TypeTieBreak. {A|B} is only left in\n");
+            sb.append("# mfrPkg / mfrSeries, where three handlers return the first match of a Map.ofEntries (sorted set of the values that can win).\n");
             sb.append("# Cursor is reset to its post-initialisation value before every row. See README.md.\n");
             for (String x : corpus) {
                 resetCursor();
-                Set<ComponentType> det = detectorCandidates(x);
                 StringBuilder r = new StringBuilder(esc(x));
                 col(r, "mfr", () -> MPNUtils.getManufacturer(x));
                 col(r, "mfrRaw", () -> ComponentManufacturer.fromMPN(x));
                 col(r, "norm", () -> MPNUtils.normalize(x));
-                typesColumns(r, x, det);
-                tiedCol(r, "det", () -> tied("determineComponentType", x,
-                        () -> ComponentTypeDetector.determineComponentType(x), () -> det));
+                typesColumns(r, x);
+                tiedCol(r, "det", () -> ruled("determineComponentType", x,
+                        () -> ComponentTypeDetector.determineComponentType(x), () -> detectorExpected(x),
+                        () -> detectorPossible(x)));
                 col(r, "fromMPN", () -> ComponentType.fromMPN(x));
-                tiedCol(r, "mpnType", () -> tied("MPNUtils.getComponentType", x,
-                        () -> MPNUtils.getComponentType(x), () -> mpnUtilsCandidates(x)));
-                tiedCol(r, "specific", () -> specific(x));
+                tiedCol(r, "mpnType", () -> ruled("MPNUtils.getComponentType", x,
+                        () -> MPNUtils.getComponentType(x), () -> pick(mpnUtilsCandidates(x)),
+                        () -> mpnUtilsCandidates(x)));
+                tiedCol(r, "specific", () -> ruled("determineSpecificType", x,
+                        () -> ComponentTypeDetector.determineSpecificType(x), () -> mostSpecific(matched(x)),
+                        () -> matched(x)));
                 col(r, "matching", () -> sortedList(names(MPNUtils.getMatchingTypes(x))));
-                tiedCol(r, "mAnalog", () -> pred("MPNUtils.isAnalogIC", x, det, () -> MPNUtils.isAnalogIC(x), Capture::mpnAnalog));
-                tiedCol(r, "mDigital", () -> digitalPred("MPNUtils.isDigitalIC", x, det, () -> MPNUtils.isDigitalIC(x), true));
-                tiedCol(r, "mMosfet", () -> pred("MPNUtils.isMosfet", x, det, () -> MPNUtils.isMosfet(x),
-                        t -> t != null && t.getBaseType() == ComponentType.MOSFET));
-                tiedCol(r, "dAnalog", () -> pred("Detector.isAnalogIC", x, det, () -> ComponentTypeDetector.isAnalogIC(x), Capture::detAnalog));
-                tiedCol(r, "dDigital", () -> digitalPred("Detector.isDigitalIC", x, det, () -> ComponentTypeDetector.isDigitalIC(x), false));
-                tiedCol(r, "dMosfet", () -> pred("Detector.isMosfet", x, det, () -> ComponentTypeDetector.isMosfet(x),
-                        t -> t != null && (t == ComponentType.MOSFET || t.getBaseType() == ComponentType.MOSFET)));
+                col(r, "mAnalog", () -> MPNUtils.isAnalogIC(x));
+                col(r, "mDigital", () -> MPNUtils.isDigitalIC(x));
+                col(r, "mMosfet", () -> MPNUtils.isMosfet(x));
+                col(r, "dAnalog", () -> ComponentTypeDetector.isAnalogIC(x));
+                col(r, "dDigital", () -> ComponentTypeDetector.isDigitalIC(x));
+                col(r, "dMosfet", () -> ComponentTypeDetector.isMosfet(x));
                 col(r, "isRes", () -> ComponentTypeDetector.isResistor(x));
                 col(r, "isCap", () -> ComponentTypeDetector.isCapacitor(x));
                 col(r, "isTrans", () -> ComponentTypeDetector.isTransistor(x));
@@ -646,32 +624,9 @@ public final class GoldenMasterCapture {
             r.append('\t').append(key).append('=').append(v);
         }
 
-        /** determineSpecificType returns the first match in set order: record all types that can win. */
-        private String specific(String x) throws Exception {
-            Object real;
-            try {
-                real = ComponentTypeDetector.determineSpecificType(x);
-            } catch (Throwable e) {
-                return err(e);
-            }
-            ComponentManufacturer mf = ComponentManufacturer.fromMPN(x);
-            ManufacturerHandler h = mf.getHandler();
-            Set<ComponentType> c = new TreeSet<>();
-            for (ComponentType t : h.getSupportedTypes()) {
-                if (h.matches(x, t, mf.getPatterns())) {
-                    c.add(t);
-                }
-            }
-            if (c.isEmpty() ? real != null : !names(c).contains(String.valueOf(real))) {
-                throw diverged("determineSpecificType", x, String.valueOf(real), c);
-            }
-            return c.isEmpty() ? "null" : fmtSet(names(c));
-        }
-
-        /** Types for which MPNUtils.matchesType is true; base types depend on the detector result (tie aware). */
-        private void typesColumns(StringBuilder r, String x, Set<ComponentType> det) throws Exception {
+        /** Types for which MPNUtils.matchesType is true. */
+        private void typesColumns(StringBuilder r, String x) {
             Set<String> yes = new TreeSet<>();
-            Set<String> tiedTypes = new TreeSet<>();
             Set<String> errs = new TreeSet<>();
             // Cost bound: matchesType for a manufacturer-specific type (name contains "_") is the resolved
             // manufacturer's own handler.matches(x, t). Types the handler does not declare are skipped (they
@@ -681,47 +636,15 @@ public final class GoldenMasterCapture {
                 if (t.name().contains("_") && !declared.contains(t)) {
                     continue;
                 }
-                boolean real;
                 try {
-                    real = MPNUtils.matchesType(x, t);
-                } catch (Throwable e) {
-                    errs.add(t.name());
-                    continue;
-                }
-                if (t.name().contains("_") || det.size() <= 1) {
-                    if (real) {
+                    if (MPNUtils.matchesType(x, t)) {
                         yes.add(t.name());
                     }
-                    continue;
-                }
-                boolean byManufacturer = false;
-                for (ComponentManufacturer m : ComponentManufacturer.getManufacturersForType(t)) {
-                    if (m.matchesPattern(x, t)) {
-                        byManufacturer = true;
-                        break;
-                    }
-                }
-                Set<Boolean> outcomes = new HashSet<>();
-                if (byManufacturer) {
-                    outcomes.add(true);
-                } else {
-                    for (ComponentType c : det) {
-                        outcomes.add(c != null && t == c.getBaseType());
-                    }
-                }
-                if (!outcomes.contains(real)) {
-                    throw new IllegalStateException("golden-master matchesType mirror diverged on '" + x + "' type " + t);
-                }
-                if (outcomes.size() == 2) {
-                    tiedTypes.add(t.name());
-                } else if (outcomes.contains(true)) {
-                    yes.add(t.name());
+                } catch (Throwable e) {
+                    errs.add(t.name());
                 }
             }
             r.append("\ttypes=").append(sortedList(yes));
-            if (!tiedTypes.isEmpty()) {
-                r.append("\ttypesTied=").append(sortedList(tiedTypes));
-            }
             if (!errs.isEmpty()) {
                 r.append("\ttypesErr=").append(sortedList(errs));
             }
@@ -825,8 +748,9 @@ public final class GoldenMasterCapture {
                 } catch (Throwable e) {
                     // recorded by the handler column
                 }
-                tiedCol(r, "mpnTypeAfter", () -> tied("MPNUtils.getComponentType after cursor move", x,
-                        () -> MPNUtils.getComponentType(x), () -> mpnUtilsCandidates(x)));
+                tiedCol(r, "mpnTypeAfter", () -> ruled("MPNUtils.getComponentType after cursor move", x,
+                        () -> MPNUtils.getComponentType(x), () -> pick(mpnUtilsCandidates(x)),
+                        () -> mpnUtilsCandidates(x)));
                 col(r, "matchingAfter", () -> sortedList(names(MPNUtils.getMatchingTypes(x))));
                 col(r, "findInTextAfter", () -> MPNUtils.findMPNInText(x));
                 sb.append(r).append('\n');
@@ -840,15 +764,15 @@ public final class GoldenMasterCapture {
         String pairs() throws Exception {
             StringBuilder sb = new StringBuilder();
             sb.append("# golden master: pair columns (A, B, then key=value). sim = MPNUtils.calculateSimilarity as 6 decimals for A,B / B,A.\n");
-            sb.append("# {x|y} = tied: the pair result depends on which type a Set.of-order tie picks. calc.* = the calculator called directly\n");
-            sb.append("# (new PatternRegistry()), only for calculators applicable to a candidate type of A or B.\n");
+            sb.append("# calc.* = the calculator called directly (new PatternRegistry()), only for calculators applicable to a type the\n");
+            sb.append("# detector could give for A or B before the tie-break rule picked one (so every such calculator stays covered).\n");
             for (String[] p : pairs) {
                 String a = p[0];
                 String b = p[1];
-                Set<ComponentType> ca = detectorCandidates(a);
-                Set<ComponentType> cb = detectorCandidates(b);
+                Set<ComponentType> ca = detectorPossible(a);
+                Set<ComponentType> cb = detectorPossible(b);
                 StringBuilder r = new StringBuilder(esc(a)).append('\t').append(esc(b));
-                r.append("\tsim=").append(sim(a, b, ca, cb)).append('/').append(sim(b, a, cb, ca));
+                r.append("\tsim=").append(sim(a, b)).append('/').append(sim(b, a));
                 col(r, "equiv", () -> MPNUtils.isEquivalentMPN(a, b) + "/" + MPNUtils.isEquivalentMPN(b, a));
                 Set<ComponentType> union = new TreeSet<>(ca);
                 union.addAll(cb);
@@ -871,47 +795,12 @@ public final class GoldenMasterCapture {
             return sb.toString();
         }
 
-        private String sim(String a, String b, Set<ComponentType> ca, Set<ComponentType> cb) throws Exception {
-            double real;
+        private static String sim(String a, String b) {
             try {
-                real = MPNUtils.calculateSimilarity(a, b);
+                return fmt6(MPNUtils.calculateSimilarity(a, b));
             } catch (Throwable e) {
                 return err(e);
             }
-            if (ca.size() <= 1 && cb.size() <= 1) {
-                return fmt6(real);
-            }
-            Set<String> outcomes = new TreeSet<>();
-            if (a.equals(b)) {
-                outcomes.add(fmt6(1.0));
-            } else {
-                List<ComponentType> la = ca.isEmpty() ? Collections.singletonList(null) : new ArrayList<>(ca);
-                List<ComponentType> lb = cb.isEmpty() ? Collections.singletonList(null) : new ArrayList<>(cb);
-                for (ComponentType t1 : la) {
-                    for (ComponentType t2 : lb) {
-                        outcomes.add(fmt6(mirrorSimilarity(a, b, t1, t2)));
-                    }
-                }
-            }
-            if (!outcomes.contains(fmt6(real))) {
-                throw new IllegalStateException("golden-master similarity mirror diverged on '" + a + "' / '" + b
-                        + "': real=" + fmt6(real) + " mirrored=" + outcomes);
-            }
-            return fmtSet(outcomes);
-        }
-
-        /** Mirrors MPNUtils.calculateSimilarity after the two type lookups. */
-        private double mirrorSimilarity(String a, String b, ComponentType t1, ComponentType t2) throws Exception {
-            if (t1 == null || t2 == null) {
-                return 0.0;
-            }
-            PatternRegistry pr = new PatternRegistry();
-            for (ComponentSimilarityCalculator calc : mpnUtilsCalculators) {
-                if (calc.isApplicable(t1) || calc.isApplicable(t2)) {
-                    return calc.calculateSimilarity(a, b, pr);
-                }
-            }
-            return (double) defaultSimilarity.invoke(null, a, b, t1, t2);
         }
 
         // ---- handlers --------------------------------------------------------------------------------

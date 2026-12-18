@@ -102,7 +102,8 @@ public final class ElectronicComponentManufacturer {
      */
     public static class Registry {
         private static final Registry INSTANCE = new Registry();
-        private final Map<String, ElectronicComponentManufacturer> manufacturersByCode = new HashMap<>();
+        // Registration order, so lookups that scan the manufacturers give the same answer in every JVM
+        private final Map<String, ElectronicComponentManufacturer> manufacturersByCode = new LinkedHashMap<>();
         private final ElectronicComponentManufacturer unknown;
 
         private Registry() {
@@ -203,7 +204,8 @@ public final class ElectronicComponentManufacturer {
             }
 
             String upperMpn = mpn.toUpperCase();
-            Map<ElectronicComponentManufacturer, Integer> matchScores = new HashMap<>();
+            // Insertion (= registration) order: on equal scores the manufacturer registered first wins
+            Map<ElectronicComponentManufacturer, Integer> matchScores = new LinkedHashMap<>();
 
             // First identify component family
             ComponentFamily family = ComponentFamily.fromMPN(upperMpn);

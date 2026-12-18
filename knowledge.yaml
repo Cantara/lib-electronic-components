@@ -48,6 +48,13 @@ units:
     intent: "How is a part number normalised, stripped of package suffixes, and compared for equivalence?"
     description: "MPNUtils: normalize, stripPackageSuffix, getSearchVariations, isEquivalentMPN, type detection entry points."
     audience: [developer, agent]
+  - id: type-detection-tie-break
+    name: Type detection tie-break
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/TypeTieBreak.java
+    intent: "When a part number matches several component types, which type is returned, by which rule, and why is the answer the same in every JVM run?"
+    description: "The one rule every type lookup uses for tied candidates: descendant in the base-type chain, longer name over the name it extends, a table with one line and reason per measured tie family, then declaration order. Lists the lookups that use it."
+    audience: [developer, agent]
   - id: resistor-value-decoding
     name: Resistor value decoding
     type: knowledge

@@ -11,6 +11,41 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Deterministic type detection: one tie-break rule (behaviour change)
+
+Several lookups returned the first match of an unordered collection. Handlers declare their types with `Set.of`, whose
+iteration order changes between JVM runs, so the same part number could get a different type, and a pair a different
+similarity score, in two runs. The lookups now collect the tied candidates and ask one class, `TypeTieBreak`, which
+one wins. The answer is a function of the part number.
+
+- **The rule** (Javadoc of `TypeTieBreak`): a descendant in the `getBaseType` chain wins over its ancestor
+  (`OPAMP_TI` over `OPAMP`); a longer name wins over the name it extends (`MEMORY_FLASH_WINBOND` over `MEMORY_FLASH`,
+  needed because `getBaseType` does not link many manufacturer types); then a table with one line and one reason per
+  tie family measured on the golden-master corpus; then declaration order for families nobody has measured.
+  A single candidate is returned unchanged, and the winner is always one of the candidates. The choice is made by
+  rule, not by proof that the type is right for every part.
+- **Sites**: `ComponentTypeDetector.determineComponentType` (the matched types no other matched type is more specific
+  than, and the op-amp types of the LM358 rule), `ComponentTypeDetector.determineSpecificType` (now the same choice
+  as `determineComponentType` without its special cases; it used to return the first matching type of any
+  specificity), `MPNUtils.getComponentType` (the top-score types of the first handler that reaches the top score).
+- **Ordered collections**: `PatternRegistry` iterates types in declaration order and handler classes and patterns in
+  registration order, so `getPattern` (used by the TE, LogicIC, Murata and TDK handlers), `getHandlerForMPN` and
+  `getHandlerForType` return the same answer in every JVM. `ElectronicComponentManufacturer.Registry.fromMPN` gives
+  the manufacturer registered first on equal scores. `ComponentManufacturer.getPossibleManufacturers` lists
+  manufacturers of one confidence level in declaration order. `MPNUtils.getMatchingTypes` returns a set that iterates
+  in declaration order. No public signature changed.
+- **Golden master**: the tied-set rows `{A|B}` of these sites became single values. 3,262 of 6,067 rows of
+  `columns-pure.txt`, 398 of `columns-cursor.txt` and 69 of 4,172 pair rows changed; every changed cell has a named
+  cause (site and tie family). Every new answer is one the old code could already give in some run, except 6 rows
+  where `getPattern` now returns the first registered pattern and 9 pair rows where the microcontroller calculator
+  resolves a manufacturer tie by registration order.
+- **Proof**: 12 captures in fresh JVMs without the `-XX:hashCode=2` pin are byte-identical to each other and to the
+  baseline. `TieBreakDeterminismTest` starts three unpinned JVMs and compares their answers for every measured tie
+  family; `TypeTieBreakTest` covers the rule (descendant, name, table, single candidate, 100 random orders).
+  The pin is still passed by the golden-master test; removing it is a separate decision.
+- Not changed here: the handlers' `getSupportedTypes`, the shared handler cursor, and three handler extractors that
+  return the first match of a `Map.ofEntries` (still recorded as `{A|B}`).
+
 ### Handler tests for the untested handlers, wiring pins, Coilcraft crash pin (tests and docs only)
 
 Step S08 of the refactor plan. No production code changed and the golden baseline is untouched.

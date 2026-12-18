@@ -17,7 +17,7 @@ statement that the answers are right. It covers only the committed corpus.
 |------|------|---------|
 | `baseline/columns-pure.txt` | one per part number | manufacturer (`MPNUtils.getManufacturer`, `ComponentManufacturer.fromMPN`), `normalize`, the types `MPNUtils.matchesType` accepts, `ComponentTypeDetector.determineComponentType` / `determineSpecificType`, `ComponentType.fromMPN`, `MPNUtils.getComponentType`, `getMatchingTypes`, the predicates (`isAnalogIC`, `isDigitalIC`, `isMosfet` in both classes, `isResistor` ... `isCrystal`), `stripPackageSuffix`, `getPackageSuffix`, manufacturer package and series, `findMPNInText` |
 | `baseline/columns-cursor.txt` | one per part number | columns that go through `getManufacturerHandler`, which used to move the shared cursor: handler, `getPackageCode`, series, the cursor after each call, and the type, matching types and text search computed after the lookup. Kept as a regression guard, see "The cursor" below |
-| `baseline/pairs.txt` | one per pair in `corpus-pairs.txt` | `MPNUtils.calculateSimilarity` as 6 decimals in both directions, `isEquivalentMPN`, and the direct score of every public calculator that applies to a candidate type of either part. The `calc.Resistor` and `calc.Capacitor` columns carry the decoded values: `ResistorValueExtractor` (Vishay CRCW, Yageo RC, Panasonic ERJ, RKM and EIA codes, jumpers, case sizes) and `CapacitorPartNumberDecoder` (every Murata GRM size, voltage and temperature code, the R-decimal and 3-digit capacitance codes, every KEMET voltage code, dielectric and multiplier digit, including 9 and 8) through `GatedSpecScore` |
+| `baseline/pairs.txt` | one per pair in `corpus-pairs.txt` | `MPNUtils.calculateSimilarity` as 6 decimals in both directions, `isEquivalentMPN`, and the direct score of every public calculator that applies to a type the detector matched for either part at top specificity (the detected type and the candidates the tie-break rule did not pick, so those calculators stay covered). The `calc.Resistor` and `calc.Capacitor` columns carry the decoded values: `ResistorValueExtractor` (Vishay CRCW, Yageo RC, Panasonic ERJ, RKM and EIA codes, jumpers, case sizes) and `CapacitorPartNumberDecoder` (every Murata GRM size, voltage and temperature code, the R-decimal and 3-digit capacitance codes, every KEMET voltage code, dielectric and multiplier digit, including 9 and 8) through `GatedSpecScore` |
 | `baseline/handlers.txt` | one per handler | the declared component types and manufacturer types |
 | `baseline/bom-json.txt` | one per fixture | the JSON of five `BOMEntry` / `BOM` / `PCBABOM` fixtures built in code, and whether a read-back gives the same JSON. Catches class names, property names and ordering in persisted data |
 
@@ -26,40 +26,52 @@ An exception thrown by a library call is recorded as `ERR:<ExceptionClass>`, so 
 
 ## Why the capture is deterministic across JVMs
 
-`Set.of` iteration order changes from one JVM run to the next. Several answers are "the first match in a set":
-`MPNUtils.getComponentType`, `ComponentTypeDetector.determineComponentType` (a fold with a non-total
-`isMoreSpecific`), `determineSpecificType`, the LM358 op-amp rule, and everything built on them
-(`matchesType` for base types, the predicates, `calculateSimilarity`, which picks a calculator from the detected type).
+`Set.of` iteration order changes from one JVM run to the next, and several type lookups used to return "the first
+match in a set": `MPNUtils.getComponentType`, `ComponentTypeDetector.determineComponentType` (a fold with a non-total
+`isMoreSpecific`), `determineSpecificType`, the LM358 op-amp rule, and everything built on them (`matchesType` for
+base types, the predicates, `calculateSimilarity`, which picks a calculator from the detected type).
 
-For such a row the capture does **not** record the first-wins answer. It records the sorted set of tied candidates,
-written `{A|B}`. A row whose answer does not depend on set order records a single value. No row is exempt from the
-comparison and no JVM sampling is needed. The sets are computed by mirroring the production loops in
-`GoldenMasterCapture` (`mpnUtilsCandidates`, `detectorCandidates`, `mirrorSimilarity`). Every real answer is checked to
-be a member of the mirrored set; if it is not, the capture fails with "mirror diverged", which means production
-changed in a way the mirror does not follow. Update the mirror in the same PR.
+These lookups now collect their tied candidates and let `TypeTieBreak` pick one by rule (descendant in the base-type
+chain, longer name over the name it extends, a table of measured tie families, declaration order). The answer is a
+function of the part number, so the capture records the real, single answer. No row is exempt from the comparison and
+no JVM sampling is needed.
 
-A fix that picks one value by rule (a stable tie-break) turns `{A|B}` into `A` for those rows. That is the explained
-diff such a PR must show.
+The capture still mirrors the lookups (`mpnUtilsCandidates`, `detectorExpected`, `mostSpecific` in
+`GoldenMasterCapture`): it collects the candidates itself, applies the same `TypeTieBreak` rule and requires the real
+answer to be equal. It also requires the real answer to be one of the answers the old order-dependent code could give
+(`detectorPossible`), so the rule can narrow the answers but not add new ones. If either check fails the capture stops
+with "mirror diverged", which means production changed in a way the mirror does not follow. Update the mirror in the
+same PR.
 
-## Hermetic capture: a fresh JVM with a pinned identity hash
+`{A|B}` (a sorted set of tied candidates) is left in two columns only, `mfrPkg` and `mfrSeries` (and `pkgCode`
+in the cursor file): `JSTHandler.extractSeries`, `ASMediaHandler.extractPackageCode` and
+`GoodArkHandler.extractPackageCode` still return the first matching entry of a `Map.ofEntries`. A fix in those handlers
+turns `{A|B}` into `A` for those rows.
 
-The library's answers depend on JVM state beyond the input and beyond `Set.of` order:
+`TieBreakDeterminismTest` checks the same property without the baseline: it starts three JVMs with default options and
+requires the same documented answers from all of them for part numbers of every measured tie family.
 
-- `PatternRegistry` keeps patterns in `HashSet<Pattern>` and `HashMap<Class|ComponentType, ...>`, which iterate in
-  identity-hash order. Four handlers (TE, LogicIC, Murata, TDK) use `registry.getPattern(type)`, the *first* pattern of
-  that set, in `matches`. Which pattern comes first depends on how the JVM hands out identity hash codes (thread,
-  CPU count, call history). Measured when the harness was written, over this corpus: with a different hash-code mode
-  13 to 20 `columns-pure` rows, 4 to 43 `columns-cursor` rows and 0 to 1 `pairs` rows change
-  (for example `C55x` is `UNKNOWN` in one mode and `TDK` in another; `C0603` has type `CAPACITOR_CERAMIC_TDK` or
-  `CAPACITOR`). In production these answers are arbitrary.
-- Static state from other tests in the same JVM (which registry initialised first, where the shared handler cursor
-  stands) changed 17 rows in a full test-root run.
+## Hermetic capture: a fresh JVM (and a pinned identity hash that is no longer needed)
 
-So the capture runs in a **fresh JVM** started with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=2` (every identity
-hash is 1, so these collections iterate in insertion order). `GoldenMasterTest` starts that JVM itself. The baseline
-therefore pins one reproducible order for those rows; it does not claim it is the right one. If the JVM rejects the
-option, the test fails with the JVM's message. The capture code makes no library call before `capture()` starts, so
+`PatternRegistry` used to keep patterns in `HashSet<Pattern>` and `HashMap<Class|ComponentType, ...>`, which iterate
+in identity-hash order. Four handlers (TE, LogicIC, Murata, TDK) use `registry.getPattern(type)`, the *first* pattern,
+in `matches`, so their answers depended on how the JVM hands out identity hash codes. The registry now iterates in a
+defined order (types in declaration order, handler classes and patterns in registration order), and `getPattern`
+returns the first registered pattern.
+
+The capture is still started with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=2` (every identity hash is 1), as
+before that change. Measured when the registry order was fixed: 12 captures in fresh JVMs **without** the option were
+byte-identical to each other and to the pinned baseline, for all five files. So the option no longer changes any row of
+this corpus. It is kept for now so that one step changes one thing; removing it is a follow-up decision. If the JVM
+rejects the option, the test fails with the JVM's message.
+
+A fresh JVM is still needed: static state from other tests in the same JVM (which registry initialised first, where
+the shared handler cursor stands) changed 17 rows in a full test-root run when the harness was written.
+`GoldenMasterTest` starts that JVM itself. The capture code makes no library call before `capture()` starts, so
 first-touch order is the same everywhere. Do not add library calls to the test class.
+
+One order is still not defined by the library: `KemetHandler` registers its size-specific ceramic patterns in a loop
+over a `Set.of`. No answer in this corpus depends on it (`getPattern` returns the pattern registered before the loop).
 
 ## The cursor
 
@@ -124,4 +136,6 @@ capture's rows (rows do not depend on order or on earlier calls).
   patterns are initialised, so two threads using a manufacturer for the first time can see an empty pattern set
   (a two-thread capture gave `C55x -> UNKNOWN` in some runs and `TDK` in others). Do not parallelise the capture
   until that is fixed.
-- The mirror of the tie-breaking loops is test code and must follow production changes to those loops.
+- The mirror of the type lookups is test code and must follow production changes to those lookups. It calls the
+  production `TypeTieBreak.pick`, so it checks which candidates a lookup hands to the rule, not the rule itself; the
+  rule has its own unit test (`TypeTieBreakTest`).
