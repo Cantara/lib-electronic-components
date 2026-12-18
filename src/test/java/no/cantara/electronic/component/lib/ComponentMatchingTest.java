@@ -26,11 +26,18 @@ public class ComponentMatchingTest {
     @Test
     void testMosfetAlternatives() {
         // Direct equivalents across manufacturers
-        assertHighSimilarity("IRF530", "STF530", "Equivalent MOSFETs across manufacturers");
-        assertHighSimilarity("IRF530N", "FQP30N06", "Compatible N-channel MOSFETs");
+        // IRF540N (Infineon, 100 V 33 A 44 mOhm) can replace IRF540 (Vishay, 100 V 28 A 77 mOhm)
+        assertHighSimilarity("IRF540", "IRF540N", "Compatible MOSFETs across manufacturers");
+        // FQP50N06 (60 V 50 A 22 mOhm) can replace FQP30N06 (60 V 30 A 40 mOhm)
+        assertHighSimilarity("FQP30N06", "FQP50N06", "Compatible N-channel MOSFETs");
+        // FQP30N06 is a 60 V part and cannot replace the 100 V IRF530N; STF530 is in no cited datasheet
+        assertLowSimilarity("IRF530N", "FQP30N06", "Lower voltage rating");
+        assertLowSimilarity("IRF530", "STF530", "Unknown ratings");
 
         // Package variations
-        assertHighSimilarity("IRF530N", "IRF530", "Same MOSFET with/without package suffix");
+        assertHighSimilarity("IRF530", "IRF530PBF", "Same MOSFET with/without lead-free suffix");
+        // IRF530N is another device (17 A, 90 mOhm), not a package variant of the 14 A IRF530
+        assertLowSimilarity("IRF530N", "IRF530", "Lower current rating");
 
         // Should not match
         assertLowSimilarity("IRF530", "IRF9530", "N-channel vs P-channel");

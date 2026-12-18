@@ -62,28 +62,39 @@ class MosfetSimilarityCalculatorTest {
     }
 
     @Nested
-    @DisplayName("Equivalent groups tests")
-    class EquivalentGroupTests {
+    @DisplayName("Datasheet-backed comparison (first argument is the original, second the replacement)")
+    class DatasheetTests {
 
         @Test
-        @DisplayName("IRF530 and STF530 should be high similarity (equivalent)")
-        void shouldMatchIRF530andSTF530() {
-            double similarity = calculator.calculateSimilarity("IRF530", "STF530", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "IRF530 and STF530 are equivalent (got: " + similarity + ")");
+        @DisplayName("IRF530 and its lead-free order code IRF530PBF are the same device")
+        void sameDeviceOtherOrderCode() {
+            assertEquals(1.0, calculator.calculateSimilarity("IRF530", "IRF530PBF", registry), 1e-9);
+            assertEquals(1.0, calculator.calculateSimilarity("IRF530", "SIHF530-GE3", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("IRF530 and IRF530N should be high similarity")
-        void shouldMatchIRF530andVariant() {
-            double similarity = calculator.calculateSimilarity("IRF530", "IRF530N", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "IRF530 and IRF530N are equivalent (got: " + similarity + ")");
+        @DisplayName("IRF530N (17 A, 90 mOhm) can replace IRF530 (14 A, 160 mOhm), not the other way round")
+        void upgradeIsOneDirection() {
+            double up = calculator.calculateSimilarity("IRF530", "IRF530N", registry);
+            assertTrue(up >= HIGH_SIMILARITY, "IRF530N replaces IRF530 (got: " + up + ")");
+            assertEquals(0.0, calculator.calculateSimilarity("IRF530N", "IRF530", registry), 1e-9,
+                    "IRF530 has a lower current rating than IRF530N");
         }
 
         @Test
-        @DisplayName("IRF540 equivalents should match")
-        void shouldMatchIRF540Equivalents() {
-            double similarity = calculator.calculateSimilarity("IRF540", "STF540", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "IRF540 and STF540 are equivalent (got: " + similarity + ")");
+        @DisplayName("IRF540 (28 A) can replace IRF530 (14 A) at the same 100 V")
+        void higherCurrentSameVoltage() {
+            double similarity = calculator.calculateSimilarity("IRF530", "IRF540", registry);
+            assertTrue(similarity >= HIGH_SIMILARITY, "got: " + similarity);
+            assertEquals(0.0, calculator.calculateSimilarity("IRF540", "IRF530", registry), 1e-9);
+        }
+
+        @Test
+        @DisplayName("STF530 has no datasheet entry: unknown, never equivalent to IRF530")
+        void unknownPartIsNotEquivalent() {
+            assertEquals(0.0, calculator.calculateSimilarity("IRF530", "STF530", registry), 1e-9);
+            assertEquals(0.0, calculator.calculateSimilarity("IRF540", "STF540", registry), 1e-9);
+            assertEquals(0.0, calculator.calculateSimilarity("IRF530N", "STF530N", registry), 1e-9);
         }
     }
 
@@ -92,41 +103,17 @@ class MosfetSimilarityCalculatorTest {
     class PolarityTests {
 
         @Test
-        @DisplayName("N-Channel and P-Channel MOSFETs should have low similarity")
-        void nChannelAndPChannelShouldBeLowSimilarity() {
+        @DisplayName("N-Channel and P-Channel MOSFETs score 0.0")
+        void nChannelAndPChannelAreIncompatible() {
             // IRF530 is N-channel, IRF9530 is P-channel
-            double similarity = calculator.calculateSimilarity("IRF530", "IRF9530", registry);
-            assertTrue(similarity <= LOW_SIMILARITY, "N and P channel should have low similarity (got: " + similarity + ")");
+            assertEquals(0.0, calculator.calculateSimilarity("IRF530", "IRF9530", registry), 1e-9);
+            assertEquals(0.0, calculator.calculateSimilarity("IRF9530", "IRF530", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("Same N-Channel MOSFETs should have high similarity")
+        @DisplayName("The same MOSFET scores 1.0")
         void sameNChannelShouldMatch() {
-            double similarity = calculator.calculateSimilarity("IRF530", "IRF530", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Same MOSFET should have high similarity (got: " + similarity + ")");
-        }
-    }
-
-    @Nested
-    @DisplayName("Characteristics comparison tests")
-    class CharacteristicsTests {
-
-        @Test
-        @DisplayName("MOSFETs with similar characteristics should match")
-        void similarCharacteristicsShouldMatch() {
-            // IRF530N and STF530N have similar specs
-            double similarity = calculator.calculateSimilarity("IRF530N", "STF530N", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Similar characteristics should have high similarity (got: " + similarity + ")");
-        }
-
-        @Test
-        @DisplayName("Different power rating MOSFETs may still match if in equivalent group")
-        void differentPowerRatingsShouldDiffer() {
-            // IRF530 (14A) vs IRF540 (28A) - different specs but may be in same family
-            double similarity = calculator.calculateSimilarity("IRF530", "IRF540", registry);
-            // Equivalent group knowledge can boost similarity even with different specs
-            assertTrue(similarity >= MEDIUM_SIMILARITY,
-                    "Different current ratings but same family should have at least medium similarity (got: " + similarity + ")");
+            assertEquals(1.0, calculator.calculateSimilarity("IRF530", "IRF530", registry), 1e-9);
         }
     }
 
@@ -147,36 +134,41 @@ class MosfetSimilarityCalculatorTest {
         }
 
         @Test
-        @DisplayName("Non-MOSFET MPNs should return 0")
-        void nonMosfetMpnsShouldReturnZero() {
+        @DisplayName("Two part numbers without a datasheet entry get the capped string score, never above 0.4")
+        void unknownPartNumbersAreCapped() {
             double similarity = calculator.calculateSimilarity("LM358", "LM324", registry);
-            assertEquals(0.0, similarity, "Non-MOSFET parts should return 0");
+            assertEquals(UndecodedPartScore.score("LM358", "LM324"), similarity, 1e-9);
+            assertTrue(similarity <= UndecodedPartScore.CAP);
+            assertEquals(1.0, calculator.calculateSimilarity("IRF1404", "IRF1404", registry), 1e-9,
+                    "the same part number is the same part");
+            assertTrue(calculator.calculateSimilarity("IRF1404", "IRF1404A", registry) <= UndecodedPartScore.CAP,
+                    "one more letter is another, unknown part");
+        }
+
+        @Test
+        @DisplayName("A known MOSFET against a part that is not one scores 0.0")
+        void knownAgainstOtherTypeIsZero() {
+            assertEquals(0.0, calculator.calculateSimilarity("IRF530", "LM358", registry), 1e-9);
+            assertEquals(0.0, calculator.calculateSimilarity("LM358", "IRF530", registry), 1e-9);
         }
     }
 
     @Nested
-    @DisplayName("Symmetry and property tests")
+    @DisplayName("Property tests")
     class PropertyTests {
 
         @Test
-        @DisplayName("Similarity should be symmetric")
-        void similarityShouldBeSymmetric() {
-            double sim1 = calculator.calculateSimilarity("IRF530", "STF530", registry);
-            double sim2 = calculator.calculateSimilarity("STF530", "IRF530", registry);
-            assertEquals(sim1, sim2, 0.001, "Similarity should be symmetric");
-        }
-
-        @Test
-        @DisplayName("Identical MPNs should have high similarity")
-        void identicalMpnsShouldHaveHighSimilarity() {
-            double similarity = calculator.calculateSimilarity("IRF530", "IRF530", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Identical MPNs should have high similarity (got: " + similarity + ")");
+        @DisplayName("The same device under two order codes is symmetric")
+        void sameDeviceIsSymmetric() {
+            double sim1 = calculator.calculateSimilarity("IRF530", "IRF530PBF", registry);
+            double sim2 = calculator.calculateSimilarity("IRF530PBF", "IRF530", registry);
+            assertEquals(sim1, sim2, 0.0);
         }
 
         @Test
         @DisplayName("Similarity should be in valid range [0.0, 1.0]")
         void similarityShouldBeInValidRange() {
-            String[] testMpns = {"IRF530", "IRF530N", "STF530", "IRF540", "IRF9530"};
+            String[] testMpns = {"IRF530", "IRF530N", "STF530", "IRF540", "IRF9530", "FDS6680A", "AO3401", ""};
 
             for (String mpn1 : testMpns) {
                 for (String mpn2 : testMpns) {
@@ -186,24 +178,33 @@ class MosfetSimilarityCalculatorTest {
                 }
             }
         }
-    }
-
-    @Nested
-    @DisplayName("Package suffix handling")
-    class SuffixHandlingTests {
 
         @Test
-        @DisplayName("Should handle N suffix correctly")
-        void shouldHandleNSuffix() {
-            double similarity = calculator.calculateSimilarity("IRF530", "IRF530N", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "N suffix variants should match (got: " + similarity + ")");
+        @DisplayName("Exact scores: weighted average of the five spec scores")
+        void exactScores() {
+            // channel 1.0, voltage 1.0, current 0.95 (higher), rdsOn 0.98 (lower), package 1.0;
+            // weights 1, 1, 1, 0.49, 0.16
+            double expected = (1.0 + 1.0 + 0.95 + 0.49 * 0.98 + 0.16) / 3.65;
+            assertEquals(expected, calculator.calculateSimilarity("IRF540", "IRF540N", registry), 1e-9);
+            // IRF3205 (TO-220) to IRF4905: other channel
+            assertEquals(0.0, calculator.calculateSimilarity("IRF3205", "IRF4905", registry), 1e-9);
+            // FQP30N06 (60 V, 30 A, 40 mOhm) to FQP50N06 (60 V, 50 A, 22 mOhm)
+            assertEquals(expected, calculator.calculateSimilarity("FQP30N06", "FQP50N06", registry), 1e-9);
+            // IRF9530N (0.20 Ohm, 14 A) to IRF9540 (0.20 Ohm, 19 A): same rdsOn
+            assertEquals((1.0 + 1.0 + 0.95 + 0.49 + 0.16) / 3.65,
+                    calculator.calculateSimilarity("IRF9530N", "IRF9540", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("Should handle different manufacturer prefixes")
-        void shouldHandleDifferentPrefixes() {
-            double similarity = calculator.calculateSimilarity("IRF530", "STF530", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Different manufacturer prefixes should match (got: " + similarity + ")");
+        @DisplayName("On-resistance at the 1.2 x limit scores 0.7 on that spec; lower ratings give 0.0")
+        void rdsOnLimitAndLowerRatings() {
+            // IRF640N (200 V, 18 A, 0.15 Ohm) to IRF640 (200 V, 18 A, 0.18 Ohm): 0.18 is 1.2 x 0.15, the limit
+            assertEquals((3.0 + 0.49 * 0.7 + 0.16) / 3.65,
+                    calculator.calculateSimilarity("IRF640N", "IRF640", registry), 1e-6);
+            // IRF9540N (23 A, 0.117 Ohm) to IRF9540 (19 A, 0.20 Ohm): the current is already too low
+            assertEquals(0.0, calculator.calculateSimilarity("IRF9540N", "IRF9540", registry), 1e-9);
+            // IRF3205 (55 V, 110 A, TO-220) to FDS6680A (30 V, 12.5 A, SO-8): voltage and current too low
+            assertEquals(0.0, calculator.calculateSimilarity("IRF3205", "FDS6680A", registry), 1e-9);
         }
     }
 }

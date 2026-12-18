@@ -142,8 +142,12 @@ public class MPNUtilsTest {
                 "Op-amp cross-manufacturer similarity should be high");
 
         // Same component different manufacturers
-        assertTrue(MPNUtils.calculateSimilarity("IRF530", "STF530") > 0.7,
+        // IRF530 (Vishay, 100 V 14 A) and IRF530N (Infineon, 100 V 17 A): the stronger part replaces the weaker
+        assertTrue(MPNUtils.calculateSimilarity("IRF530", "IRF530N") > 0.7,
                 "MOSFET cross-manufacturer similarity should be high");
+        // STF530 is in no datasheet the library cites: unknown is not equivalent
+        assertEquals(0.0, MPNUtils.calculateSimilarity("IRF530", "STF530"),
+                "A MOSFET with unknown ratings is not a replacement");
         assertTrue(MPNUtils.calculateSimilarity("LM358", "MC1458") > 0.6,
                 "Op-amp cross-manufacturer similarity should be high");
         assertTrue(MPNUtils.calculateSimilarity("2N2222", "PN2222") > 0.7,
@@ -166,8 +170,11 @@ public class MPNUtilsTest {
     void testPackageVariations() {
         assertTrue(MPNUtils.calculateSimilarity("LM358N", "LM358D") > 0.8,
                 "Same component with different packages should have high similarity");
-        assertTrue(MPNUtils.calculateSimilarity("IRF530N", "IRF530") > 0.8,
+        assertTrue(MPNUtils.calculateSimilarity("IRF530", "IRF530PBF") > 0.8,
                 "Same component with/without suffix should have high similarity");
+        // IRF530N is another device (17 A, 90 mOhm); the 14 A IRF530 cannot replace it
+        assertEquals(0.0, MPNUtils.calculateSimilarity("IRF530N", "IRF530"),
+                "A lower rated MOSFET is not a replacement");
         assertTrue(MPNUtils.calculateSimilarity("ATMEGA328P-PU", "ATMEGA328P-AU") > 0.8,
                 "Same component with different package codes should have high similarity");
     }
