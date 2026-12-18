@@ -163,7 +163,7 @@ public class BekenHandler implements ManufacturerHandler {
         }
 
         // Fall back to registry patterns
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     /**

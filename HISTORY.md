@@ -100,6 +100,40 @@ decoded value through `calculateSimilarity` in pairs (across vendors, one decade
 voltage both ways, other dielectric, decoded vs undecoded). Mutations of the decoders and of `GatedSpecScore` now fail the
 test. No production code changed. See `src/test/resources/golden/README.md`.
 
+### Handlers are matched against their own patterns (behaviour change)
+
+`MPNUtils.getComponentType`, `getMatchingTypes` and `findMPNInText` ask every handler whether a part number matches
+one of its types. The default `ManufacturerHandler.matches` (44 handlers) and the last line of 56 overriding handlers
+answered from `PatternRegistry.matchesForCurrentHandler`, which reads a shared "current handler class". The detection
+loops never set it, so it stayed where the last registration or the last `getManufacturerHandler` call left it, and
+those handlers were matched against another handler's patterns. Measured over the golden-master corpus (6,067 part
+numbers): handlers on the default `matches` produced 142 (handler, type, part number) hits through `MPNUtils`; with
+their own patterns they produce 2,699.
+
+- New `PatternRegistry.matchesForHandler(mpn, type, handlerClass)`: matches against the patterns that handler class
+  registered and reads no shared state. The default `matches` and the 56 overriding handlers call it with
+  `getClass()`. No pattern and no supported type changed.
+- `MPNUtils.getManufacturerHandler` (and so `getPackageCode`) no longer writes the current handler class. Nothing on
+  the read path reads or writes it, so a result no longer depends on earlier calls or on other threads. Setting it
+  inside the detection loops instead was measured to be a data race (97 of 1,280 results wrong with 4 threads in the
+  new concurrency test) and was not done.
+- **Deprecated, removed in 11.0:** `PatternRegistry.setCurrentHandlerClass` and
+  `PatternRegistry.matchesForCurrentHandler`. A handler outside this library that calls `matchesForCurrentHandler`
+  from its own `matches` should call `matchesForHandler(mpn, type, getClass())`: the library no longer points the
+  cursor at a handler before asking it.
+- Golden master, explained diff: `columns-pure.txt` 831 of 6,067 rows (`mpnType` 751, `matching` 767, `findInText`
+  23). `getComponentType` changed for 751 part numbers: 23 from null to a type, 728 to another type, none to null.
+  725 rows are caused by handlers on the default `matches`, 91 by overriding handlers, 15 by both.
+  `columns-cursor.txt` 5,386 rows: the recorded cursor is now the same in every row, and the columns computed after a
+  lookup equal the plain ones. `pairs.txt`, `handlers.txt`, `bom-json.txt` are unchanged: no similarity score moved.
+- Not every new answer is better. Broad patterns that did not count before now do: 41 of the changed rows were read
+  as worse (for example Puya `P25Q` flash now gets an NXP microcontroller type from the pattern `^P[0-9]+.*`, and TI
+  `TPS` parts that were null now get an AVX tantalum type). The patterns are unchanged here and need their own fix.
+- Tests: `PatternRegistryMatchesForHandlerTest`; `HandlerOwnPatternsConcurrencyTest` (own patterns are reported by
+  `MPNUtils`, lookups do not change later results, and 4, 6 and 8 threads get the single-threaded answers). The first
+  use of a manufacturer is still not thread safe (`ComponentManufacturer.getHandler()`); the concurrency test warms
+  the handlers up single-threaded first.
+
 ### Build and test on every pull request
 
 `.github/workflows/build.yml` runs `mvn -B -ntp verify` on Java 21 for every pull request and every push to main.

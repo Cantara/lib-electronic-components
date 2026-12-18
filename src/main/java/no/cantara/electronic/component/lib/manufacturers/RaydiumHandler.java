@@ -88,7 +88,7 @@ public class RaydiumHandler implements ManufacturerHandler {
         }
 
         // Fall back to pattern registry for other types
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     private boolean isRaydiumPart(String mpn) {

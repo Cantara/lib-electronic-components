@@ -50,7 +50,7 @@ public class ManufacturerHandlerFactory {
                     if (ManufacturerHandler.class.isAssignableFrom(handlerClass)) {
                         ManufacturerHandler handler =
                                 (ManufacturerHandler) handlerClass.getDeclaredConstructor().newInstance();
-                        registry.setCurrentHandlerClass(handlerClass);
+                        registry.registerPatternsFor(handlerClass);
                         handler.initializePatterns(registry);
                         handlers.add(handler);
                         logger.debug("Initialized handler: {}", handlerClass.getSimpleName());

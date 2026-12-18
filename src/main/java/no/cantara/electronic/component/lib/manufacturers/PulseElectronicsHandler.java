@@ -185,7 +185,7 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
         }
 
         // Fall back to registry patterns for this handler only
-        return registry.matchesForCurrentHandler(upperMpn, type);
+        return registry.matchesForHandler(upperMpn, type, getClass());
     }
 
     @Override

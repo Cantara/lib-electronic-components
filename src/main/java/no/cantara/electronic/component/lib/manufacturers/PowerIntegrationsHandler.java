@@ -166,7 +166,7 @@ public class PowerIntegrationsHandler implements ManufacturerHandler {
         }
 
         // Fall back to handler-specific patterns
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     @Override

@@ -16,7 +16,7 @@ statement that the answers are right. It covers only the committed corpus.
 | File | Rows | Content |
 |------|------|---------|
 | `baseline/columns-pure.txt` | one per part number | manufacturer (`MPNUtils.getManufacturer`, `ComponentManufacturer.fromMPN`), `normalize`, the types `MPNUtils.matchesType` accepts, `ComponentTypeDetector.determineComponentType` / `determineSpecificType`, `ComponentType.fromMPN`, `MPNUtils.getComponentType`, `getMatchingTypes`, the predicates (`isAnalogIC`, `isDigitalIC`, `isMosfet` in both classes, `isResistor` ... `isCrystal`), `stripPackageSuffix`, `getPackageSuffix`, manufacturer package and series, `findMPNInText` |
-| `baseline/columns-cursor.txt` | one per part number | columns that go through `getManufacturerHandler` and so move the shared cursor: handler, `getPackageCode`, series, and the type, matching types and text search computed after the cursor moved |
+| `baseline/columns-cursor.txt` | one per part number | columns that go through `getManufacturerHandler`, which used to move the shared cursor: handler, `getPackageCode`, series, the cursor after each call, and the type, matching types and text search computed after the lookup. Kept as a regression guard, see "The cursor" below |
 | `baseline/pairs.txt` | one per pair in `corpus-pairs.txt` | `MPNUtils.calculateSimilarity` as 6 decimals in both directions, `isEquivalentMPN`, and the direct score of every public calculator that applies to a type the detector matched for either part at top specificity (the detected type and the candidates the tie-break rule did not pick, so those calculators stay covered). The `calc.Resistor` and `calc.Capacitor` columns carry the decoded values: `ResistorValueExtractor` (Vishay CRCW, Yageo RC, Panasonic ERJ, RKM and EIA codes, jumpers, case sizes) and `CapacitorPartNumberDecoder` (every Murata GRM size, voltage and temperature code, the R-decimal and 3-digit capacitance codes, every KEMET voltage code, dielectric and multiplier digit, including 9 and 8) through `GatedSpecScore` |
 | `baseline/handlers.txt` | one per handler | the declared component types and manufacturer types |
 | `baseline/bom-json.txt` | one per fixture | the JSON of five `BOMEntry` / `BOM` / `PCBABOM` fixtures built in code, and whether a read-back gives the same JSON. Catches class names, property names and ordering in persisted data |
@@ -73,15 +73,22 @@ first-touch order is the same everywhere. Do not add library calls to the test c
 One order is still not defined by the library: `KemetHandler` registers its size-specific ceramic patterns in a loop
 over a `Set.of`. No answer in this corpus depends on it (`getPattern` returns the pattern registered before the loop).
 
-## The cursor hazard
+## The cursor
 
-`PatternRegistry` keeps one mutable "current handler class", shared by every caller of the static registry in
-`MPNUtils`. `getManufacturerHandler` (and so `getPackageCode`) moves it, and the default `ManufacturerHandler.matches`
-reads it. A result can therefore depend on an earlier call: reversing the corpus changed hundreds of rows in an
-independent review. The capture resets the cursor to its post-initialisation value before every row, so rows do not
-depend on each other or on which tests ran earlier in the JVM. Cursor-moving columns are in their own file
-(`columns-cursor.txt`), which also records the cursor after each cursor-moving call (`curHandler`, `curPkg`). A change
-that removes the cursor will show as a large explained diff in that file only.
+`PatternRegistry` keeps one mutable "current handler class". It used to be shared state on the read path:
+`getManufacturerHandler` (and so `getPackageCode`) moved it and the default `ManufacturerHandler.matches` read it, so a
+result could depend on an earlier call (reversing the corpus changed hundreds of rows in an independent review), and
+most handlers were matched against another handler's patterns.
+
+Handlers are now matched with `PatternRegistry.matchesForHandler(mpn, type, getClass())`, which reads the handler's own
+patterns and no shared state. Nothing on the read path reads or writes the cursor; it is only set while a registry is
+filled. The deprecated `setCurrentHandlerClass` / `matchesForCurrentHandler` remain until the next major release.
+
+`columns-cursor.txt` is kept as a regression guard. The capture still resets the cursor before every row and records
+it after each lookup. In a correct baseline `curHandler` and `curPkg` have the same value in every row (the reset
+value) and `mpnTypeAfter`, `matchingAfter`, `findInTextAfter` equal `mpnType`, `matching`, `findInText` of
+`columns-pure.txt`. A diff that breaks either says the dependence is back. The file can be dropped when the cursor is
+removed.
 
 ## Corpus
 

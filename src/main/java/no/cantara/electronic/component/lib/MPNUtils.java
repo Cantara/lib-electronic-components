@@ -23,7 +23,7 @@ public class MPNUtils {
         List<ManufacturerHandler> handlers = new ArrayList<>(ManufacturerHandlerFactory.initializeHandlers());
         handlers.sort(Comparator.comparing(h -> h.getClass().getName()));
         for (ManufacturerHandler handler : handlers) {
-            registry.setCurrentHandlerClass(handler.getClass());
+            registry.registerPatternsFor(handler.getClass());
             handler.initializePatterns(registry);
         }
     }
@@ -258,8 +258,8 @@ public class MPNUtils {
                 for (ManufacturerHandler handler : handlers) {
                     if (handler.getSupportedTypes().contains(type)) {
                         logger.trace("Testing handler: {}", handler.getClass().getSimpleName());
-                        // Initialize patterns for this handler
-                        registry.setCurrentHandlerClass(handler.getClass());
+                        // The handler is matched against its own patterns (PatternRegistry.matchesForHandler);
+                        // nothing is written to the shared registry here.
                         if (handler.matches(mpn, type, registry)) {
                             logger.debug("Found matching handler: {}", handler.getClass().getSimpleName());
                             return handler;

@@ -20,9 +20,23 @@ public class PatternRegistry {
     private Class<?> currentHandlerClass;
 
     /**
-     * Set the current handler class context
+     * Sets the handler class that the following {@link #addPattern} calls register their patterns under.
+     * It is used only while a registry is being filled; no matching method in this library reads it any more.
+     *
+     * @deprecated the shared "current handler" is mutable state that every caller of a registry shares. Matching
+     * goes through {@link #matchesForHandler(String, ComponentType, Class)}, which names the handler and reads no
+     * such state. This method is removed in 11.0, when registration names the handler class directly.
      */
+    @Deprecated(forRemoval = true)
     public void setCurrentHandlerClass(Class<?> handlerClass) {
+        registerPatternsFor(handlerClass);
+    }
+
+    /**
+     * Names the handler class that the following {@link #addPattern} calls register their patterns under.
+     * For the code in this package that fills a registry; it is not read by any matching method.
+     */
+    void registerPatternsFor(Class<?> handlerClass) {
         this.currentHandlerClass = handlerClass;
     }
 
@@ -65,9 +79,39 @@ public class PatternRegistry {
     }
 
     /**
-     * Check if any pattern matches for the given type using ONLY the current handler's patterns.
-     * This should be used by the default matches() implementation to avoid cross-handler matching.
+     * Check if any pattern that the given handler class registered for the given type matches.
+     * Patterns of other handlers are not consulted. The method reads no shared mutable state: the answer depends
+     * only on the arguments and on the patterns registered when the registry was filled, so it is safe to call
+     * from several threads once the registry is filled.
+     *
+     * @param mpn          the part number, as the patterns expect it (handlers pass it upper-cased)
+     * @param type         the component type
+     * @param handlerClass the handler whose own patterns are consulted, normally {@code getClass()} of the caller
+     * @return true if one of that handler's patterns for the type matches the whole part number
      */
+    public boolean matchesForHandler(String mpn, ComponentType type,
+                                     Class<? extends ManufacturerHandler> handlerClass) {
+        if (mpn == null || type == null || handlerClass == null) {
+            return false;
+        }
+        for (Pattern pattern : getPatternsForHandler(type, handlerClass)) {
+            if (pattern.matcher(mpn).matches()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Check if any pattern matches for the given type using the patterns of the handler class that was last passed
+     * to {@link #setCurrentHandlerClass}.
+     *
+     * @deprecated the answer depends on which handler class another caller set last, so a handler can be matched
+     * against a different handler's patterns, and concurrent callers race. Nothing in this library calls it any
+     * more, and nothing sets the current handler class while matching. Use
+     * {@link #matchesForHandler(String, ComponentType, Class)}. This method is removed in 11.0.
+     */
+    @Deprecated(forRemoval = true)
     public boolean matchesForCurrentHandler(String mpn, ComponentType type) {
         if (currentHandlerClass == null) {
             return false;

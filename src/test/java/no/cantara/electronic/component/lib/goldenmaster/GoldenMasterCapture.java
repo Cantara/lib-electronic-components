@@ -66,13 +66,13 @@ import java.util.concurrent.Callable;
  * never have answered. The tied-set notation {@code {A|B}} is left only for three handler extractors that still
  * return the first match of a {@code Map.ofEntries} (see {@link Capture#extracted}).
  *
- * <p>Cursor hazard: {@code PatternRegistry} holds one mutable "current handler class" shared by every
- * caller of the static {@code MPNUtils} registry. {@code MPNUtils.getManufacturerHandler} (and so
- * {@code getPackageCode}) moves it, and the default {@code ManufacturerHandler.matches} reads it, so a
- * later result can depend on an earlier call. The capture therefore resets the cursor to its
- * post-class-initialisation value before every row (and records the cursor after cursor-moving calls in
- * the separate {@value #CURSOR} file). No row depends on any other row, or on which tests ran earlier
- * in the same JVM.
+ * <p>Cursor: {@code PatternRegistry} holds one mutable "current handler class". Until handlers were matched with
+ * {@code PatternRegistry.matchesForHandler}, {@code MPNUtils.getManufacturerHandler} (and so {@code getPackageCode})
+ * moved it and the default {@code ManufacturerHandler.matches} read it, so a later result could depend on an earlier
+ * call. Nothing on the read path reads or writes it any more. The capture still resets it before every row and
+ * records it after the calls that used to move it (the separate {@value #CURSOR} file), so that a change which
+ * brings the dependence back shows as a diff: {@code curHandler} and {@code curPkg} must stay at the reset value and
+ * the {@code *After} columns must equal their pure counterparts.
  *
  * <p>Identity-hash order: {@code PatternRegistry} used to keep patterns in {@code HashSet<Pattern>} and
  * {@code HashMap<Class|ComponentType, ...>}, whose iteration order follows identity hash codes, and four handlers
@@ -247,6 +247,7 @@ public final class GoldenMasterCapture {
 
         // ---- cursor ------------------------------------------------------------------------
 
+        @SuppressWarnings("removal") // the deprecated cursor is reset on purpose until it is removed
         void resetCursor() {
             registry.setCurrentHandlerClass(initialCursor);
         }
@@ -716,10 +717,10 @@ public final class GoldenMasterCapture {
 
         String cursor() throws Exception {
             StringBuilder sb = new StringBuilder();
-            sb.append("# golden master: cursor-moving columns. getManufacturerHandler and getPackageCode move the shared\n");
-            sb.append("# PatternRegistry cursor (current handler class); the default ManufacturerHandler.matches reads it.\n");
-            sb.append("# Every row starts from a reset cursor, so rows are independent. cur* = cursor after that call; *After = result\n");
-            sb.append("# computed AFTER the cursor moved. A refactor that removes the cursor (S05) shows up as an explained diff here.\n");
+            sb.append("# golden master: columns that go through MPNUtils.getManufacturerHandler and getPackageCode. These calls used\n");
+            sb.append("# to move the shared PatternRegistry cursor (current handler class), which the default ManufacturerHandler.matches\n");
+            sb.append("# read. Handlers are now matched against their own patterns and nothing on the read path touches the cursor:\n");
+            sb.append("# cur* must stay at the value the capture resets to, and *After must equal the pure column of the same name.\n");
             for (String x : corpus) {
                 StringBuilder r = new StringBuilder(esc(x));
                 resetCursor();

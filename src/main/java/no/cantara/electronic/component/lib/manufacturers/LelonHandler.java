@@ -84,7 +84,7 @@ public class LelonHandler implements ManufacturerHandler {
         }
 
         // Fall back to registry for other types
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     /**

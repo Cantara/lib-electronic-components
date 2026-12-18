@@ -258,7 +258,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
         }
 
         // Fall back to registry matching for current handler
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     /**
