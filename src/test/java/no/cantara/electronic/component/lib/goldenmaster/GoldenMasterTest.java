@@ -47,6 +47,7 @@ class GoldenMasterTest {
             List<String> cmd = new ArrayList<>();
             cmd.add(Path.of(System.getProperty("java.home"), "bin", "java").toString());
             cmd.addAll(GoldenMasterCapture.JVM_OPTIONS);
+        cmd.add("-D" + GoldenMasterCapture.PINNED_PROPERTY + "=true");
             cmd.add("-cp");
             cmd.add(classPath());
             cmd.add(GoldenMasterCapture.class.getName());

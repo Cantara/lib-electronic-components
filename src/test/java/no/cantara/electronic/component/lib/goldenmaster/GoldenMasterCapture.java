@@ -100,15 +100,18 @@ public final class GoldenMasterCapture {
     /** JVM options the capture must run with; see the class comment. */
     public static final List<String> JVM_OPTIONS = List.of("-XX:+UnlockExperimentalVMOptions", "-XX:hashCode=2");
 
+    /** Set by the launcher to say the JVM was started with {@link #JVM_OPTIONS}. */
+    public static final String PINNED_PROPERTY = "golden.pinned";
+
     public static void main(String[] args) throws Exception {
         if (args.length < 1 || args.length > 3) {
             System.err.println("usage: GoldenMasterCapture <output-dir> [stride [reverse]]");
             System.err.println("run with: java " + String.join(" ", JVM_OPTIONS) + " -cp <test+main+deps> ...");
             System.exit(2);
         }
-        if (!java.lang.management.ManagementFactory.getRuntimeMXBean().getInputArguments().containsAll(JVM_OPTIONS)) {
+        if (!Boolean.getBoolean(PINNED_PROPERTY)) {
             System.err.println("WARNING: not started with " + String.join(" ", JVM_OPTIONS)
-                    + ": rows that depend on identity-hash order of HashSet/HashMap keys may differ from the baseline");
+                    + " (the launcher sets -D" + PINNED_PROPERTY + "=true): rows that depend on identity-hash order of HashSet/HashMap keys may differ from the baseline");
         }
         Path dir = Path.of(args[0]);
         Files.createDirectories(dir);
