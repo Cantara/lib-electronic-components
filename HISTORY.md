@@ -11,6 +11,24 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Golden-master harness (test scope only)
+
+A characterization test records what the library answers today, so a refactor can prove it changed nothing.
+No production code changed.
+
+- `GoldenMasterCapture` writes sorted plain-text files: per part number the manufacturer, the types
+  `matchesType` accepts, normalised form, the answers of `ComponentTypeDetector`, `ComponentType.fromMPN` and
+  `MPNUtils.getComponentType`, the detector predicates and package-suffix columns; per pair the 6-decimal
+  `calculateSimilarity` in both directions plus the direct calculator scores; per handler the declared types; and
+  the JSON of BOM, PCBABOM and BOMEntry fixtures.
+- Where a result is the first match of a `Set.of` (its order changes between JVMs), the capture records the sorted
+  set of tied candidates instead of the first-wins answer, so the files are byte-identical across JVMs and no row
+  needs an exemption.
+- `PatternRegistry` has one shared "current handler" cursor. Columns that move it are captured in a separate file,
+  each row starting from a reset cursor.
+- `GoldenMasterTest` compares with the committed baseline and prints the first 40 differing rows;
+  `GOLDEN_UPDATE=1` rewrites the baseline. See `src/test/resources/golden/README.md`.
+- The baseline records wrong answers too. It is not a statement that they are right.
 ### Build and test on every pull request
 
 `.github/workflows/build.yml` runs `mvn -B -ntp verify` on Java 21 for every pull request and every push to main.
