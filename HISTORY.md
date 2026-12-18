@@ -11,6 +11,16 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Valid KCP manifest
+
+`kcp validate knowledge.yaml` reported 7 errors: the required `project` field was missing, and the three units had
+no `intent` or `audience`. The manifest now declares one unit per question an agent asks (build and test, contributor
+rules, library usage, part number normalisation, resistor and capacitor value decoding, similarity scoring, adding a
+handler, handler patterns and tests, the manufacturer data file, change history). Each unit points at one existing
+file and carries an intent written as a question. No unit states a count, so the manifest does not go stale when the
+test or handler totals change. `signing.signature` is now the relative path `knowledge.yaml.sig`; the signing workflow
+re-signs the manifest on main.
+
 ### Golden-master harness (test scope only)
 
 A characterization test records what the library answers today, so a refactor can prove it changed nothing.
