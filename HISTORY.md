@@ -11,6 +11,12 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Build and test on every pull request
+
+`.github/workflows/build.yml` runs `mvn -B -ntp verify` on Java 21 for every pull request and every push to main.
+Before this, no workflow ran the tests. The first run of the workflow is the first Maven run recorded for this
+repository; until then test results came from `javac` plus the JUnit launcher outside Maven.
+
 ### Resistor and capacitor values read from the part number
 
 `ResistorSimilarityCalculator` and `CapacitorSimilarityCalculator` took the first number they found in the part
