@@ -83,6 +83,13 @@ units:
     intent: "Which design patterns, test layout and cleanup checklist apply when writing or refactoring a manufacturer handler?"
     description: "Patterns and anti-patterns, handler testing strategy, cleanup checklist."
     audience: [developer, agent]
+  - id: golden-master
+    name: Golden-master harness
+    type: knowledge
+    path: src/test/resources/golden/README.md
+    intent: "How do I know a change did not alter what the library answers, and how do I update the baseline?"
+    description: "What the golden-master test records, the zero-diff rule for refactors, how to explain a diff and regenerate the baseline."
+    audience: [developer, agent]
   - id: manufacturer-data
     name: Manufacturer data file
     type: knowledge

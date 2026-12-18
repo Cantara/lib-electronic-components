@@ -31,6 +31,7 @@ mvn package -DskipTests
 `GoldenMasterTest` compares current behaviour over a committed corpus with `src/test/resources/golden/baseline`.
 A refactor PR must show zero diff; a behaviour change must explain every changed row and update the baseline in
 the same PR (`GOLDEN_UPDATE=1 mvn test -Dtest=GoldenMasterTest`). Details: `src/test/resources/golden/README.md`.
+Handler tests that pin today's behaviour, including known defects, are listed in HISTORY.md (December 2026); `ManufacturerHandlerWiringTest` fails when a handler class is neither wired to the enum nor in its allow-list.
 
 ## Git Workflow
 
