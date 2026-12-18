@@ -21,7 +21,7 @@ Use `getBaseType()` to map specific types to their base type.
 
 | Class | Purpose |
 |-------|---------|
-| `ComponentType` | Enum of ~200 component types with passive/semiconductor flags |
+| `ComponentType` | Enum of 309 component types with passive/semiconductor flags |
 | `ComponentManufacturer` | Enum of manufacturers with regex patterns |
 | `ManufacturerHandler` | Interface for manufacturer-specific MPN parsing |
 | `MPNUtils` | Static utilities for MPN normalization, similarity, type detection |

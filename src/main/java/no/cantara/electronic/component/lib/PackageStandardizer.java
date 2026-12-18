@@ -6,7 +6,7 @@ import java.util.*;
 
 /**
  * Utility class for standardizing electronic component package names and formats.
- * Provides comprehensive package information including dimensions and pad layouts.
+ * Provides package information including dimensions and pad layouts.
  */
 public class PackageStandardizer {
     private static final Logger LOG = LoggerFactory.getLogger(PackageStandardizer.class);
