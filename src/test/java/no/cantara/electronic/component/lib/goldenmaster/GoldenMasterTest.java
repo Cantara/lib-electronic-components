@@ -47,7 +47,7 @@ class GoldenMasterTest {
             List<String> cmd = new ArrayList<>();
             cmd.add(Path.of(System.getProperty("java.home"), "bin", "java").toString());
             cmd.addAll(GoldenMasterCapture.JVM_OPTIONS);
-        cmd.add("-D" + GoldenMasterCapture.PINNED_PROPERTY + "=true");
+            cmd.add("-D" + GoldenMasterCapture.PINNED_PROPERTY + "=true");
             cmd.add("-cp");
             cmd.add(classPath());
             cmd.add(GoldenMasterCapture.class.getName());
@@ -79,10 +79,15 @@ class GoldenMasterTest {
         }
     }
 
-    /** Class path of the capture JVM: class path and module path of this JVM, plus the code sources of the test and library. */
+    /**
+     * Class path of the capture JVM. Under plain javac or an IDE the class path of this JVM is enough. Under Maven the
+     * tests can run inside a class loader (surefire, or the Maven JVM itself) whose {@code java.class.path} is only a
+     * launcher jar, so the entries are also collected from the class loader chain, surefire's own property, and the
+     * code sources of the classes the library needs.
+     */
     private static String classPath() throws Exception {
         java.util.LinkedHashSet<String> entries = new java.util.LinkedHashSet<>();
-        for (String prop : List.of("java.class.path", "jdk.module.path")) {
+        for (String prop : List.of("java.class.path", "jdk.module.path", "surefire.test.class.path")) {
             String v = System.getProperty(prop);
             if (v != null) {
                 for (String e : v.split(File.pathSeparator)) {
@@ -92,8 +97,27 @@ class GoldenMasterTest {
                 }
             }
         }
-        entries.add(Path.of(GoldenMasterTest.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
-        entries.add(Path.of(no.cantara.electronic.component.lib.MPNUtils.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
+        for (ClassLoader cl = GoldenMasterTest.class.getClassLoader(); cl != null; cl = cl.getParent()) {
+            if (cl instanceof java.net.URLClassLoader u) {
+                for (java.net.URL url : u.getURLs()) {
+                    if ("file".equals(url.getProtocol())) {
+                        entries.add(Path.of(url.toURI()).toString());
+                    }
+                }
+            }
+        }
+        for (Class<?> marker : List.of(
+                GoldenMasterTest.class,
+                no.cantara.electronic.component.lib.MPNUtils.class,
+                org.slf4j.LoggerFactory.class,
+                tools.jackson.databind.ObjectMapper.class,
+                tools.jackson.core.JsonParser.class,
+                com.fasterxml.jackson.annotation.JsonTypeInfo.class)) {
+            java.security.CodeSource cs = marker.getProtectionDomain().getCodeSource();
+            if (cs != null) {
+                entries.add(Path.of(cs.getLocation().toURI()).toString());
+            }
+        }
         return String.join(File.pathSeparator, entries);
     }
 
