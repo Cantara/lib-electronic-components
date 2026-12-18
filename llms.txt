@@ -7,8 +7,7 @@ Apache-2.0. Java.
 
 ## Structured Navigation (for AI agents)
 
-KCP v0.14 manifest for this repository (wiki-hosted):
-https://wiki.cantara.no/knowledge/repos/lib-electronic-components.yaml
+KCP manifest for this repository: knowledge.yaml (kcp_version 0.26)
 
 Signing key (delegated to Cantara org): https://wiki.cantara.no/.well-known/kcp-signing-key.pub
 

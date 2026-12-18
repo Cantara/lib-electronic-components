@@ -9,7 +9,7 @@ Guidance for working with Jackson 3.x JSON serialization in the lib-electronic-c
 
 ## Overview
 
-This project uses **Jackson 3.0.3** for JSON serialization. Jackson 3 is a major version upgrade with significant API changes from Jackson 2.x.
+This project uses **Jackson 3.2.2** for JSON serialization. Jackson 3 is a major version upgrade with significant API changes from Jackson 2.x.
 
 ## Quick Reference
 

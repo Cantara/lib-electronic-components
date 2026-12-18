@@ -410,7 +410,7 @@ public class DiodeSimilarityCalculator implements ComponentSimilarityCalculator 
     private boolean isDiode(String mpn) {
         if (mpn == null) return false;
         String upperMpn = mpn.toUpperCase();
-        // Add comprehensive diode pattern matching
+        // Diode pattern matching
         return upperMpn.matches("^(1N|BAV|BAS|BAT|FR|MUR|UF|BAW|BYV|BYW)[0-9].*") ||
                 upperMpn.matches("^(LL|RR|RL|SR|SB|SD|SM|SS)[0-9].*");  // Added RL series
     }

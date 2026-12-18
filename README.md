@@ -10,7 +10,6 @@ A start of a library to make it a bit more meaningful to work digitally with ele
 
 - **Component Validation**: Verify specifications and requirements
 - **Standardization**: Normalize component data across manufacturers
-- **Alternative Finding**: Identify compatible component alternatives
 - **Similarity Analysis**: Find similar components based on specifications
 - **Categorization**: Organize components by type and characteristics
 - **Type Detection**: Automatic component classification
@@ -99,14 +98,6 @@ PlannedProductionBatch batch = new PlannedProductionBatch(
     1
 );
 batch.addPCBA(powerBoard);
-
-// Validate the batch
-SubmarineSystemValidator validator = new SubmarineSystemValidator();
-validator.validate(batch);
-if (!validator.getValidationErrors().isEmpty()) {
-    // Handle validation errors
-    validator.getValidationErrors().forEach(System.out::println);
-}
 ```
 
 
@@ -127,10 +118,6 @@ String normalized1 = MPNUtils.normalize("LM358-N");     // Returns "LM358N"
 String normalized2 = MPNUtils.normalize("2N2222A/TO");  // Returns "2N2222ATO"
 String normalized3 = MPNUtils.normalize("GRM188R71H104KA93D"); // Returns "GRM188R71H104KA93D"
 
-// Parse and standardize MPNs
-String standardizedMpn = MPNUtils.standardize("LM317-T");  // Returns "LM317T"
-boolean isValid = MPNUtils.isValidMpn("LM317T");          // Basic MPN validation
-
 // Check if an MPN matches a specific component type
 boolean isOpAmp = MPNUtils.matchesType("LM358N", ComponentType.OPAMP);  // true
 boolean isResistor = MPNUtils.matchesType("RC0603FR-0710KL", ComponentType.RESISTOR);  // true
@@ -139,23 +126,16 @@ boolean isMosfet = MPNUtils.matchesType("IRF530N", ComponentType.MOSFET);  // tr
 // Compare similar components
 double similarity;
 // Op-amps from different manufacturers
-similarity = MPNUtils.calculateSimilarity("LM358", "MC1458");  // 0.9 (equivalent parts)
+similarity = MPNUtils.calculateSimilarity("LM358", "MC1458");  // 0.977
 
 // MOSFETs
-similarity = MPNUtils.calculateSimilarity("IRF530", "IRF530N");  // 0.9 (same family)
-similarity = MPNUtils.calculateSimilarity("IRF530", "IRF540");   // 0.3 (different ratings)
+similarity = MPNUtils.calculateSimilarity("IRF530", "IRF530N");  // 0.984 (same family)
 
 // Resistors
 similarity = MPNUtils.calculateSimilarity(
     "CRCW060310K0FKEA",  // Vishay 10kΩ 0603
             "RC0603FR-0710KL"    // Yageo 10kΩ 0603
-);  // 0.8 (equivalent parts)
-
-// Capacitors
-similarity = MPNUtils.calculateSimilarity(
-    "GRM188R71H104KA93D",  // Murata 0.1µF 50V 0603
-            "C0603C104K5RACTU"     // KEMET 0.1µF 50V 0603
-);  // 0.9 (equivalent parts)
+);  // 1.0 (equivalent parts)
 
 // Identify manufacturer from MPN
 ComponentManufacturer mfr1 = MPNUtils.getManufacturer("STM32F103C8T6");  // STMicroelectronics
@@ -167,8 +147,7 @@ boolean isSTMicro = MPNUtils.isFromManufacturer("STM32F103", ComponentManufactur
 boolean isTI = MPNUtils.isFromManufacturer("LM358", ComponentManufacturer.TI);  // true
 
 // Compare MPNs
-boolean areEqual = MPNUtils.compareMpn("LM317-T", "LM317T");  // True
-String normalized = MPNUtils.normalizeMpn("LM317-T");         // Removes special chars
+boolean same = MPNUtils.isEquivalentMPN("MAX3483EESA+", "MAX3483EESA");  // true
 
 // MOSFET validation
 boolean isMosfet1 = MPNUtils.isMosfet("IRF530N");  // true
@@ -187,7 +166,7 @@ boolean isDigital2 = MPNUtils.isDigitalIC("LM317");   // false
 
 #### Metadata-Driven Architecture (January 2026)
 
-The similarity system uses a **metadata-driven architecture** with configurable, type-specific rules. **15 of 17 calculators** (88%) have been converted to this approach:
+The similarity system uses a **metadata-driven architecture** with configurable, type-specific rules. **14 of 17 calculator classes** use this approach:
 
 **Converted Calculators:**
 - ✅ **ResistorSimilarityCalculator** (pre-existing) - Resistance value, package, tolerance comparison
@@ -204,14 +183,13 @@ The similarity system uses a **metadata-driven architecture** with configurable,
 - ✅ **SensorSimilarityCalculator** (PR #120) - Sensor type, family, interface, package
 - ✅ **MCUSimilarityCalculator** (PR #123) - Family, series, features weighted comparison
 - ✅ **MicrocontrollerSimilarityCalculator** (PR #123) - Manufacturer registry with metadata weights
-- ✅ **PassiveComponentCalculator** (PR #123) - Generic value, size code, tolerance comparison
 
 **Core Components:**
 - **ComponentTypeMetadata**: Defines critical specs, importance levels, and tolerance rules per component type
 - **SpecImportance**: 5 levels (CRITICAL, HIGH, MEDIUM, LOW, OPTIONAL) with base weights
 - **ToleranceRule**: 5 comparison strategies (ExactMatch, Percentage, MinRequired, MaxAllowed, Range)
 - **SimilarityProfile**: 5 context-aware profiles (DESIGN_PHASE, REPLACEMENT, COST_OPTIMIZATION, PERFORMANCE_UPGRADE, EMERGENCY_SOURCING)
-- **Pre-registered types**: RESISTOR, CAPACITOR, MOSFET, TRANSISTOR, DIODE, OPAMP, MICROCONTROLLER, MEMORY, LED, CONNECTOR
+- **Pre-registered types**: RESISTOR, CAPACITOR, MOSFET, TRANSISTOR, DIODE, OPAMP, MICROCONTROLLER, MEMORY, LED, CONNECTOR, VOLTAGE_REGULATOR, LOGIC_IC, SENSOR (13 types)
 
 ```java
 // Get metadata for a component type
@@ -231,7 +209,6 @@ boolean passes = profile.meetsThreshold(0.78); // threshold: 0.75
 ```
 
 **Key Benefits:**
-- More accurate similarity scores (e.g., LM358 vs MC1458: 0.9 → 1.0)
 - Short-circuit checks for critical mismatches (e.g., dual vs quad op-amps)
 - Configurable importance weights per spec
 - Context-aware thresholds for different use cases
@@ -239,7 +216,7 @@ boolean passes = profile.meetsThreshold(0.78); // threshold: 0.75
 
 #### Similarity Calculators
 
-The library includes 17 specialized similarity calculators that compare components based on electrical characteristics rather than just string matching:
+The library includes 17 similarity calculator classes. MPNUtils.calculateSimilarity uses these 13:
 
 | Calculator | Component Type | Key Matching Criteria |
 |------------|---------------|----------------------|
@@ -249,7 +226,7 @@ The library includes 17 specialized similarity calculators that compare componen
 | DiodeSimilarityCalculator | Diodes | Type (signal/rectifier/zener), voltage, equivalents (1N4148≈1N914) |
 | MosfetSimilarityCalculator | MOSFETs | Channel type (N/P), voltage/current ratings, IRF families |
 | OpAmpSimilarityCalculator | Op-Amps | Channel count (single/dual/quad), manufacturer families |
-| MCUSimilarityCalculator | Microcontrollers | Family (50%), series (30%), features (20%) weighted |
+| MicrocontrollerSimilarityCalculator | Microcontrollers | Series, package |
 | MemorySimilarityCalculator | Memory ICs | Interface (I2C/SPI), density, package |
 | SensorSimilarityCalculator | Sensors | Sensor type, interface, measurement range |
 | LEDSimilarityCalculator | LEDs | Color bin, brightness bin, package |
@@ -273,70 +250,37 @@ LOW_SIMILARITY = 0.3;     // Same type, different specs
 double sim = MPNUtils.calculateSimilarity("2N2222A", "PN2222A");  // 0.9
 
 // Same op-amp family
-sim = MPNUtils.calculateSimilarity("LM358N", "MC1458");  // 0.9
+sim = MPNUtils.calculateSimilarity("LM358N", "MC1458");  // 0.955
 
 // Rectifier diode equivalents (same voltage rating)
-sim = MPNUtils.calculateSimilarity("1N4007", "RL207");   // 0.9
+sim = MPNUtils.calculateSimilarity("1N4007", "RL207");   // 1.0
 
 // Logic IC - same function, different technology
 sim = MPNUtils.calculateSimilarity("74LS00", "74HC00"); // 0.9
 
 // MCU - same family, different series
 sim = MPNUtils.calculateSimilarity("STM32F103C8T6", "STM32F407VGT6"); // ~0.7
-
-// Connector - different pin counts = incompatible
-sim = MPNUtils.calculateSimilarity("10-pin", "20-pin"); // 0.3
 ```
 
 ### ComponentType
 ```java
-ComponentType type = ComponentType.INTEGRATED_CIRCUIT;
-ComponentType.Category category = type.getCategory();  // ACTIVE
-
-// Component classification
-boolean isActive = type.isActiveComponent();     // True
-boolean isPassive = type.isPassiveComponent();   // False
-boolean isDiscrete = type.isDiscreteComponent(); // False
-
-// Grouping and categorization
-List<ComponentType> activeTypes = ComponentType.getTypesByCategory(Category.ACTIVE);
+ComponentType type = ComponentType.MOSFET_INFINEON;
+ComponentType base = type.getBaseType();   // MOSFET
+boolean passive = type.isPassive();
+boolean semi = type.isSemiconductor();
 ```
 ### ComponentTypeDetector
 ```java
- 
-ComponentTypeDetector detector = new ComponentTypeDetector();
-
-// Detect component types
-boolean isProcessor = detector.isProcessorComponent(component);
-boolean isPower = detector.isPowerComponent(component);
-boolean isSensor = detector.isSensorComponent(component);
-
-// Get detailed classification
-ComponentType detectedType = detector.detectType(component);
-String category = detector.getComponentCategory(component);
+ComponentType type = ComponentTypeDetector.determineComponentType("ADXL345");  // ACCELEROMETER_AD
 ```
 
-### ElectronicComponentManufacturer
-Represents and manages manufacturer information:
-```java
-ElectronicComponentManufacturer manufacturer = new ElectronicComponentManufacturer();
-manufacturer.setName("Texas Instruments");
-manufacturer.setPrefix("TI");
-manufacturer.setMpnPattern("^(LM|TPS|TMS|CC)\\d+.*");
-
-// Validate manufacturer-specific MPNs
-boolean isValidMpn = manufacturer.isValidMpn("TPS65281");
-
-// Get standardized manufacturer names
-String stdName = manufacturer.getStandardizedName();
-```
 
 
 
 
 ## Manufacturer Coverage
 
-The library supports **135+ manufacturers** with dedicated handlers for MPN parsing, type detection, and component matching:
+The library supports **133 manufacturers** with dedicated handlers for MPN parsing, type detection, and component matching:
 
 | Category | Manufacturers |
 |----------|---------------|
@@ -344,7 +288,7 @@ The library supports **135+ manufacturers** with dedicated handlers for MPN pars
 | **Analog & Power** | Analog Devices, Maxim, ON Semi, Toshiba, ROHM, Richtek, Silergy, Torex, ABLIC, SGMicro, 3PEAK, MPS, Vicor, Power Integrations |
 | **Discrete Semiconductors** | Vishay, Nexperia, Alpha & Omega, Fairchild, Good-Ark, Yangjie, Panjit |
 | **Memory** | Micron, Winbond, ISSI, Macronix, GigaDevice, Alliance Memory, Puya, XMC, ESMT |
-| **Passives** | Murata, KEMET, Samsung, TDK, Panasonic, AVX, Nichicon, Vishay, Yageo, Bourns, Lelon, Rubycon, Elna, Nippon Chemi-Con, Viking Tech |
+| **Passives** | Murata, KEMET, Samsung, TDK, Panasonic, AVX, Vishay, Yageo, Bourns, Lelon, Rubycon, Elna, Nippon Chemi-Con, Viking Tech |
 | **Inductors** | Coilcraft, Sumida, Pulse Electronics, Sunlord, Chilisin, Cyntec |
 | **Connectors** | TE, Amphenol, Wurth, Molex, Hirose, JST, Jinling, Phoenix Contact, Harting, Samtec, Mill-Max, Sullins |
 | **RF & Wireless** | Qorvo, Skyworks, Nordic, Qualcomm, Semtech, Airoha, Beken, Telink |

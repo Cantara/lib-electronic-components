@@ -54,15 +54,6 @@ gh pr create --title "feat: description" --body "## Summary\n..."
 
 **IMPORTANT:** Use the Task tool with cheaper models (Haiku) for straightforward work to minimize costs and reserve Sonnet for complex reasoning.
 
-### Model Cost Comparison (as of January 2026)
-
-| Model | Input ($/MTok) | Output ($/MTok) | Speed | Best For |
-|-------|----------------|-----------------|-------|----------|
-| Haiku | $0.25 | $1.25 | Fast | Simple tasks, test fixes, documentation |
-| Sonnet 4.5 | $3.00 | $15.00 | Thorough | Complex reasoning, architecture, ambiguous problems |
-
-**Cost difference: Haiku is 12x cheaper than Sonnet 4.5**
-
 ### When to Delegate to Haiku
 
 **Always delegate to Haiku for:**
@@ -99,27 +90,14 @@ Task(
 ### Successful Haiku Delegations in This Project
 
 **PR #125: Test Coverage Expansion** ✅
-- 114 new tests added across 3 files
+- 114 tests across 3 files
 - 840 lines of code written autonomously
 - All tests passing on first run
-- Cost: ~$0.07 vs ~$0.85 with Sonnet (92% savings)
 
 **Tasks completed:**
 - DefaultSimilarityCalculatorTest: +11 edge case tests
 - LevenshteinCalculatorTest: +10 advanced substitution tests
 - MetadataIntegrationTest: Created new file with 43 integration tests
-
-### Cost Savings Impact
-
-**Single task example (PR #125):**
-- Haiku cost: ~$0.07 (840 lines)
-- Sonnet cost: ~$0.85 (same work)
-- **Savings: $0.78 per task (92% reduction)**
-
-**Project-wide potential:**
-- 100 test expansion tasks: **$78 savings**
-- 50 simple refactorings: **$39 savings**
-- Total annual savings: **$200-400**
 
 ### Best Practices
 
@@ -167,7 +145,7 @@ This is a Java 21 library for working with electronic components in software sys
 ### Component Library (`no.cantara.electronic.component.lib`)
 
 - `MPNUtils` - Static utility methods for MPN normalization, similarity, and type matching
-- `ComponentType` - Enum with ~200 component types including manufacturer-specific variants (e.g., `MOSFET_INFINEON`, `CAPACITOR_CERAMIC_MURATA`)
+- `ComponentType` - Enum with 309 component types including manufacturer-specific variants (e.g., `MOSFET_INFINEON`, `CAPACITOR_CERAMIC_MURATA`)
 - `ComponentManufacturer` - Enum of manufacturers with regex patterns and handler references
 - `ComponentTypeDetector` - Determines component type from MPN string
 - `ManufacturerHandler` - Interface for manufacturer-specific pattern matching and extraction
@@ -218,7 +196,7 @@ Deep-dive skills for complex subsystems and architectural patterns:
 - `/handler-pattern-design` - **Handler patterns and anti-patterns** (Set.of() vs HashSet, dual type registration, matches() override, testing strategies)
 - `/mpn-normalization` - **MPN suffix handling and normalization** (stripPackageSuffix, getSearchVariations, Unicode µ→Μ gotcha)
 - `/similarity-calculator-architecture` - **Calculator ordering and bugs** (OpAmp IC interception, first-applicable-wins, isApplicable() patterns)
-- `/component-type-detection-hierarchy` - **Type hierarchy and detection** (~450 types, specificity levels, getBaseType() mapping)
+- `/component-type-detection-hierarchy` - **Type hierarchy and detection** (309 types, specificity levels, getBaseType() mapping)
 - `/component-spec-extraction` - **Spec extraction patterns** (SpecValue wrapper, camelCase naming, type-specific extraction)
 - `/metadata-driven-similarity-conversion` - **Metadata migration guide** (5-step conversion, dual-path implementation, weighted scoring)
 - `/manufacturer-detection-from-mpn` - **Manufacturer regex patterns** (120+ manufacturers, detection ordering, shared prefixes)
@@ -250,7 +228,7 @@ The similarity system has been significantly enhanced with a **metadata-driven a
 
 ### Conversion Status
 
-**12 of 17 calculators converted (71% complete)**
+**14 of 17 calculator classes converted**
 
 | Calculator | Status | PR | Specs | Critical Specs |
 |-----------|--------|-----|-------|----------------|
@@ -266,8 +244,8 @@ The similarity system has been significantly enhanced with a **metadata-driven a
 | ConnectorSimilarityCalculator | ✅ | pre-existing | pinCount, pitch, family, mountingType | pinCount, pitch |
 | LogicICSimilarityCalculator | ✅ | #119 | function, series, technology, package | function |
 | SensorSimilarityCalculator | ✅ | #120 | sensorType, family, interface, package | sensorType |
-| MCUSimilarityCalculator | ⏳ | - | family, series, features | - |
-| MicrocontrollerSimilarityCalculator | ⏳ | - | manufacturer, series, package | - |
+| MCUSimilarityCalculator | ✅ | - | family, series, features | - |
+| MicrocontrollerSimilarityCalculator | ✅ | - | manufacturer, series, package | - |
 | PassiveComponentCalculator | ⏳ | - | value, sizeCode, tolerance | - |
 | DefaultSimilarityCalculator | ⏳ | - | - | - |
 | LevenshteinCalculator | ⏳ | - | - | - |
@@ -362,7 +340,7 @@ private double calculateMetadataDrivenSimilarity(String mpn1, String mpn2, Compo
 **2. Tolerance Rules**
 - `exactMatch()` - Strings must be identical
 - `percentageTolerance(double)` - Within percentage range
-- `minimumRequired(double)` - Must meet minimum value
+- `minimumRequired()` - Must meet minimum value
 - `maximumAllowed(double)` - Must not exceed maximum
 - `rangeTolerance(double, double)` - Within min/max range
 
@@ -391,12 +369,11 @@ where:
 The metadata-driven approach provides more accurate similarity scores:
 
 **OpAmp Example**:
-- LM358 vs MC1458: 0.9 → **1.0** (exact configuration + family match)
-- LM358 vs LM324: 0.7 → **0.3** (short-circuit on configuration: dual vs quad)
+- LM358 vs MC1458: **0.977** (exact configuration + family match)
+- LM358 vs LM324: **0.0** (short-circuit on configuration: dual vs quad)
 
 **Memory Example**:
-- 24LC256 vs AT24C256: 0.7+ → **0.85** (equivalent I2C EEPROM)
-- 24LC256 vs 24LC512: 0.3 → **0.3** (short-circuit on capacity)
+- 24LC256 vs AT24C256: **0.956** (equivalent I2C EEPROM)
 
 **Sensor Example**:
 - ADXL345 vs ADXL346: 0.3 → **0.703** (same type + interface = MEDIUM)
@@ -461,8 +438,8 @@ This ensures institutional knowledge is preserved for future sessions.
 ### Testing
 - `MPNUtilsTest` and `MPNExtractionTest` are the primary tests for MPN parsing logic
 - Many test MPNs are real-world part numbers from datasheets
-- **Test coverage**: 65 handlers have tests (4960+ tests), 17 similarity calculators have tests (302 tests)
-- **Handler test coverage**: 65/67 handlers (97.1%), missing: AbstractManufacturerHandler (base class), UnknownHandler (special case)
+- **Test coverage**: 134 handler test classes (12,666 tests), 17 calculator test classes (366 tests)
+- **Handler test coverage**: 134/138 handler classes; no test class: AbstractManufacturerHandler, UnknownHandler, RichtekHandler, SGMicroHandler
 - **Flaky tests**: If tests pass individually but fail in suite, check for non-deterministic iteration (HashSet → TreeSet)
 
 ### Handler Test Gotchas (IMPORTANT)
@@ -536,7 +513,7 @@ When cleaning up a manufacturer handler, follow this pattern (established in PR 
 - ~~MicrochipHandler: All 5 bugs fixed~~ - Uses Set.of(), has AVR32 patterns, package extraction decodes properly
 - ~~AnalogDevicesHandler: All 5 bugs fixed~~ - Uses Set.of(), has ADC/DAC patterns, package extraction comprehensive
 
-**All Handler Bugs Fixed! (8 handlers, 12,632 tests passing)** ✅
+**All Handler Bugs Fixed! (8 handlers)** ✅
 
 All handlers documented with bugs have been fixed in previous work:
 
@@ -580,7 +557,6 @@ All handlers documented with bugs have been fixed in previous work:
 - `MPNUtils.getManufacturerHandler` relies on alphabetical handler order - could be fragile
 
 **Low**:
-- Test coverage: 61 handlers now have comprehensive tests (4497 total tests)
 - Use existing handler tests as templates: TIHandlerTest, STHandlerTest, NXPHandlerTest, etc.
 
 *BroadcomHandler*: Fixed - uses Set.of(), includes IC type
@@ -607,7 +583,7 @@ All handlers documented with bugs have been fixed in previous work:
 
 ### Architecture Notes
 - `PatternRegistry` supports multi-handler per ComponentType but this is largely unused
-- Similarity calculators registered in `MPNUtils` static initializer (lines 34-48)
+- Similarity calculators registered in `MPNUtils` (lines 37-51, 13 calculators)
 - `ManufacturerHandlerFactory` uses reflection-based classpath scanning with TreeSet for deterministic order
 
 ### MPN Package Suffix Support (January 2026)
@@ -647,7 +623,7 @@ Optional<String> suffix = MPNUtils.getPackageSuffix("MAX3483EESA+");  // → Opt
 - **Conservative approach**: Only strips well-known patterns (+, #, /, ,) to avoid false positives
 - **Single-letter suffixes NOT stripped**: "NC7WZ04G" remains unchanged (ambiguous - could be part of base MPN)
 - **Pattern priority**: + → # → / → , (first matching delimiter wins)
-- **Performance**: O(1) string operations, no regex overhead
+- **Performance**: simple string operations, no regex
 - **Case-insensitive**: Equivalence checks ignore case differences
 
 **Test Coverage**:
@@ -678,7 +654,7 @@ The library uses a **metadata-driven architecture** for component similarity cal
 - Spec importance levels (CRITICAL, HIGH, MEDIUM, LOW, OPTIONAL)
 - Tolerance rules (exactMatch, percentageTolerance, minimumRequired, etc.)
 - Context-aware profiles (DESIGN_PHASE, REPLACEMENT, COST_OPTIMIZATION, etc.)
-- 12 of 17 calculators converted (71% complete)
+- 14 of 17 calculator classes converted
 
 **For complete documentation**, see `.claude/skills/similarity-metadata/SKILL.md`:
 - ComponentTypeMetadata architecture
@@ -693,7 +669,7 @@ The library uses a **metadata-driven architecture** for component similarity cal
 
 ## Jackson 3 Migration
 
-This project uses **Jackson 3.0.3** for JSON serialization.
+This project uses **Jackson 3.2.2** for JSON serialization.
 
 **Key changes from 2.x:**
 - GroupId: `com.fasterxml.jackson.core` → `tools.jackson.core`
@@ -723,13 +699,13 @@ This project uses **Jackson 3.0.3** for JSON serialization.
 <dependency>
     <groupId>tools.jackson.core</groupId>
     <artifactId>jackson-databind</artifactId>
-    <version>3.0.3</version>
+    <version>3.2.2</version>
 </dependency>
 <!-- Annotations stay on 2.x for compatibility -->
 <dependency>
     <groupId>com.fasterxml.jackson.core</groupId>
     <artifactId>jackson-annotations</artifactId>
-    <version>2.20</version>
+    <version>2.22</version>
 </dependency>
 ```
 

@@ -17,8 +17,7 @@ import java.util.regex.Pattern;
  * Generic similarity calculator for passive electronic components.
  *
  * Provides fallback comparison for passive components (resistors, capacitors, inductors)
- * based on value, size code, and tolerance extraction. Uses metadata-driven approach
- * when available, falls back to pattern-based comparison otherwise.
+ * based on value, size code, and tolerance extraction, using pattern-based comparison.
  */
 public class PassiveComponentCalculator implements ComponentSimilarityCalculator {
     private static final Logger logger = LoggerFactory.getLogger(PassiveComponentCalculator.class);
