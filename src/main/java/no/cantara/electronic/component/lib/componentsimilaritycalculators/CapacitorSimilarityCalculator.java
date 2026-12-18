@@ -9,8 +9,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Optional;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * Metadata-driven similarity calculator for capacitors.
@@ -56,14 +54,11 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
         // Extract specs for both MPNs
         String size1 = extractPackageSize(mpn1);
         String size2 = extractPackageSize(mpn2);
-        String value1 = extractValue(mpn1);
-        String value2 = extractValue(mpn2);
-        String voltage1 = extractVoltage(mpn1);
-        String voltage2 = extractVoltage(mpn2);
+        CapacitorPartNumberDecoder.Decoded spec1 = CapacitorPartNumberDecoder.decode(mpn1);
+        CapacitorPartNumberDecoder.Decoded spec2 = CapacitorPartNumberDecoder.decode(mpn2);
 
         logger.trace("Size1: {}, Size2: {}", size1, size2);
-        logger.trace("Value1: {}, Value2: {}", value1, value2);
-        logger.trace("Voltage1: {}, Voltage2: {}", voltage1, voltage2);
+        logger.trace("Spec1: {}, Spec2: {}", spec1, spec2);
 
         double totalScore = 0.0;
         double maxPossibleScore = 0.0;
@@ -83,47 +78,48 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
             maxPossibleScore += packageWeight;
         }
 
+        // A critical spec that cannot be read from either part number counts as a mismatch, not as a match
+
         // 2. Capacitance value comparison (CRITICAL importance)
         ComponentTypeMetadata.SpecConfig capacitanceConfig = metadata.getSpecConfig("capacitance");
-        if (capacitanceConfig != null && value1 != null && value2 != null) {
-            ToleranceRule capacitanceRule = capacitanceConfig.getToleranceRule();
-
-            // Parse capacitance values to double (in farads)
-            Double c1 = parseCapacitanceValue(value1);
-            Double c2 = parseCapacitanceValue(value2);
-
-            if (c1 != null && c2 != null) {
-                SpecValue<Double> origCapacitance = new SpecValue<>(c1, SpecUnit.FARADS);
-                SpecValue<Double> candCapacitance = new SpecValue<>(c2, SpecUnit.FARADS);
-
-                double capacitanceScore = capacitanceRule.compare(origCapacitance, candCapacitance);
-                double capacitanceWeight = profile.getEffectiveWeight(capacitanceConfig.getImportance());
-
-                logger.trace("Capacitance score: {}, weight: {}", capacitanceScore, capacitanceWeight);
-                totalScore += capacitanceScore * capacitanceWeight;
-                maxPossibleScore += capacitanceWeight;
+        if (capacitanceConfig != null) {
+            double weight = profile.getEffectiveWeight(capacitanceConfig.getImportance());
+            if (spec1.farads().isPresent() && spec2.farads().isPresent()) {
+                double score = capacitanceConfig.getToleranceRule().compare(
+                        new SpecValue<>(spec1.farads().getAsDouble(), SpecUnit.FARADS),
+                        new SpecValue<>(spec2.farads().getAsDouble(), SpecUnit.FARADS));
+                logger.trace("Capacitance score: {}, weight: {}", score, weight);
+                totalScore += score * weight;
             }
+            maxPossibleScore += weight;
         }
 
-        // 3. Voltage comparison (CRITICAL importance)
+        // 3. Voltage comparison (CRITICAL importance): the replacement must have at least the original's rating
         ComponentTypeMetadata.SpecConfig voltageConfig = metadata.getSpecConfig("voltage");
-        if (voltageConfig != null && voltage1 != null && voltage2 != null) {
-            ToleranceRule voltageRule = voltageConfig.getToleranceRule();
-
-            double v1 = parseVoltage(voltage1);
-            double v2 = parseVoltage(voltage2);
-
-            if (v1 > 0 && v2 > 0) {
-                SpecValue<Double> origVoltage = new SpecValue<>(v1, SpecUnit.VOLTS);
-                SpecValue<Double> candVoltage = new SpecValue<>(v2, SpecUnit.VOLTS);
-
-                double voltageScore = voltageRule.compare(origVoltage, candVoltage);
-                double voltageWeight = profile.getEffectiveWeight(voltageConfig.getImportance());
-
-                logger.trace("Voltage score: {}, weight: {}", voltageScore, voltageWeight);
-                totalScore += voltageScore * voltageWeight;
-                maxPossibleScore += voltageWeight;
+        if (voltageConfig != null) {
+            double weight = profile.getEffectiveWeight(voltageConfig.getImportance());
+            if (spec1.volts().isPresent() && spec2.volts().isPresent()) {
+                double score = voltageConfig.getToleranceRule().compare(
+                        new SpecValue<>(spec1.volts().getAsDouble(), SpecUnit.VOLTS),
+                        new SpecValue<>(spec2.volts().getAsDouble(), SpecUnit.VOLTS));
+                logger.trace("Voltage score: {}, weight: {}", score, weight);
+                totalScore += score * weight;
             }
+            maxPossibleScore += weight;
+        }
+
+        // 4. Dielectric comparison (CRITICAL importance)
+        ComponentTypeMetadata.SpecConfig dielectricConfig = metadata.getSpecConfig("dielectric");
+        if (dielectricConfig != null) {
+            double weight = profile.getEffectiveWeight(dielectricConfig.getImportance());
+            if (spec1.dielectric().isPresent() && spec2.dielectric().isPresent()) {
+                double score = dielectricConfig.getToleranceRule().compare(
+                        new SpecValue<>(spec1.dielectric().get(), SpecUnit.NONE),
+                        new SpecValue<>(spec2.dielectric().get(), SpecUnit.NONE));
+                logger.trace("Dielectric score: {}, weight: {}", score, weight);
+                totalScore += score * weight;
+            }
+            maxPossibleScore += weight;
         }
 
         // Normalize to [0.0, 1.0]
@@ -141,10 +137,8 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
     private double calculateLegacySimilarity(String mpn1, String mpn2) {
         String size1 = extractPackageSize(mpn1);
         String size2 = extractPackageSize(mpn2);
-        String value1 = extractValue(mpn1);
-        String value2 = extractValue(mpn2);
-        String voltage1 = extractVoltage(mpn1);
-        String voltage2 = extractVoltage(mpn2);
+        CapacitorPartNumberDecoder.Decoded spec1 = CapacitorPartNumberDecoder.decode(mpn1);
+        CapacitorPartNumberDecoder.Decoded spec2 = CapacitorPartNumberDecoder.decode(mpn2);
 
         double similarity = 0.0;
 
@@ -154,70 +148,19 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
         }
 
         // Same capacitance value
-        if (value1 != null && value2 != null) {
-            String norm1 = normalizeValue(value1);
-            String norm2 = normalizeValue(value2);
-            if (norm1.equals(norm2)) {
-                similarity += 0.4;
-            }
+        if (spec1.farads().isPresent() && spec2.farads().isPresent()
+                && Math.abs(spec1.farads().getAsDouble() - spec2.farads().getAsDouble())
+                   <= 1e-9 * spec1.farads().getAsDouble()) {
+            similarity += 0.4;
         }
 
-        // Compatible voltage rating
-        if (voltage1 != null && voltage2 != null) {
-            double v1 = parseVoltage(voltage1);
-            double v2 = parseVoltage(voltage2);
-            if (v1 >= v2) {  // Higher voltage rating is acceptable
-                similarity += 0.2;
-            }
+        // Compatible voltage rating: higher rating than the original is acceptable
+        if (spec1.volts().isPresent() && spec2.volts().isPresent()
+                && spec2.volts().getAsDouble() >= spec1.volts().getAsDouble()) {
+            similarity += 0.2;
         }
 
         return similarity;
-    }
-
-    /**
-     * Parse capacitance value string to double in farads.
-     * Examples:
-     * - "0.1µF" → 1.0e-7 (100nF)
-     */
-    private Double parseCapacitanceValue(String value) {
-        if (value == null || value.isEmpty()) {
-            return null;
-        }
-
-        try {
-            // Normalize: handle both µ (micro sign U+00B5) and Μ (Greek MU U+039C from toUpperCase)
-            // Replace micro variants with 'u' before normalizing
-            String normalized = value.replace("µ", "u").replace("Μ", "u");
-            normalized = normalizeValue(normalized);
-            if (normalized == null) {
-                return null;
-            }
-
-            // Handle uF/UF (microfarads) - handles both µF and plain UF
-            if (normalized.contains("UF")) {
-                String numPart = normalized.replace("UF", "").trim();
-                return Double.parseDouble(numPart) * 1.0e-6;
-            }
-
-            // Handle nF (nanofarads)
-            if (normalized.contains("NF")) {
-                String numPart = normalized.replace("NF", "").trim();
-                return Double.parseDouble(numPart) * 1.0e-9;
-            }
-
-            // Handle pF (picofarads)
-            if (normalized.contains("PF")) {
-                String numPart = normalized.replace("PF", "").trim();
-                return Double.parseDouble(numPart) * 1.0e-12;
-            }
-
-            // Plain number (assume microfarads for compatibility)
-            return Double.parseDouble(normalized) * 1.0e-6;
-
-        } catch (NumberFormatException e) {
-            logger.trace("Could not parse capacitance value: {}", value);
-            return null;
-        }
     }
 
     private String extractPackageSize(String mpn) {
@@ -235,84 +178,5 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
         if (mpn.contains("1206")) return "1206";
 
         return null;
-    }
-
-    private String extractValue(String mpn) {
-        // Murata format (e.g., 104 = 100nF = 0.1µF)
-        Matcher murataMatch = Pattern.compile("[0-9]{3}[A-Z]").matcher(mpn);
-        if (murataMatch.find()) {
-            return convertMurataCode(murataMatch.group());
-        }
-
-        // KEMET format (e.g., 104K = 100nF = 0.1µF)
-        Matcher kemetMatch = Pattern.compile("[0-9]{3}[A-Z]").matcher(mpn);
-        if (kemetMatch.find()) {
-            return convertKemetCode(kemetMatch.group());
-        }
-
-        return null;
-    }
-
-    private String extractVoltage(String mpn) {
-        // Murata format (e.g., 1H = 50V)
-        if (mpn.startsWith("GRM")) {
-            Pattern voltPattern = Pattern.compile("[1-3][A-Z]");
-            Matcher m = voltPattern.matcher(mpn);
-            if (m.find()) {
-                return convertMurataVoltage(m.group());
-            }
-        }
-
-        // KEMET format (e.g., 5R = 50V)
-        Pattern voltPattern = Pattern.compile("[0-9]+[R]");
-        Matcher m = voltPattern.matcher(mpn);
-        if (m.find()) {
-            return m.group().replace("R", "");
-        }
-
-        return null;
-    }
-
-    private String convertMurataCode(String code) {
-        // First two digits are significant digits
-        // Third digit is multiplier
-        // e.g., 104 = 10 * 10^4 pF = 100nF = 0.1µF
-        try {
-            int sig = Integer.parseInt(code.substring(0, 2));
-            int mult = Integer.parseInt(code.substring(2, 3));
-            double value = sig * Math.pow(10, mult - 12);  // Convert to µF
-            return String.format("%.1f", value) + "µF";
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-    private String convertKemetCode(String code) {
-        // Similar to Murata code
-        return convertMurataCode(code);
-    }
-
-    private String normalizeValue(String value) {
-        if (value == null) return null;
-        // Convert all to µF
-        return value.replaceAll("\\s+", "").toUpperCase();
-    }
-
-    private double parseVoltage(String voltage) {
-        try {
-            return Double.parseDouble(voltage);
-        } catch (NumberFormatException e) {
-            return 0.0;
-        }
-    }
-
-    private String convertMurataVoltage(String code) {
-        return switch (code) {
-            case "1H" -> "50";
-            case "1E" -> "25";
-            case "1C" -> "16";
-            case "1A" -> "10";
-            default -> "0";
-        };
     }
 }
