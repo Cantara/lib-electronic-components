@@ -9,6 +9,25 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ---
 
+## December 2026
+
+### Resistor and capacitor values read from the part number
+
+`ResistorSimilarityCalculator` and `CapacitorSimilarityCalculator` took the first number they found in the part
+number, which is usually the case size, so parts with different values scored as equivalent
+(RC0603FR-071KL vs RC0603FR-0747KL = 1.0; GRM188R71H104KA93D vs GRM188R71H105KA12D = 1.0).
+
+- `ResistorValueExtractor`: Vishay CRCW, Yageo RC, Panasonic ERJ part numbers and bare RKM / EIA value codes.
+- `CapacitorPartNumberDecoder`: Murata GRM and KEMET C-series capacitance, voltage and dielectric.
+- Formats that are not decoded give "unknown". Unknown on a critical spec counts as a mismatch.
+- Spec scoring is gated as `SpecImportance` documents: a mismatch on a mandatory spec (resistance, capacitance,
+  voltage, dielectric) gives 0.0, and a case size mismatch is held below the REPLACEMENT threshold. Shared by both
+  calculators in `GatedSpecScore`. The voltage rule is directional: the second part number is the replacement.
+- Part numbers in a format that is not decoded score at most 0.4 (string similarity), never "equivalent".
+- Decode tables were checked against the manufacturers' documents by an independent review, which also found
+  sub-10 pF KEMET codes and low-resistance Panasonic parts that the first version read wrongly.
+- Tests were written first.
+
 ## January 2026
 
 ### Week 4 (January 24)

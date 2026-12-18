@@ -65,12 +65,14 @@ public class ComponentMatchingTest {
         assertHighSimilarity("CRCW060310K0FKEA", "RC0603FR-0710KL",
                 "Same value resistors from different manufacturers");
 
-        // Capacitors - Note: GRM188=50V vs C0603=5V, so similarity is medium not high
-        // With metadata-driven scoring, voltage is CRITICAL importance
-        double capSim = MPNUtils.calculateSimilarity("GRM188R71H104KA93D", "C0603C104K5RACTU");
-        assertTrue(capSim >= 0.5 && capSim < 0.7,
-                "Same value capacitors with different voltages (50V vs 5V) - Expected medium similarity but got " +
-                capSim + " for GRM188R71H104KA93D and C0603C104K5RACTU");
+        // Capacitors: both are 100 nF, 50 V, X7R, 0603 (KEMET voltage code 5 = 50 V, Murata 1H = 50 V)
+        assertHighSimilarity("GRM188R71H104KA93D", "C0603C104K5RACTU",
+                "Same capacitor from different manufacturers");
+
+        // Same capacitance, but the candidate is rated 10 V (KEMET voltage code 8) against 50 V: not a replacement
+        double lowerVoltage = MPNUtils.calculateSimilarity("GRM188R71H104KA93D", "C0603C104K8RACTU");
+        assertTrue(lowerVoltage < 0.75,
+                "A 10 V part must not be accepted as a replacement for a 50 V part, got " + lowerVoltage);
 
         // Should not match
         assertLowSimilarity("CRCW060310K0FKEA", "CRCW06031K00FKEA",

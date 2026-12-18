@@ -136,6 +136,14 @@ similarity = MPNUtils.calculateSimilarity(
     "CRCW060310K0FKEA",  // Vishay 10kΩ 0603
             "RC0603FR-0710KL"    // Yageo 10kΩ 0603
 );  // 1.0 (equivalent parts)
+similarity = MPNUtils.calculateSimilarity("RC0603FR-071KL", "RC0603FR-0747KL");  // 0.0 (1 kΩ vs 47 kΩ)
+
+// Capacitors
+similarity = MPNUtils.calculateSimilarity(
+    "GRM188R71H104KA93D",  // Murata 100 nF 50 V X7R 0603
+    "C0603C104K5RACTU"     // KEMET 100 nF 50 V X7R 0603
+);  // 1.0 (equivalent parts)
+similarity = MPNUtils.calculateSimilarity("GRM188R71H104KA93D", "GRM188R71H105KA12D");  // 0.0 (100 nF vs 1 µF)
 
 // Identify manufacturer from MPN
 ComponentManufacturer mfr1 = MPNUtils.getManufacturer("STM32F103C8T6");  // STMicroelectronics
