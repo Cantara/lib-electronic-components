@@ -16,12 +16,13 @@ public interface ManufacturerHandler {
      * Check if an MPN matches a specific component type.
      * This allows handlers to implement custom matching logic beyond simple pattern matching.
      *
-     * NOTE: The default implementation uses only patterns registered by THIS handler,
-     * not patterns from other handlers. This prevents cross-handler false matches.
+     * NOTE: The default implementation uses only patterns registered by THIS handler
+     * (the class returned by {@code getClass()}), not patterns from other handlers. It reads no shared
+     * state of the registry, so the answer does not depend on earlier calls or on other threads.
      */
     default boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
         // Use handler-specific patterns to avoid matching patterns from other handlers
-        return patterns.matchesForCurrentHandler(mpn.toUpperCase(), type);
+        return patterns.matchesForHandler(mpn.toUpperCase(), type, getClass());
     }
 }

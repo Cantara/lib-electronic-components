@@ -93,7 +93,7 @@ public class ChiponeHandler implements ManufacturerHandler {
         }
 
         // Fall back to pattern registry for other types
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     private boolean isChiponePart(String mpn) {

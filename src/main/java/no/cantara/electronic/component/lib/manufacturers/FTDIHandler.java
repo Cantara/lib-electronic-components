@@ -168,7 +168,7 @@ public class FTDIHandler implements ManufacturerHandler {
         }
 
         // Use handler-specific patterns for other matches
-        return patterns.matchesForCurrentHandler(upperMpn, type);
+        return patterns.matchesForHandler(upperMpn, type, getClass());
     }
 
     @Override

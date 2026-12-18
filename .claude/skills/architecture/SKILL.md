@@ -329,7 +329,7 @@ When reviewing code, watch for:
 ### Known Gotchas
 - Handler order in `ComponentManufacturer` affects detection priority for ambiguous MPNs
 - Some MPNs legitimately match multiple manufacturers (second-source parts)
-- **Handlers with custom matches() overrides**: Must use `patterns.matchesForCurrentHandler()` NOT `patterns.getPattern(type)` for fallback matching
+- **Handlers with custom matches() overrides**: Must use `patterns.matchesForHandler(upperMpn, type, getClass())` (the older `matchesForCurrentHandler()` is deprecated) NOT `patterns.getPattern(type)` for fallback matching
 - **CI vs Local differences**: Usually caused by HashMap/HashSet iteration order - always use deterministic collections
 
 ### Historical Context

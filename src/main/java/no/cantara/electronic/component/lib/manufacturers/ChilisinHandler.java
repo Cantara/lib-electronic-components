@@ -131,7 +131,7 @@ public class ChilisinHandler implements ManufacturerHandler {
         }
 
         // Fall back to registry patterns
-        return registry.matchesForCurrentHandler(upperMpn, type);
+        return registry.matchesForHandler(upperMpn, type, getClass());
     }
 
     /**
