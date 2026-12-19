@@ -11,20 +11,20 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | capacitor | 22 | 8 | 14 | 2/14 | 4/8 | 2/14 | 4/8 | 1/14 | 4/8 | 1/14 | 4/8 |
-| diode | 30 | 8 | 22 | 16/22 | 8/8 | 16/22 | 8/8 | 16/22 | 8/8 | 14/22 | 8/8 |
+| diode | 30 | 8 | 22 | 11/22 | 6/8 | 11/22 | 6/8 | 7/22 | 6/8 | 7/22 | 6/8 |
 | led | 7 | 0 | 7 | 0/7 | 0/0 | 0/7 | 0/0 | 0/7 | 0/0 | 0/7 | 0/0 |
 | logic | 8 | 3 | 5 | 0/5 | 0/3 | 0/5 | 0/3 | 0/5 | 0/3 | 0/5 | 0/3 |
-| memory | 10 | 0 | 10 | 6/10 | 0/0 | 6/10 | 0/0 | 6/10 | 0/0 | 6/10 | 0/0 |
+| memory | 10 | 0 | 10 | 6/10 | 0/0 | 6/10 | 0/0 | 5/10 | 0/0 | 5/10 | 0/0 |
 | mosfet | 23 | 10 | 13 | 5/13 | 6/10 | 5/13 | 6/10 | 5/13 | 6/10 | 5/13 | 6/10 |
 | opamp | 13 | 5 | 8 | 1/8 | 3/5 | 1/8 | 3/5 | 1/8 | 3/5 | 1/8 | 3/5 |
 | resistor | 32 | 15 | 17 | 9/17 | 15/15 | 7/17 | 15/15 | 7/17 | 15/15 | 7/17 | 15/15 |
 | transistor | 43 | 15 | 28 | 4/28 | 15/15 | 4/28 | 15/15 | 4/28 | 15/15 | 4/28 | 15/15 |
 | voltage_regulator | 33 | 9 | 24 | 4/24 | 9/9 | 4/24 | 9/9 | 4/24 | 9/9 | 4/24 | 9/9 |
-| **ALL** | 221 | 73 | 148 | 47/148 | 60/73 | 45/148 | 60/73 | 44/148 | 60/73 | 42/148 | 60/73 |
+| **ALL** | 221 | 73 | 148 | 42/148 | 58/73 | 40/148 | 58/73 | 34/148 | 58/73 | 34/148 | 58/73 |
 
 ## Misclassified at t=0.75
 
-57 of 221 pairs.
+49 of 221 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -40,22 +40,15 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | capacitor | `GRM188B11H102KA01D` | `GRM188B11H102KA01J` | EQUIVALENT | 0.0000 | 39 | Murata GRM: only packaging code differs (D 180mm paper vs J/F 330mm paper) |
 | missed equivalent | capacitor | `GRM188B11H102KA01D` | `GRM188B11H102KA01L` | EQUIVALENT | 0.0000 | 40 | Murata GRM: only packaging code differs (D 180mm paper vs L 180mm embossed) |
 | missed equivalent | capacitor | `GRM188B11H102KA01D` | `GRM188B11H102KA01T` | EQUIVALENT | 0.0000 | 41 | Murata GRM: only packaging code differs (D paper reel vs T bulk tray) |
+| missed equivalent | diode | `BAT54-V-GS18` | `BAT54-V-GS08` | EQUIVALENT | 0.3667 | 62 | same BAT54-V; 13in vs 7in reel packaging codes |
+| missed equivalent | diode | `BAT54A-V-GS18` | `BAT54A-V-GS08` | EQUIVALENT | 0.3692 | 63 | same BAT54A-V; reel size codes only |
 | false equivalence | diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 64 | VRRM 50 V vs 400 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N4004` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 65 | VRRM 400 V vs 1000 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N4002` | `1N4003` | NOT_EQUIVALENT | 0.9857 | 66 | VRRM 100 V vs 200 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N4005` | `1N4006` | NOT_EQUIVALENT | 0.9857 | 67 | VRRM 600 V vs 800 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N4001` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 68 | VRRM 50 V vs 1000 V (ON Semi 1N4001/D maximum ratings) |
-| false equivalence | diode | `1N5817` | `1N5819` | NOT_EQUIVALENT | 1.0000 | 69 | VRRM 20 V vs 40 V |
-| false equivalence | diode | `1N5818` | `1N5819` | NOT_EQUIVALENT | 1.0000 | 70 | VRRM 30 V vs 40 V |
-| false equivalence | diode | `SS14` | `SS12` | NOT_EQUIVALENT | 1.0000 | 71 | VRRM 40 V vs 20 V (SS12-S100 table) |
-| false equivalence | diode | `SS14` | `SS16` | NOT_EQUIVALENT | 1.0000 | 72 | VRRM 40 V vs 60 V (SS12-S100 table) |
-| false equivalence | diode | `SS13` | `SS14` | NOT_EQUIVALENT | 1.0000 | 73 | VRRM 30 V vs 40 V (SS12-S100 table) |
-| false equivalence | diode | `SS15` | `SS14` | NOT_EQUIVALENT | 1.0000 | 74 | VRRM 50 V vs 40 V (SS12-S100 table) |
-| false equivalence | diode | `SS18` | `SS19` | NOT_EQUIVALENT | 1.0000 | 75 | VRRM 80 V vs 90 V (SS12-S100 table) |
-| false equivalence | diode | `BAT54` | `BAT54A` | NOT_EQUIVALENT | 1.0000 | 76 | SOT-23 configuration differs: single diode vs common anode (Diotec pin table; marking L4/L42/L43/L44) |
-| false equivalence | diode | `BAT54A` | `BAT54C` | NOT_EQUIVALENT | 0.8596 | 77 | SOT-23 configuration differs: common anode vs common cathode (Diotec pin table; marking L4/L42/L43/L44) |
-| false equivalence | diode | `BAT54C` | `BAT54S` | NOT_EQUIVALENT | 1.0000 | 78 | SOT-23 configuration differs: common cathode vs series connection (Diotec pin table; marking L4/L42/L43/L44) |
-| false equivalence | diode | `BAT54` | `BAT54S` | NOT_EQUIVALENT | 0.8032 | 79 | SOT-23 configuration differs: single diode vs series dual (Diotec pin table; marking L4/L42/L43/L44) |
+| false equivalence | diode | `1N5817` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 69 | VRRM 20 V vs 40 V |
+| false equivalence | diode | `1N5818` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 70 | VRRM 30 V vs 40 V |
 | false equivalence | voltage_regulator | `MC7805CTG` | `MC7805BTG` | NOT_EQUIVALENT | 1.0000 | 101 | both 5.0 V TO-220 but C is 0-125 C vs B -40..125 C (different tolerance/temp class) |
 | false equivalence | voltage_regulator | `MC7805CTG` | `MC7805CD2TG` | NOT_EQUIVALENT | 1.0000 | 102 | same 5.0 V C grade but TO-220 vs D2PAK package |
 | false equivalence | voltage_regulator | `MC7905CTG` | `MC7905BTG` | NOT_EQUIVALENT | 1.0000 | 109 | both -5 V TO-220; 0-125 C vs -40..125 C temperature range |
@@ -73,12 +66,11 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | mosfet | `2N7002KT1G` | `2N7002KT7G` | EQUIVALENT | 0.3600 | 188 | ordering table: same SOT-23 device, 3000 vs 3500 reel |
 | missed equivalent | mosfet | `BS170` | `BS170-D26Z` | EQUIVALENT | 0.2000 | 190 | ordering table: same TO-92 device, bulk vs tape and reel |
 | missed equivalent | mosfet | `BS170-D74Z` | `BS170-D75Z` | EQUIVALENT | 0.3600 | 191 | ordering table: both TO-92 ammo forming |
-| false equivalence | memory | `24LC256` | `24FC256` | NOT_EQUIVALENT | 0.9259 | 193 | Device selection table: 24LC256 400 kHz, 24FC256 1 MHz (VCC 1.8-5.5V) |
-| false equivalence | memory | `24LC256` | `24LC512` | NOT_EQUIVALENT | 0.9335 | 195 | 256 Kbit (32K x 8) per 21203M vs 512 Kbit (64K x 8) per 24XX512 datasheet |
-| false equivalence | memory | `24LC512` | `24FC512` | NOT_EQUIVALENT | 0.9259 | 198 | Device selection table: 24LC512 400 kHz vs 24FC512 1 MHz |
-| false equivalence | memory | `W25Q32JV` | `W25Q64JV` | NOT_EQUIVALENT | 0.9335 | 199 | W25Q32JV is 32M-bit/4M-byte; W25Q64JV datasheet (pjrc copy) states 64M-bit |
-| false equivalence | memory | `W25Q32JVSSIQ` | `W25Q32JVSSJQ` | NOT_EQUIVALENT | 0.9494 | 200 | Ordering info: I = -40..+85C, J = Industrial Plus -40..+105C |
-| false equivalence | memory | `AT24C32D` | `AT24C64D` | NOT_EQUIVALENT | 0.9335 | 201 | Combined datasheet: density code 32 = 32 Kbit vs 64 = 64 Kbit |
+| false equivalence | memory | `24LC256` | `24AA256` | NOT_EQUIVALENT | 0.9562 | 192 | Device selection table: 24LC256 VCC 2.5-5.5V, 24AA256 VCC 1.8-5.5V |
+| false equivalence | memory | `24LC256` | `24FC256` | NOT_EQUIVALENT | 0.9562 | 193 | Device selection table: 24LC256 400 kHz, 24FC256 1 MHz (VCC 1.8-5.5V) |
+| false equivalence | memory | `24AA256` | `24FC256` | NOT_EQUIVALENT | 0.9562 | 194 | Device selection table: 24AA256 400 kHz (100 kHz below 2.5V) vs 24FC256 1 MHz |
+| false equivalence | memory | `24LC512` | `24FC512` | NOT_EQUIVALENT | 0.9562 | 198 | Device selection table: 24LC512 400 kHz vs 24FC512 1 MHz |
+| false equivalence | memory | `W25Q32JVSSIQ` | `W25Q32JVSSJQ` | NOT_EQUIVALENT | 1.0000 | 200 | Ordering info: I = -40..+85C, J = Industrial Plus -40..+105C |
 | false equivalence | opamp | `LM358` | `NE5532` | NOT_EQUIVALENT | 1.0000 | 206 | NE5532 unity-gain BW 12 MHz typ; LM358 datasheet GBW 0.7 MHz (non-B) |
 | missed equivalent | opamp | `TL071CP` | `TL071CPE4` | EQUIVALENT | 0.0000 | 212 | TI orderable table: both PDIP(P) 8 tube 0 to 70C; E4 suffix variant |
 | missed equivalent | opamp | `LM2904P` | `LM2904PE4` | EQUIVALENT | 0.0000 | 214 | TI orderable table: both PDIP(P) 8 tube -40 to 125C; E4 suffix variant |
@@ -88,16 +80,18 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-19/221 pairs.
+22/221 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
 | capacitor | `C0805C104K5RACTU` | `C0805C104K3RACTU` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
-| diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.7135 |
-| diode | `1N4004` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 0.7135 |
-| diode | `1N4002` | `1N4003` | NOT_EQUIVALENT | 0.9857 | 0.7135 |
-| diode | `1N4005` | `1N4006` | NOT_EQUIVALENT | 0.9857 | 0.7135 |
-| diode | `1N4001` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 0.7135 |
+| diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `1N4004` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `1N4002` | `1N4003` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `1N4005` | `1N4006` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `1N4001` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `1N5817` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `1N5818` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | transistor | `BC546` | `BC547` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC547` | `BC548` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC546` | `BC548` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
@@ -108,9 +102,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | mosfet | `IRF530` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 0.0000 |
 | mosfet | `IRF510` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 0.0000 |
 | mosfet | `IRF540` | `IRF540N` | NOT_EQUIVALENT | 0.9836 | 0.0000 |
-| memory | `24LC256` | `24LC512` | NOT_EQUIVALENT | 0.9335 | 0.6329 |
-| memory | `W25Q32JV` | `W25Q64JV` | NOT_EQUIVALENT | 0.9335 | 0.6329 |
-| memory | `AT24C32D` | `AT24C64D` | NOT_EQUIVALENT | 0.9335 | 0.6329 |
+| memory | `24LC256` | `24AA256` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
+| memory | `24LC256` | `24FC256` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
+| memory | `24AA512` | `24LC512` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
+| memory | `24LC512` | `24FC512` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
 
 ## Exceptions thrown by the library
 

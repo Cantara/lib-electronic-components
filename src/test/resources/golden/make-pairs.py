@@ -9,7 +9,7 @@ The decoder sections build part numbers for ResistorValueExtractor (Vishay CRCW,
 CapacitorPartNumberDecoder (Murata GRM, KEMET C-series) and DiodePartNumberDecoder from small tables, so that every branch of both decoders
 (every size, voltage, temperature and dielectric code in their tables, every multiplier digit, the R/K/M notations,
 the jumper forms and unreadable or truncated inputs) is in the corpus and every decoded value goes through
-calculateSimilarity in pairs.
+calculateSimilarity in pairs. The memory section does the same for MemoryPartNumberDecoder.
 """
 import sys
 
@@ -558,6 +558,165 @@ def decoder_pairs():
     add(base, "LM358"); add("LM358", kbase); add(crcw("0603", "10K0"), "LM358")
     return P
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# Memory decoder coverage: part numbers for MemoryPartNumberDecoder (Microchip 24/25/93, Atmel AT24C/AT25,
+# Winbond W25Q, Macronix MX25). Every device of the decoder's tables, the documented ordering suffixes, and
+# pairs: supply range in both directions, neighbouring capacities, other address pins, other page size,
+# other package, other factory option, cross-vendor, decoded vs undecoded, undecoded vs undecoded.
+# ---------------------------------------------------------------------------------------------------------------
+M24_TWINS = [("24AA01", "24LC01B"), ("24AA014", "24LC014"), ("24AA02", "24LC02B"), ("24AA024", "24LC024"),
+             ("24AA025", "24LC025"), ("24AA04", "24LC04B"), ("24AA08", "24LC08B"), ("24AA16", "24LC16B"),
+             ("24AA32A", "24LC32A"), ("24AA64", "24LC64"), ("24AA128", "24LC128"), ("24AA256", "24LC256"),
+             ("24AA512", "24LC512"), ("24AA1025", "24LC1025")]
+M24_OTHER = ["24C01C", "24C02C", "24FC64", "24FC128", "24FC256", "24FC512", "24FC1025"]
+M24_PKG = ["P", "SN", "SM", "ST", "MS", "OT", "MC", "MF", "ST14", "ZZ"]
+M25_CODES = ["010A", "020A", "040A", "080A", "080B", "160A", "160B", "320A", "640A", "128", "256", "512", "1024"]
+M25_PKG = ["P", "SN", "SM", "ST", "MS", "MC", "MF"]
+M93_PKG = ["P", "SN", "ST", "MS", "MC", "OT", "CH"]
+ATMEL_NOW = [("AT24C01C", "M"), ("AT24C02C", "M"), ("AT24C04C", "M"), ("AT24C08C", "M"), ("AT24C16C", "M"),
+             ("AT24C32D", "M"), ("AT24C128C", "M"), ("AT24C256C", "L"), ("AT24C512C", "M"), ("AT24C512C", "D"),
+             ("AT24CM01", "M"), ("AT24CM01", "D"), ("AT24CM02", "M"), ("AT24CM02", "D"), ("AT25010B", "M"),
+             ("AT25020B", "M"), ("AT25040B", "M"), ("AT25128B", "L"), ("AT25256B", "L")]
+ATMEL_PKG = ["SS", "S", "X", "P", "ST", "MA", "ME", "C"]
+ATMEL_EARLIER = ["AT24C01A", "AT24C02", "AT24C04", "AT24C08A", "AT24C16A", "AT24C32", "AT24C64", "AT24C128",
+                 "AT24C256", "AT24C512", "AT25128A", "AT25256A"]
+WINBOND = {"16J": (["SN", "SS", "UX", "UU", "XG", "ZP", "BY"], "IJ", "QM"),
+           "32J": (["SN", "SS", "ST", "SF", "DA", "ZP", "ZE", "XG", "TB", "TC"], "IJ", "QM"),
+           "64J": (["SS", "SF", "ZP", "ZE", "XG", "TB", "TC", "BY"], "IJ", "QM"),
+           "128J": (["S", "F", "P", "E", "B", "C", "Y"], "IJ", "QMN"),
+           "128F": (["S", "T", "A", "F", "P", "E", "B", "C"], "I", "GQF"),
+           "256J": (["F", "E", "B", "C"], "I", "QM")}
+MACRONIX = {"MX25L3233F": (["M1", "M2", "ZB", "M", "ZN", "ZC"], "I", ["-08G", "-08Q"]),
+            "MX25L6433F": (["M", "M2", "ZN", "Z2", "XD"], "JK", ["-08G", "-08Q", "-09G", "-09Q"]),
+            "MX25L12833F": (["M2", "M", "ZN", "Z2"], "I", ["-10G"]),
+            "MX25L12835F": (["M2", "M", "ZN", "Z2"], "I", ["-10G"]),
+            "MX25U12835F": (["M", "ZN", "Z2", "BB", "M2", "XD"], "I", ["-10G", "-08G"]),
+            "MX25R6435F": (["M2", "ZN", "ZA", "ZB", "BD", "BF"], "I", ["L0", "L1", "H0", "H1"])}
+MEMORY_UNDECODED = ["M24C256", "M24256-BWMN6TP", "M95256-WMN6TP", "CAT24C256", "CAT24C512", "SST25VF512",
+                    "IS25LP128F", "IS25LP064D", "W25Q32JW", "W25Q80DV", "W25Q32JVSSIX", "W25Q128FVSJQ",
+                    "24LC257", "24AA00", "24LC256X", "24LC256-I", "24LC256/SN", "93LC46", "93LC96B", "25C256",
+                    "AT24C256C-SSHM-T", "AT24C256C-XYZ", "AT24C1024", "AT25256", "MX25L12835FMI-08G",
+                    "MX25L12835FMI"]
+# Memory part numbers that were in the corpus before the memory decoder pairs were added. Every other memory
+# decoder part number is left out of the neighbour and cross-type strides below, so that adding them moved no
+# other pair.
+MEMORY_BEFORE = set("""24AA1025 24AA256 24AA512 24FC1025 24FC512 24LC256 24LC256-E/SN 24LC256-I/P 24LC32A 24LC512 25AA1024 25AA256 25AA512 25LC1024 25LC256 25LC512 93AA46B 93LC46B-I/OT 93LC56B 93LC66B AT24C02 AT24C256 AT24C32 AT24C512 CRCW060310K0FKEA IS25LP128F LM358 M24C256 MX25L12833F MX25L12835F MX25L12835FMI-10G MX25L3233F MX25L6433F MX25R6435F MX25U12835F MX25U12835FMI-10G W25Q128JV W25Q128JVSIQ W25Q256JVEIQ W25Q32JV W25Q32JVSSIQ W25Q64JVSSIQ""".split())
+
+def memory_pairs():
+    P = []
+    def add(a, b):
+        P.append((a, b))
+    # Microchip 24xx: AA against LC (supply range, both directions are recorded), next density, packages
+    names = []
+    for aa, lc in M24_TWINS:
+        add(lc, aa); names += [aa, lc]
+    names += M24_OTHER
+    for i in range(len(M24_TWINS) - 1):
+        add(M24_TWINS[i][1], M24_TWINS[i + 1][1]); add(M24_TWINS[i][0], M24_TWINS[i + 1][0])
+    add("24C01C", "24LC014"); add("24C02C", "24LC025"); add("24LC024", "24LC025"); add("24LC02B", "24LC024")
+    add("24FC64", "24LC64"); add("24FC128", "24AA128"); add("24FC256", "24LC256"); add("24FC512", "24AA512")
+    add("24FC1025", "24AA1025"); add("24C01C", "24C02C")
+    for i, pk in enumerate(M24_PKG):
+        add("24LC256-I/" + pk, "24LC256-I/" + M24_PKG[(i + 1) % len(M24_PKG)])
+    add("24LC256-I/SN", "24LC256T-I/SN"); add("24LC256-I/SN", "24LC256-E/SN"); add("24LC256", "24LC256T")
+    add("24LC256", "24LC256-I/SN"); add("24lc256-i/sn", "24LC256-I/SM"); add("24AA02T-I/OT", "24LC02B-I/OT")
+    # Microchip 25xx
+    for i, c in enumerate(M25_CODES):
+        add("25LC" + c, "25AA" + c)
+        if i + 1 < len(M25_CODES):
+            add("25LC" + c, "25LC" + M25_CODES[i + 1])
+    for i, pk in enumerate(M25_PKG):
+        add("25LC256-I/" + pk, "25LC256-I/" + M25_PKG[(i + 1) % len(M25_PKG)])
+    add("25LC256-I/SN", "25LC256T-E/SN"); add("25LC256", "24LC256"); add("25AA256", "24AA256")
+    # Microchip 93xx: voltage, density, word size, rotated pinout
+    dens = ["46", "56", "66", "76", "86"]
+    for d in dens:
+        add("93LC" + d + "A", "93LC" + d + "B"); add("93LC" + d + "B", "93LC" + d + "C")
+        add("93LC" + d + "B", "93AA" + d + "B"); add("93C" + d + "B", "93LC" + d + "B")
+        add("93AA" + d + "A", "93C" + d + "A"); add("93AA" + d + "C", "93C" + d + "C")
+    for i in range(len(dens) - 1):
+        add("93LC" + dens[i] + "B", "93LC" + dens[i + 1] + "B")
+    add("93LC46B", "93LC46BX"); add("93LC46BX", "93LC46BXT-I/SN"); add("93LC46B", "93LC46BT")
+    for i, pk in enumerate(M93_PKG):
+        add("93LC46B-I/" + pk, "93LC46B-I/" + M93_PKG[(i + 1) % len(M93_PKG)])
+    add("93LC46B", "25LC010A"); add("93LC56B", "24LC02B")
+    # Atmel, current scheme: bare against ordering code, both voltage letters, packages, carriers
+    for dev, v in ATMEL_NOW:
+        add(dev, dev + "-SSH" + v + "-T")
+    for i in range(len(ATMEL_NOW) - 1):
+        a, va = ATMEL_NOW[i]; b, vb = ATMEL_NOW[i + 1]
+        add(a + "-SSH" + va + "-T", b + "-SSH" + vb + "-T")
+    for i, pk in enumerate(ATMEL_PKG):
+        add("AT24C02C-" + pk + "HM-T", "AT24C02C-" + ATMEL_PKG[(i + 1) % len(ATMEL_PKG)] + "HM-T")
+    add("AT24C256C-SSHL-T", "AT24C256C-SSHL-B"); add("AT24C256C-SSHL-T", "AT24C256C-MAHL-E")
+    add("AT24C02C-PUM", "AT24C02C-SSHM-B"); add("AT24C256C-CUL-T", "AT24C256C-XHL-T")
+    add("AT24CM02-U1UM-T", "AT24CM02-SSHM-T")
+    # Atmel, earlier scheme: supply range only from the -2.7 / -1.8 ending
+    for i, dev in enumerate(ATMEL_EARLIER):
+        add(dev + "-10PU-2.7", dev + "-10PU-1.8"); add(dev, dev + "-10PU-2.7")
+        if i + 1 < len(ATMEL_EARLIER):
+            add(dev + "-10PU-2.7", ATMEL_EARLIER[i + 1] + "-10PU-2.7")
+    add("AT24C256B", "AT24C256BN-SH-T"); add("AT24C256B", "AT24C256C"); add("AT24C256N-10SU-2.7", "AT24C256C")
+    add("AT24C512C1-10CU-1.8", "AT24C512W-10SU-2.7"); add("AT24C256", "AT24C256C")
+    # Cross-vendor EEPROM: same capacity, the address pins, page size and supply range decide
+    for m, a in [("24LC01B", "AT24C01C"), ("24LC02B", "AT24C02C"), ("24LC024", "AT24C02C"), ("24LC04B", "AT24C04C"),
+                 ("24LC08B", "AT24C08C"), ("24LC16B", "AT24C16C"), ("24LC32A", "AT24C32D"), ("24LC64", "AT24C64-10PU-2.7"),
+                 ("24LC128", "AT24C128C"), ("24LC256", "AT24C256C"), ("24AA256", "AT24C256C"), ("24LC256", "AT24C256B"),
+                 ("24LC512", "AT24C512C-SSHD-T"), ("24AA512", "AT24C512C-SSHM-T"), ("24LC1025", "AT24CM01-SSHD-T"),
+                 ("24LC256-I/SN", "AT24C256C-SSHL-T"), ("24LC256-I/ST", "AT24C256C-XHL-T"),
+                 ("24LC256-I/P", "AT24C256C-SSHL-T"), ("25LC010A", "AT25010B"), ("25LC020A", "AT25020B"),
+                 ("25LC040A", "AT25040B"), ("25LC128", "AT25128B"), ("25LC256", "AT25256B"),
+                 ("25LC256-I/SN", "AT25256B-SSHL-T"), ("25LC256", "AT25256A-10PU-2.7"), ("25LC1024", "AT24CM01-SSHD-T")]:
+        add(m, a)
+    # Winbond: every package letter, temperature and option of every device; next density
+    wb = list(WINBOND)
+    for k in wb:
+        pk, temps, opts = WINBOND[k]
+        base = "W25Q" + k + "V"
+        add(base, base + pk[0] + "I" + opts[0])
+        for i in range(len(pk)):
+            add(base + pk[i] + "I" + opts[0], base + pk[(i + 1) % len(pk)] + "I" + opts[0])
+        for o in opts[1:]:
+            add(base + pk[0] + "I" + opts[0], base + pk[0] + "I" + o)
+        if "J" in temps:
+            add(base + pk[0] + "I" + opts[0], base + pk[0] + "J" + opts[0])
+    for i in range(len(wb) - 1):
+        add("W25Q" + wb[i] + "V", "W25Q" + wb[i + 1] + "V")
+    add("W25Q32JVSSIQ", "W25Q16JVSSIQ"); add("W25Q128JVSIQ", "W25Q128FVSIQ"); add("W25Q64JVSSIQ", "W25Q128JVSIQ")
+    # Macronix
+    mx = list(MACRONIX)
+    for k in mx:
+        pk, temps, opts = MACRONIX[k]
+        add(k, k + pk[0] + temps[0] + opts[0])
+        for i in range(len(pk)):
+            add(k + pk[i] + temps[0] + opts[0], k + pk[(i + 1) % len(pk)] + temps[0] + opts[0])
+        for o in opts[1:]:
+            add(k + pk[0] + temps[0] + opts[0], k + pk[0] + temps[0] + o)
+        for t in temps[1:]:
+            add(k + pk[0] + temps[0] + opts[0], k + pk[0] + t + opts[0])
+    for i in range(len(mx) - 1):
+        add(mx[i], mx[i + 1])
+    add("MX25L12835F", "MX25U12835F"); add("MX25L12835FM2I-10G", "MX25U12835FM2I-10G")
+    add("MX25L12833FM2I-10G", "MX25L12835FM2I-10G"); add("MX25L6433FM2J-08G", "MX25R6435FM2IL0")
+    # Flash across vendors, flash against EEPROM
+    add("W25Q32JVSSIQ", "MX25L3233FM2I-08G"); add("W25Q32JV", "MX25L3233F"); add("W25Q64JV", "MX25L6433F")
+    add("W25Q128JV", "MX25L12833F"); add("W25Q128JV", "MX25L12835F"); add("W25Q64JV", "MX25R6435F")
+    add("25LC256", "W25Q128JV"); add("25LC1024", "W25Q16JV"); add("AT25256B", "MX25L3233F")
+    # Decoded against undecoded, undecoded against undecoded
+    und = MEMORY_UNDECODED
+    for i, u in enumerate(und):
+        add(["24LC256", "25LC256", "AT24C256C", "W25Q32JV", "MX25L12835F", "93LC46B"][i % 6], u)
+        add(u, und[(i + 1) % len(und)])
+    add("24LC256", "LM358"); add("LM358", "W25Q32JVSSIQ"); add("W25Q32JVSSIQ", "CRCW060310K0FKEA")
+    return P
+
+def memory_mpns():
+    out = set()
+    for a, b in memory_pairs():
+        out.add(a); out.add(b)
+    return sorted(out)
+
 pairs = []
 seen = set()
 
@@ -573,10 +732,10 @@ n_hostile = len(pairs)
 
 # Decoder pairs: every decoded resistor and capacitor value through calculateSimilarity.
 if "--decoder-mpns" in sys.argv:
-    sys.stdout.write("\n".join(decoder_mpns()) + "\n")
+    sys.stdout.write("\n".join(sorted(set(decoder_mpns()) | set(memory_mpns()))) + "\n")
     sys.exit(0)
 in_corpus = set(corpus)
-missing = [m for m in decoder_mpns() if m not in in_corpus]
+missing = [m for m in decoder_mpns() + memory_mpns() if m not in in_corpus]
 if missing:
     sys.exit("decoder part numbers missing from corpus-mpns.txt (merge python3 make-pairs.py --decoder-mpns): %s" % missing[:5])
 for a, b in decoder_pairs():
@@ -588,6 +747,14 @@ n_mosfet = len(pairs) - n_hostile - n_decoder
 for a, b in diode_pairs():
     add(a, b)
 n_diode = len(pairs) - n_hostile - n_decoder - n_mosfet
+for a, b in memory_pairs():
+    add(a, b)
+n_memory = len(pairs) - n_hostile - n_decoder - n_mosfet - n_diode
+
+# The strides below run over the corpus without the memory decoder part numbers added for the pairs above.
+_memory_added = set(memory_mpns()) - MEMORY_BEFORE
+corpus = [m for m in corpus if m not in _memory_added]
+n = len(corpus)
 
 # Same-family neighbours: adjacent entries of the sorted corpus that share the first 4 characters
 # (case-insensitive); every 3rd qualifying neighbour and every 4th qualifying skip-one neighbour is kept.
@@ -666,6 +833,7 @@ out.append("#   %d hostile pairs (independent review probe PC.java and survey no
 out.append("#   %d decoder pairs (resistor and capacitor values from ResistorValueExtractor and CapacitorPartNumberDecoder: same value across vendors and notations, one decade apart, adjacent EIA values, other sizes, voltage in both directions, other dielectric, every table code, decoded vs undecoded, undecoded vs undecoded)" % n_decoder)
 out.append("#   %d MOSFET pairs (MosfetPartNumberDecoder: every order code against its device, every device against every other, unknown against known, unknown against unknown, other component types)" % n_mosfet)
 out.append("#   %d diode pairs (DiodePartNumberDecoder: neighbours inside every table, the same voltage across families, zener voltages across series, ordering suffixes, decoded vs undecoded, undecoded vs undecoded)" % n_diode)
+out.append("#   %d memory decoder pairs (MemoryPartNumberDecoder: every device, package, voltage and option code of its tables; supply range in both directions, neighbouring capacities, address pins, page size, factory option, cross-vendor, decoded vs undecoded, undecoded vs undecoded)" % n_memory)
 out.append("#   %d same-family neighbours (every 3rd adjacent sorted pair sharing the first 4 characters)" % fam)
 out.append("#   %d skip-one neighbours (every 4th pair i, i+2 sharing the first 3 characters)" % skip)
 out.append("#   %d cross-type pairs (stride (k*37)%%N and (k*7919+13)%%N, first characters differ)" % cross)

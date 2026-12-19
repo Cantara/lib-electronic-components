@@ -65,27 +65,34 @@ class MemorySimilarityCalculatorTest {
         }
 
         @Test
-        @DisplayName("I2C EEPROM variants should be equivalent")
+        @DisplayName("24LC256 is replaced by AT24C256C (same capacity, address pins, page; wider supply range)")
         void i2cEepromVariantsShouldBeEquivalent() {
             double similarity = calculator.calculateSimilarity(
-                    "24LC256", "AT24C256", registry);
-            assertTrue(similarity >= 0.7, "24LC256 and AT24C256 should be equivalent");
+                    "24LC256", "AT24C256C", registry);
+            assertTrue(similarity >= 0.9, "24LC256 -> AT24C256C was " + similarity);
         }
 
         @Test
-        @DisplayName("Microchip and ST I2C EEPROMs should be equivalent")
+        @DisplayName("24LC256 and the earlier AT24C256 decode different address pins (A0-A2 against A0-A1)")
+        void earlierAtmelPartIsNotEquivalent() {
+            assertEquals(0.0, calculator.calculateSimilarity("24LC256", "AT24C256", registry), 1e-9);
+        }
+
+        @Test
+        @DisplayName("A decoded part against an undecoded part scores 0")
         void microchipAndStI2cEepromsShouldBeEquivalent() {
             double similarity = calculator.calculateSimilarity(
                     "24LC256", "M24C256", registry);
-            assertTrue(similarity >= 0.7, "24LC256 and M24C256 should be equivalent");
+            // M24C256 is not in a decoded numbering scheme: nothing is known about it
+            assertEquals(0.0, similarity, 1e-9, "24LC256 against an undecoded part");
         }
 
         @Test
-        @DisplayName("Same EEPROM different revision should have high similarity")
+        @DisplayName("A device name that is not in the manufacturer's table is not decoded")
         void sameEepromDifferentRevisionShouldMatch() {
             double similarity = calculator.calculateSimilarity(
                     "24LC256", "24LC256A", registry);
-            assertTrue(similarity >= 0.7, "Same EEPROM different revision should match");
+            assertEquals(0.0, similarity, 1e-9, "24LC256A is not a device of DS21930B");
         }
     }
 
@@ -97,19 +104,17 @@ class MemorySimilarityCalculatorTest {
         @DisplayName("SPI EEPROM equivalents should match")
         void spiEepromEquivalentsShouldMatch() {
             double similarity = calculator.calculateSimilarity(
-                    "25LC256", "AT25256", registry);
-            assertTrue(similarity >= 0.3, "SPI EEPROM equivalents should match");
+                    "25LC256", "AT25256B", registry);
+            assertTrue(similarity >= 0.9, "25LC256 -> AT25256B was " + similarity);
         }
 
         @Test
-        @DisplayName("Different capacity SPI EEPROMs (larger can replace smaller)")
+        @DisplayName("Different capacity SPI EEPROMs are not replacements, in either direction")
         void differentCapacitySpiEepromsShouldBeCompatible() {
             double similarity = calculator.calculateSimilarity(
                     "25LC256", "25LC512", registry);
-            // Metadata-driven: larger capacity can replace smaller (minimumRequired tolerance)
-            // Same type (EEPROM) + same interface (SPI) = high compatibility
-            assertTrue(similarity >= MEDIUM_SIMILARITY,
-                    "Larger capacity EEPROM can replace smaller - Expected >= " + MEDIUM_SIMILARITY + " but was: " + similarity);
+            assertEquals(0.0, similarity, 1e-9);
+            assertEquals(0.0, calculator.calculateSimilarity("25LC512", "25LC256", registry), 1e-9);
         }
     }
 
@@ -118,30 +123,27 @@ class MemorySimilarityCalculatorTest {
     class SpiFlashTests {
 
         @Test
-        @DisplayName("W25Q32 variants should be equivalent")
+        @DisplayName("W25Q32FW (1.8 V series) is not decoded and is not a W25Q32JV equivalent")
         void w25q32VariantsShouldBeEquivalent() {
             double similarity = calculator.calculateSimilarity(
                     "W25Q32JV", "W25Q32FW", registry);
-            assertTrue(similarity >= 0.7, "W25Q32 variants should be equivalent");
+            assertEquals(0.0, similarity, 1e-9);
         }
 
         @Test
-        @DisplayName("Winbond and Macronix Flash should be equivalent")
+        @DisplayName("Winbond and Macronix flash of one density are similar but not accepted as replacements")
         void winbondAndMacronixFlashShouldBeEquivalent() {
             double similarity = calculator.calculateSimilarity(
                     "W25Q32JV", "MX25L3233F", registry);
-            assertTrue(similarity >= 0.3, "W25Q32 and MX25L should have some similarity");
+            assertTrue(similarity >= 0.3 && similarity < 0.75, "W25Q32JV -> MX25L3233F was " + similarity);
         }
 
         @Test
-        @DisplayName("Different size Flash (larger can replace smaller)")
+        @DisplayName("Different size flash is not a replacement")
         void differentSizeFlashShouldBeCompatible() {
             double similarity = calculator.calculateSimilarity(
                     "W25Q32JV", "W25Q128JV", registry);
-            // Metadata-driven: larger capacity can replace smaller (minimumRequired tolerance)
-            // Same type (Flash) + same interface (SPI) = high compatibility
-            assertTrue(similarity >= MEDIUM_SIMILARITY,
-                    "Larger capacity Flash can replace smaller - Expected >= " + MEDIUM_SIMILARITY + " but was: " + similarity);
+            assertEquals(0.0, similarity, 1e-9);
         }
     }
 
@@ -154,7 +156,7 @@ class MemorySimilarityCalculatorTest {
         void sameMemoryDifferentPackageShouldHaveHighSimilarity() {
             double similarity = calculator.calculateSimilarity(
                     "W25Q32JVSSIQ", "W25Q32JVSFIQ", registry);
-            assertTrue(similarity >= 0.7, "Same memory different package should have high similarity");
+            assertTrue(similarity >= 0.9 && similarity < 1.0, "other package was " + similarity);
         }
     }
 
@@ -175,10 +177,11 @@ class MemorySimilarityCalculatorTest {
         }
 
         @Test
-        @DisplayName("Non-memory MPNs should return 0")
+        @DisplayName("Part numbers that do not decode get the capped pattern score")
         void nonMemoryMpnsShouldReturnZero() {
             double similarity = calculator.calculateSimilarity("LM358", "LM324", registry);
-            assertEquals(0.0, similarity, "Non-memory parts should return 0");
+            assertEquals(UndecodedPartScore.score("LM358", "LM324"), similarity, 1e-9);
+            assertTrue(similarity <= UndecodedPartScore.CAP);
         }
     }
 

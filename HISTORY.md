@@ -138,6 +138,32 @@ to `MUR1100` scored 1.000.
   corpus 370 of 4695 pair rows change, all in `calc.Diode`: 150 hostile pairs fixed, 62 equivalent pairs kept, 152
   other (unknown or already low), 6 worse (same part with a suffix or grade no read document lists). The other four
   baseline files are unchanged.
+### Memory similarity: documented decoding and gated scoring (S13, behaviour change)
+
+`MemorySimilarityCalculator` no longer uses equivalent groups, a capacity read from the first digits, or a loop
+that skips unreadable specs. `MemoryPartNumberDecoder` reads type, capacity, bus (with I2C address pins and Microwire
+word size), supply range, write page size and package from the numbering schemes of Microchip 24/25/93, Atmel
+AT24C/AT25, six Winbond W25Q devices and six Macronix MX25 devices; each table cites the manufacturer document. The
+score comes from `GatedSpecScore`; two undecoded part numbers get `UndecodedPartScore` (at most 0.4).
+
+Measured, calculator called directly:
+
+| Pair | Before | After |
+|------|--------|-------|
+| 24LC256 / 24LC512 | 0.934, reverse 0.633 | 0.000 both ways |
+| AT24C02 / AT24C256 | 0.934, reverse 0.633 | 0.000 both ways |
+| W25Q16JV / W25Q128JV | 0.934, reverse 0.633 | 0.000 both ways |
+| W25Q32JVSSIQ / W25Q64JVSSIQ | 0.984, reverse 0.684 | 0.000 both ways |
+| 24LC256 to AT24C256C | 0.956 | 0.956 (reverse 0.740: 1.7 V original, 2.5 V candidate) |
+| 24FC512 / 24FC512-E/SM | 0.926 | 0.956 |
+| W25Q128JV / W25Q128JVSIQ | 0.949 | 0.740 (family name, factory option unknown) |
+
+Capacity must be equal: a larger part is not accepted. Golden master: 149 of the 4,172 existing pair rows changed
+and 447 memory decoder pairs were added (324 part numbers added to the corpus). `MemoryHostilePairTest` has 27
+tests; 23 of them fail on the previous calculator.
+
+Not decoded, so capped or 0.0 against a decoded part: ISSI IS25, Winbond 1.8 V series, ST M24/M95, onsemi CAT24,
+SST25, S25FL, GD25. Speed and temperature grade are not scored.
 
 ### Golden master no longer pins the identity hash
 
