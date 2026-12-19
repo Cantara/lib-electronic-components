@@ -1,0 +1,153 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+capacitor	C0603C102J5GACTU	C0603C102J5GAC7411	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0603C102J5GACTU	C0603C102J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0603C102J5GAC7411	C0603C102J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0603C103J5GACTU	C0603C103J5GAC7411	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0603C103J5GACTU	C0603C103J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0603C103J5GAC7411	C0603C103J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0805C102J5GACTU	C0805C102J5GAC7210	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0805C102J5GACTU	C0805C102J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0805C102J5GAC7210	C0805C102J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0805C104J5GACTU	C0805C104J5GAC7210	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0805C104J5GACTU	C0805C104J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0805C104J5GAC7210	C0805C104J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C1206C103J5GACTU	C1206C103J5GAC7210	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C1206C103J5GACTU	C1206C103J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C1206C103J5GAC7210	C1206C103J5GAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, dielectric
+capacitor	C0805C102J5GACTU	C0805C103J5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: capacitance code 102 (1nF) vs 103 (10nF)
+capacitor	C0805C102J5GACTU	C0805C102K5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: tolerance J=5% vs K=10%
+capacitor	C0805C102J5GACTU	C0805C102J3GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: voltage code 5=50V vs 3=25V
+capacitor	C0805C102J5GACTU	C0603C102J5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: case size 0805 vs 0603
+capacitor	C0805C102J5GACTU	C0805C102J1GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: voltage code 5=50V vs 1=100V
+capacitor	C0603C101J5GACTU	C0603C101G5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: tolerance J=5% vs G=2%
+capacitor	C0603C101J5GACTU	C0603C101J4GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: voltage code 5=50V vs 4=16V
+capacitor	C0805C103J5GACTU	C1206C103J5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: case size 0805 vs 1206
+capacitor	C0603C509C5GACTU	C0603C509D5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: tolerance C=+-0.25pF vs D=+-0.5pF (5.0pF, code 509)
+capacitor	C0603C100J5GACTU	C0603C101J5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: capacitance code 100 (10pF) vs 101 (100pF)
+capacitor	C0805C102J5GACTU	C0805C202J5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: capacitance code 102 (1nF) vs 202 (2nF)
+capacitor	C0603C102J5GACTU	C0603C102J2GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: voltage code 5=50V vs 2=200V
+capacitor	C0805C104K8PACTU	C0805C104K8PAC7210	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0805C104K8PACTU	C0805C104K8PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0805C104K8PAC7210	C0805C104K8PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0603C104K8PACTU	C0603C104K8PAC7411	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0603C104K8PACTU	C0603C104K8PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0603C104K8PAC7411	C0603C104K8PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C1206C107M9PACTU	C1206C107M9PAC7210	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, X5R
+capacitor	C1206C107M9PACTU	C1206C107M9PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C1206C107M9PAC7210	C1206C107M9PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0402C104K8PACTU	C0402C104K8PAC7411	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0402C104K8PACTU	C0402C104K8PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0402C104K8PAC7411	C0402C104K8PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0805C106M9PACTU	C0805C106M9PAC7210	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs 13in reel); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0805C106M9PACTU	C0805C106M9PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (7in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0805C106M9PAC7210	C0805C106M9PAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R C-Spec: only packaging differs (13in reel vs bulk bag (blank)); same case, capacitance, tolerance, voltage, X5R
+capacitor	C0805C104K8PACTU	C0805C105K8PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: capacitance code 104 (100nF) vs 105 (1uF)
+capacitor	C0805C104K8PACTU	C0805C104M8PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: tolerance K=10% vs M=20%
+capacitor	C0805C104K8PACTU	C0805C104K4PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: voltage code 8=10V vs 4=16V
+capacitor	C0805C104K8PACTU	C0805C104K9PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: voltage code 8=10V vs 9=6.3V
+capacitor	C0805C104K8PACTU	C0805C104K3PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: voltage code 8=10V vs 3=25V
+capacitor	C0805C104K8PACTU	C0603C104K8PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: case size 0805 vs 0603
+capacitor	C0805C104K6PACTU	C0805C104K5PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: voltage code 6=35V vs 5=50V
+capacitor	C0805C104K8PACTU	C0805C474K8PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: capacitance code 104 (100nF) vs 474 (470nF)
+capacitor	C1206C107M9PACTU	C1206C107M8PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: voltage code 9=6.3V vs 8=10V (100uF)
+capacitor	C1206C107M9PACTU	C0805C107M9PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: case size 1206 vs 0805
+capacitor	C0603C104K7PACTU	C0603C104K1PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: voltage code 7=4V vs 1=100V
+capacitor	T491A475K010AT	T491A475K010AT7280	EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination
+capacitor	T491B226K016AT	T491B226K016AT7280	EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination
+capacitor	T491C106K016AT	T491C106K016AT7280	EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination
+capacitor	T491D226K025AT	T491D226K025AT7280	EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination
+capacitor	T491B475K025AT	T491B475K025AT7280	EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination
+capacitor	T491A226K006AT	T491A226K006AT7280	EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination
+capacitor	T491A475K010AT	T491A475M010AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: tolerance K=10% vs M=20%
+capacitor	T491A475K010AT	T491A475K016AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: rated voltage 010=10V vs 016=16V
+capacitor	T491A475K010AT	T491A106K010AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: capacitance 475 (4.7uF) vs 106 (10uF)
+capacitor	T491A475K010AT	T491B475K010AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: case A (3216-18) vs B (3528-21); ESR/ripple differ in ratings table
+capacitor	T491B226K016AT	T491C226K016AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: case B (3528-21) vs C (6032-28)
+capacitor	T491D226K025AT	T491D226K035AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: rated voltage 025=25V vs 035=35V
+capacitor	T491D106K020AT	T491D106K025AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: rated voltage 020=20V vs 025=25V
+capacitor	T491C475K050AT	T491C475K025AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: rated voltage 050=50V vs 025=25V
+capacitor	T491A226K006AT	T491A226K010AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: rated voltage 006=6.3V vs 010=10V
+capacitor	T491B106K016AT	T491B226K016AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: capacitance 106 (10uF) vs 226 (22uF)
+capacitor	T491C106K020AT	T491D106K020AT	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_T2005_T491.pdf	KEMET T491: case C (6032-28) vs D (7343-31)
+capacitor	TPSB107M004R0200	TPSB107M004S0200	EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TPSB476M006R0250	TPSB476M006S0250	EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TPSA106M006R1500	TPSA106M006S1500	EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TPSB107M004R0500	TPSB107M004S0500	EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TPSB107M004R0200	TPSB107M004R0350	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS: ESR code 0200 vs 0350 mOhm (listed as separate rows for the same 100uF 4V B case)
+capacitor	TPSB107M004R0200	TPSB107M004R0500	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS: ESR code 0200 vs 0500 mOhm
+capacitor	TPSB107M004R0350	TPSB107M004R0500	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS: ESR code 0350 vs 0500 mOhm
+capacitor	TPSB476M006R0250	TPSB476M006R0350	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS: ESR code 0250 vs 0350 mOhm (47uF 6.3V B)
+capacitor	TPSA106M006R1500	TPSB106M006R1500	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS: case A vs B (10uF 6.3V)
+capacitor	TPSA106M006R1500	TPSA106K006R1500	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS: tolerance M=20% vs K=10%
+capacitor	TPSB107M004R0200	TPSB107M002R0200	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS: rated voltage 004=4V vs 002=2.5V
+capacitor	TPSB476M006R0350	TPSB476M006R0500	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPS.pdf	AVX TPS: ESR code 0350 vs 0500 mOhm
+capacitor	08055C103MAT2A	08055C103MAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	06033C104KAT2A	06033C104KAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	08055C102KAT2A	08055C102KAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	12065C106KAT2A	12065C106KAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	08053C104MAT2A	08053C104MAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	08055C103MAT2A	08055C104MAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: capacitance code 103 (10nF) vs 104 (100nF)
+capacitor	08055C103MAT2A	08055C103KAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: tolerance M=20% vs K=10%
+capacitor	08055C103KAT2A	08055C103JAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: tolerance K=10% vs J=5%
+capacitor	08055C103MAT2A	08053C103MAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: voltage code 5=50V vs 3=25V
+capacitor	08055C103MAT2A	08051C103MAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: voltage code 5=50V vs 1=100V
+capacitor	08055C103MAT2A	06035C103MAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: size 0805 vs 0603
+capacitor	08053C104KAT2A	0805YC104KAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: voltage code 3=25V vs Y=16V
+capacitor	08055C102KAT2A	12065C102KAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: size 0805 vs 1206
+capacitor	06033C104KAT2A	0603ZC104KAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: voltage code 3=25V vs Z=10V
+capacitor	08055C103MAT2A	08057C103MAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/X7RDielectric.pdf	AVX X7R: voltage code 5=50V vs 7=500V
+capacitor	08053G104ZAT2A	08053G104ZAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	06033G104ZAT2A	06033G104ZAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	08055G104ZAT2A	08055G104ZAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	12063G105ZAT2A	12063G105ZAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	08053G104ZAT2A	0805YG104ZAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V: voltage code 3=25V vs Y=16V
+capacitor	08053G104ZAT2A	08055G104ZAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V: voltage code 3=25V vs 5=50V
+capacitor	08053G104ZAT2A	08053G105ZAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V: capacitance code 104 (100nF) vs 105 (1uF)
+capacitor	08053G104ZAT2A	06033G104ZAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V: size 0805 vs 0603
+capacitor	08053G104ZAT2A	08056G104ZAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V: voltage code 3=25V vs 6=6.3V
+capacitor	06033G104ZAT2A	06033G474ZAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/Y5V.pdf	AVX Y5V: capacitance code 104 vs 474
+capacitor	TPMD337M004R0025	TPMD337M004S0025	EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TPME687M004R0018	TPME687M004S0018	EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TPME158M002R0015	TPME158M002S0015	EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TPMD477M004R0035	TPMD477M004S0035	EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TPMD337M004R0025	TPMD337M004R0035	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM: ESR code 0025 vs 0035 mOhm (330uF 4V D)
+capacitor	TPME687M004R0018	TPME687M004R0023	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM: ESR code 0018 vs 0023 mOhm (680uF 4V E)
+capacitor	TPME158M002R0012	TPME158M002R0015	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM: ESR code 0012 vs 0015 mOhm (1500uF 2.5V E)
+capacitor	TPME158M002R0015	TPME158M002R0018	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM: ESR code 0015 vs 0018 mOhm
+capacitor	TPMD337M004R0025	TPMD477M004R0025	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM: capacitance 337 (330uF) vs 477 (470uF)
+capacitor	TPMD477M004R0025	TPMD687M004R0025	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM: capacitance 477 (470uF) vs 687 (680uF)
+capacitor	TPME687M004R0018	TPMD687M004R0025	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TPM.pdf	AVX TPM: case E vs D and ESR 0018 vs 0025
+capacitor	TRJA106K006RRJ	TRJA106K006SRJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, tolerance, voltage, standard suffix
+capacitor	TRJB226K006RRJ	TRJB226K006SRJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, tolerance, voltage, standard suffix
+capacitor	TRJC336K004RRJ	TRJC336K004SRJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, tolerance, voltage, standard suffix
+capacitor	TRJA156K006RRJ	TRJA156K006SRJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, tolerance, voltage, standard suffix
+capacitor	TRJA106K006RRJ	TRJB106K006RRJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ: case A vs B (10uF 6.3V)
+capacitor	TRJA106K006RRJ	TRJA106M006RRJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ: tolerance K=10% vs M=20%
+capacitor	TRJA106K006RRJ	TRJA156K006RRJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ: capacitance 106 (10uF) vs 156 (15uF)
+capacitor	TRJA226K006RRJ	TRJB226K006RRJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ: case A vs B (22uF 6.3V)
+capacitor	TRJB226K006RRJ	TRJC226K006RRJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ: case B vs C (22uF 6.3V)
+capacitor	TRJC336K004RRJ	TRJB336K006RRJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TRJ.pdf	AVX TRJ: case C 4V vs case B 6.3V (33uF)
+capacitor	TLJK476M004R1500	TLJK476M004S1500	EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TLJP476M004R3000	TLJP476M004S3000	EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TLJA107M004R0500	TLJA107M004S0500	EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TLJR686M004R2900	TLJR686M004S2900	EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TLJK476M004R1500	TLJN476M004R4000	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ: case K vs N and ESR 1500 vs 4000 mOhm (47uF 4V)
+capacitor	TLJP476M004R3000	TLJR476M004R3000	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ: case P vs R (47uF 4V, same ESR 3000)
+capacitor	TLJK686M004R1200	TLJS686M004R1500	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ: case K vs S and ESR 1200 vs 1500 mOhm (68uF 4V)
+capacitor	TLJA107M004R0500	TLJG107M004R0800	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ: case A vs G and ESR 0500 vs 0800 mOhm (100uF 4V)
+capacitor	TLJN336M004R8000	TLJR336M004R3000	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ: case N vs R and ESR 8000 vs 3000 mOhm (33uF 4V)
+capacitor	TLJN476M004R4000	TLJN686M004R8000	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ: capacitance 476 (47uF) vs 686 (68uF)
+capacitor	TLJN686M004R8000	TLJP686M004R3000	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TLJ.pdf	AVX TLJ: case N vs P and ESR 8000 vs 3000 mOhm (68uF 4V)
+capacitor	UHE1A102MPD	UHE1A102MPD6	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: same 1000uF 10V but case size 8x20 vs 10x16 (different dimensions, ESR, ripple in table)
+capacitor	UHE1A222MPD	UHE1A222MHD6	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: 2200uF 10V case 10x31.5 vs 12.5x20
+capacitor	UHE1A222MHD6	UHE1A222MHD3	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: 2200uF 10V case 12.5x20 vs 16x15
+capacitor	UHE1C102MHD6	UHE1E102MHD6	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: rated voltage code 1C=16V vs 1E=25V
+capacitor	UHE1E102MHD6	UHE1E102MHD3	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: 1000uF 25V case 12.5x20 vs 16x15
+capacitor	UHE1A102MPD	UHE1A152MPD	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: capacitance code 102 (1000uF) vs 152 (1500uF)
+capacitor	UHE1V102MHD6	UHE1V122MHD6	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: capacitance code 102 (1000uF) vs 122 (1200uF)
+capacitor	UHE0J102MPD	UHE1A102MPD	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: rated voltage code 0J=6.3V vs 1A=10V
+capacitor	UHE1H102MHD6	UHE1H102MHD3	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: 1000uF 50V case 16x25 vs 18x20
+capacitor	UHE1J471MHD6	UHE1H471MHD6	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: rated voltage code 1J=63V vs 1H=50V
+capacitor	UHE1C471MPD6	UHE1E471MPD6	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: rated voltage code 1C=16V vs 1E=25V
+capacitor	UHE1V221MPD6	UHE1V471MHD6	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: capacitance 220uF vs 470uF at 35V
+capacitor	UHE1E331MPD6	UHE1E471MPD6	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf	Nichicon UHE: capacitance code 331 (330uF) vs 471 (470uF) at 25V

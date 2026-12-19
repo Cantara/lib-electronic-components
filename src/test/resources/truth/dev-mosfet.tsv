@@ -1,0 +1,144 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+mosfet	IRL540	IRLZ44N	NOT_EQUIVALENT	https://www.vishay.com/docs/91300/irl540.pdf	Vds differs: IRL540 100 V vs IRLZ44N 55 V (both N-ch)
+mosfet	IRL540	IRFZ44	NOT_EQUIVALENT	https://www.vishay.com/docs/91300/irl540.pdf	Vds differs: IRL540 100 V vs IRFZ44 60 V (both N-ch)
+mosfet	IRLZ44	IRLZ44N	NOT_EQUIVALENT	https://www.vishay.com/docs/91328/irlz44.pdf	Vds differs: IRLZ44 60 V vs IRLZ44N 55 V (both N-ch)
+mosfet	IRLB8721	IRLZ44N	NOT_EQUIVALENT	https://www.infineon.com/dgdl/irlb8721pbf.pdf?fileId=5546d462533600a40153566056732591	Vds differs: IRLB8721 30 V vs IRLZ44N 55 V (both N-ch)
+mosfet	IRLZ44N	IRLML2502	NOT_EQUIVALENT	https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32752	Vds differs: IRLZ44N 55 V vs IRLML2502 20 V (both N-ch)
+mosfet	IRF9540N	DMP2008UFG	NOT_EQUIVALENT	https://www.infineon.com/dgdl/irf9540npbf.pdf?fileId=5546d462533600a40153562e7ba02d1a	Vds differs: IRF9540N -100 V vs DMP2008UFG -20 V (both P-ch)
+mosfet	IRLZ44	IRLML2502	NOT_EQUIVALENT	https://www.vishay.com/docs/91328/irlz44.pdf	Vds differs: IRLZ44 60 V vs IRLML2502 20 V (both N-ch)
+mosfet	AO3400A	2N7002K	NOT_EQUIVALENT	https://www.aosmd.com/res/data_sheets/AO3400A.pdf	Vds differs: AO3400A 30 V vs 2N7002K 60 V (both N-ch)
+mosfet	AO4407A	DMP3036SSS	NOT_EQUIVALENT	https://www.aosmd.com/res/data_sheets/AO4407A.pdf	package differs: AO4407A SOIC-8 vs DMP3036SSS SO-8 (both P-ch -30 V)
+mosfet	FDN337N	FDV301N	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/fdn337n-d.pdf	Vds differs: FDN337N 30 V vs FDV301N 25 V (both N-ch)
+mosfet	FDV301N	FQP30N06L	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/fdv301n-d.pdf	Vds differs: FDV301N 25 V vs FQP30N06L 60 V (both N-ch)
+mosfet	FDN337N	FQP30N06L	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/fdn337n-d.pdf	Vds differs: FDN337N 30 V vs FQP30N06L 60 V (both N-ch)
+mosfet	NDS355AN	STP55NF06FP	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/nds355an-d.pdf	Vds differs: NDS355AN 30 V vs STP55NF06FP 60 V (both N-ch)
+mosfet	STP55NF06	STP55NF06FP	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp55nf06.pdf	package differs: STP55NF06 TO-220 vs STP55NF06FP TO-220FP (both N-ch 60 V)
+mosfet	STP55NF06FP	STP60NF06	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp55nf06.pdf	package differs: STP55NF06FP TO-220FP vs STP60NF06 TO-220 (both N-ch 60 V)
+mosfet	STB55NF06	STB80NF55-06-1	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp55nf06.pdf	Vds differs: STB55NF06 60 V vs STB80NF55-06-1 55 V (both N-ch)
+mosfet	STP55NF06	STP60NF06	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp55nf06.pdf	drain current differs: STP55NF06 50 A vs STP60NF06 60 A (both N-ch 60 V TO-220)
+mosfet	STP80NF55-06	STP80NF55-06FP	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp80nf55-06.pdf	package differs: STP80NF55-06 TO-220 vs STP80NF55-06FP TO-220FP (both N-ch 55 V)
+mosfet	STP60NF06	STP80NF55-06FP	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp60nf06.pdf	Vds differs: STP60NF06 60 V vs STP80NF55-06FP 55 V (both N-ch)
+mosfet	STP80NF55-06	STB80NF55-06-1	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp80nf55-06.pdf	package differs: STP80NF55-06 TO-220 vs STB80NF55-06-1 I2PAK (both N-ch 55 V)
+mosfet	IRLML2502	CSD19536KCS	NOT_EQUIVALENT	https://www.infineon.com/dgdl/irlml2502pbf.pdf?fileId=5546d462533600a4015355e0fb2f1950	Vds differs: IRLML2502 20 V vs CSD19536KCS 100 V (both N-ch)
+mosfet	CSD25402Q3A	DMP3036SSS	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/csd25402q3a.pdf	Vds differs: CSD25402Q3A -20 V vs DMP3036SSS -30 V (both P-ch)
+mosfet	Si2301CDS	DMP3036SSS	NOT_EQUIVALENT	https://www.vishay.com/docs/68741/si2301cd.pdf	Vds differs: Si2301CDS -20 V vs DMP3036SSS -30 V (both P-ch)
+mosfet	STP80NF55-06FP	Si2300DS	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp80nf55-06.pdf	Vds differs: STP80NF55-06FP 55 V vs Si2300DS 30 V (both N-ch)
+mosfet	2N7002K	DMN6040SVT	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/2N7002K.pdf	package differs: 2N7002K SOT23 vs DMN6040SVT TSOT26 (both N-ch 60 V)
+mosfet	BSS123	BSS127	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/BSS123.pdf	Vds differs: BSS123 100 V vs BSS127 600 V (both N-ch)
+mosfet	BSS138W	BSS138Q	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/BSS138W.pdf	package differs: BSS138W SOT323 vs BSS138Q SOT23 (both N-ch 50 V)
+mosfet	BSS84	ZXMP10A13F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/BSS84.pdf	Vds differs: BSS84 -50 V vs ZXMP10A13F -100 V (both P-ch)
+mosfet	DMG2302U	DMG3406L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG2302U.pdf	Vds differs: DMG2302U 20 V vs DMG3406L 30 V (both N-ch)
+mosfet	DMG2305UX	DMG1013T	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf	package differs: DMG2305UX SOT23 vs DMG1013T SOT523 (both P-ch -20 V)
+mosfet	DMG4800LSD	DMG1026UV	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG4800LSD.pdf	Vds differs: DMG4800LSD 30 V vs DMG1026UV 60 V (both dual N-ch)
+mosfet	DMN10H220L	DMN6075S	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN10H220L.pdf	Vds differs: DMN10H220L 100 V vs DMN6075S 60 V (both N-ch)
+mosfet	DMN2041L	DMN2005UPS	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2041L.pdf	package differs: DMN2041L SOT23 vs DMN2005UPS PowerDI5060-8 (both N-ch 20 V)
+mosfet	DMN2075U	DMN2004WK	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2075U.pdf	package differs: DMN2075U SOT23 vs DMN2004WK SOT323 (both N-ch 20 V)
+mosfet	DMN6040SVT	DMN6040SK3	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN6040SVT.pdf	package differs: DMN6040SVT TSOT26 vs DMN6040SK3 TO252 (both N-ch 60 V)
+mosfet	DMP2004K	DMP2008UFG	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2004K.pdf	package differs: DMP2004K SOT23 vs DMP2008UFG POWERDI3333-8 (both P-ch -20 V)
+mosfet	DMP3099L	DMP3010LK3	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3099L.pdf	package differs: DMP3099L SOT23 vs DMP3010LK3 TO252 (both P-ch -30 V)
+mosfet	DMP4015SK3	DMP6350S	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP4015SK3.pdf	Vds differs: DMP4015SK3 -40 V vs DMP6350S -60 V (both P-ch)
+mosfet	DMG6968U	DMG3406L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG6968U.pdf	Vds differs: DMG6968U 20 V vs DMG3406L 30 V (both N-ch)
+mosfet	DMN2005UPS	DMN2004WK	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2005UPS.pdf	package differs: DMN2005UPS PowerDI5060-8 vs DMN2004WK SOT323 (both N-ch 20 V)
+mosfet	DMN2005UPS	DMN2310U	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2005UPS.pdf	package differs: DMN2005UPS PowerDI5060-8 vs DMN2310U SOT23 (both N-ch 20 V)
+mosfet	DMN2400UV	DMN2991UDJ	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2400UV.pdf	package differs: DMN2400UV SOT563 vs DMN2991UDJ SOT963 (both dual N-ch 20 V)
+mosfet	DMN3115UDM	DMN3033LSN	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3115UDM.pdf	package differs: DMN3115UDM SOT26 vs DMN3033LSN SC59 (both N-ch 30 V)
+mosfet	DMN3730U	DMN3032LE	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3730U.pdf	package differs: DMN3730U SOT23 vs DMN3032LE SOT223 (both N-ch 30 V)
+mosfet	DMN6040SVT	DMN6075S	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN6040SVT.pdf	package differs: DMN6040SVT TSOT26 vs DMN6075S SOT23 (both N-ch 60 V)
+mosfet	DMN6040SVT	DMN6140L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN6040SVT.pdf	package differs: DMN6040SVT TSOT26 vs DMN6140L SOT23 (both N-ch 60 V)
+mosfet	DMN63D8L	DMN601K	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN63D8L.pdf	Vds differs: DMN63D8L 30 V vs DMN601K 60 V (both N-ch)
+mosfet	DMN63D8L	DMN65D8L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN63D8L.pdf	Vds differs: DMN63D8L 30 V vs DMN65D8L 60 V (both N-ch)
+mosfet	DMP2004K	DMP1045U	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2004K.pdf	Vds differs: DMP2004K -20 V vs DMP1045U -12 V (both P-ch)
+mosfet	DMP2035U	DMP2008UFG	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2035U.pdf	package differs: DMP2035U SOT23 vs DMP2008UFG POWERDI3333-8 (both P-ch -20 V)
+mosfet	DMP3010LK3	DMP3099LQ	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3010LK3.pdf	package differs: DMP3010LK3 TO252 vs DMP3099LQ SOT23 (both P-ch -30 V)
+mosfet	DMP3099L	DMP3036SSS	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3099L.pdf	package differs: DMP3099L SOT23 vs DMP3036SSS SO-8 (both P-ch -30 V)
+mosfet	DMP3099L	DMP3085LSD	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3099L.pdf	package differs: DMP3099L SOT23 vs DMP3085LSD SO-8 (both P-ch -30 V)
+mosfet	DMP6350S	DMP2008UFG	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP6350S.pdf	Vds differs: DMP6350S -60 V vs DMP2008UFG -20 V (both P-ch)
+mosfet	2N7002	DMN2058U	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/2N7002.pdf	Vds differs: 2N7002 60 V vs DMN2058U 20 V (both N-ch)
+mosfet	2N7002DW	DMN2004VK	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/2N7002DW.pdf	Vds differs: 2N7002DW 60 V vs DMN2004VK 20 V (both dual N-ch)
+mosfet	BSS138W	BSS127	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/BSS138W.pdf	Vds differs: BSS138W 50 V vs BSS127 600 V (both N-ch)
+mosfet	BSS123	BSS138Q	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/BSS123.pdf	Vds differs: BSS123 100 V vs BSS138Q 50 V (both N-ch)
+mosfet	DMG1013T	DMP2100U	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG1013T.pdf	package differs: DMG1013T SOT523 vs DMP2100U SOT23 (both P-ch -20 V)
+mosfet	DMG1026UV	DMN2004VK	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG1026UV.pdf	Vds differs: DMG1026UV 60 V vs DMN2004VK 20 V (both dual N-ch)
+mosfet	DMG3406L	DMN3032LE	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG3406L.pdf	package differs: DMG3406L SOT23 vs DMN3032LE SOT223 (both N-ch 30 V)
+mosfet	DMN2004VK	DMN2991UDJ	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2004VK.pdf	package differs: DMN2004VK SOT563 vs DMN2991UDJ SOT963 (both dual N-ch 20 V)
+mosfet	DMN2041L	DMN2004WK	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2041L.pdf	package differs: DMN2041L SOT23 vs DMN2004WK SOT323 (both N-ch 20 V)
+mosfet	DMN2005UPS	DMN2058U	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2005UPS.pdf	package differs: DMN2005UPS PowerDI5060-8 vs DMN2058U SOT23 (both N-ch 20 V)
+mosfet	DMN2004WK	DMN2230UQ	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2004WK.pdf	package differs: DMN2004WK SOT323 vs DMN2230UQ SOT23 (both N-ch 20 V)
+mosfet	DMN2991UDJ	DMN3135LVT	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2991UDJ.pdf	Vds differs: DMN2991UDJ 20 V vs DMN3135LVT 30 V (both dual N-ch)
+mosfet	DMN3009SK3	DMN3060L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3009SK3.pdf	package differs: DMN3009SK3 TO252 vs DMN3060L SOT23 (both N-ch 30 V)
+mosfet	DMN3032LE	DMN3033LSN	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3032LE.pdf	package differs: DMN3032LE SOT223 vs DMN3033LSN SC59 (both N-ch 30 V)
+mosfet	DMN3033LSN	DMN3060L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3033LSN.pdf	package differs: DMN3033LSN SC59 vs DMN3060L SOT23 (both N-ch 30 V)
+mosfet	DMN3032LE	DMN3060L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3032LE.pdf	package differs: DMN3032LE SOT223 vs DMN3060L SOT23 (both N-ch 30 V)
+mosfet	DMN2400UV	DMN3135LVT	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2400UV.pdf	Vds differs: DMN2400UV 20 V vs DMN3135LVT 30 V (both dual N-ch)
+mosfet	DMN2400UV	DMN4026SSD	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2400UV.pdf	Vds differs: DMN2400UV 20 V vs DMN4026SSD 40 V (both dual N-ch)
+mosfet	DMN6040SVT	DMN601K	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN6040SVT.pdf	package differs: DMN6040SVT TSOT26 vs DMN601K SOT23 (both N-ch 60 V)
+mosfet	DMN6075S	DMN6040SK3	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN6075S.pdf	package differs: DMN6075S SOT23 vs DMN6040SK3 TO252 (both N-ch 60 V)
+mosfet	DMP2008UFG	DMP2100U	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2008UFG.pdf	package differs: DMP2008UFG POWERDI3333-8 vs DMP2100U SOT23 (both P-ch -20 V)
+mosfet	DMP3010LK3	DMP2100U	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3010LK3.pdf	Vds differs: DMP3010LK3 -30 V vs DMP2100U -20 V (both P-ch)
+mosfet	DMP2008UFG	DMP2215L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2008UFG.pdf	package differs: DMP2008UFG POWERDI3333-8 vs DMP2215L SOT23 (both P-ch -20 V)
+mosfet	DMP3010LK3	DMP3085LSD	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3010LK3.pdf	package differs: DMP3010LK3 TO252 vs DMP3085LSD SO-8 (both P-ch -30 V)
+mosfet	DMP3036SSS	DMP3099LQ	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3036SSS.pdf	package differs: DMP3036SSS SO-8 vs DMP3099LQ SOT23 (both P-ch -30 V)
+mosfet	DMP3036SSS	DMP3130L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3036SSS.pdf	package differs: DMP3036SSS SO-8 vs DMP3130L SOT23 (both P-ch -30 V)
+mosfet	DMP3010LK3	DMP3160L	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3010LK3.pdf	package differs: DMP3010LK3 TO252 vs DMP3160L SOT23 (both P-ch -30 V)
+mosfet	ZVN4306A	ZXMN3A01E6	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ZVN4306A.pdf	Vds differs: ZVN4306A 60 V vs ZXMN3A01E6 30 V (both N-ch)
+mosfet	ZXM61N03F	ZXMN2A01E6	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ZXM61N03F.pdf	Vds differs: ZXM61N03F 30 V vs ZXMN2A01E6 20 V (both N-ch)
+mosfet	ZXMN2A01E6	ZXMN6A07F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ZXMN2A01E6.pdf	Vds differs: ZXMN2A01E6 20 V vs ZXMN6A07F 60 V (both N-ch)
+mosfet	ZXMN3A01E6	ZXMN6A07F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ZXMN3A01E6.pdf	Vds differs: ZXMN3A01E6 30 V vs ZXMN6A07F 60 V (both N-ch)
+mosfet	ZXMP10A13F	ZXMP3A13F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ZXMP10A13F.pdf	Vds differs: ZXMP10A13F -100 V vs ZXMP3A13F -30 V (both P-ch)
+mosfet	DMP2035U	ZXMP3A13F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2035U.pdf	Vds differs: DMP2035U -20 V vs ZXMP3A13F -30 V (both P-ch)
+mosfet	ZXM61N03F	ZXMN6A07F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ZXM61N03F.pdf	Vds differs: ZXM61N03F 30 V vs ZXMN6A07F 60 V (both N-ch)
+mosfet	STB80NF55-06-1	DMG2305UX	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp80nf55-06.pdf	channel/polarity differs: STB80NF55-06-1 N-ch 55 V I2PAK vs DMG2305UX P-ch -20 V SOT23
+mosfet	Si2300DS	2N7002DW	NOT_EQUIVALENT	https://www.vishay.com/docs/65701/si2300ds.pdf	channel/polarity differs: Si2300DS N-ch 30 V SOT-23 vs 2N7002DW dual N-ch 60 V SOT363
+mosfet	DMN3009SK3	DMP2008UFG	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3009SK3.pdf	channel/polarity differs: DMN3009SK3 N-ch 30 V TO252 vs DMP2008UFG P-ch -20 V POWERDI3333-8
+mosfet	Si2300DS	DMP3130L	NOT_EQUIVALENT	https://www.vishay.com/docs/65701/si2300ds.pdf	channel/polarity differs: Si2300DS N-ch 30 V SOT-23 vs DMP3130L P-ch -30 V SOT23
+mosfet	STB55NF06	DMP2035U	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stp55nf06.pdf	channel/polarity differs: STB55NF06 N-ch 60 V D2PAK vs DMP2035U P-ch -20 V SOT23
+mosfet	DMP3036SSS	DMN2004VK	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3036SSS.pdf	channel/polarity differs: DMP3036SSS P-ch -30 V SO-8 vs DMN2004VK dual N-ch 20 V SOT563
+mosfet	IRLZ44N	DMN2004VK	NOT_EQUIVALENT	https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32752	channel/polarity differs: IRLZ44N N-ch 55 V TO-220 vs DMN2004VK dual N-ch 20 V SOT563
+mosfet	DMG2305UX	DMN2991UDJ	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf	channel/polarity differs: DMG2305UX P-ch -20 V SOT23 vs DMN2991UDJ dual N-ch 20 V SOT963
+mosfet	AO4407A	STP55NF06FP	NOT_EQUIVALENT	https://www.aosmd.com/res/data_sheets/AO4407A.pdf	channel/polarity differs: AO4407A P-ch -30 V SOIC-8 vs STP55NF06FP N-ch 60 V TO-220FP
+mosfet	DMP4015SK3	DMN2230UQ	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP4015SK3.pdf	channel/polarity differs: DMP4015SK3 P-ch -40 V TO252 vs DMN2230UQ N-ch 20 V SOT23
+mosfet	DMP3010LK3	DMN4026SSD	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3010LK3.pdf	channel/polarity differs: DMP3010LK3 P-ch -30 V TO252 vs DMN4026SSD dual N-ch 40 V SO-8
+mosfet	DMN3135LVT	ZXMN6A07F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3135LVT.pdf	channel/polarity differs: DMN3135LVT dual N-ch 30 V TSOT26 vs ZXMN6A07F N-ch 60 V
+mosfet	DMN10H220L	DMP2035U	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN10H220L.pdf	channel/polarity differs: DMN10H220L N-ch 100 V SOT23 vs DMP2035U P-ch -20 V SOT23
+mosfet	DMP3099L	DMN6075S	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3099L.pdf	channel/polarity differs: DMP3099L P-ch -30 V SOT23 vs DMN6075S N-ch 60 V SOT23
+mosfet	Si2300DS	ZXMP10A13F	NOT_EQUIVALENT	https://www.vishay.com/docs/65701/si2300ds.pdf	channel/polarity differs: Si2300DS N-ch 30 V SOT-23 vs ZXMP10A13F P-ch -100 V
+mosfet	DMG1013T	DMN2230UQ	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG1013T.pdf	channel/polarity differs: DMG1013T P-ch -20 V SOT523 vs DMN2230UQ N-ch 20 V SOT23
+mosfet	2N7002K	DMP4015SK3	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/2N7002K.pdf	channel/polarity differs: 2N7002K N-ch 60 V SOT23 vs DMP4015SK3 P-ch -40 V TO252
+mosfet	2N7002DW	ZXMN3A01E6	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/2N7002DW.pdf	channel/polarity differs: 2N7002DW dual N-ch 60 V SOT363 vs ZXMN3A01E6 N-ch 30 V
+mosfet	DMG2302U	DMG1026UV	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG2302U.pdf	channel/polarity differs: DMG2302U N-ch 20 V SOT23 vs DMG1026UV dual N-ch 60 V SOT563
+mosfet	DMP2004K	ZXMN2A01E6	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2004K.pdf	channel/polarity differs: DMP2004K P-ch -20 V SOT23 vs ZXMN2A01E6 N-ch 20 V
+mosfet	IRFZ44	DMP3036SSS	NOT_EQUIVALENT	https://www.vishay.com/docs/91291/irfz44.pdf	channel/polarity differs: IRFZ44 N-ch 60 V TO-220AB vs DMP3036SSS P-ch -30 V SO-8
+mosfet	DMP3085LSD	2N7002	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3085LSD.pdf	channel/polarity differs: DMP3085LSD P-ch -30 V SO-8 vs 2N7002 N-ch 60 V SOT23
+mosfet	IRF9540N	DMN3115UDM	NOT_EQUIVALENT	https://www.infineon.com/dgdl/irf9540npbf.pdf?fileId=5546d462533600a40153562e7ba02d1a	channel/polarity differs: IRF9540N P-ch -100 V TO-220 vs DMN3115UDM N-ch 30 V SOT26
+mosfet	IRL540PbF	IRL540PbF-BE3	EQUIVALENT	https://www.vishay.com/docs/91300/irl540.pdf	ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device
+mosfet	IRFZ44PbF	IRFZ44PbF-BE3	EQUIVALENT	https://www.vishay.com/docs/91291/irfz44.pdf	ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device
+mosfet	IRLZ44PbF	IRLZ44PbF-BE3	EQUIVALENT	https://www.vishay.com/docs/91328/irlz44.pdf	ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device
+mosfet	IRLML2502PbF	IRLML2502TRPbF	EQUIVALENT	https://www.infineon.com/dgdl/irlml2502pbf.pdf?fileId=5546d462533600a4015355e0fb2f1950	ordering table: base part IRLML2502PbF is orderable as TRPbF, tape and reel 3000, same Micro3 SOT-23 device
+mosfet	CSD25402Q3A	CSD25402Q3AT	EQUIVALENT	https://www.ti.com/lit/ds/symlink/csd25402q3a.pdf	ordering table: same SON 3.3x3.3 device, 2500 13-inch reel vs 250 7-inch reel
+mosfet	Si2301CDS-T1-E3	Si2301CDS-T1-GE3	EQUIVALENT	https://www.vishay.com/docs/68741/si2301cd.pdf	ordering line: Pb-free vs Pb-free and halogen-free version of the same SOT-23 device
+mosfet	2N7002K-7	2N7002K-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/2N7002K.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	BSS123-7-F	BSS123-13-F	EQUIVALENT	https://www.diodes.com/assets/Datasheets/BSS123.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	BSS84-7-F	BSS84-13-F	EQUIVALENT	https://www.diodes.com/assets/Datasheets/BSS84.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMG2305UX-7	DMG2305UX-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN10H220L-7	DMN10H220L-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN10H220L.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMP3099L-7	DMP3099L-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3099L.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN2310U-7	DMN2310U-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2310U.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN2400UV-7	DMN2400UV-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2400UV.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN3115UDM-7	DMN3115UDM-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3115UDM.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN6075S-7	DMN6075S-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN6075S.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN6140L-7	DMN6140L-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN6140L.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN63D8L-7	DMN63D8L-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN63D8L.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN65D8L-7	DMN65D8L-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN65D8L.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMP2035U-7	DMP2035U-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2035U.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMP6350S-7	DMP6350S-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP6350S.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	2N7002-7-F	2N7002-13-F	EQUIVALENT	https://www.diodes.com/assets/Datasheets/2N7002.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	2N7002DW-7-F	2N7002DW-13-F	EQUIVALENT	https://www.diodes.com/assets/Datasheets/2N7002DW.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMG3402L-7	DMG3402L-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG3402L.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMG3406L-7	DMG3406L-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMG3406L.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN2004VK-7	DMN2004VK-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2004VK.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN2058U-7	DMN2058U-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2058U.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN2230UQ-7	DMN2230UQ-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN2230UQ.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMN3060L-7	DMN3060L-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMN3060L.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	DMP2008UFG-7	DMP2008UFG-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP2008UFG.pdf	ordering table: same device and package, -7 vs -13 reel packaging code only
+mosfet	DMP3099LQ-7	DMP3099LQ-13	EQUIVALENT	https://www.diodes.com/assets/Datasheets/DMP3099LQ.pdf	ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only
+mosfet	IRFZ44	IRLZ44	NOT_EQUIVALENT	https://www.vishay.com/docs/91328/irlz44.pdf	both 60 V N-ch TO-220AB 0.028 ohm but IRLZ44 is logic-level (Rds(on) specified at VGS 5 V) while IRFZ44 is specified at VGS 10 V

@@ -1,0 +1,130 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+transistor	MPSA42G	MPSA42RL1G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf	onsemi MPSA42 ordering table: same TO-92 Pb-Free device, only shipping/packing differs
+transistor	MPSA42RL1G	MPSA42RLRAG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf	onsemi MPSA42 ordering table: same TO-92 Pb-Free device, only shipping/packing differs
+transistor	MPSA42G	MPSA42RLRMG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf	onsemi MPSA42 ordering table: same TO-92 Pb-Free device, only shipping/packing differs
+transistor	MPSA42RLRAG	MPSA42RLRPG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf	onsemi MPSA42 ordering table: same TO-92 Pb-Free device, only shipping/packing differs
+transistor	MPSA42G	MPSA42ZL1G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf	onsemi MPSA42 ordering table: same TO-92 Pb-Free device, only shipping/packing differs
+transistor	MPSA42RLRMG	MPSA42ZL1G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf	onsemi MPSA42 ordering table: same TO-92 Pb-Free device, only shipping/packing differs
+transistor	MPSA42	MPSA43	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf	Max ratings table: NPN MPSA42 VCEO 300 V vs MPSA43 VCEO 200 V
+transistor	TIP120	TIP120G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail
+transistor	TIP121	TIP121G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail
+transistor	TIP122	TIP122G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail
+transistor	TIP125	TIP125G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail
+transistor	TIP126	TIP126G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail
+transistor	TIP127	TIP127G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail
+transistor	TIP120G	TIP121G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP121G	TIP122G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP120G	TIP122G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP125G	TIP126G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP126G	TIP127G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP125G	TIP127G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP120G	TIP125G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP121G	TIP126G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP122G	TIP127G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	TIP120G	TIP127G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip120-d.pdf	Max ratings table: TIP120/125 VCEO 60 V, TIP121/126 80 V, TIP122/127 100 V; TIP120-122 are NPN, TIP125-127 are PNP
+transistor	BD135	BD136	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD139	BD140	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD135	BD139	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD135	BD135-16	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD139	BD139-10	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD139-10	BD139-16	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD136	BD136-16	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD135-16	BD136-16	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD139-16	BD140-16	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD136	BD140	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	BD135	BD140	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/bd135.pdf	ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped
+transistor	TIP120	TIP121	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP121	TIP122	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP120	TIP122	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP125	TIP127	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP120	TIP125	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP121	TIP125	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP122	TIP125	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP122	TIP127	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP120	TIP127	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	TIP121	TIP127	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip120.pdf	ST TIP120 datasheet: TIP120/121/122 NPN and TIP125/127 PNP; VCEO 60/80/100 V
+transistor	BC817-16LT1G	BC817-16LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	onsemi BC817-xxL ordering table: same device and SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC817-25LT1G	BC817-25LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	onsemi BC817-xxL ordering table: same device and SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC817-40LT1G	BC817-40LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	onsemi BC817-xxL ordering table: same device and SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC817-16LT1G	BC817-25LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C)
+transistor	BC817-25LT1G	BC817-40LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C)
+transistor	BC817-16LT1G	BC817-40LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C)
+transistor	BC817-16LT3G	BC817-25LT3G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C)
+transistor	BC817-25LT3G	BC817-40LT3G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C)
+transistor	BC817-16LT3G	BC817-40LT3G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C)
+transistor	BC817-16LT1G	BC817-40LT3G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf	Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C)
+transistor	2N5550BU	2N5550TA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n5550-d.pdf	onsemi 2N5550 ordering table: same TO-92 3L NPN 140 V device, only packing (bulk, ammo, tape and reel) differs
+transistor	2N5550TA	2N5550TAR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n5550-d.pdf	onsemi 2N5550 ordering table: same TO-92 3L NPN 140 V device, only packing (bulk, ammo, tape and reel) differs
+transistor	2N5550TF	2N5550TFR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n5550-d.pdf	onsemi 2N5550 ordering table: same TO-92 3L NPN 140 V device, only packing (bulk, ammo, tape and reel) differs
+transistor	2N5550BU	2N5550TF	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n5550-d.pdf	onsemi 2N5550 ordering table: same TO-92 3L NPN 140 V device, only packing (bulk, ammo, tape and reel) differs
+transistor	2N5550TAR	2N5550TFR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n5550-d.pdf	onsemi 2N5550 ordering table: same TO-92 3L NPN 140 V device, only packing (bulk, ammo, tape and reel) differs
+transistor	2N4403	2N4403G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4403-d.pdf	onsemi 2N4403 ordering table: same TO-92 PNP 40 V device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	2N4403RLRA	2N4403RLRAG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4403-d.pdf	onsemi 2N4403 ordering table: same TO-92 PNP 40 V device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	2N4403RLRM	2N4403RLRMG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4403-d.pdf	onsemi 2N4403 ordering table: same TO-92 PNP 40 V device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	2N4403G	2N4403RLRPG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4403-d.pdf	onsemi 2N4403 ordering table: same TO-92 PNP 40 V device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	2N4403RLRA	2N4403RLRM	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4403-d.pdf	onsemi 2N4403 ordering table: same TO-92 PNP 40 V device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	2N4403RLRMG	2N4403RLRPG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4403-d.pdf	onsemi 2N4403 ordering table: same TO-92 PNP 40 V device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	BC846ALT1G	BC846ALT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	onsemi BC846ALT1G series ordering table: same device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC846BLT1G	BC846BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	onsemi BC846ALT1G series ordering table: same device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC847ALT1G	BC847ALT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	onsemi BC846ALT1G series ordering table: same device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC847BLT1G	BC847BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	onsemi BC846ALT1G series ordering table: same device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC847CLT1G	BC847CLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	onsemi BC846ALT1G series ordering table: same device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC848BLT1G	BC848BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	onsemi BC846ALT1G series ordering table: same device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC849BLT1G	BC849BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	onsemi BC846ALT1G series ordering table: same device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC846ALT1G	BC847ALT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Max ratings: NPN VCEO BC846 65 V, BC847/BC850 45 V, BC848/BC849 30 V
+transistor	BC847ALT1G	BC848ALT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Max ratings: NPN VCEO BC846 65 V, BC847/BC850 45 V, BC848/BC849 30 V
+transistor	BC846ALT1G	BC848ALT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Max ratings: NPN VCEO BC846 65 V, BC847/BC850 45 V, BC848/BC849 30 V
+transistor	BC846BLT1G	BC848BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Max ratings: NPN VCEO BC846 65 V, BC847/BC850 45 V, BC848/BC849 30 V
+transistor	BC847BLT1G	BC848BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Max ratings: NPN VCEO BC846 65 V, BC847/BC850 45 V, BC848/BC849 30 V
+transistor	BC847CLT1G	BC848CLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Max ratings: NPN VCEO BC846 65 V, BC847/BC850 45 V, BC848/BC849 30 V
+transistor	BC846ALT3G	BC847ALT3G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Max ratings: NPN VCEO BC846 65 V, BC847/BC850 45 V, BC848/BC849 30 V
+transistor	BC847ALT1G	BC847BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800
+transistor	BC847BLT1G	BC847CLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800
+transistor	BC846BLT1G	BC846CLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800
+transistor	BC847ALT3G	BC847CLT3G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800
+transistor	BC848BLT1G	BC848CLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc846alt1-d.pdf	Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800
+transistor	MPSA92G	MPSA92RL1G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	onsemi MPSA92/93 ordering table: same TO-92 PNP device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	MPSA92RLRAG	MPSA92RLRMG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	onsemi MPSA92/93 ordering table: same TO-92 PNP device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	MPSA92G	MPSA92ZL1G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	onsemi MPSA92/93 ordering table: same TO-92 PNP device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	MPSA92RLRMG	MPSA92RLRPG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	onsemi MPSA92/93 ordering table: same TO-92 PNP device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	MPSA93G	MPSA93RLRMG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	onsemi MPSA92/93 ordering table: same TO-92 PNP device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	MPSA92RLRA	MPSA92RLRAG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	onsemi MPSA92/93 ordering table: same TO-92 PNP device; G = Pb-Free, RL* = reel or ammo packing only
+transistor	MPSA92G	MPSA93G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	Max ratings: PNP MPSA92 VCEO -300 V vs MPSA93 -200 V
+transistor	MPSA92RL1G	MPSA93RLRMG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	Max ratings: PNP MPSA92 VCEO -300 V vs MPSA93 -200 V
+transistor	MPSA92RLRA	MPSA93G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf	Max ratings: PNP MPSA92 VCEO -300 V vs MPSA93 -200 V
+transistor	BC546ATA	BC546ABU	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC546BTA	BC546BTF	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC547BBU	BC547BTF	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC547BBU	BC547BTA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC547CBU	BC547CTA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC547CTA	BC547CTFR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC549BTA	BC549BTF	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC550CBU	BC550CTA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC547B	BC547BBU	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	onsemi/Fairchild BC546-BC550 ordering table: same device and TO-92-3, only packing (bulk bag, ammo, tape and reel) differs
+transistor	BC546BTA	BC547BTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	Max ratings: NPN VCEO BC546 65 V, BC547/BC550 45 V, BC548/BC549 30 V
+transistor	BC547BTA	BC548BTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	Max ratings: NPN VCEO BC546 65 V, BC547/BC550 45 V, BC548/BC549 30 V
+transistor	BC549CTA	BC550CTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	Max ratings: NPN VCEO BC546 65 V, BC547/BC550 45 V, BC548/BC549 30 V
+transistor	BC546ATA	BC547ATA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	Max ratings: NPN VCEO BC546 65 V, BC547/BC550 45 V, BC548/BC549 30 V
+transistor	BC547CTA	BC548CTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	Max ratings: NPN VCEO BC546 65 V, BC547/BC550 45 V, BC548/BC549 30 V
+transistor	BC546BTA	BC548BTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	Max ratings: NPN VCEO BC546 65 V, BC547/BC550 45 V, BC548/BC549 30 V
+transistor	BC547BTA	BC547CTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	hFE classification: A 110-220, B 200-450, C 420-800
+transistor	BC547ATA	BC547BTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	hFE classification: A 110-220, B 200-450, C 420-800
+transistor	BC546ATA	BC546BTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	hFE classification: A 110-220, B 200-450, C 420-800
+transistor	BC548BTA	BC548CTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	hFE classification: A 110-220, B 200-450, C 420-800
+transistor	BC549BTA	BC549CTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	hFE classification: A 110-220, B 200-450, C 420-800
+transistor	BC547CBU	BC550CBU	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	BC549/BC550 are low-noise types (noise figure spec) with VEBO 5 V; BC547 has VEBO 6 V and no noise figure limit; BC548 vs BC549 same VCEO 30 V
+transistor	BC548CTA	BC549CTA	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc550-d.pdf	BC549/BC550 are low-noise types (noise figure spec) with VEBO 5 V; BC547 has VEBO 6 V and no noise figure limit; BC548 vs BC549 same VCEO 30 V
+transistor	2N4123	2N4124	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4123-d.pdf	Max ratings: NPN 2N4123 VCEO 30 V vs 2N4124 25 V
+transistor	2N4123RLRM	2N4124G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4123-d.pdf	Max ratings: NPN 2N4123 VCEO 30 V vs 2N4124 25 V
+transistor	2N5401YBU	2N5401YTA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n5401-d.pdf	onsemi 2N5401 ordering table: same TO-92 3L PNP device, bulk vs ammo packing only
+transistor	BD13516STU	BD13716STU	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd139-d.pdf	onsemi/Fairchild BD135/137/139 TO-126 ratings: NPN VCEO 45/60/80 V
+transistor	BD13716STU	BD13916STU	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd139-d.pdf	onsemi/Fairchild BD135/137/139 TO-126 ratings: NPN VCEO 45/60/80 V
+transistor	BD13516STU	BD13916STU	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd139-d.pdf	onsemi/Fairchild BD135/137/139 TO-126 ratings: NPN VCEO 45/60/80 V
+transistor	TIP42C	TIP42CTU	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip42c-d.pdf	onsemi/Fairchild TIP42C ordering table: same TO-220 PNP device, bulk vs rail only
+transistor	TIP42	TIP42C	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip42c-d.pdf	Max ratings: PNP TIP42 VCEO -40 V vs TIP42C -100 V
+transistor	TIP42	TIP42CTU	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip42c-d.pdf	Max ratings: PNP TIP42 VCEO -40 V vs TIP42C -100 V
+transistor	MMBT2222A-7-F	MMBT2222A-13-F	EQUIVALENT	https://www.diodes.com/assets/Datasheets/MMBT2222A.pdf	Diodes MMBT2222A ordering table: same SOT23 part, reel size 7 in (3000) vs 13 in (10000) only
+transistor	MMBT2222A-7-F	MMBT2907A	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/MMBT2222A.pdf	Diodes MMBT2222A datasheet: NPN 40 V; complementary PNP type is MMBT2907A
+transistor	MMBT3904-7-F	MMBT3904-13-F	EQUIVALENT	https://www.diodes.com/assets/Datasheets/MMBT3904.pdf	Diodes MMBT3904 ordering table: same SOT23 part, reel size 7 in (3000) vs 13 in (10000) only
+transistor	MMBT3904-7-F	MMBT3906	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/MMBT3904.pdf	Diodes MMBT3904 datasheet: NPN 40 V; complementary PNP type is MMBT3906
+transistor	2N3904-AP	2N3904-BP	EQUIVALENT	https://www.mccsemi.com/pdf/Products/2N3904(TO-92).pdf	MCC 2N3904 ordering table: same TO-92 NPN 40 V part, -AP ammo packing vs -BP bulk
