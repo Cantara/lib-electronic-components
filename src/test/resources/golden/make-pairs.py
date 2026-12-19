@@ -5,8 +5,8 @@ Usage (from this directory):
     python3 make-pairs.py > corpus-pairs.txt          # pairs
     python3 make-pairs.py --decoder-mpns              # the decoder part numbers this script pairs (all are in corpus-mpns.txt)
 
-The decoder sections build part numbers for ResistorValueExtractor (Vishay CRCW, Yageo RC, Panasonic ERJ) and
-CapacitorPartNumberDecoder (Murata GRM, KEMET C-series) from small tables, so that every branch of both decoders
+The decoder sections build part numbers for ResistorValueExtractor (Vishay CRCW, Yageo RC, Panasonic ERJ),
+CapacitorPartNumberDecoder (Murata GRM, KEMET C-series) and DiodePartNumberDecoder from small tables, so that every branch of both decoders
 (every size, voltage, temperature and dielectric code in their tables, every multiplier digit, the R/K/M notations,
 the jumper forms and unreadable or truncated inputs) is in the corpus and every decoded value goes through
 calculateSimilarity in pairs.
@@ -263,9 +263,115 @@ def decoder_mpns():
         "CC0603KRX7R9BB104", "CC0402JRNPO9BN100", "CC0805KKX7R8BB106", "VJ0603Y104KXAAC", "VJ0805A101JXAAC",
         "885012206020", "GCM188R71H104KA57D", "GCJ188R71H104KA12D", "GRT188R71H104KE13D", "GJM1555C1H1R0BB01D",
         "KRM55WR71H225MH01K", "LLL185R71E104MA01D", "NFM18PC105R0J3D"])
+    out.update(DIODE_UNDECODED)
     for a, b in decoder_pairs():
         out.add(a); out.add(b)
+    for a, b in diode_pairs():
+        out.add(a); out.add(b)
     return sorted(out)
+
+# ---------------------------------------------------------------------------------------------------------------
+# Diodes: the type numbers DiodePartNumberDecoder reads (tables with the manufacturer documents cited there).
+# ---------------------------------------------------------------------------------------------------------------
+DIODE_FAMILIES = [
+    ["1N400%d" % i for i in range(1, 8)], ["1N540%d" % i for i in range(0, 9)], ["RL20%d" % i for i in range(1, 8)],
+    ["1N5817", "1N5818", "1N5819"], ["1N5820", "1N5821", "1N5822"], ["BAT42", "BAT43", "BAT46", "BAT48"],
+    ["MUR105", "MUR110", "MUR115", "MUR120", "MUR130", "MUR140", "MUR160", "MUR180E", "MUR1100E"],
+    ["MUR405", "MUR410", "MUR415", "MUR420", "MUR440", "MUR460"],
+    ["MUR805", "MUR810", "MUR815", "MUR820", "MUR840", "MUR860"],
+    ["UF400%d" % i for i in range(1, 8)], ["1N914", "1N4148"], ["BAT54", "BAT54A", "BAT54C", "BAT54S"],
+    ["1N47%dA" % i for i in range(28, 62)], ["1N52%dB" % i for i in range(21, 68)]]
+ZENER_CODES = ["2V4", "3V3", "5V1", "9V1", "10", "12", "51", "75"]
+DIODE_SUFFIXED = [
+    ("1N4007", ["1N4007G", "1N4007RL", "1N4007RLG", "1N4007FFG", "1N4007-E3/54", "1N4007-E3/73", "1N4007-T"]),
+    ("1N5408", ["1N5408G", "1N5408RLG", "1N5408-E3/54"]), ("RL207", ["RL207-TP", "RL207-AP", "RL207-BP"]),
+    ("1N5819", ["1N5819G", "1N5819RL", "1N5819RLG", "1N5819-E3/54", "1N5819-T"]), ("1N5822", ["1N5822G", "1N5822RLG"]),
+    ("BAT42", ["BAT42-TR", "BAT42-TAP"]), ("BAT46", ["BAT46-TR", "BAT46-TAP"]), ("BAT48", ["BAT48RL"]),
+    ("MUR160", ["MUR160G", "MUR160RL", "MUR160RLG"]), ("MUR1100E", ["MUR1100EG", "MUR1100ERLG"]),
+    ("MUR460", ["MUR460G", "MUR460RLG", "MUR460FFG"]), ("MUR860", ["MUR860G"]), ("UF4007", ["UF4007-E3/54", "UF4007-E3/73"]),
+    ("1N4148", ["1N4148TR", "1N4148TA", "1N4148-TAP", "1N4148-T26A", "1N4148-T50A", "1N4148-T50R"]),
+    ("1N914", ["1N914TR", "1N914TAP", "1N914-T50A"]),
+    ("BAT54S", ["BAT54S-7-F", "BAT54S-13-F", "BAT54SLT1G"]), ("BAT54", ["BAT54-7-F"]), ("BAT54A", ["BAT54A-7-F"]),
+    ("BAT54C", ["BAT54C-7-F"]),
+    ("1N4733A", ["1N4733A-TR", "1N4733A-TAP"]), ("1N5231B", ["1N5231", "1N5231C", "1N5231B-TR", "1N5231B-TAP"]),
+    ("BZX55C5V1", ["BZX55C5V1-TR", "BZX55C5V1-TAP", "BZX55B5V1"]), ("BZX85C5V1", ["BZX85C5V1-TR", "BZX85C5V1-TAP"]),
+    ("BZX84C5V1", ["BZX84C5V1-7-F", "BZX84C5V1-13-F", "BZX84C5V1LT1", "BZX84C5V1LT1G", "BZX84B5V1LT1G", "bzx84c5v1"])]
+DIODE_UNDECODED = [
+    "1N4007W", "1N4008", "1N4148W", "1N4148WS", "1N4148W-7-F", "1N914A", "1N914B", "1N4448", "LL4148", "1N4733", "1N4737",
+    "1N4762A", "1N5268B", "BAT41", "BAT85", "BAT86", "BAT54W", "BAT54SW", "BAT54SLT1", "BAT48ZFILM", "MUR1100", "MUR180",
+    "MUR1520", "MUR1560", "MURF860G", "UF5408", "RL208", "BAV20", "BAV21", "BAS16", "SS14", "SS16", "SB160", "MBR0520",
+    "FR107", "BZX84-C5V1", "BZX84-C12", "BZX84C82", "BZX84C56-7-F", "BZX84B11LT1G", "BZX84C5V1LT3G", "BZX55C82",
+    "BZX85C2V7", "BZX79C5V1", "BZX79C6V2", "BZX384C5V1", "BZT52C5V1", "BZT52C12"]
+
+def diode_pairs():
+    """Pairs that put the decoded diode values through calculateSimilarity (lists of (a, b))."""
+    P = []
+    def add(a, b):
+        P.append((a, b))
+    # neighbours and first-to-last inside every table
+    for fam in DIODE_FAMILIES:
+        for a, b in zip(fam, fam[1:]):
+            add(a, b)
+        add(fam[0], fam[-1])
+    # zener series whose type number spells the voltage
+    series = [("BZX55C", ""), ("BZX55B", ""), ("BZX85C", ""), ("BZX84C", "LT1G"), ("BZX84C", ""), ("BZX84C", "-7-F")]
+    for pre, suf in series:
+        codes = [c for c in ZENER_CODES if not (pre == "BZX85C" and c == "2V4") and not (pre == "BZX84C" and suf != "LT1G" and c == "75")]
+        for a, b in zip(codes, codes[1:]):
+            add(pre + a + suf, pre + b + suf)
+    for c in ZENER_CODES:
+        add("BZX55C" + c, "BZX55B" + c); add("BZX84C" + c + "LT1G", "BZX55C" + c)
+        if c != "2V4":
+            add("BZX55C" + c, "BZX85C" + c)
+        if c != "75":
+            add("BZX84C" + c + "LT1G", "BZX84C" + c); add("BZX84C" + c, "BZX84C" + c + "-7-F")
+    for c in ["3V3", "5V1", "10", "12"]:
+        add("BZX84C" + c + "LT1G", "BZX84B" + c + "LT1G")
+    add("BZX84B5V1LT1G", "BZX84B12LT1G")
+    # the same voltage in a registered zener number and in a spelled one
+    for n47, n52, c in [("1N4728A", "1N5226B", "3V3"), ("1N4733A", "1N5231B", "5V1"), ("1N4739A", "1N5239B", "9V1"),
+                        ("1N4740A", "1N5240B", "10"), ("1N4742A", "1N5242B", "12"), ("1N4757A", "1N5262B", "51"),
+                        ("1N4761A", "1N5267B", "75")]:
+        add(n47, "BZX85C" + c); add(n52, "BZX55C" + c); add(n47, n52); add(n47, "BZX55C" + c)
+    add("1N4733A", "1N4742A"); add("1N5231B", "1N5242B"); add("1N4733A", "1N4733"); add("1N4733", "1N4737")
+    # the same voltage in other families: current, package and function differ
+    for i in range(1, 8):
+        add("1N400%d" % i, "RL20%d" % i); add("1N400%d" % i, "UF400%d" % i)
+    for a, b in [("1N4001", "1N5400"), ("1N4002", "1N5401"), ("1N4003", "1N5402"), ("1N4004", "1N5404"), ("1N4005", "1N5406"),
+                 ("1N4006", "1N5407"), ("1N4007", "1N5408"), ("RL207", "1N5408"), ("1N5817", "1N5820"), ("1N5818", "1N5821"),
+                 ("1N5819", "1N5822"), ("MUR120", "MUR420"), ("MUR420", "MUR820"), ("MUR160", "MUR460"), ("MUR460", "MUR860"),
+                 ("MUR160", "UF4005"), ("MUR1100E", "UF4007"), ("MUR1100E", "1N4007"), ("MUR160", "MUR1100E"), ("MUR160", "MUR120"),
+                 ("1N5819", "1N5817"), ("1N5822", "1N5820"), ("1N4007", "1N5819"), ("1N4148", "1N4007"), ("1N4148", "BAT42"),
+                 ("1N4148", "BAT46"), ("BAT46", "BAT43"), ("BAT42", "BAT54"), ("BAT48", "1N5819"), ("1N4733A", "1N4007"),
+                 ("1N4733A", "1N4001"), ("1N5231B", "1N4148"), ("BAT54S", "BZX84C5V1"), ("BAT54A", "BAT54S"), ("BAT54C", "BAT54S"),
+                 ("BAT54A", "BAT54C"), ("BAT54", "BAT54S")]:
+        add(a, b)
+    # ordering suffixes against the type number and against each other
+    for base, variants in DIODE_SUFFIXED:
+        for v in variants:
+            add(base, v)
+        for a, b in zip(variants, variants[1:]):
+            add(a, b)
+    add("1N5818RLG", "1N5817G"); add("BAT46-TR", "BAT42-TR"); add("1N4007G", "1N4001G"); add("BZX84C12LT1G", "BZX84C5V1LT1G")
+    add("1N4001G", "1N4001"); add("1N4004-E3/54", "1N4004-E3/73"); add("1N4001-T", "1N4007-T")
+    # decoded against undecoded, undecoded against undecoded
+    for u, d in [("1N4007W", "1N4007"), ("1N4008", "1N4007"), ("1N4148W", "1N4148"), ("1N4148WS", "1N4148"), ("1N914A", "1N914"),
+                 ("1N914B", "1N4148"), ("1N4448", "1N4148"), ("LL4148", "1N4148"), ("1N4762A", "1N4761A"), ("1N5268B", "1N5267B"),
+                 ("BAT41", "BAT42"), ("BAT85", "BAT42"), ("BAT54W", "BAT54"), ("BAT54SW", "BAT54S"), ("BAT54SLT1", "BAT54SLT1G"),
+                 ("BAT48ZFILM", "BAT48"), ("MUR1100", "MUR160"), ("MUR1100", "MUR1100E"), ("MUR180", "MUR180E"), ("MUR1520", "MUR120"),
+                 ("MURF860G", "MUR860G"), ("UF5408", "UF4007"), ("RL208", "RL207"), ("BAV21", "1N4148"), ("BAS16", "1N4148"),
+                 ("SS14", "1N5819"), ("SB160", "1N5819"), ("MBR0520", "1N5817"), ("FR107", "UF4007"), ("FR107", "1N4007"),
+                 ("BZX84-C5V1", "BZX84C5V1"), ("BZX84-C12", "BZX84C12"), ("BZX84C82", "BZX84C75LT1G"), ("BZX84C56-7-F", "BZX84C51-7-F"),
+                 ("BZX84B11LT1G", "BZX84C11LT1G"), ("BZX84C5V1LT3G", "BZX84C5V1LT1G"), ("BZX55C82", "BZX55C75"),
+                 ("BZX85C2V7", "BZX85C3V3"), ("BZX79C5V1", "BZX55C5V1"), ("BZX384C5V1", "BZX84C5V1"), ("BZT52C5V1", "BZX84C5V1"),
+                 ("LM358", "1N4148"), ("GRM188R71H104KA93D", "1N4007")]:
+        add(u, d)
+    for a, b in [("1N4148W", "1N4148WS"), ("1N914A", "1N914B"), ("BAT85", "BAT86"), ("BAV20", "BAV21"), ("SS14", "SS16"),
+                 ("MUR1520", "MUR1560"), ("BZX79C6V2", "BZX79C5V1"), ("BZX84-C5V1", "BZX84-C12"), ("BZT52C5V1", "BZT52C12"),
+                 ("BZX79C5V1", "BZX384C5V1"), ("BZT52C5V1", "BZX79C5V1"), ("1N4448", "1N914B"), ("BAT54W", "BAT54SW"),
+                 ("SB160", "SS16"), ("BAS16", "BAV21"), ("1N4148W", "1N4148W-7-F")]:
+        add(a, b)
+    return P
 
 def decoder_pairs():
     """Pairs that put every decoded value through calculateSimilarity (lists of (a, b))."""
@@ -479,6 +585,9 @@ n_decoder = len(pairs) - n_hostile
 for a, b in mosfet_pairs():
     add(a, b)
 n_mosfet = len(pairs) - n_hostile - n_decoder
+for a, b in diode_pairs():
+    add(a, b)
+n_diode = len(pairs) - n_hostile - n_decoder - n_mosfet
 
 # Same-family neighbours: adjacent entries of the sorted corpus that share the first 4 characters
 # (case-insensitive); every 3rd qualifying neighbour and every 4th qualifying skip-one neighbour is kept.
@@ -556,6 +665,7 @@ out.append("# Generated by make-pairs.py from corpus-mpns.txt (sorted, C locale)
 out.append("#   %d hostile pairs (independent review probe PC.java and survey notes A-similarity-calculators.md)" % n_hostile)
 out.append("#   %d decoder pairs (resistor and capacitor values from ResistorValueExtractor and CapacitorPartNumberDecoder: same value across vendors and notations, one decade apart, adjacent EIA values, other sizes, voltage in both directions, other dielectric, every table code, decoded vs undecoded, undecoded vs undecoded)" % n_decoder)
 out.append("#   %d MOSFET pairs (MosfetPartNumberDecoder: every order code against its device, every device against every other, unknown against known, unknown against unknown, other component types)" % n_mosfet)
+out.append("#   %d diode pairs (DiodePartNumberDecoder: neighbours inside every table, the same voltage across families, zener voltages across series, ordering suffixes, decoded vs undecoded, undecoded vs undecoded)" % n_diode)
 out.append("#   %d same-family neighbours (every 3rd adjacent sorted pair sharing the first 4 characters)" % fam)
 out.append("#   %d skip-one neighbours (every 4th pair i, i+2 sharing the first 3 characters)" % skip)
 out.append("#   %d cross-type pairs (stride (k*37)%%N and (k*7919+13)%%N, first characters differ)" % cross)

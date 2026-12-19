@@ -17,6 +17,8 @@ class DiodeSimilarityCalculatorTest {
     private static final double HIGH_SIMILARITY = 0.9;
     private static final double MEDIUM_SIMILARITY = 0.7;
     private static final double LOW_SIMILARITY = 0.3;
+    private static final double REPLACEMENT_MINIMUM =
+            no.cantara.electronic.component.lib.similarity.config.SimilarityProfile.REPLACEMENT.getMinimumScore();
 
     private DiodeSimilarityCalculator calculator;
     private PatternRegistry registry;
@@ -76,17 +78,20 @@ class DiodeSimilarityCalculatorTest {
     class RectifierDiodeTests {
 
         @Test
-        @DisplayName("1N4007 and RL207 should be high similarity (equivalent)")
-        void shouldMatch1N4007andRL207() {
+        @DisplayName("1N4007 and RL207: same voltage, other package, so below the replacement minimum")
+        void rl207IsNotADropInFor1N4007() {
+            // MCC RL201 THRU RL207: 1000 V, 2 A, DO-15. onsemi 1N4001/D: 1000 V, 1 A, DO-41.
             double similarity = calculator.calculateSimilarity("1N4007", "RL207", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "1N4007 and RL207 are 1000V equivalents (similarity: " + similarity + ")");
+            assertTrue(similarity > 0.0 && similarity < REPLACEMENT_MINIMUM,
+                    "1N4007 and RL207 differ in package (similarity: " + similarity + ")");
         }
 
         @Test
-        @DisplayName("1N4001 and RL201 should be high similarity")
-        void shouldMatch1N4001andRL201() {
+        @DisplayName("1N4001 and RL201: same voltage, other package, so below the replacement minimum")
+        void rl201IsNotADropInFor1N4001() {
             double similarity = calculator.calculateSimilarity("1N4001", "RL201", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "1N4001 and RL201 are 50V equivalents (similarity: " + similarity + ")");
+            assertTrue(similarity > 0.0 && similarity < REPLACEMENT_MINIMUM,
+                    "1N4001 and RL201 differ in package (similarity: " + similarity + ")");
         }
 
         @Test
@@ -113,16 +118,16 @@ class DiodeSimilarityCalculatorTest {
         @Test
         @DisplayName("Same voltage Zeners should have high similarity")
         void sameVoltageZenersShouldMatch() {
-            // Both are 5.1V Zeners
-            double similarity = calculator.calculateSimilarity("1N4733", "1N4733", registry);
+            // Both are 5.1V Zeners (Vishay 1N4728A to 1N4761A lists the A types)
+            double similarity = calculator.calculateSimilarity("1N4733A", "1N4733A", registry);
             assertTrue(similarity >= HIGH_SIMILARITY, "Same Zener should have high similarity (similarity: " + similarity + ")");
         }
 
         @Test
         @DisplayName("Different voltage Zeners should have low similarity")
         void differentVoltageZenersShouldDiffer() {
-            // 1N4733 is 5.1V, 1N4742 is 12V
-            double similarity = calculator.calculateSimilarity("1N4733", "1N4742", registry);
+            // 1N4733A is 5.1V, 1N4742A is 12V
+            double similarity = calculator.calculateSimilarity("1N4733A", "1N4742A", registry);
             assertTrue(similarity <= LOW_SIMILARITY, "Different voltage Zeners should have low similarity (similarity: " + similarity + ")");
         }
     }

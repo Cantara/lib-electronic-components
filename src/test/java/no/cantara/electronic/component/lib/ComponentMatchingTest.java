@@ -108,14 +108,14 @@ public class ComponentMatchingTest {
     void testDiodeAlternatives() {
         // Rectifier diodes
         assertHighSimilarity("1N4001", "1N4002", "Compatible rectifier diodes");
-        assertHighSimilarity("1N4007", "RL207", "Equivalent parts different manufacturers");
+        assertHighSimilarity("1N4007", "1N4007-E3/54", "Same part, onsemi type number and Vishay ordering code");
 
         // Small signal diodes
         assertHighSimilarity("1N4148", "1N914", "Known equivalent signal diodes");
-        assertHighSimilarity("BAT54", "BAT54S", "Same diode different package");
+        assertHighSimilarity("BAT54S", "BAT54S-7-F", "Same diode with ordering suffix");
 
         // Zener diodes
-        assertHighSimilarity("1N4733A", "1N4733", "Same zener with/without suffix");
+        assertHighSimilarity("1N4733A", "1N4733A-TR", "Same zener with ordering suffix");
         assertLowSimilarity("1N4733", "1N4737", "Different zener voltages");
     }
 

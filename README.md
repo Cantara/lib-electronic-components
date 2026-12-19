@@ -260,8 +260,8 @@ double sim = MPNUtils.calculateSimilarity("2N2222A", "PN2222A");  // 0.9
 // Same op-amp family
 sim = MPNUtils.calculateSimilarity("LM358N", "MC1458");  // 0.955
 
-// Rectifier diode equivalents (same voltage rating)
-sim = MPNUtils.calculateSimilarity("1N4007", "RL207");   // 1.0
+// Rectifier diode, higher voltage rating in the same series and package
+sim = MPNUtils.calculateSimilarity("1N4001", "1N4007");  // 0.986 (50 V replaced by 1000 V; the reverse is 0.0)
 
 // Logic IC - same function, different technology
 sim = MPNUtils.calculateSimilarity("74LS00", "74HC00"); // 0.9
