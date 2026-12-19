@@ -130,6 +130,11 @@ small positive cross-family score to 0.0 (see HISTORY.md).
   fixed against adjustable, package, grade, buck against linear, the same spec across onsemi, ST and TI, ordering
   suffixes, unknown against known, unknown against unknown). Their part numbers are not in `corpus-mpns.txt` either.
   Regenerate with
+  sections index the corpus, so new corpus entries would move those rows. They therefore have pair rows only.
+  The tolerance section (`tolerance_pairs`, appended after the transistor pairs, pair rows only) pairs every tolerance
+  letter of the Vishay CRCW, Yageo RC, Panasonic ERJ, Murata GRM and KEMET C tables against the others, letters no cited
+  document lists, bare values against part numbers and cross-vendor pairs. `calc.Resistor` / `calc.Capacitor` are directional
+  since the tolerance spec (second argument = replacement): a looser replacement scores 0.0 (resistor) or 0.74 (capacitor). Regenerate with
   `python3 make-pairs.py > corpus-pairs.txt` from this directory.
 - Op-amp coverage: `make-pairs.py` appends `opamp_pairs()` after the transistor pairs: every pair inside each group of orderables of
   the decoded families, the groups against each other, E4 and G4 variants, undecoded parts. Their part numbers are not

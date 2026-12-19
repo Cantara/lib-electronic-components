@@ -74,8 +74,9 @@ class ResistorSimilarityCalculatorTest {
         void sameValueDifferentPackageShouldHaveMediumSimilarity() {
             double similarity = calculator.calculateSimilarity(
                     "CRCW060310K0FKEA", "CRCW080510K0FKEA", registry);
-            // Resistance (CRITICAL) weight dominates: 1.0 / 1.49 = 0.671
-            assertEquals(0.67, similarity, 0.02, "Same value, different package should score ~0.67 (resistance weight dominates)");
+            // Resistance and tolerance (both CRITICAL, both equal) outweigh the package; a package mismatch holds the
+            // score just below the profile minimum 0.75. It was 0.67 (1.0 / 1.49) before the tolerance was scored.
+            assertEquals(0.74, similarity, 0.005, "Same value and tolerance, different package is held at 0.74");
         }
 
         @Test

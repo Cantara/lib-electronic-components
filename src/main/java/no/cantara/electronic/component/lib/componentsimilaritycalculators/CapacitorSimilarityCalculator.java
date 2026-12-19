@@ -86,6 +86,15 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
                 dielectrics ? new SpecValue<>(spec1.dielectric().get(), SpecUnit.NONE) : null,
                 dielectrics ? new SpecValue<>(spec2.dielectric().get(), SpecUnit.NONE) : null);
 
+        // Tolerance: the replacement (second argument) must be as tight or tighter. Scored only when at least one
+        // part reads one; if only one does, the other is unreadable and that is a mismatch.
+        if (spec1.tolerancePercent().isPresent() || spec2.tolerancePercent().isPresent()) {
+            boolean tolerances = spec1.tolerancePercent().isPresent() && spec2.tolerancePercent().isPresent();
+            score.add(metadata.getSpecConfig("tolerance"),
+                    tolerances ? new SpecValue<>(spec1.tolerancePercent().getAsDouble(), SpecUnit.PERCENTAGE) : null,
+                    tolerances ? new SpecValue<>(spec2.tolerancePercent().getAsDouble(), SpecUnit.PERCENTAGE) : null);
+        }
+
         double similarity = score.result();
         logger.debug("Capacitor similarity: {}", similarity);
         return similarity;

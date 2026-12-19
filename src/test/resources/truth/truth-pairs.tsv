@@ -268,3 +268,21 @@ opamp	NE5532P	SA5532AP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/ne5532.p
 opamp	LM358P	NE5532P	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/ne5532.pdf	NE5532 unity-gain bandwidth 12 MHz and supply plus or minus 5 to 15V vs LM358 0.7 MHz and 3 to 30V single supply (lm358.pdf)
 opamp	MCP6002-I/SN	MCP6002-E/SN	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Product Identification System: I = -40 to +85C vs E = -40 to +125C
 opamp	LM2904DG	LM2904VDG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm358-d.pdf	onsemi ordering table: LM2904 -40 to +105C vs LM2904V -40 to +125C
+resistor	CRCW0805100KFKEA	CRCW0805100KJNEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: tolerance F=1% vs J=5% (and TCR K=100ppm vs N=200ppm), 0805 100K
+resistor	CRCW1206100KFKEA	CRCW1206100KJNEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: tolerance F=1% vs J=5% (and TCR K vs N), 1206 100K
+resistor	CRCW040210K0FKEA	CRCW040210K0JNEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: tolerance F=1% vs J=5% (and TCR K vs N), 0402 10K
+resistor	RC0603FR-07100KL	RC0603JR-07100KL	NOT_EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: tolerance F=1% vs J=5%, 100K
+resistor	RC0603FR-0710KL	RC0603JR-0710KL	NOT_EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: tolerance F=1% vs J=5%, 10K
+resistor	RC0603FR-07100RL	RC0603JR-07100RL	NOT_EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: tolerance F=1% vs J=5%, 100R
+resistor	ERJ-3EKF1003V	ERJ-3GEYJ104V	NOT_EQUIVALENT	https://www.farnell.com/datasheets/3928847.pdf	Panasonic: 3EK F=1% vs 3GE J=5%, both 100k (1003 and 104); tolerance table in the ERJ3GE document, 3EK F in https://docs.rs-online.com/7dc0/A700000015191638.pdf
+resistor	ERJ-6ENF1002V	ERJ-6GEYJ103V	NOT_EQUIVALENT	https://www.farnell.com/datasheets/3928847.pdf	Panasonic: 6EN F=1% vs 6GE J=5%, both 10k; tolerance F in https://docs.rs-online.com/7dc0/A700000015191638.pdf, J in this document
+capacitor	C0805C104J5RACTU	C0805C104K5RACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET X7R: tolerance J=5% vs K=10%
+capacitor	C0603C104K5RACTU	C0603C104M5RACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET X7R: tolerance K=10% vs M=20%, 0603
+capacitor	C0402C103K4RACTU	C0402C103M4RACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET X7R: tolerance K=10% vs M=20%, 0402 10nF 16V
+capacitor	C0805C106K8PACTU	C0805C106M8PACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf	KEMET X5R: tolerance K=10% vs M=20%
+capacitor	C0603C100J5GACTU	C0603C100K5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: tolerance J=5% vs K=10%, 10 pF
+capacitor	C0603C101F5GACTU	C0603C101J5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf	KEMET C0G: tolerance F=1% vs J=5%, 100 pF
+capacitor	GRM188R71H104KA93D	GRM188R71H104MA93D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: tolerance K=10% vs M=20%, 100nF X7R 50V
+capacitor	GRM1885C1H101GA01D	GRM1885C1H101JA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: tolerance G=2% vs J=5%, 100 pF C0G
+capacitor	GRM1885C1H101FA01D	GRM1885C1H101JA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: tolerance F=1% vs J=5%, 100 pF C0G
+capacitor	GRM1555C1H1R0BA01D	GRM1555C1H1R0CA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: tolerance B=+-0.1pF vs C=+-0.25pF, 1.0 pF C0G

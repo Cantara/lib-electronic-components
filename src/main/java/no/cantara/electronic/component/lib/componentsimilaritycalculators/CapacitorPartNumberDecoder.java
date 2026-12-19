@@ -28,13 +28,14 @@ public final class CapacitorPartNumberDecoder {
 
     /** Decoded fields. Each is empty when it could not be read. */
     public record Decoded(OptionalDouble farads, OptionalDouble volts, Optional<String> dielectric,
-                          Optional<String> size) {
-        static final Decoded EMPTY =
-                new Decoded(OptionalDouble.empty(), OptionalDouble.empty(), Optional.empty(), Optional.empty());
+                          Optional<String> size, OptionalDouble tolerancePercent) {
+        static final Decoded EMPTY = new Decoded(OptionalDouble.empty(), OptionalDouble.empty(),
+                Optional.empty(), Optional.empty(), OptionalDouble.empty());
 
         /** True when nothing at all could be read: the part number is not in a decoded format. */
         public boolean isEmpty() {
-            return farads.isEmpty() && volts.isEmpty() && dielectric.isEmpty() && size.isEmpty();
+            return farads.isEmpty() && volts.isEmpty() && dielectric.isEmpty() && size.isEmpty()
+                    && tolerancePercent.isEmpty();
         }
     }
 
@@ -43,11 +44,11 @@ public final class CapacitorPartNumberDecoder {
 
     /** Murata GRM: GRM + size(2) + thickness(1) + temperature code(2) + voltage code(2) + capacitance(3) + tolerance. */
     private static final Pattern MURATA =
-            Pattern.compile("^GRM([0-9A-Z]{2})[0-9A-Z]([0-9A-Z]{2})([0-9A-Z]{2})" + MURATA_CAP + "[A-Z]");
+            Pattern.compile("^GRM([0-9A-Z]{2})[0-9A-Z]([0-9A-Z]{2})([0-9A-Z]{2})" + MURATA_CAP + "([A-Z])");
 
     /** KEMET C-series: C + EIA size(4) + C + capacitance(3) + tolerance + voltage code(1) + dielectric(1). */
     private static final Pattern KEMET =
-            Pattern.compile("^C(\\d{4})C" + KEMET_CAP + "[A-Z]([0-9A])([A-Z])");
+            Pattern.compile("^C(\\d{4})C" + KEMET_CAP + "([A-Z])([0-9A])([A-Z])");
 
     private static final Map<String, String> MURATA_SIZES = Map.of(
             "03", "0201", "15", "0402", "18", "0603", "21", "0805",
@@ -75,6 +76,35 @@ public final class CapacitorPartNumberDecoder {
 
     private static final Map<String, String> KEMET_DIELECTRIC = Map.of("R", "X7R", "P", "X5R", "G", "C0G");
 
+    /**
+     * Murata capacitance tolerance letters that are a percentage: F 1 %, G 2 %, J 5 %, K 10 %, M 20 %, and D 0.5 %
+     * from 10 pF up. https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD
+     * ("Part Numbering", 7 Capacitance Tolerance).
+     */
+    private static final Map<String, Double> MURATA_TOLERANCE =
+            Map.of("F", 1.0, "G", 2.0, "J", 5.0, "K", 10.0, "M", 20.0);
+
+    /**
+     * Murata letters that are an absolute tolerance in picofarads: B 0.1, C 0.25, W 0.05, and D 0.5 below 10 pF.
+     * They are turned into a percentage of the decoded capacitance (so 0.25 pF on 10 pF is 2.5 %). R "depends on
+     * individual standards" and is not read.
+     */
+    private static final Map<String, Double> MURATA_TOLERANCE_PF = Map.of("B", 0.1, "C", 0.25, "W", 0.05);
+
+    /**
+     * KEMET C-series tolerance letters, by dielectric (each ordering table lists its own):
+     * X7R J 5 %, K 10 %, M 20 % (https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf);
+     * X5R K 10 %, M 20 % (https://content.kemet.com/datasheets/KEM_C1006_X5R_SMD.pdf);
+     * C0G F 1 %, G 2 %, J 5 %, K 10 %, M 20 % and, in pF, B 0.10, C 0.25, D 0.5
+     * (https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf). A letter that the table of the part's dielectric
+     * does not list is not read.
+     */
+    private static final Map<String, Map<String, Double>> KEMET_TOLERANCE = Map.of(
+            "R", Map.of("J", 5.0, "K", 10.0, "M", 20.0),
+            "P", Map.of("K", 10.0, "M", 20.0),
+            "G", Map.of("F", 1.0, "G", 2.0, "J", 5.0, "K", 10.0, "M", 20.0));
+    private static final Map<String, Double> KEMET_TOLERANCE_PF_C0G = Map.of("B", 0.10, "C", 0.25, "D", 0.5);
+
     private CapacitorPartNumberDecoder() {
     }
 
@@ -90,21 +120,57 @@ public final class CapacitorPartNumberDecoder {
                     murataFarads(m.group(4)),
                     volts(MURATA_VOLTS.get(m.group(3))),
                     Optional.ofNullable(MURATA_DIELECTRIC.get(m.group(2))),
-                    Optional.ofNullable(MURATA_SIZES.get(m.group(1))));
+                    Optional.ofNullable(MURATA_SIZES.get(m.group(1))),
+                    murataTolerance(m.group(5), murataFarads(m.group(4))));
         }
         m = KEMET.matcher(s);
         if (m.find()) {
-            Double v = KEMET_VOLTS.get(m.group(3));
+            Double v = KEMET_VOLTS.get(m.group(4));
             if (v == null) {
-                v = KEMET_VOLTS_EXTRA.get(m.group(3));
+                v = KEMET_VOLTS_EXTRA.get(m.group(4));
             }
             return new Decoded(
                     kemetFarads(m.group(2)),
                     volts(v),
-                    Optional.ofNullable(KEMET_DIELECTRIC.get(m.group(4))),
-                    Optional.of(m.group(1)));
+                    Optional.ofNullable(KEMET_DIELECTRIC.get(m.group(5))),
+                    Optional.of(m.group(1)),
+                    kemetTolerance(m.group(3), m.group(5), kemetFarads(m.group(2))));
         }
         return Decoded.EMPTY;
+    }
+
+    private static OptionalDouble murataTolerance(String letter, OptionalDouble farads) {
+        Double pct = MURATA_TOLERANCE.get(letter);
+        if (letter.equals("D") && farads.isPresent() && farads.getAsDouble() >= 10.0e-12 - 1e-24) {
+            pct = 0.5;
+        }
+        if (pct != null) {
+            return OptionalDouble.of(pct);
+        }
+        Double pf = MURATA_TOLERANCE_PF.get(letter);
+        if (letter.equals("D") && farads.isPresent() && farads.getAsDouble() < 10.0e-12 - 1e-24) {
+            pf = 0.5;
+        }
+        return absolutePicofarads(pf, farads);
+    }
+
+    private static OptionalDouble kemetTolerance(String letter, String dielectricCode, OptionalDouble farads) {
+        Map<String, Double> table = KEMET_TOLERANCE.get(dielectricCode);
+        if (table != null && table.containsKey(letter)) {
+            return OptionalDouble.of(table.get(letter));
+        }
+        if (dielectricCode.equals("G")) {
+            return absolutePicofarads(KEMET_TOLERANCE_PF_C0G.get(letter), farads);
+        }
+        return OptionalDouble.empty();
+    }
+
+    /** An absolute tolerance in pF as a percentage of the capacitance; empty if either is unknown. */
+    private static OptionalDouble absolutePicofarads(Double pf, OptionalDouble farads) {
+        if (pf == null || farads.isEmpty() || farads.getAsDouble() <= 0) {
+            return OptionalDouble.empty();
+        }
+        return OptionalDouble.of(pf * 1.0e-12 / farads.getAsDouble() * 100.0);
     }
 
     private static OptionalDouble volts(Double v) {

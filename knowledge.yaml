@@ -69,6 +69,13 @@ units:
     intent: "How are capacitance, voltage and dielectric read from a ceramic capacitor part number, which vendor formats are decoded, and what comes back when a code is unknown?"
     description: "Javadoc lists the decoded schemes and the capacitance code rules."
     audience: [developer, agent]
+  - id: tolerance-scoring
+    name: Resistor and capacitor tolerance scoring
+    type: knowledge
+    path: src/test/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/ToleranceHostilePairTest.java
+    intent: "Which tolerance letters are read from resistor and capacitor part numbers, and how does a looser or tighter replacement score?"
+    description: "Labelled hostile pairs: a tighter or equal tolerance may replace a looser one, a looser one may not (0.0 for resistors, held below the profile minimum for capacitors); unlisted letters are unreadable and a mismatch where the other part reads one."
+    audience: [developer, agent]
   - id: transistor-part-decoding
     name: Transistor part number decoding
     type: knowledge

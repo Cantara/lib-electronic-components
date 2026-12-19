@@ -96,7 +96,8 @@ public class ComponentTypeMetadataRegistry {
     private void registerResistorMetadata() {
         ComponentTypeMetadata metadata = ComponentTypeMetadata.builder(ComponentType.RESISTOR)
                 .addSpec("resistance", SpecImportance.CRITICAL, ToleranceRule.percentageTolerance(1.0))
-                .addSpec("tolerance", SpecImportance.CRITICAL, ToleranceRule.exactMatch())
+                // directional: the replacement (second argument) must be as tight or tighter (lower percent)
+                .addSpec("tolerance", SpecImportance.CRITICAL, ToleranceRule.maximumAllowed(1.0))
                 .addSpec("package", SpecImportance.HIGH, ToleranceRule.exactMatch())
                 .addSpec("powerRating", SpecImportance.MEDIUM, ToleranceRule.minimumRequired())
                 .addSpec("temperatureCoefficient", SpecImportance.LOW, ToleranceRule.percentageTolerance(20.0))
@@ -113,7 +114,9 @@ public class ComponentTypeMetadataRegistry {
                 .addSpec("voltage", SpecImportance.CRITICAL, ToleranceRule.minimumRequired())
                 .addSpec("dielectric", SpecImportance.CRITICAL, ToleranceRule.exactMatch())
                 .addSpec("package", SpecImportance.HIGH, ToleranceRule.exactMatch())
-                .addSpec("tolerance", SpecImportance.MEDIUM, ToleranceRule.exactMatch())
+                // HIGH: a looser tolerance keeps the part below the profile minimum without making it a zero
+                // (a decoupling capacitor tolerates 20 % where a filter or timing capacitor does not)
+                .addSpec("tolerance", SpecImportance.HIGH, ToleranceRule.maximumAllowed(1.0))
                 .addSpec("temperatureCharacteristic", SpecImportance.MEDIUM, ToleranceRule.exactMatch())
                 .addSpec("esr", SpecImportance.LOW, ToleranceRule.maximumAllowed(1.5))
                 .defaultProfile(SimilarityProfile.REPLACEMENT)

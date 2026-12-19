@@ -109,4 +109,11 @@ calculator.calculateSimilarity("CRCW0603100RFKEA", "CRCW060310K0FKEA", registry)
 - Some MPNs embed package in series name (e.g., `RC0603`)
 - Others have separate position (e.g., `CRCW` + `0603`)
 
+### Tolerance (scored, directional)
+- `ResistorValueExtractor.tolerancePercent` reads the tolerance letter: Vishay CRCW (F 1 %, J 5 %), Yageo RC (F, J), Panasonic ERJ (D 0.5 %, F 1 %, J 5 %, last series letter before the value, series 1/2/3/6/8/12/14 only). Any other letter (Vishay Z jumper, Yageo B/D/G, Panasonic G) is unreadable: empty, never a guess. Sources are in the Javadoc.
+- Scored as the `tolerance` spec (CRITICAL, `maximumAllowed(1.0)`): the second argument is the replacement and must be as tight or tighter. Looser replacement = 0.0; tighter = ~0.99 (0.98 on that spec); equal = unchanged.
+- Skipped when neither part reads a tolerance (bare values on both sides). If only one part reads one, the other is a mismatch: a bare `562R` against `CRCW0603562RFKEA` is 0.0.
+- TCR (Vishay K 100 ppm / N 200 ppm, Panasonic 3R B/E) is readable for some series but is NOT scored: the `temperatureCoefficient` spec is LOW and not every vendor prints it in the part number.
+- Tests: `ToleranceHostilePairTest`, `ToleranceDecoderTest`.
+
 <!-- Add new learnings above this line -->

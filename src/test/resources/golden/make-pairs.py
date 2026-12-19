@@ -927,6 +927,43 @@ n_before_opamp = len(pairs)
 for a, b in opamp_pairs():
     add(a, b)
 n_opamp = len(pairs) - n_before_opamp
+def tolerance_pairs():
+    """Tolerance letters of ResistorValueExtractor.tolerancePercent / CapacitorPartNumberDecoder: every listed letter
+    against every other of the same part, letters no cited document lists, bare value against part number, cross vendor.
+    Part numbers are not in corpus-mpns.txt (pair rows only, like the transistor section)."""
+    P = []
+    def letters(template, ls):
+        for i, a in enumerate(ls):
+            for b in ls[i + 1:]:
+                P.append((template % a, template % b))
+    letters("CRCW0603562R%sKEA", ["F", "J", "Z"])
+    letters("CRCW0805100K%sNEA", ["F", "J"])
+    letters("RC0603%sR-0756RL", ["F", "J", "G"])
+    letters("RC0805%sR-071KL", ["F", "J"])
+    letters("ERJ-3EK%s1002V", ["F", "G"])
+    letters("ERJ-3GEY%s103V", ["J", "G"])
+    letters("ERJ-6EN%s1002V", ["F", "G"])
+    P += [("ERJ-3RBD1002V", "ERJ-3EKF1002V"), ("ERJ-3RBD1002V", "ERJ-3GEYJ103V"), ("ERJ-3EKF1002V", "ERJ-3GEYJ103V"),
+          ("ERJ-3RBD1002V", "ERJ-3RED1002V"),
+          ("CRCW0603562RFKEA", "RC0603FR-07562RL"), ("CRCW0603562RJNEA", "RC0603FR-07562RL"),
+          ("CRCW0603562RFKEA", "RC0603JR-07562RL"), ("RC0603FR-07562RL", "ERJ-3GEYJ562V"),
+          ("562R", "CRCW0603562RFKEA"), ("562R", "RC0603FR-07562RL"), ("4K7", "ERJ-3EKF4701V"),
+          ("562R", "562R"), ("562R", "5K62")]
+    letters("C0805C104%s5RACTU", ["J", "K", "M", "D"])
+    letters("C0603C106%s4RACTU", ["J", "K", "M"])
+    letters("C1206C229%s5GACTU", ["C", "D", "J"])
+    letters("GRM188B11H102%sA01D", ["F", "G", "J", "K", "M"])
+    letters("GRM188R71H104%sA93D", ["J", "K", "M", "R"])
+    letters("GRM1555C1H1R0%sA01D", ["B", "C", "D", "J", "W"])
+    letters("GRM21BR61E106%sA73L", ["K", "M"])
+    P += [("C0805C104K5RACTU", "GRM21BR71H104KA01D"), ("C0805C104K5RACTU", "C0805C104K5RAC7210"),
+          ("GRM188B11H102KA01D", "GRM188B11H102KA01J")]
+    return P
+
+n_before_tolerance = len(pairs)
+for a, b in tolerance_pairs():
+    add(a, b)
+n_tolerance = len(pairs) - n_before_tolerance
 
 out = []
 out.append("# corpus-pairs.txt: part number pairs for the golden master (tab separated: A<TAB>B).")
@@ -942,6 +979,7 @@ out.append("#   %d cross-type pairs (stride (k*37)%%N and (k*7919+13)%%N, first 
 out.append("#   %d transistor pairs (TransistorPartNumberDecoder: every type of the table against the next one, NPN against PNP, lower and higher ratings, ordering suffixes, gain groups, undecoded types; appended last, part numbers not in corpus-mpns.txt)" % n_transistor)
 out.append("#   %d voltage regulator pairs (VoltageRegulatorPartNumberDecoder: every table part against the next one, voltage, polarity, fixed against adjustable, package, grade, linear against switching, same spec across vendors, ordering suffixes, unknown against known, unknown against unknown; appended after the transistor pairs, part numbers not in corpus-mpns.txt)" % n_vreg)
 out.append("#   %d op-amp pairs (OpAmpPartNumberDecoder: TI lm358, lm324, tl072, tl081, ne5532, ne5534, lmv321 and op07 orderables, onsemi LM358 ordering table, Microchip MCP6001/2/4; channel count, input stage, supply range, temperature grade, package, tube against reel, E4 and G4 variants, undecoded parts; appended after the transistor pairs, part numbers not in corpus-mpns.txt)" % n_opamp)
+out.append("#   %d tolerance pairs (tolerance letters of the Vishay CRCW, Yageo RC, Panasonic ERJ, Murata GRM and KEMET C tables: every listed letter against every other, unlisted letters, bare value against part number, cross vendor; appended last, part numbers not in corpus-mpns.txt)" % n_tolerance)
 out.append("# Lines starting with # are ignored. Do not edit by hand: change make-pairs.py and regenerate.")
 for a, b in pairs:
     out.append(a + "\t" + b)

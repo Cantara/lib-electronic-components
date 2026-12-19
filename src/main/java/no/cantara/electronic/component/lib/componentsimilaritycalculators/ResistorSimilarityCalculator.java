@@ -78,6 +78,17 @@ public class ResistorSimilarityCalculator implements ComponentSimilarityCalculat
                 ohms1.isPresent() && ohms2.isPresent() ? new SpecValue<>(ohms1.getAsDouble(), SpecUnit.OHMS) : null,
                 ohms1.isPresent() && ohms2.isPresent() ? new SpecValue<>(ohms2.getAsDouble(), SpecUnit.OHMS) : null);
 
+        // Tolerance: the replacement (second argument) must be as tight or tighter. Scored only when at least one
+        // part reads one; if only one does, the other is unreadable and that is a mismatch (critical: 0.0).
+        OptionalDouble tol1 = ResistorValueExtractor.tolerancePercent(mpn1);
+        OptionalDouble tol2 = ResistorValueExtractor.tolerancePercent(mpn2);
+        if (tol1.isPresent() || tol2.isPresent()) {
+            boolean both = tol1.isPresent() && tol2.isPresent();
+            score.add(metadata.getSpecConfig("tolerance"),
+                    both ? new SpecValue<>(tol1.getAsDouble(), SpecUnit.PERCENTAGE) : null,
+                    both ? new SpecValue<>(tol2.getAsDouble(), SpecUnit.PERCENTAGE) : null);
+        }
+
         double similarity = score.result();
         logger.debug("Resistor similarity: {}", similarity);
         return similarity;

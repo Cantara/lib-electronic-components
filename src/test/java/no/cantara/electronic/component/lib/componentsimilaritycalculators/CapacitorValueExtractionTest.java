@@ -91,7 +91,9 @@ class CapacitorValueExtractionTest {
     @Test
     @DisplayName("Sub-10 pF KEMET values keep their magnitude")
     void kemetSubTenPicofarad() {
-        assertEquals(1.0, score("C0603C109C5GACTU", "GRM1885C1H1R0BA01D"), 1e-9);   // both 1.0 pF 50 V C0G 0603
+        // both 1.0 pF 50 V C0G 0603; the Murata B (0.1 pF) replacement is tighter than the KEMET C (0.25 pF)
+        assertEquals(1.0, score("C0603C109C5GACTU", "GRM1885C1H1R0BA01D"), 0.01);
+        assertTrue(score("C0603C109C5GACTU", "GRM1885C1H1R0BA01D") >= 0.75);
         assertFalse(SimilarityProfile.REPLACEMENT.meetsThreshold(score("C0603C109C5GACTU", "C0603C229C5GACTU")));
     }
 
