@@ -52,6 +52,8 @@ public class TransistorSimilarityCalculator implements ComponentSimilarityCalcul
     @Override
     public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry registry) {
         if (mpn1 == null || mpn2 == null) return 0.0;
+        mpn1 = PackagingSuffix.base(mpn1);
+        mpn2 = PackagingSuffix.base(mpn2);
 
         logger.debug("Comparing transistors: {} vs {}", mpn1, mpn2);
 
@@ -62,8 +64,8 @@ public class TransistorSimilarityCalculator implements ComponentSimilarityCalcul
         }
 
         // The same part number is the same part, decoded or not
-        if (mpn1.trim().equalsIgnoreCase(mpn2.trim())) {
-            return 1.0;
+        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+            return GatedSpecScore.SAME_PART;
         }
 
         // NPN and PNP are never interchangeable, whatever else is known

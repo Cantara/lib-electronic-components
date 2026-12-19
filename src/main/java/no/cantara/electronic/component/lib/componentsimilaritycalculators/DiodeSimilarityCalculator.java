@@ -46,8 +46,15 @@ public class DiodeSimilarityCalculator implements ComponentSimilarityCalculator 
     @Override
     public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry registry) {
         if (mpn1 == null || mpn2 == null) return 0.0;
+        mpn1 = PackagingSuffix.base(mpn1);
+        mpn2 = PackagingSuffix.base(mpn2);
 
         logger.debug("Comparing diodes: {} vs {}", mpn1, mpn2);
+
+        // The same part number (after packaging suffixes) is the same part, decoded or not
+        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+            return GatedSpecScore.SAME_PART;
+        }
 
         DiodePartNumberDecoder.Decoded original = DiodePartNumberDecoder.decode(mpn1);
         DiodePartNumberDecoder.Decoded candidate = DiodePartNumberDecoder.decode(mpn2);

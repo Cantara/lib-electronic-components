@@ -25,8 +25,6 @@ import java.util.Optional;
  */
 public class MosfetSimilarityCalculator implements ComponentSimilarityCalculator {
     private static final Logger logger = LoggerFactory.getLogger(MosfetSimilarityCalculator.class);
-    /** Distance kept below the profile minimum for a candidate that is not a drop-in replacement. */
-    private static final double BELOW_MINIMUM = 0.01;
     private final ComponentTypeMetadataRegistry metadataRegistry;
 
     public MosfetSimilarityCalculator() {
@@ -49,12 +47,14 @@ public class MosfetSimilarityCalculator implements ComponentSimilarityCalculator
         if (mpn1 == null || mpn2 == null) {
             return 0.0;
         }
+        mpn1 = PackagingSuffix.base(mpn1);
+        mpn2 = PackagingSuffix.base(mpn2);
 
         logger.debug("Comparing MOSFETs: {} vs {}", mpn1, mpn2);
 
         // The same part number is the same part, known or not (MPNUtils already answers 1.0 for equal strings).
-        if (mpn1.trim().equalsIgnoreCase(mpn2.trim())) {
-            return 1.0;
+        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+            return GatedSpecScore.SAME_PART;
         }
 
         MosfetPartNumberDecoder.Decoded spec1 = MosfetPartNumberDecoder.decode(mpn1);
@@ -91,16 +91,14 @@ public class MosfetSimilarityCalculator implements ComponentSimilarityCalculator
                 both ? new SpecValue<>(spec1.packageName().get(), SpecUnit.NONE) : null,
                 both ? new SpecValue<>(spec2.packageName().get(), SpecUnit.NONE) : null);
 
-        double similarity = score.result();
         // The metadata rules alone let two kinds of non-drop-in candidates through: minimumRequired scores a
         // rating up to 10 % below the original as "marginal" (0.8), and the package spec is MEDIUM, so neither
         // gates. A candidate with a lower voltage or current rating, or in another package, is not a form/fit/
-        // function replacement: it stays below the profile minimum.
-        if (both && (spec2.volts().getAsDouble() < spec1.volts().getAsDouble()
+        // function replacement: it is held below the profile minimum.
+        score.holdBelowMinimumIf(both && (spec2.volts().getAsDouble() < spec1.volts().getAsDouble()
                 || spec2.amps().getAsDouble() < spec1.amps().getAsDouble()
-                || !spec1.packageName().get().equals(spec2.packageName().get()))) {
-            similarity = Math.min(similarity, metadata.getDefaultProfile().getMinimumScore() - BELOW_MINIMUM);
-        }
+                || !spec1.packageName().get().equals(spec2.packageName().get())));
+        double similarity = score.result();
         logger.debug("Final similarity: {}", similarity);
         return similarity;
     }

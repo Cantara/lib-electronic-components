@@ -1,11 +1,19 @@
 package no.cantara.electronic.component.lib.componentsimilaritycalculators;
 
+import no.cantara.electronic.component.lib.ComponentType;
+import no.cantara.electronic.component.lib.ComponentTypeDetector;
+
 /**
  * Score for two part numbers whose format a calculator cannot decode.
  *
  * <p>Nothing about the electrical values is known, so this is a pattern score only: the string similarity of the
  * two part numbers, capped well below any profile's acceptance threshold. It tells two near-identical part
- * numbers (same part, different packaging suffix) from unrelated ones, and never says "equivalent".</p>
+ * numbers from unrelated ones, and never says "equivalent".</p>
+ *
+ * <p>Cross-type rule: the string similarity is only meaningful inside one component type family. Two parts that are
+ * both detected, as different families (the base type of {@link ComponentTypeDetector#determineComponentType}),
+ * score 0.0: a MOSFET and an SRAM, or a ceramic capacitor and an SRAM, are never
+ * "a little alike" because their part numbers share characters.</p>
  */
 final class UndecodedPartScore {
 
@@ -15,8 +23,22 @@ final class UndecodedPartScore {
     private UndecodedPartScore() {
     }
 
+    /**
+     * True when both part numbers are detected as a type and the two types have different base types. A part
+     * that is not detected at all is no evidence of another family (the calling calculator decides what it is
+     * comparing), so it is not a conflict.
+     */
+    static boolean familiesConflict(String a, String b) {
+        ComponentType ta = ComponentTypeDetector.determineComponentType(a);
+        ComponentType tb = ComponentTypeDetector.determineComponentType(b);
+        return ta != null && tb != null && ta.getBaseType() != tb.getBaseType();
+    }
+
     static double score(String a, String b) {
         if (a == null || b == null || a.isEmpty() || b.isEmpty()) {
+            return 0.0;
+        }
+        if (familiesConflict(a, b)) {
             return 0.0;
         }
         String x = a.toUpperCase();

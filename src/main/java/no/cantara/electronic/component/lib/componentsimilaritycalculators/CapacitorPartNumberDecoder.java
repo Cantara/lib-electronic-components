@@ -62,7 +62,7 @@ public final class CapacitorPartNumberDecoder {
             Map.entry("3D", 2000.0), Map.entry("3F", 3150.0));
 
     private static final Map<String, String> MURATA_DIELECTRIC = Map.ofEntries(
-            Map.entry("5C", "C0G"), Map.entry("5G", "X8G"), Map.entry("7U", "U2J"), Map.entry("C6", "X5S"),
+            Map.entry("B1", "B"), Map.entry("B3", "B"), Map.entry("5C", "C0G"), Map.entry("5G", "X8G"), Map.entry("7U", "U2J"), Map.entry("C6", "X5S"),
             Map.entry("C7", "X7S"), Map.entry("C8", "X6S"), Map.entry("D6", "X5T"), Map.entry("D7", "X7T"),
             Map.entry("D8", "X6T"), Map.entry("E7", "X7U"), Map.entry("R6", "X5R"), Map.entry("R7", "X7R"),
             Map.entry("R9", "X8R"));

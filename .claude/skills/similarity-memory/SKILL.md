@@ -22,7 +22,7 @@ Guidance for working with `MemorySimilarityCalculator` in the lib-electronic-com
 `MemorySimilarityCalculator` scores two serial memory part numbers. The first argument is the original part, the
 second the candidate replacement. Values come from `MemoryPartNumberDecoder`, which reads only numbering schemes
 documented by the manufacturer (the document URL is next to each table in the source). The score is built by the
-shared `GatedSpecScore`; when neither part number decodes it is `UndecodedPartScore` (at most 0.4).
+shared `GatedSpecScore`; when neither part number decodes it is `UndecodedPartScore` (at most 0.4, 0.0 across detected component families).
 
 There are no equivalent groups and no fallback regex any more. A value that cannot be read is unknown, and unknown
 counts as a mismatch.
