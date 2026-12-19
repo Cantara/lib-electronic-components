@@ -42,6 +42,33 @@ series is held at 0.74; unknown against known is 0.0. New `PackagingSuffix` rule
 - **Routing gap (not fixed here):** `ComponentTypeDetector` gives no type to `LM340`, `LM1117`, `AMS1117`, `LD1117`,
   `LM2596`, `LM2940`, `LM2937`, and `LM337*` is an op amp; `MPNUtils.calculateSimilarity` answers 0.0 for pairs of these
   although the calculator scores them correctly.
+### Op-amp similarity: documented decoding and gated scoring (S16, behaviour change)
+
+`OpAmpSimilarityCalculator` no longer uses a table of "equivalent families", a channel count guessed from digits in
+the part number, a default input type of BIPOLAR, or a boost of 0.9 for two parts in the same list. The boost was the
+false equivalence: LM358, MC1458, RC4558, TL072, TL082 and NE5532 were all "equivalent duals", although the datasheets
+differ on input stage (PNP bipolar against FET), supply range (3 V to 30 V single supply against plus or minus 5 V to
+15 V), gain-bandwidth product (0.7 MHz against 12 MHz) and temperature grade. `OpAmpPartNumberDecoder` reads channel
+count, input stage, supply range, gain-bandwidth product, temperature range and package, only for the orderables of
+the cited documents: the TI Package Option Addendum tables (LM158/258/358/2904, LM124/224/324/2902, TL071/72/74,
+TL081/82/84, NE5532, NE5534, LMV321/358/324, OP07C/D), the onsemi LM258/LM358/LM2904 ordering table and the Microchip
+MCP6001/2/4 ordering system. A value the documents do not state is empty (the input stage of LM358B, LM2904, NE5532
+and others is unknown; the TI documents do not say). The score comes from `GatedSpecScore`: channel count is CRITICAL
+(0.0), input stage, supply range (the candidate must cover the original's) and temperature range are HIGH, package is
+MEDIUM; a different package, series, version or qualification letter, or a gain-bandwidth product more than a factor 2
+apart, is held at 0.74. Two undecoded op-amps get `UndecodedPartScore` (at most 0.4).
+
+`PackagingSuffix`: TI `E4` and `G4` are now verified and dropped, for the orderables whose two rows in the fetched TI
+addendum tables are both Active and identical in package, pin count, quantity, carrier and temperature range (one rule
+per document and code; E3, G3, Obsolete rows and rows that differ stay a mismatch). The documents do not define the
+letters; the identical rows are the evidence.
+
+Tests: `OpAmpHostilePairTest` (22 tests, both levels), `OpAmpPartNumberDecoderTest` (11), the old
+`OpAmpSimilarityCalculatorTest` rewritten (its LM358/TL072 = 0.9 and LM358N/LM358D >= 0.9 expectations asserted the
+old behaviour). `OpAmpCharacteristics` is deprecated and delegates. 30 truth rows added (13 EQUIVALENT, 17
+NOT_EQUIVALENT). Not decoded: MC1458, RC4558, MC3403, OP27/OP37, OPA1xx/2xx/3xx, AD8xxx, MCP62xx, LMV7xx, ST and NXP
+suffixes (LM358N), LM324K/LM2902K versions. No document read says that any two different device numbers are
+pin and function compatible, so none is called equivalent.
 
 ### Consolidation: shared packaging-suffix rule, one home for same-text and 0.74, cross-type undecoded is 0 (behaviour change)
 

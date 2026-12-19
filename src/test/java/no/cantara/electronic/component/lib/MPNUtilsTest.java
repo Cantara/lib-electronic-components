@@ -138,8 +138,9 @@ public class MPNUtilsTest {
         String mpn2 = "MC1458";
         double similarity = MPNUtils.calculateSimilarity(mpn1, mpn2);
         System.out.println("Similarity between " + mpn1 + " and " + mpn2 + ": " + similarity);
-        assertTrue(similarity > 0.6,
-                "Op-amp cross-manufacturer similarity should be high");
+        // No document read says an MC1458 can replace an LM358 (LM358 runs from a 3 V single supply): not equivalent
+        assertTrue(similarity < 0.75,
+                "LM358 and MC1458 must not be called equivalent");
 
         // Same component different manufacturers
         // IRF530 (Vishay, 100 V 14 A) and IRF530N (Infineon, 100 V 17 A): the stronger part replaces the weaker
@@ -148,8 +149,8 @@ public class MPNUtilsTest {
         // STF530 is in no datasheet the library cites: unknown is not equivalent
         assertEquals(0.0, MPNUtils.calculateSimilarity("IRF530", "STF530"),
                 "A MOSFET with unknown ratings is not a replacement");
-        assertTrue(MPNUtils.calculateSimilarity("LM358", "MC1458") > 0.6,
-                "Op-amp cross-manufacturer similarity should be high");
+        assertTrue(MPNUtils.calculateSimilarity("LM358", "MC1458") < 0.75,
+                "MC1458 is not shown interchangeable with LM358 by any document read");
         // Transistors are compared on documented ratings (TransistorPartNumberDecoder): BC548 (30 V) replaced by
         // BC547 (45 V), same polarity, current and package. No datasheet states that 2N2222 and PN2222 are
         // equivalent, and neither bare number is decoded, so that pair gets the capped string score.
@@ -173,8 +174,11 @@ public class MPNUtilsTest {
 
     @Test
     void testPackageVariations() {
-        assertTrue(MPNUtils.calculateSimilarity("LM358N", "LM358D") > 0.8,
-                "Same component with different packages should have high similarity");
+        // Op-amps: DIP and SOIC are different footprints, held below the profile minimum (S16)
+        assertTrue(MPNUtils.calculateSimilarity("LM358P", "LM358DR") < 0.75,
+                "Op-amp in a different package is not a drop-in");
+        assertTrue(MPNUtils.calculateSimilarity("TL072CPS", "TL072CPSR") > 0.8,
+                "Same op-amp, tube against tape and reel, should have high similarity");
         assertTrue(MPNUtils.calculateSimilarity("IRF530", "IRF530PBF") > 0.8,
                 "Same component with/without suffix should have high similarity");
         // IRF530N is another device (17 A, 90 mOhm); the 14 A IRF530 cannot replace it

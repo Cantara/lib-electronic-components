@@ -172,7 +172,11 @@ public class ComponentTypeMetadataRegistry {
                 .addSpec("railToRail", SpecImportance.MEDIUM, ToleranceRule.exactMatch()) // true/false
                 .addSpec("lowPower", SpecImportance.LOW, ToleranceRule.exactMatch()) // true/false
                 .addSpec("highSpeed", SpecImportance.LOW, ToleranceRule.exactMatch()) // true/false
-                .addSpec("package", SpecImportance.LOW, ToleranceRule.exactMatch())
+                // supplyRange: the candidate's range covers the original's (outcome of the direction-aware check)
+                .addSpec("supplyRange", SpecImportance.HIGH, ToleranceRule.exactMatch())
+                // temperature: the specified ambient range is the same (a different grade is a different part)
+                .addSpec("temperature", SpecImportance.HIGH, ToleranceRule.exactMatch())
+                .addSpec("package", SpecImportance.MEDIUM, ToleranceRule.exactMatch())
                 .defaultProfile(SimilarityProfile.REPLACEMENT)
                 .build();
 

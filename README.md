@@ -125,8 +125,8 @@ boolean isMosfet = MPNUtils.matchesType("IRF530N", ComponentType.MOSFET);  // tr
 
 // Compare similar components
 double similarity;
-// Op-amps from different manufacturers
-similarity = MPNUtils.calculateSimilarity("LM358", "MC1458");  // 0.977
+// Op-amps: the same device in tube and tape and reel (TI orderable table)
+similarity = MPNUtils.calculateSimilarity("TL072CPS", "TL072CPSR");  // 1.0 (dual against quad is 0.0)
 
 // MOSFETs
 similarity = MPNUtils.calculateSimilarity("IRF530", "IRF530N");  // 0.984 (same family)
@@ -233,7 +233,7 @@ The library includes 17 similarity calculator classes. MPNUtils.calculateSimilar
 | TransistorSimilarityCalculator | BJT Transistors | Polarity (NPN/PNP), equivalent groups (2N2222≈PN2222) |
 | DiodeSimilarityCalculator | Diodes | Type (signal/rectifier/zener), voltage, equivalents (1N4148≈1N914) |
 | MosfetSimilarityCalculator | MOSFETs | Channel type (N/P), voltage/current ratings, IRF families |
-| OpAmpSimilarityCalculator | Op-Amps | Channel count (single/dual/quad), manufacturer families |
+| OpAmpSimilarityCalculator | Op-Amps | Channel count (single/dual/quad), input stage, supply range, temperature grade, package; decoded from TI, onsemi and Microchip documents |
 | MicrocontrollerSimilarityCalculator | Microcontrollers | Series, package |
 | MemorySimilarityCalculator | Memory ICs | Interface (I2C/SPI), density, package |
 | SensorSimilarityCalculator | Sensors | Sensor type, interface, measurement range |
@@ -257,8 +257,8 @@ LOW_SIMILARITY = 0.3;     // Same type, different specs
 // Cross-manufacturer transistor equivalents
 double sim = MPNUtils.calculateSimilarity("2N2222A", "PN2222A");  // 0.9
 
-// Same op-amp family
-sim = MPNUtils.calculateSimilarity("LM358N", "MC1458");  // 0.955
+// Op-amp, same device, E4 lead-finish variant listed in the TI orderable table
+sim = MPNUtils.calculateSimilarity("TL071CP", "TL071CPE4");  // 1.0
 
 // Rectifier diode, higher voltage rating in the same series and package
 sim = MPNUtils.calculateSimilarity("1N4001", "1N4007");  // 0.986 (50 V replaced by 1000 V; the reverse is 0.0)

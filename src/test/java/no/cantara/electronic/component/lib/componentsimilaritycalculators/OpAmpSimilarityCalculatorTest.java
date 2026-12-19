@@ -15,8 +15,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class OpAmpSimilarityCalculatorTest {
 
     private static final double HIGH_SIMILARITY = 0.9;
-    private static final double MEDIUM_SIMILARITY = 0.7;
-    private static final double LOW_SIMILARITY = 0.5;
+    /** REPLACEMENT profile minimum. */
+    private static final double MINIMUM = 0.75;
 
     private OpAmpSimilarityCalculator calculator;
     private PatternRegistry registry;
@@ -68,37 +68,36 @@ class OpAmpSimilarityCalculatorTest {
     }
 
     @Nested
-    @DisplayName("Equivalent families tests")
-    class EquivalentFamiliesTests {
+    @DisplayName("No invented equivalent families")
+    class NoInventedFamiliesTests {
 
         @Test
-        @DisplayName("LM358 and MC1458 should be high similarity (dual op-amps)")
-        void shouldMatchLM358andMC1458() {
-            double similarity = calculator.calculateSimilarity("LM358", "MC1458", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "LM358 and MC1458 are equivalent duals - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("LM358 and MC1458 are not decoded from any document read: no equivalence claimed")
+        void lm358AndMc1458() {
+            // The old family table said 0.9. LM358 runs from a single 3 V supply, a 1458 does not.
+            double similarity = calculator.calculateSimilarity("LM358P", "MC1458P", registry);
+            assertTrue(similarity < MINIMUM, "Expected below " + MINIMUM + " but was: " + similarity);
         }
 
         @Test
-        @DisplayName("LM358 variants should match")
-        void shouldMatchLM358Variants() {
-            double similarity = calculator.calculateSimilarity("LM358", "LM358N", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "LM358 variants - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("TL072 and LM358 are both dual but FET against bipolar input: not accepted")
+        void tl072AndLm358() {
+            double similarity = calculator.calculateSimilarity("TL072CP", "LM358P", registry);
+            assertTrue(similarity < MINIMUM, "Expected below " + MINIMUM + " but was: " + similarity);
         }
 
         @Test
-        @DisplayName("TL072 and LM358 should match (both dual)")
-        void shouldMatchTL072andLM358() {
-            double similarity = calculator.calculateSimilarity("TL072", "LM358", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "Both are dual op-amps");
+        @DisplayName("LM324 and TL074 are both quad but FET against bipolar input: not accepted")
+        void lm324AndTl074() {
+            double similarity = calculator.calculateSimilarity("LM324N", "TL074CN", registry);
+            assertTrue(similarity < MINIMUM, "Expected below " + MINIMUM + " but was: " + similarity);
         }
 
         @Test
-        @DisplayName("LM324 and TL074 should match (both quad)")
-        void shouldMatchLM324andTL074() {
-            double similarity = calculator.calculateSimilarity("LM324", "TL074", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "Both are quad op-amps");
+        @DisplayName("Two dual op-amps of different series are not accepted (LM358 / NE5532)")
+        void dualOpAmpsOfDifferentSeries() {
+            double similarity = calculator.calculateSimilarity("LM358P", "NE5532P", registry);
+            assertTrue(similarity < MINIMUM, "Expected below " + MINIMUM + " but was: " + similarity);
         }
     }
 
@@ -107,28 +106,15 @@ class OpAmpSimilarityCalculatorTest {
     class FunctionTests {
 
         @Test
-        @DisplayName("Dual op-amps should match other dual op-amps")
-        void dualOpAmpsShouldMatch() {
-            // All dual op-amps
-            double similarity = calculator.calculateSimilarity("LM358", "NE5532", registry);
-            assertTrue(similarity >= MEDIUM_SIMILARITY, "Dual op-amps should have good similarity");
+        @DisplayName("Dual against quad is 0.0")
+        void dualVsQuad() {
+            assertEquals(0.0, calculator.calculateSimilarity("LM358P", "LM324N", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("Quad op-amps should match other quad op-amps")
-        void quadOpAmpsShouldMatch() {
-            double similarity = calculator.calculateSimilarity("LM324", "TL074", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01);
-        }
-
-        @Test
-        @DisplayName("Dual vs Quad op-amps should have lower similarity")
-        void dualVsQuadShouldDiffer() {
-            double dualDualSim = calculator.calculateSimilarity("LM358", "MC1458", registry);
-            double dualQuadSim = calculator.calculateSimilarity("LM358", "LM324", registry);
-
-            assertTrue(dualDualSim > dualQuadSim,
-                    "Dual-Dual should have higher similarity than Dual-Quad");
+        @DisplayName("Dual against single is 0.0")
+        void dualVsSingle() {
+            assertEquals(0.0, calculator.calculateSimilarity("LM358P", "TL071CP", registry), 1e-9);
         }
     }
 
@@ -163,8 +149,8 @@ class OpAmpSimilarityCalculatorTest {
         @Test
         @DisplayName("Similarity should be symmetric")
         void similarityShouldBeSymmetric() {
-            double sim1 = calculator.calculateSimilarity("LM358", "MC1458", registry);
-            double sim2 = calculator.calculateSimilarity("MC1458", "LM358", registry);
+            double sim1 = calculator.calculateSimilarity("LM358P", "LM358DR", registry);
+            double sim2 = calculator.calculateSimilarity("LM358DR", "LM358P", registry);
             assertEquals(sim1, sim2, 0.001, "Similarity should be symmetric");
         }
 
@@ -196,21 +182,25 @@ class OpAmpSimilarityCalculatorTest {
     class PackageCodeTests {
 
         @Test
-        @DisplayName("Same op-amp different package codes should have high similarity")
-        void sameOpAmpDifferentPackagesShouldMatch() {
-            // LM358N (DIP) vs LM358D (SOIC)
-            double similarity = calculator.calculateSimilarity("LM358N", "LM358D", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "Same part different packages should match - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("Same op-amp, tube and tape and reel of one package is accepted")
+        void sameOpAmpSamePackageDifferentDelivery() {
+            double similarity = calculator.calculateSimilarity("LM358D", "LM358DR", registry);
+            assertTrue(similarity >= HIGH_SIMILARITY, "Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
         }
 
         @Test
-        @DisplayName("Should extract and compare package codes")
-        void shouldExtractPackageCodes() {
-            // Both DIP packages (N suffix)
-            double similarity = calculator.calculateSimilarity("LM358N", "MC1458N", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "Both DIP packages - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("Same op-amp in DIP and in SOIC is not a drop-in on the same footprint")
+        void differentPackagesAreHeldBelowMinimum() {
+            double similarity = calculator.calculateSimilarity("LM358P", "LM358DR", registry);
+            assertTrue(similarity < MINIMUM, "Expected below " + MINIMUM + " but was: " + similarity);
+        }
+
+        @Test
+        @DisplayName("A part number that does not say the package scores below the same part number with a package")
+        void unknownPackageIsAMismatch() {
+            double bare = calculator.calculateSimilarity("LM358", "LM358P", registry);
+            double same = calculator.calculateSimilarity("LM358P", "LM358P", registry);
+            assertTrue(bare < same, "bare " + bare + " same " + same);
         }
     }
 }

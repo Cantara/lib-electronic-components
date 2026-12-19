@@ -1,209 +1,61 @@
 ---
 name: similarity-opamp
-description: Use when working with op-amp similarity calculations - comparing op-amp MPNs, understanding single/dual/quad configurations, equivalent families like LM358/MC1458, or op-amp-specific similarity logic.
+description: Use when working with op-amp similarity calculations - comparing op-amp MPNs, the op-amp part number decoder, channel count, input stage, supply range and temperature grade gates, or op-amp-specific similarity logic.
 ---
 
 # Op-Amp Similarity Calculator Skill
 
-Guidance for working with `OpAmpSimilarityCalculator` in the lib-electronic-components library.
+Guidance for working with `OpAmpSimilarityCalculator` and `OpAmpPartNumberDecoder` in lib-electronic-components
+(rewritten in S16; the older "equivalent families" behaviour is gone).
 
----
+**For the scoring architecture**, see `/similarity-calculator-architecture` and `/similarity-metadata`.
 
-**For metadata-driven similarity architecture**, see `/similarity-metadata`:
-- SpecImportance levels (CRITICAL, HIGH, MEDIUM, LOW, OPTIONAL)
-- ToleranceRule types (exactMatch, percentageTolerance, minimumRequired, etc.)
-- SimilarityProfile contexts (DESIGN_PHASE, REPLACEMENT, COST_OPTIMIZATION, etc.)
-- Calculator integration patterns and gotchas
+## How it works
 
----
+- `OpAmpPartNumberDecoder.decode(mpn)` reads channel count, input stage, supply range, gain-bandwidth product,
+  temperature range and package, but only for the orderables of the documents cited in the class (TI Package Option
+  Addendum tables in `OpAmpOrderables`, the onsemi LM358 ordering table, the Microchip MCP600x identification system).
+  A value a document does not state is empty. Never fill a gap with a default (the old default input type BIPOLAR is
+  gone). A part number not in a table gives an all-empty result.
+- `OpAmpSimilarityCalculator` scores with `GatedSpecScore` (first argument = original, second = replacement):
+  function (channel count) CRITICAL, inputType HIGH, supplyRange HIGH (candidate covers original), temperature HIGH
+  (same range), package MEDIUM. Held at 0.74: different package, series, version letters, qualification letter, or
+  gain-bandwidth more than a factor 2 apart. Two undecoded op-amps: `UndecodedPartScore` (at most 0.4).
+- `PackagingSuffix` drops TI `E4`/`G4` only for orderables whose two table rows are identical (rules cite the document).
+- `OpAmpCharacteristics` is deprecated; it only delegates.
 
-## Overview
+## Results to expect
 
-The `OpAmpSimilarityCalculator` compares operational amplifiers based on:
-- **Equivalent families** - Known interchangeable parts
-- **Channel count** - Single, dual, quad configurations
-- **Characteristics** - Bandwidth, slew rate, input type
+| Pair | Score |
+|------|-------|
+| LM358P / LM324N (dual / quad) | 0.0 |
+| LM358P / TL071CP (dual / single) | 0.0 |
+| LM358P / TL072CP (PNP bipolar / FET input) | below 0.75 |
+| LM358P / NE5532P (3 V to 30 V, 0.7 MHz / plus or minus 5 V to 15 V, 12 MHz) | below 0.75 |
+| LM358P / LM2904P, LM358P / LM258P (temperature grade, supply) | below 0.75 |
+| LM358P / LM358DR (PDIP / SOIC) | 0.74 |
+| TL072CP / TL072CPS (PS package is 10 V to 30 V) | below 0.75 |
+| TL072CPS / TL072CPSR, LM358D / LM358DR (tube / reel) | about 1.0 |
+| TL071CP / TL071CPE4, LM2904P / LM2904PE4 | 1.0 (E4 verified in the TI tables) |
+| LM358DG / LM358DR2G (onsemi rail / reel) | about 1.0 |
+| LM358P / MC1458P | 0.0 (MC1458 is not decoded; no document read says they are compatible) |
 
-## Applicable Types
+## Rules when extending
 
-```java
-ComponentType.OPAMP
-ComponentType.OPAMP_TI
-ComponentType.OPAMP_ANALOG_DEVICES
-ComponentType.OPAMP_ST
-// Any type starting with "OPAMP_"
-```
+1. Fetch the datasheet and read the table. Cite the URL next to the table. Never invent a code or a URL.
+2. Add the device to the decoder with only the values the document states; leave the rest empty.
+3. The input stage is stated by few TI documents (TL07x/TL08x "FET-Input", OP07 "bipolar-input-transistor"); the ST
+   LM158/LM324 datasheets say "input PNP transistor"; Microchip MCP6001 says CMOS. Do not infer it from the device name.
+4. Different device numbers are never called equivalent without a document that says they are pin and function compatible.
+5. Add hostile pairs to `OpAmpHostilePairTest` at both levels (calculator and `MPNUtils.calculateSimilarity`), truth rows
+   to `truth-pairs.tsv`, and a section in `make-pairs.py`.
 
-## Similarity Thresholds
+## Known quirks
 
-```java
-HIGH_SIMILARITY = 0.9;   // Equivalent parts
-MEDIUM_SIMILARITY = 0.7; // Same family, compatible
-LOW_SIMILARITY = 0.3;    // Different family
-```
-
-## Equivalent Families
-
-### Dual Op-Amps (2 channels)
-| Family | Members |
-|--------|---------|
-| LM358 family | LM358, LM358A, LM358B, MC1458, RC1458 |
-| TL072 family | TL072, TL072A, TL072B, TL072C |
-| NE5532 family | NE5532, NE5532A, SA5532, SE5532 |
-
-### Quad Op-Amps (4 channels)
-| Family | Members |
-|--------|---------|
-| LM324 family | LM324, LM324A, LM324N, MC3403, RC3403 |
-| TL074 family | TL074, TL074A, TL074B, TL074C |
-
-### Single Op-Amps
-| Family | Members |
-|--------|---------|
-| LM741 family | LM741, UA741, MC741, RC741 |
-
-## Channel Count Rules
-
-The calculator considers channel count when comparing:
-
-| Comparison | Result |
-|------------|--------|
-| LM358 (dual) vs MC1458 (dual) | 0.9 (equivalent) |
-| LM358 (dual) vs LM324 (quad) | 0.7 (same family, different count) |
-| LM358 (dual) vs LM741 (single) | 0.7 (same technology, different count) |
-
-## Package Suffix Handling
-
-Common suffixes are normalized:
-- `N`, `P` - DIP packages
-- `D`, `DR` - SOIC packages
-- `PW`, `PWR` - TSSOP packages
-- `A`, `B` - Grade variants
-
-```java
-calculator.calculateSimilarity("LM358N", "LM358D", registry);
-// Returns 0.9 (same op-amp, different package)
-```
-
-## Test Examples
-
-```java
-// Equivalent dual op-amps
-calculator.calculateSimilarity("LM358", "MC1458", registry);
-// Returns 0.9
-
-// Same family, different grades
-calculator.calculateSimilarity("LM324", "LM324A", registry);
-// Returns 0.9
-
-// Dual vs quad (different channel count)
-calculator.calculateSimilarity("TL072", "TL074", registry);
-// Returns 0.7
-
-// Non-op-amp parts
-calculator.calculateSimilarity("IRF530", "2N2222", registry);
-// Returns 0.0
-```
-
-## Key Characteristics
-
-The calculator may also consider:
-- **GBW** (Gain-Bandwidth Product)
-- **Slew Rate**
-- **Input Type** (JFET vs BJT)
-- **Rail-to-Rail** capability
-
----
-
-## Metadata-Driven Implementation (January 2026)
-
-**Status**: ✅ Converted (PR #116)
-
-The `OpAmpSimilarityCalculator` now uses a **metadata-driven approach** with spec-based comparison.
-
-### Specs Compared
-
-| Spec | Importance | Tolerance Rule | Description |
-|------|-----------|----------------|-------------|
-| **configuration** | CRITICAL | exactMatch | Single, dual, quad channel count |
-| **family** | HIGH | exactMatch | LM358, TL072, NE5532, etc. |
-| **package** | MEDIUM | exactMatch | DIP, SOIC, TSSOP, etc. |
-
-### Implementation Details
-
-```java
-@Override
-public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry registry) {
-    // Try metadata-driven approach first
-    Optional<ComponentTypeMetadata> metadataOpt = metadataRegistry.getMetadata(ComponentType.OPAMP);
-    if (metadataOpt.isPresent()) {
-        return calculateMetadataDrivenSimilarity(mpn1, mpn2, metadataOpt.get());
-    }
-    // Fallback to legacy family-based approach
-    return calculateFamilyBasedSimilarity(mpn1, mpn2);
-}
-```
-
-**Key Features:**
-- **Short-circuit check**: Different configurations (single vs dual vs quad) return LOW_SIMILARITY immediately
-- **Family boost**: Known equivalent families (LM358 ≈ MC1458) boost similarity to HIGH_SIMILARITY
-- **Weighted scoring**: `totalScore / maxPossibleScore` formula for precise comparison
-- **Backward compatible**: Falls back to legacy logic if metadata not available
-
-### Spec Extraction Methods
-
-```java
-// Extract configuration from MPN
-private String extractConfiguration(String mpn) {
-    if (matchesDualOpAmp(mpn)) return "dual";
-    if (matchesQuadOpAmp(mpn)) return "quad";
-    if (matchesSingleOpAmp(mpn)) return "single";
-    return "";
-}
-
-// Extract family from MPN
-private String extractFamily(String mpn) {
-    // Returns: LM358, LM324, TL072, TL074, NE5532, etc.
-}
-
-// Extract package from MPN
-private String extractPackageCode(String mpn) {
-    // Returns: N, D, DR, PW, P, etc.
-}
-```
-
-### Behavior Changes
-
-**Before (Legacy)**: Hardcoded equivalent family checks
-**After (Metadata)**: Configurable specs with weighted importance
-
-| Comparison | Legacy Result | Metadata Result | Notes |
-|-----------|--------------|-----------------|-------|
-| LM358 vs MC1458 | 0.9 | 1.0 | Exact configuration + family match |
-| LM358N vs LM358D | 0.9 | 0.958 | Same op-amp, different package |
-| LM358 vs LM324 | 0.7 | LOW_SIMILARITY | Short-circuit on configuration mismatch |
-| TL072 vs TL074 | 0.7 | LOW_SIMILARITY | Different channel count |
-
-**Why more accurate**: Metadata approach clearly separates configuration (CRITICAL) from package (MEDIUM), providing more precise scoring.
-
----
-
-## Learnings & Quirks
-
-### Naming Conventions
-- `LM` prefix: National Semiconductor (now TI)
-- `MC` prefix: Motorola (now ON Semi)
-- `TL` prefix: TI JFET-input
-- `NE`/`SA`/`SE` prefix: Signetics (now TI)
-- `UA`/`RC` prefix: Various second sources
-
-### Family Relationships
-- LM358/LM324: Same die, 358 is dual, 324 is quad
-- TL072/TL074: JFET-input, 072 is dual, 074 is quad
-- NE5532/NE5534: 5532 is dual, 5534 is single (lower noise)
-
-### Cross-Manufacturer Equivalence
-- LM358 ≈ MC1458 ≈ RC1458 (all dual, general purpose)
-- LM324 ≈ MC3403 ≈ RC3403 (all quad, general purpose)
-
-<!-- Add new learnings above this line -->
+- TI lm358.pdf gives LM258 as -25 to 85 C in the family table and the orderables, -20 to 85 C in section 5.3. The
+  decoder follows the orderable rows (the onsemi table agrees).
+- onsemi gives LM2904 as -40 to +105 C, TI -40 to 125 C; onsemi supply is 3 V to 32 V, TI 3 V to 30 V. The decoder keeps
+  each vendor's numbers, so LM358DG (3 to 32) and LM358DR (3 to 30) differ in supply direction.
+- TL07x and TL08x state identical electrical conditions in the TI documents, but are different series: held at 0.74.
+- LM2904, LM2902, LM358B, NE5532, NE5534, LM741 and LMV3xx have no input stage in the documents read: empty. Two parts
+  of the same device still count as equal on that spec.

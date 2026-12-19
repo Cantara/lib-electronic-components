@@ -8,16 +8,13 @@ public class ComponentMatchingTest {
 
     @Test
     void testOpAmpAlternatives() {
-        // Direct equivalents
-        assertHighSimilarity("LM358", "MC1458", "Known equivalent op-amps");
-        assertHighSimilarity("LM358N", "MC1458N", "Known equivalent op-amps with same package");
+        // No document read says these are pin and function compatible: not equivalent (S16)
+        assertLowSimilarity("LM358", "MC1458", "MC1458 is not decoded");
+        assertLowSimilarity("LM358", "TL072", "Bipolar against FET input");
 
-        // Package variations
-        assertHighSimilarity("LM358N", "LM358D", "Same op-amp, different packages");
-        assertHighSimilarity("MC1458N", "MC1458D", "Same op-amp, different packages");
-
-        // Different manufacturers
-        assertHighSimilarity("LM358", "TL072", "Known compatible op-amps");
+        // Package variations: different footprints are held below the profile minimum, delivery is not
+        assertHighSimilarity("TL072CPS", "TL072CPSR", "Same op-amp, tube against tape and reel");
+        assertTrue(MPNUtils.calculateSimilarity("LM358P", "LM358DR") < 0.75, "DIP against SOIC");
 
         // Should not match
 //        assertLowSimilarity("LM358", "LM317", "Op-amp vs voltage regulator");

@@ -94,7 +94,42 @@ final class PackagingSuffix {
                     "https://www.st.com/resource/en/datasheet/l78l.pdf"),
             // Diodes Incorporated AP2112 ordering information: TR = tape and reel, G1 = green; every listed part ends TRG1
             new Rule("Diodes AP2112", "AP2112(?:K|M|R5A|R5)-(?:1\\.2|1\\.8|2\\.5|2\\.6|3\\.3)", List.of("TRG1"),
-                    "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
+                    "https://www.diodes.com/assets/Datasheets/AP2112.pdf"),
+
+            // Texas Instruments op-amps (S16). TI's "Package Option Addendum" lists both an orderable and the same
+            // orderable with E4 or G4 appended. The code is dropped only for the orderables whose two rows, both
+            // Active, show the same package and pin count, the same quantity and carrier and the same operating
+            // temperature range (checked row by row in the fetched table, one rule per document and code). The
+            // documents do not define the letters; the identical rows are the evidence. E3/G3 rows, Obsolete
+            // rows and rows that differ stay a mismatch.
+            new Rule("TI LM158-LM2904 dual (SLOS068AB) E4", "LM258AP|LM258P|LM2904P|LM358AP|LM358P", List.of("E4"),
+                    "https://www.ti.com/lit/ds/symlink/lm358.pdf"),
+            new Rule("TI LM158-LM2904 dual (SLOS068AB) G4", "LM258ADR|LM258DR|LM2904AVQDR|LM2904AVQPWR|LM2904BIDR|LM2904VQDR|LM2904VQPWR|LM358BAIDDFR|LM358BAIDR|LM358BIDR|LM358BIPWR", List.of("G4"),
+                    "https://www.ti.com/lit/ds/symlink/lm358.pdf"),
+            new Rule("TI LM124-LM2902 quad (SLOS066AE) E4", "LM224ADR|LM224N|LM2902DR|LM2902PWR|LM324DR|LM324NSR|LM324PWR", List.of("E4"),
+                    "https://www.ti.com/lit/ds/symlink/lm324.pdf"),
+            new Rule("TI LM124-LM2902 quad (SLOS066AE) G4", "LM124DR|LM224ADR|LM224DR|LM224KADR|LM2902DR|LM2902KAVQPWR|LM2902KNSR|LM2902PWR|LM324ANSR|LM324APWR|LM324DR|LM324KADR|LM324NSR|LM324PWR", List.of("G4"),
+                    "https://www.ti.com/lit/ds/symlink/lm324.pdf"),
+            new Rule("TI TL071-TL074 (SLOS080W) E4", "TL071CDR|TL071CP|TL072ACDR|TL072ACP|TL072CPWR|TL072IP|TL074BCDR|TL074CPWR|TL074IDR", List.of("E4"),
+                    "https://www.ti.com/lit/ds/symlink/tl072.pdf"),
+            new Rule("TI TL071-TL074 (SLOS080W) G4", "TL071CDR|TL071HIDBVR|TL071IDR|TL072ACDR|TL072CPSR|TL072CPWR|TL074BCDR|TL074CDR|TL074CPWR|TL074HIDR|TL074IDR|TL074IN", List.of("G4"),
+                    "https://www.ti.com/lit/ds/symlink/tl072.pdf"),
+            new Rule("TI TL081-TL084 (SLOS081O) E4", "TL081CP|TL082ACDR|TL082BCP|TL082CDR|TL082IDR|TL082IP|TL084BCN|TL084IDR", List.of("E4"),
+                    "https://www.ti.com/lit/ds/symlink/tl081.pdf"),
+            new Rule("TI TL081-TL084 (SLOS081O) G4", "TL082BCDR|TL082CDR|TL082CPSR|TL082CPWR|TL084BCDR|TL084IDR|TL084QDR", List.of("G4"),
+                    "https://www.ti.com/lit/ds/symlink/tl081.pdf"),
+            new Rule("TI NE5532 (SLOS075K) E4", "NE5532APSR|NE5532DR|NE5532P|SA5532AP", List.of("E4"),
+                    "https://www.ti.com/lit/ds/symlink/ne5532.pdf"),
+            new Rule("TI NE5532 (SLOS075K) G4", "NE5532DR|SA5532ADR", List.of("G4"),
+                    "https://www.ti.com/lit/ds/symlink/ne5532.pdf"),
+            new Rule("TI NE5534 (SLOS070D) E4", "NE5534ADR|NE5534AP|NE5534DR|NE5534P|SA5534AP", List.of("E4"),
+                    "https://www.ti.com/lit/ds/symlink/ne5534.pdf"),
+            new Rule("TI NE5534 (SLOS070D) G4", "NE5534ADR|NE5534DR", List.of("G4"),
+                    "https://www.ti.com/lit/ds/symlink/ne5534.pdf"),
+            new Rule("TI LMV321-LMV324 (SLOS263Y) E4", "LMV321IDBVR|LMV324IDR|LMV324IPWR|LMV324QPWR|LMV358IDR", List.of("E4"),
+                    "https://www.ti.com/lit/ds/symlink/lmv321.pdf"),
+            new Rule("TI LMV321-LMV324 (SLOS263Y) G4", "LMV321IDBVR|LMV324IDR|LMV324IPWR|LMV324QDR|LMV358IDGKR|LMV358IDR|LMV358IPWR|LMV358QDGKR", List.of("G4"),
+                    "https://www.ti.com/lit/ds/symlink/lmv321.pdf")
     );
 
     private static final List<Pattern> PATTERNS = RULES.stream().map(Rule::pattern).toList();

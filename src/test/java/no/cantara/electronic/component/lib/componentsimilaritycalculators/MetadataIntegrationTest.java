@@ -380,11 +380,11 @@ class MetadataIntegrationTest {
         @DisplayName("Normalized scores should be transitive direction")
         void normalizedScoresTransitive() {
             // A very close to B
-            double simAB = MPNUtils.calculateSimilarity("LM358N", "LM358D");
+            double simAB = MPNUtils.calculateSimilarity("LM358DR", "LM358D");
             // B very close to C
             double simBC = MPNUtils.calculateSimilarity("LM358D", "LM358");
             // A should be reasonably close to C through transitive property
-            double simAC = MPNUtils.calculateSimilarity("LM358N", "LM358");
+            double simAC = MPNUtils.calculateSimilarity("LM358DR", "LM358");
 
             assertTrue(simAB > 0.7, "A and B should be similar");
             assertTrue(simBC > 0.7, "B and C should be similar");

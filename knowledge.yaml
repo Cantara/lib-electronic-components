@@ -90,6 +90,13 @@ units:
     intent: "Which voltage regulator families are read from a part number (78xx, 79xx, LM317, LM337, the 1117 family, LM2940, LM2937, AP2112, LM2596, LM2576), from which manufacturer ordering documents, and what comes back for anything else?"
     description: "Grammar per family with the cited ordering documents: topology, fixed or adjustable, polarity, output voltage, current class, package, temperature range, tolerance class; empty for anything not printed in a document."
     audience: [developer, agent]
+  - id: opamp-part-number-decoding
+    name: Op-amp part number decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/OpAmpPartNumberDecoder.java
+    intent: "How are channel count, input stage, supply range, gain-bandwidth product, temperature range and package read from an op-amp part number, which families are decoded from which datasheet, and what comes back for anything else?"
+    description: "Per-device tables and the TI orderable tables with the cited datasheet URLs (LM358, LM324, TL07x, TL08x, NE5532, NE5534, LMV3xx, OP07, onsemi LM358, Microchip MCP600x); the Javadoc lists what is not decoded."
+    audience: [developer, agent]
   - id: similarity-scoring
     name: Gated similarity scoring
     type: knowledge
