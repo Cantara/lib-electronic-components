@@ -964,6 +964,49 @@ n_before_tolerance = len(pairs)
 for a, b in tolerance_pairs():
     add(a, b)
 n_tolerance = len(pairs) - n_before_tolerance
+# Logic IC pairs for LogicICPartNumberDecoder / LogicICSimilarityCalculator (S15). Appended after the transistor
+# section so that no earlier row moves. The part numbers are not merged into corpus-mpns.txt (the neighbour and
+# cross-type sections index the corpus). Sources are cited in LogicICPartNumberDecoder.
+# ---------------------------------------------------------------------------------------------------------------
+LOGIC_TYPES = """
+SN74HC00DR SN74HC00DRG4 SN74HC00D SN74HC00N SN74HC00NE4 SN74HC00NSR SN74HC00PWR SN74HC00DBR SN74HC00DRG3 SN74HC00DXZ
+SN74HC04N SN74HC244DWR SN74HC245DWR SN74HC574APWR SN74HC574DBR SN74HC138DR SN74HC138DRE4 SN74HC139DR
+SN74HCT00DR SN74HCT04N SN74LS00N SN74LS00NSRG4 SN74LS04N SN74S00N SN7400N SN7404N
+SN74AHC00DR SN74AHC00RGYR SN74AHC04DR SN74AHCT00N SN74LVC00AD SN74LVC00ADR SN74LVC00ADT SN74LVCH245APWR
+SN74LVC1G00DBVR SN74LVC1G00DBVT SN74LVC1G00DCKR SN74LVC1G04DBVR SN74LVC2G00DCTR SN54HC00J SN74HC00 SNJ54HC00J
+CD74HC00E CD74HC00M96 CD74HC00M96G4 CD74HCT00E CD74HC4066E CD4066BE CD4011BE CD4011BEE4 CD4011BM CD4011BM96
+CD4001BE CD4069UBE CD4011UBE CD4011AE
+MC74HC00ADG MC74HC00ADR2G MC74HC00ADTR2G MC74HC00AN MC74HC04ADG MC74HCT138ADTR2G MC74HC244ADWR2G MC74HC245ADWG
+74HC00 74HC04 74HC08 74HC138 74HC244 74HC245 74HC574 74HC4066 74HCT00 74HCT04 74LS00 74LS04 74S00 7400 74F00 74ALS00
+74AHC00 74AHC04 74AHCT00 74LVC00A 74LVC1G00 74LVC2G00 74LV00A 74AC00 74HC00N 74HC00D
+HEF4011BT HEF4001BT NC7SZ00P5X M74HC00B1R 74LVC1G00GW MC14011BDR2G
+""".split()
+LOGIC_PAIRS = """
+74HC00 74LS00|74LS00 74HC00|74HC00 74HCT00|74HC00 74AHC00|74HC00 74LVC00A|74HC00 74HC04|74HC04 74HC08|74HC244 74HC245
+74HC574 74HC244|74HC138 74HC139|74HC00 74HC00N|74HC00 74HC00D|74HC00N 74HC00D|74HC04 74AHC04|74HC04 74HCT04|74LS04 74ALS00
+74LVC1G00 74LVC00A|74LVC1G00 74LVC2G00|74S00 74LS00|7400 74LS00|74F00 74LS00|74AC00 74HC00|74LV00A 74LVC00A
+SN74HC00N SN74HC00DR|SN74HC00DR SN74HC00DRG4|SN74HC00DR SN74HC00D|SN74HC00N SN74HC00NE4|SN74HC00N SN74LS00N
+SN74HC00N SN74HCT00DR|SN74HC00N SN74AHC00DR|SN74HC00N SN54HC00J|SN74HC00DR MC74HC00ADR2G|SN74HC00N CD74HC00E
+SN74HC00DR SN74HC00DXZ|SN74HC00DR SN74HC00DRG3|SN74HC00DR 74HC00|SN74HC00N 74HC00N|SN74LVC00AD SN74LVC00ADR
+SN74LVC00ADR SN74LVC00ADT|SN74LVC1G00DBVR SN74LVC1G00DBVT|SN74LVC1G00DBVR SN74LVC00AD|SN74LVC1G00DBVR SN74LVC2G00DCTR
+SN74LVC1G00DBVR SN74LVC1G04DBVR|SN74HC574APWR SN74HC574DBR|SN74HC244DWR SN74HC245DWR|SN74LVCH245APWR SN74HC245DWR
+CD4011BE CD4011BEE4|CD4011BM CD4011BM96|CD4011BE CD4011BM|CD4011BE CD4001BE|CD4011BE CD4011UBE|CD4011BE CD4011AE
+CD4066BE CD74HC4066E|CD4066BE 74HC4066|CD4069UBE CD4011BE|CD74HC00M96 CD74HC00M96G4|CD74HC00E CD74HCT00E
+MC74HC00ADG MC74HC00ADR2G|MC74HC00ADG MC74HC00ADTR2G|MC74HC00ADG MC74HC00AN|MC74HC00ADG MC74HC04ADG|MC74HC00ADG MC74HCT138ADTR2G
+HEF4011BT HEF4001BT|HEF4011BT CD4011BE|NC7SZ00P5X 74LVC1G00GW|M74HC00B1R SN74HC00N|SNJ54HC00J SN54HC00J
+74HC00 CD4011BE|74HC00 LM358|CD4011BE LM358|SN74HC00DR 1N4148
+""".replace("\n", "|").split("|")
+
+def logic_pairs():
+    """Every part of the logic table against the next one, then the named pairs (both directions are captured)."""
+    P = [(LOGIC_TYPES[i], LOGIC_TYPES[(i + 1) % len(LOGIC_TYPES)]) for i in range(len(LOGIC_TYPES))]
+    P += [tuple(p.split()) for p in LOGIC_PAIRS if p.strip()]
+    return P
+
+n_before_logic = len(pairs)
+for a, b in logic_pairs():
+    add(a, b)
+n_logic = len(pairs) - n_before_logic
 
 out = []
 out.append("# corpus-pairs.txt: part number pairs for the golden master (tab separated: A<TAB>B).")
@@ -980,6 +1023,7 @@ out.append("#   %d transistor pairs (TransistorPartNumberDecoder: every type of 
 out.append("#   %d voltage regulator pairs (VoltageRegulatorPartNumberDecoder: every table part against the next one, voltage, polarity, fixed against adjustable, package, grade, linear against switching, same spec across vendors, ordering suffixes, unknown against known, unknown against unknown; appended after the transistor pairs, part numbers not in corpus-mpns.txt)" % n_vreg)
 out.append("#   %d op-amp pairs (OpAmpPartNumberDecoder: TI lm358, lm324, tl072, tl081, ne5532, ne5534, lmv321 and op07 orderables, onsemi LM358 ordering table, Microchip MCP6001/2/4; channel count, input stage, supply range, temperature grade, package, tube against reel, E4 and G4 variants, undecoded parts; appended after the transistor pairs, part numbers not in corpus-mpns.txt)" % n_opamp)
 out.append("#   %d tolerance pairs (tolerance letters of the Vishay CRCW, Yageo RC, Panasonic ERJ, Murata GRM and KEMET C tables: every listed letter against every other, unlisted letters, bare value against part number, cross vendor; appended last, part numbers not in corpus-mpns.txt)" % n_tolerance)
+out.append("#   %d logic IC pairs (LogicICPartNumberDecoder: every part of the table against the next one, technology, function, gate count, package, packing and finish codes, grade, cross-vendor, undecoded vendors; appended after the transistor pairs, part numbers not in corpus-mpns.txt)" % n_logic)
 out.append("# Lines starting with # are ignored. Do not edit by hand: change make-pairs.py and regenerate.")
 for a, b in pairs:
     out.append(a + "\t" + b)

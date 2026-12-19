@@ -59,7 +59,7 @@ private static final double LOW_SIMILARITY = 0.3;     // Same category but diffe
 | `MosfetSimilarityCalculator` | Component | MOSFET, MOSFET_* | N/P channel, equivalent groups |
 | `OpAmpSimilarityCalculator` | Component | OPAMP, OPAMP_* | Single/dual/quad, equivalent families |
 | `VoltageRegulatorSimilarityCalculator` | Component | VOLTAGE_REGULATOR* | Fixed (78xx) vs adjustable (LM317) |
-| `LogicICSimilarityCalculator` | Component | LOGIC_IC, IC | 74xx/CD4000 series, function groups |
+| `LogicICSimilarityCalculator` | Component | LOGIC_IC, IC | 74xx/CD4000: function number, technology, package (LogicICPartNumberDecoder) |
 | `LEDSimilarityCalculator` | Component | LED, LED_* | Color, bins, families |
 | `MemorySimilarityCalculator` | Component | MEMORY, MEMORY_* | I2C/SPI EEPROM, Flash equivalents |
 | `SensorSimilarityCalculator` | Component | SENSOR, TEMPERATURE_SENSOR, ACCELEROMETER | Sensor families, package variants |
@@ -188,7 +188,7 @@ mvn test -Dtest=TransistorSimilarityCalculatorTest
 - `/similarity-sensor` - Sensor family comparison
 - `/similarity-led` - LED bins and color temperature
 - `/similarity-regulator` - Voltage regulator comparison (78xx, LM317)
-- `/similarity-logic` - Logic IC function groups (74xx, CD4000)
+- `/similarity-logic` - Logic IC decoder and gated scoring (74xx, CD4000)
 
 ---
 
@@ -367,7 +367,7 @@ private double calculateMetadataDrivenSimilarity(String mpn1, String mpn2, Compo
 | **Memory** | memoryType, capacity | interface | - | package |
 | **LED** | color | family, brightness | - | package |
 | **Connector** | pinCount, pitch | family | mountingType | - |
-| **LogicIC** | function | series, technology | - | package |
+| **LogicIC** | function (with gate count) | series, technology (gate: mismatch held below the minimum) | - | package (gate), grade, revision |
 | **Sensor** | sensorType | family | interface | package |
 
 ### Migration Path

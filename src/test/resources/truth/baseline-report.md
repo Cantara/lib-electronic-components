@@ -14,25 +14,25 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | diode | 163 | 41 | 122 | 45/122 | 16/41 | 45/122 | 16/41 | 41/122 | 16/41 | 33/122 | 16/41 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
 | led | 172 | 26 | 146 | 0/146 | 0/26 | 0/146 | 0/26 | 0/146 | 0/26 | 0/146 | 0/26 |
-| logic | 262 | 106 | 156 | 15/156 | 7/106 | 15/156 | 7/106 | 15/156 | 7/106 | 15/156 | 7/106 |
+| logic | 285 | 114 | 171 | 16/171 | 8/114 | 16/171 | 8/114 | 0/171 | 8/114 | 0/171 | 8/114 |
 | memory | 144 | 38 | 106 | 57/106 | 23/38 | 57/106 | 23/38 | 43/106 | 23/38 | 43/106 | 23/38 |
-| mosfet | 166 | 41 | 125 | 6/125 | 7/41 | 6/125 | 7/41 | 6/125 | 7/41 | 6/125 | 7/41 |
+| mosfet | 166 | 41 | 125 | 5/125 | 7/41 | 5/125 | 7/41 | 5/125 | 7/41 | 5/125 | 7/41 |
 | opamp | 233 | 81 | 152 | 43/152 | 33/81 | 32/152 | 33/81 | 0/152 | 33/81 | 0/152 | 33/81 |
 | resistor | 299 | 93 | 206 | 12/206 | 30/93 | 12/206 | 30/93 | 6/206 | 30/93 | 6/206 | 30/93 |
 | transistor | 172 | 68 | 104 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 |
 | voltage_regulator | 297 | 78 | 219 | 21/219 | 21/78 | 21/219 | 21/78 | 0/219 | 21/78 | 0/219 | 21/78 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
-| xvendor-logic | 36 | 32 | 4 | 1/4 | 0/32 | 1/4 | 0/32 | 1/4 | 0/32 | 0/4 | 0/32 |
+| xvendor-logic | 36 | 32 | 4 | 1/4 | 0/32 | 1/4 | 0/32 | 0/4 | 0/32 | 0/4 | 0/32 |
 | xvendor-mosfet | 1 | 1 | 0 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 |
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 2730 | 758 | 1972 | 272/1972 | 245/758 | 259/1972 | 245/758 | 146/1972 | 241/758 | 137/1972 | 241/758 |
-| **ALL excluding easy-* and xvendor-*** | 2123 | 642 | 1481 | 260/1481 | 235/642 | 249/1481 | 235/642 | 144/1481 | 235/642 | 136/1481 | 235/642 |
+| **ALL** | 2753 | 766 | 1987 | 272/1987 | 246/766 | 259/1987 | 246/766 | 129/1987 | 242/766 | 121/1987 | 242/766 |
+| **ALL excluding easy-* and xvendor-*** | 2146 | 650 | 1496 | 260/1496 | 236/650 | 249/1496 | 236/650 | 128/1496 | 236/650 | 120/1496 | 236/650 |
 
 ## Misclassified at t=0.75
 
-663 of 2730 pairs.
+653 of 2753 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -214,16 +214,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | logic | `SN74LS245N` | `SN74LS245NE4` | EQUIVALENT | 0.0000 | 126 | TI Octal Bus Transceivers (LS) orderable table: same PDIP (N) 20-pin, temp 0 to 70, lead finish NIPDAU; ordering suffix only; qty/carrier identical (20 TUBE) |
 | missed equivalent | logic | `SN74LS373N` | `SN74LS373NE4` | EQUIVALENT | 0.0000 | 129 | TI Octal Latches (LS) orderable table: same PDIP (N) 20-pin, temp 0 to 70, lead finish NIPDAU; ordering suffix only; qty/carrier identical (20 TUBE) |
 | missed equivalent | logic | `SN74LS374N` | `SN74LS374NE4` | EQUIVALENT | 0.0000 | 130 | TI Octal Latches (LS) orderable table: same PDIP (N) 20-pin, temp 0 to 70, lead finish NIPDAU; ordering suffix only; qty/carrier identical (20 TUBE) |
-| false equivalence | logic | `CD4001BE` | `CD4001BF` | NOT_EQUIVALENT | 0.9739 | 137 | TI CD4001B family orderable table: PDIP (N) 14-pin vs CDIP (J) 14-pin package (same function, different package) |
-| false equivalence | logic | `CD4002BE` | `CD4002BM96` | NOT_EQUIVALENT | 1.0000 | 138 | TI CD4001B family orderable table: PDIP (N) 14-pin vs SOIC (D) 14-pin package (same function, different package) |
-| false equivalence | logic | `CD4011BE` | `CD4011BF` | NOT_EQUIVALENT | 0.9739 | 141 | TI CD4011B family orderable table: PDIP (N) 14-pin vs CDIP (J) 14-pin package (same function, different package) |
-| false equivalence | logic | `CD4011BME4` | `CD4011BNSR` | NOT_EQUIVALENT | 1.0000 | 142 | TI CD4011B family orderable table: SOIC (D) 14-pin vs SOP (NS) 14-pin package (same function, different package) |
-| false equivalence | logic | `CD4017BE` | `CD4017BF` | NOT_EQUIVALENT | 0.9739 | 144 | TI Decade Counter orderable table: PDIP (N) 16-pin vs CDIP (J) 16-pin package (same function, different package) |
-| false equivalence | logic | `CD4017BM96` | `CD4017BNSR` | NOT_EQUIVALENT | 1.0000 | 145 | TI Decade Counter orderable table: SOIC (D) 16-pin vs SOP (NS) 16-pin package (same function, different package) |
-| false equivalence | logic | `CD4051BE` | `CD4051BF` | NOT_EQUIVALENT | 0.9739 | 146 | TI Analog Mux orderable table: PDIP (N) 16-pin vs CDIP (J) 16-pin package (same function, different package) |
-| false equivalence | logic | `CD4052BF` | `CD4052BPWR` | NOT_EQUIVALENT | 0.9739 | 147 | TI Analog Mux orderable table: CDIP (J) 16-pin vs TSSOP (PW) 16-pin package (same function, different package) |
-| false equivalence | logic | `CD40106BE` | `CD40106BF` | NOT_EQUIVALENT | 0.9739 | 153 | TI Hex Schmitt Inverters orderable table: PDIP (N) 14-pin vs CDIP (J) 14-pin package (same function, different package) |
-| false equivalence | logic | `CD40106BF3A` | `CD40106BM96` | NOT_EQUIVALENT | 1.0000 | 154 | TI Hex Schmitt Inverters orderable table: CDIP (J) 14-pin vs SOIC (D) 14-pin package (same function, different package) |
 | missed equivalent | logic | `CD74HCT4051M96` | `CD74HCT4051M96E4` | EQUIVALENT | 0.0000 | 155 | TI Analog Mux HC/HCT orderable table: same SOIC (D) 16-pin, temp -55 to 125, lead finish NIPDAU; ordering suffix only; qty/carrier identical (2500 LARGE T&R) |
 | missed equivalent | logic | `CD74HCT4052M96` | `CD74HCT4052M96G4` | EQUIVALENT | 0.0000 | 156 | TI Analog Mux HC/HCT orderable table: same SOIC (D) 16-pin, temp -55 to 125, lead finish NIPDAU; ordering suffix only; qty/carrier identical (2500 LARGE T&R) |
 | missed equivalent | logic | `MC74HC245ADWG` | `MC74HC245ADWR2G` | EQUIVALENT | 0.0000 | 161 | onsemi Octal Bus Transceiver ordering table: same SOIC-20 WIDE package and part code, only shipping differs (38 Units / Rail vs 1000 Units / Tape & Reel) |
@@ -266,11 +256,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | logic | `MC14538BDWG` | `MC14538BDWR2G` | EQUIVALENT | 0.0000 | 230 | onsemi Dual Monostable ordering table: same SOIC-16 WB package and part code, only shipping differs (47 Units / Rail vs 1000 Units / Tape & Reel) |
 | missed equivalent | logic | `M74HC245M1R` | `M74HC245RM13TR` | EQUIVALENT | 0.0000 | 247 | ST M74HC245 order codes: same SOP package, M1R tube vs RM13TR tape and reel |
 | missed equivalent | logic | `M74HC373M1R` | `M74HC373RM13TR` | EQUIVALENT | 0.0000 | 249 | ST M74HC373 order codes: same SOP package, M1R tube vs RM13TR tape and reel |
-| false equivalence | logic | `74HC08S14-13` | `74HC08T14-13` | NOT_EQUIVALENT | 1.0000 | 251 | Diodes 74HC08 ordering information: SO-14 vs TSSOP-14, both 2500 tape and reel |
-| false equivalence | logic | `74HC138S16-13` | `74HC138T16-13` | NOT_EQUIVALENT | 1.0000 | 252 | Diodes 74HC138 ordering information: SO-16 vs TSSOP-16, both 2500 tape and reel |
-| false equivalence | logic | `74LVC08AS14-13` | `74LVC08AT14-13` | NOT_EQUIVALENT | 1.0000 | 253 | Diodes 74LVC08A ordering information: SO-14 vs TSSOP-14, both 2500 13-inch tape and reel |
-| false equivalence | logic | `74LVC245AT20-13` | `74LVC245AQ20-13` | NOT_EQUIVALENT | 1.0000 | 254 | Diodes 74LVC245A ordering information: TSSOP-20 vs V-QFN4525-20, both 2500 tape and reel |
-| false equivalence | logic | `74AHC1G04W5-7` | `74AHC1G04SE-7` | NOT_EQUIVALENT | 1.0000 | 255 | Diodes 74AHC1G04 ordering information: SOT25 vs SOT353 package, both 3000 tape and reel |
 | missed equivalent | memory | `93AA46B-I/SN` | `93AA46BT-I/SN` | EQUIVALENT | 0.0000 | 19 | Microchip 93XX46 Product Identification System: T = Tape & Reel (Tape & Reel field: Blank = standard packaging); device, temperature, package identical |
 | missed equivalent | memory | `93C46C-I/MS` | `93C46CT-I/MS` | EQUIVALENT | 0.0000 | 20 | Microchip 93XX46 Product Identification System: T = Tape & Reel (Tape & Reel field: Blank = standard packaging); device, temperature, package identical |
 | missed equivalent | memory | `M24C64-RMN6P` | `M24C64-RMN6TP` | EQUIVALENT | 0.0000 | 27 | ST M24C64 Table 28 ordering scheme: Option T = tape and reel packing, blank = tube packing; device, voltage, package, grade identical |
@@ -324,13 +309,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | memory | `25LC010A-I/SN` | `25LC010A-I/MS` | NOT_EQUIVALENT | 0.9562 | 96 | Microchip 25AA010A/25LC010A Product Identification System: Package SOIC vs MSOP |
 | false equivalence | memory | `25LC010A-I/ST` | `25LC010A-I/MNY` | NOT_EQUIVALENT | 0.9562 | 97 | Microchip 25AA010A/25LC010A Product Identification System: Package TSSOP vs TDFN 2x3 |
 | false equivalence | memory | `25LC010A-I/P` | `25LC010A-I/SN` | NOT_EQUIVALENT | 0.9562 | 98 | Microchip 25AA010A/25LC010A Product Identification System: Package PDIP vs SOIC |
-| false equivalence | mosfet | `Si2301CDS` | `DMP3036SSS` | NOT_EQUIVALENT | 1.0000 | 24 | Vds differs: Si2301CDS -20 V vs DMP3036SSS -30 V (both P-ch) |
 | missed equivalent | mosfet | `IRL540PbF` | `IRL540PbF-BE3` | EQUIVALENT | 0.2769 | 113 | ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device |
 | missed equivalent | mosfet | `IRFZ44PbF` | `IRFZ44PbF-BE3` | EQUIVALENT | 0.2769 | 114 | ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device |
 | missed equivalent | mosfet | `IRLZ44PbF` | `IRLZ44PbF-BE3` | EQUIVALENT | 0.2769 | 115 | ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device |
 | missed equivalent | mosfet | `IRLML2502PbF` | `IRLML2502TRPbF` | EQUIVALENT | 0.3429 | 116 | ordering table: base part IRLML2502PbF is orderable as TRPbF, tape and reel 3000, same Micro3 SOT-23 device |
 | missed equivalent | mosfet | `CSD25402Q3A` | `CSD25402Q3AT` | EQUIVALENT | 0.0000 | 117 | ordering table: same SON 3.3x3.3 device, 2500 13-inch reel vs 250 7-inch reel |
-| missed equivalent | mosfet | `Si2301CDS-T1-E3` | `Si2301CDS-T1-GE3` | EQUIVALENT | 0.0000 | 118 | ordering line: Pb-free vs Pb-free and halogen-free version of the same SOT-23 device |
+| missed equivalent | mosfet | `Si2301CDS-T1-E3` | `Si2301CDS-T1-GE3` | EQUIVALENT | 0.3750 | 118 | ordering line: Pb-free vs Pb-free and halogen-free version of the same SOT-23 device |
 | missed equivalent | mosfet | `2N7002K-7` | `2N7002K-13` | EQUIVALENT | 0.3200 | 119 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
 | missed equivalent | mosfet | `BSS123-7-F` | `BSS123-13-F` | EQUIVALENT | 0.0000 | 120 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
 | missed equivalent | mosfet | `BSS84-7-F` | `BSS84-13-F` | EQUIVALENT | 0.0000 | 121 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
@@ -600,7 +584,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-logic | `CD74HC00M96E4` | `MC74HC00ADR2G` | EQUIVALENT | 0.0000 | 77 | onsemi cross-reference tool, search "74HC00" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC00): TI CD74HC00M96E4 listed as Direct replacement for onsemi MC74HC00ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `SN74HC00PWRE4` | `MC74HC00ADTR2G` | EQUIVALENT | 0.0000 | 78 | onsemi cross-reference tool, search "74HC00" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC00): TI SN74HC00PWRE4 listed as Direct replacement for onsemi MC74HC00ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `SN74HC00DRE4` | `MC74HC00ADR2G` | EQUIVALENT | 0.0000 | 79 | onsemi cross-reference tool, search "74HC00" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC00): TI SN74HC00DRE4 listed as Direct replacement for onsemi MC74HC00ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| false equivalence | xvendor-logic | `74HC00BQ` | `74AC00MTCX` | NOT_EQUIVALENT | 0.8817 | 80 | onsemi cross-reference tool, search "74HC00": Nexperia 74HC00BQ listed only as Similar for onsemi 74AC00MTCX; stated difference: Pinout Equivalence=No and Package Equivalence=No |
 | missed equivalent | xvendor-logic | `SN74HC14QDRQ1` | `MC74HC14ADR2G-Q` | EQUIVALENT | 0.0000 | 81 | onsemi cross-reference tool, search "74HC14" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC14): TI SN74HC14QDRQ1 listed as Direct replacement for onsemi MC74HC14ADR2G-Q with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC14T14-13` | `MC74HC14ADTR2G` | EQUIVALENT | 0.0000 | 82 | onsemi cross-reference tool, search "74HC14" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC14): Diodes Inc 74HC14T14-13 listed as Direct replacement for onsemi MC74HC14ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC14PW,118` | `MC74HC14ADTR2G` | EQUIVALENT | 0.0000 | 83 | onsemi cross-reference tool, search "74HC14" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC14): Nexperia 74HC14PW,118 listed as Direct replacement for onsemi MC74HC14ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
@@ -699,10 +682,17 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | voltage_regulator | `LM1117DT-3.3/NOPB` | `LM1117DTX-3.3/NOPB` | EQUIVALENT | 0.0000 | 226 | same 3.3 V TO-252 (NDP), 0 to 125 C; tube (75) vs large tape and reel (2500) |
 | missed equivalent | voltage_regulator | `LM2940CS-5.0/NOPB` | `LM2940CSX-5.0/NOPB` | EQUIVALENT | 0.0000 | 227 | same 5.0 V DDPAK/TO-263, 0 to 125 C; tube vs large tape and reel |
 | missed equivalent | voltage_regulator | `LM2937ES-5.0/NOPB` | `LM2937ESX-5.0/NOPB` | EQUIVALENT | 0.0000 | 228 | same 5.0 V DDPAK/TO-263, -40 to 125 C; tube vs large tape and reel |
+| missed equivalent | logic | `SN74LVC00ADR` | `SN74LVC00ADT` | EQUIVALENT | 0.0000 | 304 | both SOIC (D) 14 LVC00A; SLYB236: R = large tape and reel, T = small tape and reel |
+| missed equivalent | logic | `SN74LVC00ADR` | `SN74LVC00ADRG4` | EQUIVALENT | 0.0000 | 305 | SLYB236 question 2: no difference in performance between a device labelled G4 and the same without it |
+| missed equivalent | logic | `SN74LVC1G00DCKR` | `SN74LVC1G00DCKRG4` | EQUIVALENT | 0.0000 | 306 | both SC70 (DCK) 5 pin; SLYB236: G4 suffix makes no difference in performance |
+| missed equivalent | logic | `SN74LS00N` | `SN74LS00NE4` | EQUIVALENT | 0.0000 | 307 | both PDIP (N) 14 tube of 25 (sn74ls00 table); SLYB236: E4 suffix makes no difference in performance |
+| missed equivalent | logic | `SN74HC138DRE4` | `SN74HC138DRG4` | EQUIVALENT | 0.0000 | 308 | both SOIC (D) 16 reel of 2500 (sn74hc138 table); SLYB236: E4 and G4 make no difference in performance |
+| missed equivalent | logic | `SN74HC574PWR` | `SN74HC574PWRG4` | EQUIVALENT | 0.0000 | 309 | both TSSOP (PW) 20 reel of 2000 (sn74hc574 table); SLYB236: G4 makes no difference |
+| missed equivalent | logic | `CD74HC00M96` | `CD74HC00M96G4` | EQUIVALENT | 0.0000 | 311 | both SOIC (D) 14 reel of 2500 (cd74hc00 table); SLYB236: G4 makes no difference |
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-136/2730 pairs.
+136/2753 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -851,21 +841,21 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | diode | 41/122 | 26-42% | 16/41 | 26-54% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
 | led | 0/146 | 0-3% | 0/26 | 0-13% |
-| logic | 15/156 | 6-15% | 7/106 | 3-13% |
+| logic | 0/171 | 0-2% | 8/114 | 4-13% |
 | memory | 43/106 | 32-50% | 23/38 | 45-74% |
-| mosfet | 6/125 | 2-10% | 7/41 | 9-31% |
+| mosfet | 5/125 | 2-9% | 7/41 | 9-31% |
 | opamp | 0/152 | 0-2% | 33/81 | 31-52% |
 | resistor | 6/206 | 1-6% | 30/93 | 24-42% |
 | transistor | 24/104 | 16-32% | 59/68 | 77-93% |
 | voltage_regulator | 0/219 | 0-2% | 21/78 | 18-38% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
-| xvendor-logic | 1/4 | 5-70% | 0/32 | 0-11% |
+| xvendor-logic | 0/4 | 0-49% | 0/32 | 0-11% |
 | xvendor-mosfet | 0/0 | n/a | 0/1 | 0-79% |
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 146/1972 | 6-9% | 241/758 | 29-35% |
-| **ALL excluding easy-* and xvendor-*** | 144/1481 | 8-11% | 235/642 | 33-40% |
+| **ALL** | 129/1987 | 5-8% | 242/766 | 28-35% |
+| **ALL excluding easy-* and xvendor-*** | 128/1496 | 7-10% | 236/650 | 33-40% |
 
 ## Exceptions thrown by the library
 

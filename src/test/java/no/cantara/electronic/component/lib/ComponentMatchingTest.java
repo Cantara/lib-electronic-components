@@ -62,7 +62,10 @@ public class ComponentMatchingTest {
     void testICAlternatives() {
         // Logic IC equivalents
 //        assertHighSimilarity("74LS00", "74HC00", "Compatible logic ICs");
-        assertHighSimilarity("CD4001", "CD4001BE", "Same IC with package variation");
+        // Bare CD4001 names no series letter (B or UB) and no package: it is not decoded, so no match.
+        // The same device in the same package with a TI finish code is the same part (TI SLYB236: E4 makes no difference).
+        assertHighSimilarity("CD4001BE", "CD4001BEE4", "Same IC, finish code only");
+        assertLowSimilarity("CD4001", "CD4001BE", "Series letter and package unknown");
 
         // Should not match
         assertLowSimilarity("74LS00", "74LS04", "Different logic functions");

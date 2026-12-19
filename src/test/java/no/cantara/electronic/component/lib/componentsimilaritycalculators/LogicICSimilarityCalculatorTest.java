@@ -14,10 +14,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class LogicICSimilarityCalculatorTest {
 
-    private static final double HIGH_SIMILARITY = 0.9;
-    private static final double MEDIUM_SIMILARITY = 0.5;
-    private static final double LOW_SIMILARITY = 0.3;
-
     private LogicICSimilarityCalculator calculator;
     private PatternRegistry registry;
 
@@ -70,26 +66,22 @@ class LogicICSimilarityCalculatorTest {
     class Cd4000SeriesTests {
 
         @Test
-        @DisplayName("Same CD4001 should have high similarity")
-        void sameCd4001ShouldHaveHighSimilarity() {
-            double similarity = calculator.calculateSimilarity("CD4001BE", "CD4001BE", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "Same IC - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("Same CD4001 is the same part")
+        void sameCd4001() {
+            assertEquals(1.0, calculator.calculateSimilarity("CD4001BE", "CD4001BE", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("CD4001 with different package codes should have high similarity")
-        void cd4001DifferentPackagesShouldHaveHighSimilarity() {
+        @DisplayName("CD4001 in PDIP against SOIC is not accepted as a replacement")
+        void cd4001DifferentPackages() {
             double similarity = calculator.calculateSimilarity("CD4001BE", "CD4001BM", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "Same IC different package - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+            assertTrue(similarity < 0.75 && similarity > 0.0, "was: " + similarity);
         }
 
         @Test
-        @DisplayName("Different CD4000 ICs should have low similarity")
-        void differentCd4000IcsShouldHaveLowSimilarity() {
-            double similarity = calculator.calculateSimilarity("CD4001BE", "CD4011BE", registry);
-            assertEquals(LOW_SIMILARITY, similarity, 0.01, "Different CD4000 ICs should have low similarity");
+        @DisplayName("Different CD4000 ICs score 0.0")
+        void differentCd4000Ics() {
+            assertEquals(0.0, calculator.calculateSimilarity("CD4001BE", "CD4011BE", registry), 1e-9);
         }
     }
 
@@ -98,43 +90,44 @@ class LogicICSimilarityCalculatorTest {
     class Series74xxTests {
 
         @Test
-        @DisplayName("Same 74 series with compatible technologies should match")
-        void same74SeriesCompatibleTechnologiesShouldMatch() {
-            double similarity = calculator.calculateSimilarity("74LS00", "74HC00", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "Compatible technologies should match");
+        @DisplayName("Different technologies are held below the profile minimum")
+        void differentTechnologies() {
+            assertTrue(calculator.calculateSimilarity("74LS00", "74HC00", registry) < 0.75);
         }
 
         @Test
-        @DisplayName("Same function different technology should match")
-        void sameFunctionDifferentTechnologyShouldMatch() {
-            double similarity = calculator.calculateSimilarity("74LS04", "74HC04", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "Same function different technology should match");
+        @DisplayName("Same function and technology, one part number without a package: high")
+        void sameTechnologyBare() {
+            assertTrue(calculator.calculateSimilarity("74HC04", "SN74HC04N", registry) >= 0.9);
         }
 
         @Test
-        @DisplayName("Different functions should have low similarity")
-        void differentFunctionsShouldHaveLowSimilarity() {
-            double similarity = calculator.calculateSimilarity("74LS00", "74LS74", registry);
-            assertEquals(LOW_SIMILARITY, similarity, 0.01, "Different functions should have low similarity");
+        @DisplayName("Different functions score 0.0")
+        void differentFunctions() {
+            assertEquals(0.0, calculator.calculateSimilarity("74LS00", "74LS74", registry), 1e-9);
         }
     }
 
     @Nested
-    @DisplayName("Function group tests")
-    class FunctionGroupTests {
+    @DisplayName("Technology tests")
+    class TechnologyTests {
 
         @Test
-        @DisplayName("NAND gates in same group should match")
-        void nandGatesInSameGroupShouldMatch() {
-            double similarity = calculator.calculateSimilarity("74LS00", "74HC00", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "NAND gates should match");
+        @DisplayName("LS and ALS differ (TI: LS 4.75-5.25 V, ALS 4.5-5.5 V)")
+        void lsAndAls() {
+            assertTrue(calculator.calculateSimilarity("74LS04", "74ALS04", registry) < 0.75);
         }
 
         @Test
-        @DisplayName("Inverters in same group should match")
-        void invertersInSameGroupShouldMatch() {
-            double similarity = calculator.calculateSimilarity("74LS04", "74ALS04", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "Inverters should match");
+        @DisplayName("HC and HCT differ (input thresholds and supply range)")
+        void hcAndHct() {
+            assertTrue(calculator.calculateSimilarity("74HC04", "74HCT04", registry) < 0.75);
+        }
+
+        @Test
+        @DisplayName("F and LS differ")
+        void fAndLs() {
+            assertTrue(calculator.calculateSimilarity("74F04", "74LS04", registry) < 0.75);
         }
     }
 
@@ -184,32 +177,6 @@ class LogicICSimilarityCalculatorTest {
                             String.format("Similarity for %s vs %s should be in [0,1], was %f", mpn1, mpn2, sim));
                 }
             }
-        }
-    }
-
-    @Nested
-    @DisplayName("Technology compatibility tests")
-    class TechnologyCompatibilityTests {
-
-        @Test
-        @DisplayName("LS and ALS should be compatible")
-        void lsAndAlsShouldBeCompatible() {
-            double similarity = calculator.calculateSimilarity("74LS04", "74ALS04", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "LS and ALS should be compatible");
-        }
-
-        @Test
-        @DisplayName("HC and HCT should be compatible")
-        void hcAndHctShouldBeCompatible() {
-            double similarity = calculator.calculateSimilarity("74HC04", "74HCT04", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "HC and HCT should be compatible");
-        }
-
-        @Test
-        @DisplayName("F and LS should be compatible")
-        void fAndLsShouldBeCompatible() {
-            double similarity = calculator.calculateSimilarity("74F04", "74LS04", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "F and LS should be compatible");
         }
     }
 }

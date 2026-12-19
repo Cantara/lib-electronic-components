@@ -139,6 +139,11 @@ small positive cross-family score to 0.0 (see HISTORY.md).
 - Op-amp coverage: `make-pairs.py` appends `opamp_pairs()` after the transistor pairs: every pair inside each group of orderables of
   the decoded families, the groups against each other, E4 and G4 variants, undecoded parts. Their part numbers are not
   in `corpus-mpns.txt` (pair rows only).
+- Logic IC coverage: `make-pairs.py` appends logic pairs after the transistor pairs (`logic_pairs()`): TI `SN54/SN74`, `CD74HC`,
+  `CD4xxx`, onsemi `MC74HC` and bare `74xx` names against the next one in the table, plus named pairs for technology,
+  function, gate count, package, packing and finish codes, grade and undecoded vendors. Their part numbers are not merged
+  into `corpus-mpns.txt`, so they have pair rows only. Vendor-prefixed names have no detected type, so those rows carry
+  the facade columns only; the `calc.Logic*` column appears for bare names and `CD4xxx`.
 
 ## How to run
 
