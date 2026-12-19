@@ -12,6 +12,13 @@ import java.util.Set;
  * Handler for NXP components
  */
 public class NXPHandler implements ManufacturerHandler {
+    /** QorIQ P-series: P, platform digit 1-5, 0, two digits, not followed by a further digit. */
+    static final String QORIQ_P_SERIES = "^P[1-5]0[0-9]{2}(?![0-9]).*";
+    /** 80C51 family: P80C/P83C/P87C/P89C, P89V, P89CV, P89LV, P87LPC/P89LPC followed by a digit. */
+    static final String P8X_80C51 = "^P8[0379](?:C|CV|V|LV|LPC)[0-9].*";
+    /** SmartMX: P5CC/P5CD/P5CN, P60D, P71D followed by three digits. */
+    static final String SMARTMX = "^P(?:5C[CDN]|60D|71D)[0-9]{3}.*";
+
     @Override
     public void initializePatterns(PatternRegistry registry) {
         // LPC Series MCUs (ARM-based)
@@ -34,9 +41,33 @@ public class NXPHandler implements ManufacturerHandler {
         registry.addPattern(ComponentType.MICROCONTROLLER_NXP, "^S32K[0-9]+.*");
         registry.addPattern(ComponentType.MCU_NXP, "^S32K[0-9]+.*");
 
-        // QorIQ Processors
-        registry.addPattern(ComponentType.MICROCONTROLLER, "^P[0-9]+.*");
-        registry.addPattern(ComponentType.MICROCONTROLLER_NXP, "^P[0-9]+.*");
+        // Part numbers that start with P and a digit. Until December 2026 this was one pattern, ^P[0-9]+.*, which
+        // also claimed Puya P25Q/P25D flash, Littelfuse P4KE/P6KE/P4SMA/P6SMB TVS diodes, Pulse P0751 inductors and
+        // Seoul P4/P7 LEDs. It is replaced by the three NXP families below. Other NXP names of the form P + digit
+        // (for example P3T1755 temperature sensors) are not microcontrollers and are no longer claimed here.
+        //
+        // QorIQ P-series processors. FROM A DOCUMENT: the device list on
+        // https://www.nxp.com/products/processors-and-microcontrollers/power-architecture/qoriq-communication-processors/p-series:QORIQ-POWER-ARCHITECTURE-P-SERIES
+        // (P1010 ... P1025, P2010, P2020, P2040, P2041, P3041, P4040, P4080, P4081, P5010, P5020, P5021, P5040):
+        // P, platform digit 1-5, 0, two digits. Orderable numbers add letters (P1020NSE2DFB, P1020NXN2FFB on
+        // https://www.nxp.com/part/P1020NSE2DFB). The ordering suffix is left open: its field table was not read.
+        registry.addPattern(ComponentType.MICROCONTROLLER, QORIQ_P_SERIES);
+        registry.addPattern(ComponentType.MICROCONTROLLER_NXP, QORIQ_P_SERIES);
+
+        // 80C51 family (Philips / NXP). FROM DOCUMENTS: P80C31X2 ... P87C58X2
+        // (https://www.nxp.com/docs/en/data-sheet/P80C3XX2_8XC5XX2.pdf), P89V51RB2/RC2/RD2
+        // (https://www.nxp.com/docs/en/data-sheet/P89V51RB2_RC2_RD2.pdf), P89LPC932A1
+        // (https://www.nxp.com/docs/en/data-sheet/P89LPC932A1.pdf). NOT FROM A DOCUMENT, kept because the old
+        // pattern matched them and they follow the same naming: P83C, P89C, P89CV, P89LV, P87LPC.
+        registry.addPattern(ComponentType.MICROCONTROLLER, P8X_80C51);
+        registry.addPattern(ComponentType.MICROCONTROLLER_NXP, P8X_80C51);
+
+        // SmartMX secure microcontrollers. FROM DOCUMENTS: P5CD016/021/041, P5Cx081
+        // (https://cache.nxp.com/docs/en/data-sheet/P5CD016_021_041_Cx081_FAM_SDS.pdf), P60D080/P60D144
+        // (https://www.nxp.com/docs/en/data-sheet/SMX2_FAM_P60D080_D144_SDS.pdf), P71D321
+        // (https://www.nxp.com/products/SMARTMX3-P71D321).
+        registry.addPattern(ComponentType.MICROCONTROLLER, SMARTMX);
+        registry.addPattern(ComponentType.MICROCONTROLLER_NXP, SMARTMX);
 
         // Memory products
         registry.addPattern(ComponentType.MEMORY, "^SE[0-9]+.*");     // EEPROM
