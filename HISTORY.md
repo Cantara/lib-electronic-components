@@ -38,6 +38,39 @@ changed, all 41 fixed, 34 other rows changed (none worse), 0 worse.
   numbers are). `NXPHandlerTest.qoriqPatternTooBroad` pinned the old pattern as a string and is replaced.
 - Golden-master baseline regenerated: `columns-pure.txt` and `columns-cursor.txt` 75 rows each, `pairs.txt` 1 row.
 
+### MOSFET similarity reads ratings from datasheets, not from digits (behaviour change)
+
+`MosfetSimilarityCalculator` took the drain current from the first two digits of the part number, called a part
+P-channel when its part number contained the letter P, used 100 V and TO-220 as defaults and skipped every spec it
+could not read. `IRF3205` (55 V, 110 A) against `IRF520` (100 V, 9.2 A) scored 0.984, `IRF530` against the P-channel
+`IRF5305` 0.984, and `IRF3205` against its own order code `IRF3205PBF` 0.0.
+
+- **`MosfetPartNumberDecoder`** (new): a table of 25 devices and 49 order codes, each with channel, drain-source
+  voltage, continuous drain current at 25 °C, maximum on-resistance at 10 V and package, copied from the
+  manufacturer datasheet whose URL stands next to the entry (Vishay IRF510, IRF520, IRF530, IRF540, IRF640, IRF9530,
+  IRF9540; Infineon IRF3205, IRF4905, IRF5305, IRF530N, IRF540N, IRF640N, IRF9530N, IRF9540N, IRFZ44N; onsemi
+  FQP30N06, FQP50N06, FQP13N10, FQP44N10, FQP47P06, FDS6680A, FDS4435BZ; ST STP55NF06, STP80NF70). Nothing is read
+  from digits or letters. Every other part number is unknown: all fields empty.
+- **Scoring**: the five specs go through `GatedSpecScore`. Another channel, or a voltage or current rating more than
+  10 % below the original's, gives 0.0. Any lower voltage or current rating, another package, or an on-resistance
+  above 1.2 times the original's keeps the score at 0.74, below the 0.75 minimum of the replacement profile. A known
+  part against an unknown one gives 0.0. Two unknown parts get `UndecodedPartScore` (string similarity, at most 0.4).
+  The same part number in another case is 1.0.
+- **Measured** (golden master, direct call and `MPNUtils.calculateSimilarity`): `IRF3205`/`IRF520` 0.984/0.684 to
+  0.0/0.0; `IRF530`/`IRF5305` 0.984/0.684 to 0.0/0.0; `IRF530` to `IRF530PBF` 0.0 to 1.0; `IRF540` to `IRF540N`
+  stays 0.984 and the reverse (33 A original, 28 A candidate) goes from 0.9 to 0.0. On the 810 pair rows the
+  calculator answers, 499 changed, which is 968 changed scores counted per direction: 288 datasheet mismatches now
+  0.0 (141 of them were 0.75 or more), 30 held at 0.74, 64 same-device order codes now 1.0, 54 datasheet-valid
+  replacements at 0.9 or more, 4 held at 0.74 for on-resistance, 166 known-against-unknown now 0.0 (99 were 0.75 or
+  more), 362 unknown-against-unknown now the capped string score (41 were 0.75 or more).
+- **What this costs**: a MOSFET that is not in the table is never reported as a replacement, and never gets one.
+  `IRF530` against `STF530` was 1.0 from a hard-coded group and is now 0.0: no ST datasheet for an STF530 was found.
+  Same-die parts in another package (`IRF540NS`), logic-level variants (`FQP50N06L`) and order codes no cited
+  datasheet prints (`IRF540NTRPBF`) are unknown until someone adds their datasheet row.
+- **Tests**: `MosfetPartNumberDecoderTest` asserts every table entry as absolute values; `MosfetHostilePairTest`
+  asserts each pair on the calculator and on `MPNUtils.calculateSimilarity`. Against the old calculator 49 of its 64
+  cases fail. The golden-master corpus gained 83 part numbers and 651 MOSFET pairs (`make-pairs.py`).
+
 ### Golden master no longer pins the identity hash
 
 The capture was started with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=2` because four handlers took the first

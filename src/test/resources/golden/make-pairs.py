@@ -78,8 +78,80 @@ KEMET_CAPS = ["100", "101", "102", "103", "104", "105", "106", "107", "109", "10
               "508", "128", "228", "000", "471"]
 KEMET_SIZES = ["0201", "0402", "0603", "0805", "1206", "1210", "1812", "2220"]
 
+# ---------------------------------------------------------------------------------------------------------------
+# MOSFET decoder coverage: every order code of MosfetPartNumberDecoder (a datasheet table, nothing is read from
+# digits), and part numbers it must not know: other devices sharing a prefix, other packages, logic-level
+# variants, suffixes no listed datasheet prints, other vendors.
+# ---------------------------------------------------------------------------------------------------------------
+MOSFET_VISHAY = ["IRF510", "IRF520", "IRF530", "IRF540", "IRF640", "IRF9530", "IRF9540"]          # "", PBF, PBF-BE3
+MOSFET_INFINEON = ["IRF3205", "IRF4905", "IRF5305", "IRF530N", "IRF540N", "IRF640N", "IRF9530N", "IRF9540N",
+                   "IRFZ44N"]                                                                       # "", PBF
+MOSFET_OTHER = ["FQP30N06", "FQP50N06", "FQP13N10", "FQP44N10", "FQP47P06", "FDS6680A", "FDS4435BZ",
+                "STP55NF06", "STP80NF70"]                                                           # exact only
+MOSFET_DEVICES = MOSFET_VISHAY + MOSFET_INFINEON + MOSFET_OTHER
+MOSFET_UNKNOWN = [
+    "IRF1404", "IRF1405", "IRF540Z", "IRF540A", "IRF540S", "IRF540NS", "IRF540NL", "IRF640NS", "IRFI540N",
+    "IRL540N", "IRL530N", "IRFP150N", "IRFP260N", "IRFB3077", "IRFB4227", "IRL7833", "IRL2203N", "IRLZ44",
+    "FQP30N06L", "FQP50N06L", "FQP13N10L", "FQD30N06", "FQU30N06", "FQPF30N06", "FQP19P10", "FQP9N25",
+    "FDS6680", "FDS4435", "FDS6680P", "FDP30N06L", "STB55NF06", "STP55NF06FP", "STF530", "STF530N", "STF540",
+    "STP20N20", "STD20N20", "STB80NF55", "IRF540NTRPBF", "FQP30N06PBF", "IRF3205PBF-BE3", "SIHF540-GE3",
+    "IRF530-BE3", "IRF53", "IRF", "AO3401", "AO3401A", "PSMN3R5-30YL", "IPP060N06N", "BSC0902NS", "TK39A60W",
+    "DMP3099L", "2N7000", "2N7002", "BSS138", "BSS84"]
+
+def mosfet_order_codes(device):
+    if device in MOSFET_VISHAY:
+        codes = [device, device + "PBF", device + "PBF-BE3"]
+        return codes + ["SIHF530-GE3"] if device == "IRF530" else codes
+    if device in MOSFET_INFINEON:
+        return [device, device + "PBF"]
+    return [device]
+
+def mosfet_pairs():
+    """Pairs that put every MOSFET table entry through calculateSimilarity (lists of (a, b))."""
+    P = []
+    def add(a, b):
+        P.append((a, b))
+    # the same device under each of its order codes, and in lower case
+    for d in MOSFET_DEVICES:
+        codes = mosfet_order_codes(d)
+        for c in codes[1:]:
+            add(d, c)
+        add(codes[-1], d.lower())
+    add("IRF530PBF", "SIHF530-GE3"); add("SiHF530-GE3", "IRF530PBF-BE3"); add("Fqp30N06", "FQP30N06")
+    # every device against every other device (the capture records both directions)
+    for i, a in enumerate(MOSFET_DEVICES):
+        for b in MOSFET_DEVICES[i + 1:]:
+            add(a, b)
+    # order code against order code of another device
+    add("IRF540PBF", "IRF540NPBF"); add("IRF530PBF-BE3", "IRF530NPBF"); add("IRF9540PBF", "IRF540PBF")
+    add("IRF3205PBF", "IRF520PBF"); add("IRF5305PBF", "IRF530PBF"); add("IRFZ44NPBF", "IRF3205PBF")
+    # unknown against known, both directions recorded
+    for u in MOSFET_UNKNOWN:
+        for d in ("IRF530", "IRF540N", "FQP50N06"):
+            add(u, d)
+    # unknown against unknown
+    for a, b in zip(MOSFET_UNKNOWN, MOSFET_UNKNOWN[1:] + MOSFET_UNKNOWN[:1]):
+        add(a, b)
+    for a, b in zip(MOSFET_UNKNOWN, MOSFET_UNKNOWN[9:] + MOSFET_UNKNOWN[:9]):
+        add(a, b)
+    add("IRF1404", "irf1404"); add("FDS6680", "FDS6680A"); add("FDS4435", "FDS4435BZ")
+    # other component types
+    for d in ("IRF530", "FDS6680A", "IRF1404"):
+        for o in ("LM358", "CRCW060310K0FKEA", "GRM188R71H104KA93D", "BC547", "2N2222"):
+            add(d, o)
+    return P
+
+def mosfet_mpns():
+    out = set(["Fqp30N06", "SiHF530-GE3", "irf1404", "LM358", "CRCW060310K0FKEA", "GRM188R71H104KA93D", "BC547",
+               "2N2222"])
+    for a, b in mosfet_pairs():
+        out.add(a); out.add(b)
+    return out
+
+
 def decoder_mpns():
     out = set()
+    out.update(mosfet_mpns())
     # Vishay CRCW: sizes x RKM values, jumper 0000, other sizes, tolerance letters, tails
     for sz in SIZES4:
         for v in RKM_VALUES:
@@ -404,6 +476,9 @@ if missing:
 for a, b in decoder_pairs():
     add(a, b)
 n_decoder = len(pairs) - n_hostile
+for a, b in mosfet_pairs():
+    add(a, b)
+n_mosfet = len(pairs) - n_hostile - n_decoder
 
 # Same-family neighbours: adjacent entries of the sorted corpus that share the first 4 characters
 # (case-insensitive); every 3rd qualifying neighbour and every 4th qualifying skip-one neighbour is kept.
@@ -439,6 +514,7 @@ out.append("# corpus-pairs.txt: part number pairs for the golden master (tab sep
 out.append("# Generated by make-pairs.py from corpus-mpns.txt (sorted, C locale), no randomness:")
 out.append("#   %d hostile pairs (independent review probe PC.java and survey notes A-similarity-calculators.md)" % n_hostile)
 out.append("#   %d decoder pairs (resistor and capacitor values from ResistorValueExtractor and CapacitorPartNumberDecoder: same value across vendors and notations, one decade apart, adjacent EIA values, other sizes, voltage in both directions, other dielectric, every table code, decoded vs undecoded, undecoded vs undecoded)" % n_decoder)
+out.append("#   %d MOSFET pairs (MosfetPartNumberDecoder: every order code against its device, every device against every other, unknown against known, unknown against unknown, other component types)" % n_mosfet)
 out.append("#   %d same-family neighbours (every 3rd adjacent sorted pair sharing the first 4 characters)" % fam)
 out.append("#   %d skip-one neighbours (every 4th pair i, i+2 sharing the first 3 characters)" % skip)
 out.append("#   %d cross-type pairs (stride (k*37)%%N and (k*7919+13)%%N, first characters differ)" % cross)

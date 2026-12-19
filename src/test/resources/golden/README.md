@@ -103,6 +103,10 @@ removed.
   TDK) and pairs them: same value across vendors and notations, one decade apart, adjacent EIA values, other sizes,
   voltage in both directions, other dielectric, decoded vs undecoded, undecoded vs undecoded. The part numbers are in
   `corpus-mpns.txt`; `python3 make-pairs.py --decoder-mpns` prints them and the script stops if one is missing.
+- MOSFET coverage: `make-pairs.py` lists every device and order code of `MosfetPartNumberDecoder` (a datasheet table)
+  and part numbers it must not know (other devices with the same prefix, other packages, logic-level variants,
+  suffixes no cited datasheet prints, other vendors) and pairs them: order code against device, every device against
+  every other, unknown against known, unknown against unknown, MOSFET against other component types.
   To extend the decoders, extend the tables in `make-pairs.py`, merge the part numbers into the corpus, regenerate the
   pairs and the baseline. Regenerate with
   `python3 make-pairs.py > corpus-pairs.txt` from this directory.
