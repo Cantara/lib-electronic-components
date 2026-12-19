@@ -11,28 +11,28 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | capacitor | 215 | 70 | 145 | 37/145 | 39/70 | 37/145 | 39/70 | 9/145 | 39/70 | 9/145 | 39/70 |
-| diode | 163 | 41 | 122 | 45/122 | 16/41 | 45/122 | 16/41 | 41/122 | 16/41 | 33/122 | 16/41 |
+| diode | 211 | 49 | 162 | 51/162 | 18/49 | 51/162 | 18/49 | 45/162 | 18/49 | 36/162 | 18/49 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
-| led | 172 | 26 | 146 | 0/146 | 0/26 | 0/146 | 0/26 | 0/146 | 0/26 | 0/146 | 0/26 |
-| logic | 285 | 114 | 171 | 16/171 | 8/114 | 16/171 | 8/114 | 0/171 | 8/114 | 0/171 | 8/114 |
-| memory | 144 | 38 | 106 | 57/106 | 23/38 | 57/106 | 23/38 | 43/106 | 23/38 | 43/106 | 23/38 |
-| mosfet | 166 | 41 | 125 | 5/125 | 7/41 | 5/125 | 7/41 | 5/125 | 7/41 | 5/125 | 7/41 |
-| opamp | 233 | 81 | 152 | 43/152 | 33/81 | 32/152 | 33/81 | 0/152 | 33/81 | 0/152 | 33/81 |
+| led | 194 | 26 | 168 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 |
+| logic | 299 | 120 | 179 | 21/179 | 14/120 | 21/179 | 14/120 | 0/179 | 8/120 | 0/179 | 8/120 |
+| memory | 198 | 47 | 151 | 57/151 | 23/47 | 57/151 | 23/47 | 43/151 | 23/47 | 43/151 | 23/47 |
+| mosfet | 213 | 42 | 171 | 5/171 | 7/42 | 5/171 | 7/42 | 5/171 | 7/42 | 5/171 | 7/42 |
+| opamp | 354 | 148 | 206 | 43/206 | 33/148 | 32/206 | 33/148 | 0/206 | 33/148 | 0/206 | 33/148 |
 | resistor | 299 | 93 | 206 | 12/206 | 30/93 | 12/206 | 30/93 | 6/206 | 30/93 | 6/206 | 30/93 |
-| transistor | 172 | 68 | 104 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 |
-| voltage_regulator | 297 | 78 | 219 | 21/219 | 21/78 | 21/219 | 21/78 | 0/219 | 21/78 | 0/219 | 21/78 |
+| transistor | 299 | 82 | 217 | 36/217 | 59/82 | 36/217 | 59/82 | 34/217 | 59/82 | 34/217 | 59/82 |
+| voltage_regulator | 325 | 87 | 238 | 21/238 | 21/87 | 21/238 | 21/87 | 0/238 | 21/87 | 0/238 | 21/87 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
 | xvendor-logic | 36 | 32 | 4 | 1/4 | 0/32 | 1/4 | 0/32 | 0/4 | 0/32 | 0/4 | 0/32 |
 | xvendor-mosfet | 1 | 1 | 0 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 |
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 2753 | 766 | 1987 | 272/1987 | 246/766 | 259/1987 | 246/766 | 129/1987 | 242/766 | 121/1987 | 242/766 |
-| **ALL excluding easy-* and xvendor-*** | 2146 | 650 | 1496 | 260/1496 | 236/650 | 249/1496 | 236/650 | 128/1496 | 236/650 | 120/1496 | 236/650 |
+| **ALL** | 3214 | 880 | 2334 | 295/2334 | 254/880 | 282/2334 | 254/880 | 143/2334 | 244/880 | 134/2334 | 244/880 |
+| **ALL excluding easy-* and xvendor-*** | 2607 | 764 | 1843 | 283/1843 | 244/764 | 272/1843 | 244/764 | 142/1843 | 238/764 | 133/1843 | 238/764 |
 
 ## Misclassified at t=0.75
 
-653 of 2753 pairs.
+779 of 3214 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -454,6 +454,132 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | resistor | `PTN0603E1001BST1` | `PTN0603E1001BST5` | EQUIVALENT | 0.0000 | 67 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
 | missed equivalent | resistor | `PTN0402H1002FBT1` | `PTN0402H1002FBT5` | EQUIVALENT | 0.0000 | 68 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
 | missed equivalent | resistor | `PTN1206E1002BBTF` | `PTN1206E1002BBT1` | EQUIVALENT | 0.0000 | 69 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
+| missed equivalent | diode | `STPS3150` | `STPS3150RL` | EQUIVALENT | 0.3200 | 20 | STMicroelectronics STPS3150 ordering information (150 V 3 A Schottky): both DO-201AD, only delivery mode differs (ammopack vs tape and reel) |
+| false equivalence | diode | `1N5820` | `1N5821` | NOT_EQUIVALENT | 0.9857 | 33 | STMicroelectronics 1N5820/1N5821/1N5822 (3 A DO-201AD): VRRM 20 V vs 30 V |
+| false equivalence | diode | `1N5821` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 34 | STMicroelectronics 1N5820/1N5821/1N5822 (3 A DO-201AD): VRRM 30 V vs 40 V |
+| false equivalence | diode | `1N5820` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 35 | STMicroelectronics 1N5820/1N5821/1N5822 (3 A DO-201AD): VRRM 20 V vs 40 V |
+| missed equivalent | diode | `SR305-TP` | `SR305-BP` | EQUIVALENT | 0.0000 | 36 | Micro Commercial (MCC) SR305 thru SR3010 datasheet (3 A Schottky DO-201AD): ordering information: -TP tape and reel (1.2k) vs -BP bulk, same device |
+| missed equivalent | diode | `SR306-TP` | `SR306-BP` | EQUIVALENT | 0.0000 | 37 | Micro Commercial (MCC) SR305 thru SR3010 datasheet (3 A Schottky DO-201AD): ordering information: -TP vs -BP only packaging |
+| missed equivalent | diode | `SR3010-TP` | `SR3010-BP` | EQUIVALENT | 0.0000 | 38 | Micro Commercial (MCC) SR305 thru SR3010 datasheet (3 A Schottky DO-201AD): ordering information: -TP vs -BP only packaging |
+| missed equivalent | diode | `SR305-TP` | `SR305-TP-HF` | EQUIVALENT | 0.0000 | 39 | Micro Commercial (MCC) SR305 thru SR3010 datasheet (3 A Schottky DO-201AD): "-HF" suffix only adds halogen-free; same ratings |
+| false equivalence | diode | `P6KE440A` | `P6KE440CA` | NOT_EQUIVALENT | 0.9000 | 48 | STMicroelectronics P6KE TRANSIL datasheet (600 W, 6.8 V to 440 V breakdown, uni- and bidirectional): unidirectional vs bidirectional |
+| missed equivalent | diode | `PMEG4002EJ,115` | `PMEG4002EJ,135` | EQUIVALENT | 0.0000 | 49 | Nexperia PMEG4002EJ packing information: SOD323F 4 mm pitch 8 mm tape and reel, -115 (3000) vs -135 (10000) only reel quantity |
+| missed equivalent | logic | `CD4060BCM` | `CD4060BCMX` | EQUIVALENT | 0.7400 | 73 | Fairchild CD4020BC/CD4040BC/CD4060BC ordering code: suffix X = tape and reel of the same 16-lead SOIC part |
+| missed equivalent | logic | `CD4040BCM` | `CD4040BCMX` | EQUIVALENT | 0.7400 | 74 | Fairchild CD4020BC/CD4040BC/CD4060BC ordering code: suffix X = tape and reel only |
+| missed equivalent | logic | `CD4020BCM` | `CD4020BCMX` | EQUIVALENT | 0.7400 | 75 | Fairchild CD4020BC/CD4040BC/CD4060BC ordering code: suffix X = tape and reel only |
+| missed equivalent | logic | `CD4040BCSJ` | `CD4040BCSJX` | EQUIVALENT | 0.7400 | 76 | Fairchild CD4020BC/CD4040BC/CD4060BC ordering code: suffix X = tape and reel of the same SOP part |
+| missed equivalent | logic | `CD4066BCM` | `CD4066BCMX` | EQUIVALENT | 0.7400 | 82 | Fairchild CD4066BC ordering code: X suffix = tape and reel only |
+| missed equivalent | logic | `CD4066BCSJ` | `CD4066BCSJX` | EQUIVALENT | 0.7400 | 83 | Fairchild CD4066BC ordering code: X suffix = tape and reel only |
+| missed equivalent | memory | `AS4C256M16D3C-12BIN` | `AS4C256M16D3C-12BINTR` | EQUIVALENT | 0.3619 | 100 | Alliance AS4C256M16D3C datasheet ordering table and part numbering system (mirror on docs.rs-online.com): packing-type field only (none = tray, TR = reel); same org, speed, temperature, package |
+| missed equivalent | memory | `AS4C256M16D3C-12BCN` | `AS4C256M16D3C-12BCNTR` | EQUIVALENT | 0.3619 | 101 | Alliance AS4C256M16D3C datasheet ordering table and part numbering system (mirror on docs.rs-online.com): packing-type field only (tray vs TR reel) |
+| missed equivalent | memory | `AS4C256M16D3C-93BIN` | `AS4C256M16D3C-93BINTR` | EQUIVALENT | 0.3619 | 102 | Alliance AS4C256M16D3C datasheet ordering table and part numbering system (mirror on docs.rs-online.com): packing-type field only (tray vs TR reel) |
+| missed equivalent | memory | `AS4C256M16D3C-10BCN` | `AS4C256M16D3C-10BCNTR` | EQUIVALENT | 0.3619 | 103 | Alliance AS4C256M16D3C datasheet ordering table and part numbering system (mirror on docs.rs-online.com): packing-type field only (tray vs TR reel) |
+| missed equivalent | memory | `GD25Q32CSIG` | `GD25Q32CSIGR` | EQUIVALENT | 0.3667 | 126 | GigaDevice GD25Q32C datasheet section 9 ordering information (copy on cdn.components.ru): trailing packing code R = tape and reel, none = tube; same SOP8 208mil industrial -40..85C part |
+| missed equivalent | memory | `GD25Q32CWIG` | `GD25Q32CWIGR` | EQUIVALENT | 0.3667 | 127 | GigaDevice GD25Q32C datasheet section 9 ordering information (copy on cdn.components.ru): packing code R tape and reel vs none (tube); same WSON8 part |
+| missed equivalent | memory | `GD25Q32CSIGT` | `GD25Q32CSIGY` | EQUIVALENT | 0.3667 | 128 | GigaDevice GD25Q32C datasheet section 9 ordering information (copy on cdn.components.ru): packing code T (tube) vs Y (tray), same part |
+| missed equivalent | memory | `GD25Q32CTIG` | `GD25Q32CTIGR` | EQUIVALENT | 0.3667 | 129 | GigaDevice GD25Q32C datasheet section 9 ordering information (copy on cdn.components.ru): packing code only (tape and reel), same SOP8 150mil part |
+| missed equivalent | memory | `GD25Q32CSIGR` | `GD25Q32CSIGY` | EQUIVALENT | 0.3667 | 130 | GigaDevice GD25Q32C datasheet section 9 ordering information (copy on cdn.components.ru): packing code R tape and reel vs Y tray only |
+| missed equivalent | mosfet | `RD3P130SPTL` | `RD3P130SPTL1` | EQUIVALENT | 0.0000 | 186 | Rohm RD3P130SP datasheet packaging specifications: taping codes TL and TL1 for the same 2500 pcs embossed-tape DPAK part |
+| missed equivalent | opamp | `AD8510ARZ` | `AD8510ARZ-REEL` | EQUIVALENT | 0.2571 | 187 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8510ARZ-REEL` | `AD8510ARZ-REEL7` | EQUIVALENT | 0.3733 | 188 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8510BRZ-REEL` | `AD8510BRZ-REEL7` | EQUIVALENT | 0.3733 | 189 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8510BRZ` | `AD8510BRZ-REEL` | EQUIVALENT | 0.2571 | 190 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8510ARMZ` | `AD8510ARMZ-REEL` | EQUIVALENT | 0.2667 | 191 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8512ARZ-REEL` | `AD8512ARZ-REEL7` | EQUIVALENT | 0.3733 | 192 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8512ARZ` | `AD8512ARZ-REEL7` | EQUIVALENT | 0.2400 | 193 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8512BRZ` | `AD8512BRZ-REEL` | EQUIVALENT | 0.2571 | 194 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8513ARZ` | `AD8513ARZ-REEL7` | EQUIVALENT | 0.2400 | 195 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8513ARZ` | `AD8513ARZ-REEL` | EQUIVALENT | 0.2571 | 196 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8513ARUZ` | `AD8513ARUZ-REEL` | EQUIVALENT | 0.2667 | 197 | Analog Devices AD8510/AD8512/AD8513: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8610AR` | `AD8610AR-REEL` | EQUIVALENT | 0.2462 | 208 | Analog Devices AD8610/AD8620: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8610AR-REEL` | `AD8610AR-REEL7` | EQUIVALENT | 0.3714 | 209 | Analog Devices AD8610/AD8620: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8610BR` | `AD8610BR-REEL7` | EQUIVALENT | 0.2286 | 210 | Analog Devices AD8610/AD8620: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8610BR` | `AD8610BR-REEL` | EQUIVALENT | 0.2462 | 211 | Analog Devices AD8610/AD8620: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8610ARM-REEL` | `AD8610ARM-R2` | EQUIVALENT | 0.3143 | 212 | Analog Devices AD8610/AD8620: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8610AR` | `AD8610ARZ` | EQUIVALENT | 0.3556 | 216 | Analog Devices AD8610 ordering guide: AR vs ARZ, Z suffix marks the RoHS compliant version of the same A-grade SOIC_N |
+| missed equivalent | opamp | `AD8610AR-REEL` | `AD8610ARZ-REEL` | EQUIVALENT | 0.3714 | 217 | Analog Devices AD8610 ordering guide: Z suffix = RoHS compliant version of the same reel part |
+| missed equivalent | opamp | `AD8029ARZ` | `AD8029ARZ-REEL7` | EQUIVALENT | 0.2400 | 218 | Analog Devices AD8029/AD8030: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8029ARZ-REEL` | `AD8029ARZ-REEL7` | EQUIVALENT | 0.3733 | 219 | Analog Devices AD8029/AD8030: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8029AKSZ-R2` | `AD8029AKSZ-REEL` | EQUIVALENT | 0.3200 | 220 | Analog Devices AD8029/AD8030: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8029AKSZ-REEL` | `AD8029AKSZ-REEL7` | EQUIVALENT | 0.3750 | 221 | Analog Devices AD8029/AD8030: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8030ARZ-REEL` | `AD8030ARZ-REEL7` | EQUIVALENT | 0.3733 | 222 | Analog Devices AD8029/AD8030: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8030ARZ` | `AD8030ARZ-REEL` | EQUIVALENT | 0.2571 | 223 | Analog Devices AD8029/AD8030: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8029AR-REEL` | `AD8029ARZ-REEL` | EQUIVALENT | 0.3714 | 229 | Analog Devices AD8029 ordering guide: AR vs ARZ, Z = RoHS compliant, same 2,500-piece SOIC_N reel |
+| missed equivalent | opamp | `AD8065ARZ` | `AD8065ARZ-REEL` | EQUIVALENT | 0.2571 | 230 | Analog Devices AD8065/AD8066: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8065ARZ-REEL` | `AD8065ARZ-REEL7` | EQUIVALENT | 0.3733 | 231 | Analog Devices AD8065/AD8066: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8065ARTZ-R2` | `AD8065ARTZ-REEL` | EQUIVALENT | 0.3200 | 232 | Analog Devices AD8065/AD8066: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8065ARTZ-REEL` | `AD8065ARTZ-REEL7` | EQUIVALENT | 0.3750 | 233 | Analog Devices AD8065/AD8066: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8066ARZ-RL` | `AD8066ARZ-R7` | EQUIVALENT | 0.3667 | 234 | Analog Devices AD8065/AD8066: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8066ARZ` | `AD8066ARZ-RL` | EQUIVALENT | 0.3000 | 235 | Analog Devices AD8065/AD8066: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8066ARMZ` | `AD8066ARMZ-REEL7` | EQUIVALENT | 0.2500 | 236 | Analog Devices AD8065/AD8066: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD829ARZ` | `AD829ARZ-REEL` | EQUIVALENT | 0.2462 | 243 | Analog Devices AD829: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD829ARZ` | `AD829ARZ-REEL7` | EQUIVALENT | 0.2286 | 244 | Analog Devices AD829: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD829JRZ` | `AD829JRZ-REEL` | EQUIVALENT | 0.2462 | 245 | Analog Devices AD829: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD829JRZ-REEL` | `AD829JRZ-REEL7` | EQUIVALENT | 0.3714 | 246 | Analog Devices AD829: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD829JR` | `AD829JRZ` | EQUIVALENT | 0.3500 | 250 | Analog Devices AD829 ordering guide: JR vs JRZ, Z = RoHS compliant version of the same 0 to 70 C SOIC_N |
+| missed equivalent | opamp | `AD829AR` | `AD829ARZ` | EQUIVALENT | 0.3500 | 251 | Analog Devices AD829 ordering guide: AR vs ARZ, Z = RoHS compliant version of the same -40 to 125 C SOIC_N |
+| missed equivalent | opamp | `ADA4077-1ARZ` | `ADA4077-1ARZ-RL` | EQUIVALENT | 0.0000 | 252 | Analog Devices ADA4077-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4077-1ARZ` | `ADA4077-1ARZ-R7` | EQUIVALENT | 0.0000 | 253 | Analog Devices ADA4077-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4077-1BRZ` | `ADA4077-1BRZ-RL` | EQUIVALENT | 0.0000 | 254 | Analog Devices ADA4077-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4077-1BRZ` | `ADA4077-1BRZ-R7` | EQUIVALENT | 0.0000 | 255 | Analog Devices ADA4077-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4077-1ARMZ` | `ADA4077-1ARMZ-RL` | EQUIVALENT | 0.0000 | 256 | Analog Devices ADA4077-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4077-1ARMZ` | `ADA4077-1ARMZ-R7` | EQUIVALENT | 0.0000 | 257 | Analog Devices ADA4077-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4077-2ARMZ` | `ADA4077-2ARMZ-R7` | EQUIVALENT | 0.0000 | 258 | Analog Devices ADA4077-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4077-2ARMZ-R7` | `ADA4077-2ARMZ-RL` | EQUIVALENT | 0.0000 | 259 | Analog Devices ADA4077-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4098-2BRZ` | `ADA4098-2BRZ-RL7` | EQUIVALENT | 0.0000 | 266 | Analog Devices ADA4098-1/-2: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4098-2HRZ` | `ADA4098-2HRZ-RL7` | EQUIVALENT | 0.0000 | 267 | Analog Devices ADA4098-1/-2: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4098-2BRMZ` | `ADA4098-2BRMZ-RL7` | EQUIVALENT | 0.0000 | 268 | Analog Devices ADA4098-1/-2: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4098-2BCPZ` | `ADA4098-2BCPZ-RL7` | EQUIVALENT | 0.0000 | 269 | Analog Devices ADA4098-1/-2: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-1ARZ` | `ADA4610-1ARZ-RL` | EQUIVALENT | 0.0000 | 276 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-1ARZ-R7` | `ADA4610-1ARZ-RL` | EQUIVALENT | 0.0000 | 277 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-1BRZ-R7` | `ADA4610-1BRZ-RL` | EQUIVALENT | 0.0000 | 278 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-1BRZ` | `ADA4610-1BRZ-RL` | EQUIVALENT | 0.0000 | 279 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-1ARJZ-R2` | `ADA4610-1ARJZ-RL` | EQUIVALENT | 0.0000 | 280 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-1ARJZ-R7` | `ADA4610-1ARJZ-RL` | EQUIVALENT | 0.0000 | 281 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-2ARMZ` | `ADA4610-2ARMZ-R7` | EQUIVALENT | 0.0000 | 282 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-2ARMZ` | `ADA4610-2ARMZ-RL` | EQUIVALENT | 0.0000 | 283 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4610-2ACPZ-R7` | `ADA4610-2ACPZ-RL` | EQUIVALENT | 0.0000 | 284 | Analog Devices ADA4610-1/-2/-4: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `ADA4510-2ARZ` | `ADA4510-2ARZ-R7` | EQUIVALENT | 0.0000 | 291 | Analog Devices ADA4510-2 ordering guide: same SOIC_N part, -R7 = 1000-piece reel |
+| missed equivalent | opamp | `ADA4510-2ARZ` | `ADA4510-2ARZ-RL` | EQUIVALENT | 0.0000 | 292 | Analog Devices ADA4510-2 ordering guide: same SOIC_N part, -RL = 2500-piece reel |
+| missed equivalent | opamp | `ADA4510-2ARZ-R7` | `ADA4510-2ARZ-RL` | EQUIVALENT | 0.0000 | 293 | Analog Devices ADA4510-2 ordering guide: 1000 vs 2500 piece reel only |
+| missed equivalent | opamp | `AD8000YRDZ` | `AD8000YRDZ-REEL7` | EQUIVALENT | 0.2500 | 294 | Analog Devices AD8000: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8000YCPZ-REEL` | `AD8000YCPZ-REEL7` | EQUIVALENT | 0.3750 | 295 | Analog Devices AD8000: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD8000YCPZ-REEL` | `AD8000YCPZ-R2` | EQUIVALENT | 0.3200 | 296 | Analog Devices AD8000: packaging/reel suffix only (same grade, package, temperature range per the ordering table) |
+| missed equivalent | opamp | `AD825AR` | `AD825AR-REEL` | EQUIVALENT | 0.2333 | 298 | Analog Devices AD825 ordering guide: same -40 to +85 C 8-lead SOIC, REEL = tape and reel |
+| missed equivalent | opamp | `AD825AR-REEL` | `AD825AR-REEL7` | EQUIVALENT | 0.3692 | 299 | Analog Devices AD825 ordering guide: 13-inch REEL vs 7-inch REEL7, same part |
+| false equivalence | transistor | `BC849B` | `BC850B` | NOT_EQUIVALENT | 0.9863 | 308 | Philips/Nexperia BC849;BC850 limiting values and marking table: VCEO 30 V (BC849) vs 45 V (BC850), both gain selection B |
+| false equivalence | transistor | `BC849C` | `BC850C` | NOT_EQUIVALENT | 0.9863 | 309 | Philips/Nexperia BC849;BC850 limiting values and marking table: VCEO 30 V vs 45 V, both gain selection C |
+| false equivalence | transistor | `BC849B` | `BC849C` | NOT_EQUIVALENT | 0.9562 | 310 | Philips/Nexperia BC849;BC850 limiting values and marking table: same 30 V type, gain selection B vs C (marking 2B vs 2C) |
+| false equivalence | transistor | `BC850B` | `BC850C` | NOT_EQUIVALENT | 0.9562 | 311 | Philips/Nexperia BC849;BC850 limiting values and marking table: same 45 V type, gain selection B vs C (marking 2F vs 2G) |
+| false equivalence | transistor | `BC849B` | `BC850C` | NOT_EQUIVALENT | 0.9425 | 312 | Philips/Nexperia BC849;BC850 limiting values and marking table: VCEO 30 V vs 45 V and gain selection B vs C |
+| false equivalence | transistor | `BC857A` | `BC857B` | NOT_EQUIVALENT | 0.9562 | 318 | NXP BC856;BC857;BC858 limiting values/hFE: gain selection A vs B |
+| false equivalence | transistor | `BC857B` | `BC857C` | NOT_EQUIVALENT | 0.9562 | 319 | NXP BC856;BC857;BC858 limiting values/hFE: gain selection B (200-450) vs C (420-800) |
+| false equivalence | transistor | `BC856A` | `BC856B` | NOT_EQUIVALENT | 0.9562 | 320 | NXP BC856;BC857;BC858 limiting values/hFE: gain selection A vs B |
+| false equivalence | transistor | `BC846A` | `BC846B` | NOT_EQUIVALENT | 0.9562 | 327 | NXP BC846/BC546 series: gain group A (110-220) vs B (200-450) |
+| false equivalence | transistor | `BC546A` | `BC546B` | NOT_EQUIVALENT | 0.9562 | 328 | NXP BC846/BC546 series: gain group A vs B |
+| missed equivalent | transistor | `BC846,215` | `BC846,235` | EQUIVALENT | 0.3556 | 336 | NXP BC846/BC546 series: packing table: same SOT23 type, only 12NC packing code differs (-215 vs -235, reel quantity 3000 vs 10000) |
+| missed equivalent | transistor | `BC846W,115` | `BC846W,135` | EQUIVALENT | 0.3600 | 337 | NXP BC846/BC546 series: packing table: -115 vs -135 only changes reel quantity, same SOT323 type |
+| missed equivalent | transistor | `BC846T,115` | `BC846T,135` | EQUIVALENT | 0.3600 | 338 | NXP BC846/BC546 series: packing table: -115 vs -135 only changes reel quantity, same SOT416 type |
+| missed equivalent | transistor | `BC546A,412` | `BC546A,126` | EQUIVALENT | 0.3200 | 339 | NXP BC846/BC546 series: packing table: SOT54 bulk (-412) vs tape ammopack (-126), same BC546A |
+| missed equivalent | transistor | `BC546B,116` | `BC546B,126` | EQUIVALENT | 0.3600 | 340 | NXP BC846/BC546 series: packing table: tape and reel (-116) vs tape ammopack (-126), same BC546B |
+| missed equivalent | transistor | `BC546A,412` | `BC546A,116` | EQUIVALENT | 0.3200 | 341 | NXP BC846/BC546 series: packing table: bulk (-412) vs tape and reel (-116), same BC546A |
+| missed equivalent | transistor | `BCP56,115` | `BCP56,135` | EQUIVALENT | 0.0000 | 352 | NXP BC639;BCP56;BCX56 (80 V, 1 A NPN): packing table: 8 mm pitch 12 mm tape and reel, -115 vs -135 only changes reel quantity |
+| missed equivalent | transistor | `BCX56,115` | `BCX56,135` | EQUIVALENT | 0.0000 | 353 | NXP BC639;BCP56;BCX56 (80 V, 1 A NPN): packing table: SOT89 T1 reel, -115 vs -135 only reel quantity |
+| missed equivalent | transistor | `TIP31C-BP` | `TIP31C-BP-HF` | EQUIVALENT | 0.0000 | 414 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device, bulk packing |
+| missed equivalent | transistor | `TIP31A-BP` | `TIP31A-BP-HF` | EQUIVALENT | 0.0000 | 415 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device |
+| missed equivalent | transistor | `TIP41C-BP` | `TIP41C-BP-HF` | EQUIVALENT | 0.0000 | 420 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device, bulk packing |
+| missed equivalent | transistor | `TIP41A-BP` | `TIP41A-BP-HF` | EQUIVALENT | 0.0000 | 421 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device |
+| missed equivalent | transistor | `TIP42C-BP` | `TIP42C-BP-HF` | EQUIVALENT | 0.0000 | 423 | Micro Commercial (MCC) TIP42 series (PNP, IC -6 A): "-HF" suffix only adds halogen-free, same bulk device |
+| missed equivalent | transistor | `TIP122-BP` | `TIP122-BP-HF` | EQUIVALENT | 0.0000 | 424 | Micro Commercial (MCC) TIP122 (NPN Darlington 100 V 5 A, TO-220): "-HF" suffix only adds halogen-free; same device |
+| missed equivalent | voltage_regulator | `BD33IA5WEFJ-E2` | `BD33IA5WEFJ` | EQUIVALENT | 0.0000 | 441 | Rohm BDxxIA5WEFJ (0.5 A LDO, HTSOP-J8, output code table; mirror on docs.rs-online.com): ordering code ends -E2 = embossed tape reel; base type identical (HTSOP-J8, 3.3 V, 0.5 A) |
+| missed equivalent | voltage_regulator | `LT3083EDF#PBF` | `LT3083EDF#TRPBF` | EQUIVALENT | 0.0000 | 443 | Linear Technology LT3083 order information: lead free finish part vs the same part in tape and reel, same package/temperature |
+| missed equivalent | voltage_regulator | `LT3083ET#PBF` | `LT3083ET#TRPBF` | EQUIVALENT | 0.0000 | 444 | Linear Technology LT3083 order information: lead free finish part vs the same part in tape and reel, same package/temperature |
+| missed equivalent | voltage_regulator | `LT3083IFE#PBF` | `LT3083IFE#TRPBF` | EQUIVALENT | 0.0000 | 445 | Linear Technology LT3083 order information: lead free finish part vs the same part in tape and reel, same package/temperature |
+| missed equivalent | voltage_regulator | `LT3083EQ#PBF` | `LT3083EQ` | EQUIVALENT | 0.0000 | 446 | Linear Technology LT3083 order information: lead-free finish (#PBF) vs lead-based finish, same 5-lead DD-PAK, -40 to 125 C |
+| missed equivalent | voltage_regulator | `LT3083ET` | `LT3083ET#TR` | EQUIVALENT | 0.0000 | 447 | Linear Technology LT3083 order information: lead based finish vs its tape and reel version, same TO-220 |
+| missed equivalent | voltage_regulator | `LM317S` | `LM317SX` | EQUIVALENT | 0.3429 | 453 | National Semiconductor LM117/LM317 ordering information: TO-263: 45 units/rail vs 500 units tape and reel, same part |
+| missed equivalent | voltage_regulator | `LM317EMP` | `LM317EMPX` | EQUIVALENT | 0.3556 | 454 | National Semiconductor LM117/LM317 ordering information: SOT-223: 1k vs 2k units tape and reel, same part |
+| missed equivalent | voltage_regulator | `LM317AEMP` | `LM317AEMPX` | EQUIVALENT | 0.3600 | 455 | National Semiconductor LM117/LM317 ordering information: SOT-223 A grade: 1k vs 2k units reel |
 | missed equivalent | transistor | `TIP120` | `TIP120G` | EQUIVALENT | 0.0000 | 9 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
 | missed equivalent | transistor | `TIP121` | `TIP121G` | EQUIVALENT | 0.0000 | 10 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
 | missed equivalent | transistor | `TIP122` | `TIP122G` | EQUIVALENT | 0.0000 | 11 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
@@ -692,7 +818,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-136/2753 pairs.
+146/3214 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -749,6 +875,16 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | resistor | `RC0402FR-0710KL` | `RC0402JR-0710KL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | resistor | `RC1210JR-07100RL` | `RC1210FR-07100RL` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
 | resistor | `RC0603FR-0710KP` | `RC0603JR-0710KP` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| diode | `1N5820` | `1N5821` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `1N5821` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `1N5820` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| transistor | `BC849B` | `BC850B` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `BC849C` | `BC850C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `BC849B` | `BC850C` | NOT_EQUIVALENT | 0.9425 | 0.0000 |
+| transistor | `BC856B` | `BC857B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `BC857B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `BC856B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `BC857C` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
 | transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
 | transistor | `BC846ALT1G` | `BC847ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC847ALT1G` | `BC848ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
@@ -838,24 +974,24 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | type | false-equivalence | interval | recall | interval |
 |---|---|---|---|---|
 | capacitor | 9/145 | 3-11% | 39/70 | 44-67% |
-| diode | 41/122 | 26-42% | 16/41 | 26-54% |
+| diode | 45/162 | 21-35% | 18/49 | 25-51% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
-| led | 0/146 | 0-3% | 0/26 | 0-13% |
-| logic | 0/171 | 0-2% | 8/114 | 4-13% |
-| memory | 43/106 | 32-50% | 23/38 | 45-74% |
-| mosfet | 5/125 | 2-9% | 7/41 | 9-31% |
-| opamp | 0/152 | 0-2% | 33/81 | 31-52% |
+| led | 0/168 | 0-2% | 0/26 | 0-13% |
+| logic | 0/179 | 0-2% | 8/120 | 3-13% |
+| memory | 43/151 | 22-36% | 23/47 | 35-63% |
+| mosfet | 5/171 | 1-7% | 7/42 | 8-31% |
+| opamp | 0/206 | 0-2% | 33/148 | 16-30% |
 | resistor | 6/206 | 1-6% | 30/93 | 24-42% |
-| transistor | 24/104 | 16-32% | 59/68 | 77-93% |
-| voltage_regulator | 0/219 | 0-2% | 21/78 | 18-38% |
+| transistor | 34/217 | 11-21% | 59/82 | 61-81% |
+| voltage_regulator | 0/238 | 0-2% | 21/87 | 16-34% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
 | xvendor-logic | 0/4 | 0-49% | 0/32 | 0-11% |
 | xvendor-mosfet | 0/0 | n/a | 0/1 | 0-79% |
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 129/1987 | 5-8% | 242/766 | 28-35% |
-| **ALL excluding easy-* and xvendor-*** | 128/1496 | 7-10% | 236/650 | 33-40% |
+| **ALL** | 143/2334 | 5-7% | 244/880 | 25-31% |
+| **ALL excluding easy-* and xvendor-*** | 142/1843 | 7-9% | 238/764 | 28-35% |
 
 ## Exceptions thrown by the library
 
