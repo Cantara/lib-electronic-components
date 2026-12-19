@@ -53,12 +53,14 @@ public class MemorySimilarityCalculator implements ComponentSimilarityCalculator
     @Override
     public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry patternRegistry) {
         if (mpn1 == null || mpn2 == null) return 0.0;
+        mpn1 = PackagingSuffix.base(mpn1);
+        mpn2 = PackagingSuffix.base(mpn2);
 
         logger.debug("Comparing memory devices: {} vs {}", mpn1, mpn2);
 
         // The same part number is the same part, whether or not it can be decoded
-        if (mpn1.trim().equalsIgnoreCase(mpn2.trim())) {
-            return 1.0;
+        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+            return GatedSpecScore.SAME_PART;
         }
 
         MemoryPartNumberDecoder.Decoded original = MemoryPartNumberDecoder.decode(mpn1);

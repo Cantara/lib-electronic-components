@@ -36,13 +36,13 @@ The second part number is the candidate replacement, so the score is directional
 
 | Situation | Result |
 |-----------|--------|
-| Same part number (ignoring case) | 1.0 |
+| Same part number (ignoring case), after dropping a packaging suffix listed in `PackagingSuffix` | 1.0 |
 | NPN against PNP (polarity known for both) | 0.0 |
 | Both types in the table, a rating of the candidate is lower | 0.0 |
 | Both in the table, ratings met, package differs or unknown | below 0.75 (REPLACEMENT minimum) |
 | Both in the table, ratings and package met | 0.9 or above |
 | Only one of the two is in the table | 0.0 (the other's ratings are unreadable) |
-| Neither is in the table | string similarity capped at 0.4 (`UndecodedPartScore`) |
+| Neither is in the table | string similarity capped at 0.4 (`UndecodedPartScore`; 0.0 when the two are detected as different families) |
 | One side is not a 2N/PN/BC/BD/TIP/2SA/2SB/2SC/2SD/MPS number | 0.0 |
 
 ## Rules for changing it

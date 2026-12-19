@@ -90,6 +90,15 @@ value) and `mpnTypeAfter`, `matchingAfter`, `findInTextAfter` equal `mpnType`, `
 `columns-pure.txt`. A diff that breaks either says the dependence is back. The file can be dropped when the cursor is
 removed.
 
+## Shared scoring rules (consolidation)
+
+One home for the rules that every calculator used to repeat: `GatedSpecScore.sameText` / `SAME_PART` (same text is 1.0),
+`GatedSpecScore.holdBelowMinimumIf` (held at profile minimum minus 0.01, 0.74 for 0.75), `PackagingSuffix` (a suffix is
+dropped only if a cited manufacturer ordering table lists it for that device family) and `UndecodedPartScore` (capped
+string score, 0.0 when the two parts are detected as different component families). The refactor commit that moved the
+first two showed zero golden diff; the commit that added the last two changed 181 `pairs.txt` rows, every one from a
+small positive cross-family score to 0.0 (see HISTORY.md).
+
 ## Corpus
 
 - `corpus-mpns.txt`: one part number per line, sorted, no duplicates, ASCII, no personal data. It is every entry of the

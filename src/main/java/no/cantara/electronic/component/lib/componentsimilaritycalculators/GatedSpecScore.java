@@ -18,6 +18,9 @@ import no.cantara.electronic.component.lib.specs.base.SpecValue;
  */
 final class GatedSpecScore {
 
+    /** Score of two part numbers that are the same text. */
+    static final double SAME_PART = 1.0;
+
     private static final double MISMATCH = 1e-9;
     private static final double JUST_BELOW = 0.01;
 
@@ -26,6 +29,7 @@ final class GatedSpecScore {
     private double max;
     private boolean criticalMismatch;
     private boolean highMismatch;
+    private boolean heldBelowMinimum;
 
     GatedSpecScore(SimilarityProfile profile) {
         this.profile = profile;
@@ -52,12 +56,30 @@ final class GatedSpecScore {
         }
     }
 
+    /**
+     * The one rule for "same part number": two part numbers that are the same text, ignoring case and surrounding
+     * blanks, are the same part, known or not. Blank text is no part number and is never the same part. Calculators answer {@link #SAME_PART} before they decode.
+     */
+    static boolean sameText(String a, String b) {
+        return !a.isBlank() && a.trim().equalsIgnoreCase(b.trim());
+    }
+
+    /**
+     * The one rule for "not a drop-in replacement": when {@code condition} is true the final score is held just
+     * below the profile's minimum (the profile minimum 0.75 gives 0.74), whatever the weighted average is. Used for
+     * deviations the metadata rules alone let through (a rating up to 10 % low is "marginal", the package spec is
+     * MEDIUM).
+     */
+    void holdBelowMinimumIf(boolean condition) {
+        heldBelowMinimum |= condition;
+    }
+
     double result() {
         if (max <= 0 || criticalMismatch) {
             return 0.0;
         }
         double score = total / max;
-        if (highMismatch) {
+        if (highMismatch || heldBelowMinimum) {
             score = Math.min(score, profile.getMinimumScore() - JUST_BELOW);
         }
         return score;

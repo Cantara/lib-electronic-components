@@ -11,6 +11,27 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Consolidation: shared packaging-suffix rule, one home for same-text and 0.74, cross-type undecoded is 0 (behaviour change)
+
+The rules that every calculator repeated now live in `GatedSpecScore` / `UndecodedPartScore` / the new `PackagingSuffix`.
+
+- **Refactor (zero golden diff):** `GatedSpecScore.sameText` (same text is 1.0; was a copy in the MOSFET, transistor and
+  memory calculators) and `GatedSpecScore.holdBelowMinimumIf` (hold at the profile minimum minus 0.01 = 0.74; was a copy in
+  the MOSFET calculator).
+- **`PackagingSuffix`:** a suffix is dropped only if it is in a table of codes read from a manufacturer ordering document
+  (onsemi 2N3904, 2N3906, BC546-BC548, 1N4001-1N4007, 2N7002K; Vishay 1N4148 and BAT54-V; Micro Commercial DO-41 zener
+  1N4736A-1N4764A), each rule with its URL. Unknown suffixes stay mismatches; codes do not leak across families.
+  Not verified and therefore not included: `-TP` on 2N3904 and 1N4733, `-TR` on 1N4148 (Vishay prints `1N4148TR`),
+  TI `E4`/`G4` (TL071CPE4), Microchip and Winbond reel codes.
+- **Same text** is now 1.0 in the diode, resistor and capacitor calculators too (blank text never).
+- **Murata GRM:** the dielectric codes B1 and B3 (JIS B, Murata part numbering document) are decoded. The "GRM packaging
+  code" misses were this missing dielectric, not the packaging code (the decoder ignores the trailing code).
+- **`UndecodedPartScore`:** 0.0 when both parts are detected and the detected base types differ. Same family keeps the
+  capped Levenshtein. Golden: 181 `pairs.txt` rows, all from 0.02-0.18 to 0.0 (cross-family). No row got worse.
+- **Truth set (ALL, false-equivalence / recall):** t=0.50 42/148, 58/73 to 45/148, 65/73; t=0.75 34/148, 58/73 to
+  35/148, 65/73. Worse: three Murata NOT_EQUIVALENT rows are now decoded (two held at 0.74, one tolerance K vs M at 1.0;
+  tolerance is not a scored spec, as for the KEMET row already listed).
+
 ### Truth set and coverage report (test only, no behaviour change)
 
 A labelled truth set measures `MPNUtils.calculateSimilarity` against labels that come from documents (datasheet

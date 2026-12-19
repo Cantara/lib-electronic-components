@@ -57,6 +57,13 @@ For each type and overall, at thresholds 0.50, 0.70, 0.75 and 0.90 the report sh
 It also lists every pair the library got wrong at 0.75 with its score, the pairs whose score differs between
 `(A, B)` and `(B, A)`, and any exception thrown by the library.
 
+## Packaging suffixes
+
+Rows whose only difference is a packaging or ordering suffix are the test of `PackagingSuffix`: a suffix is dropped
+only when a manufacturer ordering table that someone read lists it (the table and URL are in the class). A row whose
+suffix is not in that table stays a mismatch and shows in the report as a missed equivalent. Do not add a code to
+make a row pass: read the table first.
+
 ## What the numbers do NOT mean
 
 - They are measured **only on this set**. They are not a statement about all parts.

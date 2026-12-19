@@ -42,6 +42,10 @@ public class ResistorSimilarityCalculator implements ComponentSimilarityCalculat
 
         logger.debug("Comparing resistors: {} and {}", mpn1, mpn2);
 
+        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+            return GatedSpecScore.SAME_PART;
+        }
+
         // Get metadata for resistor type
         Optional<ComponentTypeMetadata> metadataOpt = metadataRegistry.getMetadata(ComponentType.RESISTOR);
         if (metadataOpt.isEmpty()) {

@@ -41,6 +41,10 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
 
         logger.debug("Comparing capacitors: {} and {}", mpn1, mpn2);
 
+        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+            return GatedSpecScore.SAME_PART;
+        }
+
         // Get metadata for capacitor type
         Optional<ComponentTypeMetadata> metadataOpt = metadataRegistry.getMetadata(ComponentType.CAPACITOR);
         if (metadataOpt.isEmpty()) {

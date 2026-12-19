@@ -10,21 +10,21 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| capacitor | 22 | 8 | 14 | 2/14 | 4/8 | 2/14 | 4/8 | 1/14 | 4/8 | 1/14 | 4/8 |
-| diode | 30 | 8 | 22 | 11/22 | 6/8 | 11/22 | 6/8 | 7/22 | 6/8 | 7/22 | 6/8 |
+| capacitor | 22 | 8 | 14 | 5/14 | 8/8 | 5/14 | 8/8 | 2/14 | 8/8 | 2/14 | 8/8 |
+| diode | 30 | 8 | 22 | 11/22 | 8/8 | 11/22 | 8/8 | 7/22 | 8/8 | 7/22 | 8/8 |
 | led | 7 | 0 | 7 | 0/7 | 0/0 | 0/7 | 0/0 | 0/7 | 0/0 | 0/7 | 0/0 |
 | logic | 8 | 3 | 5 | 0/5 | 0/3 | 0/5 | 0/3 | 0/5 | 0/3 | 0/5 | 0/3 |
 | memory | 10 | 0 | 10 | 6/10 | 0/0 | 6/10 | 0/0 | 5/10 | 0/0 | 5/10 | 0/0 |
-| mosfet | 23 | 10 | 13 | 5/13 | 6/10 | 5/13 | 6/10 | 5/13 | 6/10 | 5/13 | 6/10 |
+| mosfet | 23 | 10 | 13 | 5/13 | 7/10 | 5/13 | 7/10 | 5/13 | 7/10 | 5/13 | 7/10 |
 | opamp | 13 | 5 | 8 | 1/8 | 3/5 | 1/8 | 3/5 | 1/8 | 3/5 | 1/8 | 3/5 |
 | resistor | 32 | 15 | 17 | 9/17 | 15/15 | 7/17 | 15/15 | 7/17 | 15/15 | 7/17 | 15/15 |
 | transistor | 43 | 15 | 28 | 4/28 | 15/15 | 4/28 | 15/15 | 4/28 | 15/15 | 4/28 | 15/15 |
 | voltage_regulator | 33 | 9 | 24 | 4/24 | 9/9 | 4/24 | 9/9 | 4/24 | 9/9 | 4/24 | 9/9 |
-| **ALL** | 221 | 73 | 148 | 42/148 | 58/73 | 40/148 | 58/73 | 34/148 | 58/73 | 34/148 | 58/73 |
+| **ALL** | 221 | 73 | 148 | 45/148 | 65/73 | 43/148 | 65/73 | 35/148 | 65/73 | 35/148 | 65/73 |
 
 ## Misclassified at t=0.75
 
-49 of 221 pairs.
+43 of 221 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -36,12 +36,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | resistor | `ERJ-3RBD1002V` | `ERJ-3RED1002V` | NOT_EQUIVALENT | 1.0000 | 24 | Panasonic ERJ3R: TCR code B=+-50ppm vs E=+-100ppm |
 | false equivalence | resistor | `ERJ-3EKF1002V` | `ERJ-3GEYJ103V` | NOT_EQUIVALENT | 1.0000 | 25 | Panasonic: 3EK 1% (F) 4-digit 1002 vs 3GE 5% (J) 3-digit 103; same 10k nominal, tolerance differs (3EK doc P1 also cited: https://docs.rs-online.com/7dc0/A700000015191638.pdf) |
 | false equivalence | capacitor | `C0805C104K5RACTU` | `C0805C104M5RACTU` | NOT_EQUIVALENT | 1.0000 | 33 | KEMET: tolerance K=10% vs M=20% |
-| missed equivalent | capacitor | `GRM329B11H433KA01D` | `GRM329B11H433KA01J` | EQUIVALENT | 0.0000 | 38 | Murata product spec: only packaging code differs (D 180mm reel 4000 vs J 330mm reel 10000); GRM32 9 B1 1H 433 K A01 same |
-| missed equivalent | capacitor | `GRM188B11H102KA01D` | `GRM188B11H102KA01J` | EQUIVALENT | 0.0000 | 39 | Murata GRM: only packaging code differs (D 180mm paper vs J/F 330mm paper) |
-| missed equivalent | capacitor | `GRM188B11H102KA01D` | `GRM188B11H102KA01L` | EQUIVALENT | 0.0000 | 40 | Murata GRM: only packaging code differs (D 180mm paper vs L 180mm embossed) |
-| missed equivalent | capacitor | `GRM188B11H102KA01D` | `GRM188B11H102KA01T` | EQUIVALENT | 0.0000 | 41 | Murata GRM: only packaging code differs (D paper reel vs T bulk tray) |
-| missed equivalent | diode | `BAT54-V-GS18` | `BAT54-V-GS08` | EQUIVALENT | 0.3667 | 62 | same BAT54-V; 13in vs 7in reel packaging codes |
-| missed equivalent | diode | `BAT54A-V-GS18` | `BAT54A-V-GS08` | EQUIVALENT | 0.3692 | 63 | same BAT54A-V; reel size codes only |
+| false equivalence | capacitor | `GRM188B11H102KA01D` | `GRM188B11H102MA01D` | NOT_EQUIVALENT | 1.0000 | 43 | Murata GRM: tolerance K=10% vs M=20% |
 | false equivalence | diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 64 | VRRM 50 V vs 400 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N4004` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 65 | VRRM 400 V vs 1000 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N4002` | `1N4003` | NOT_EQUIVALENT | 0.9857 | 66 | VRRM 100 V vs 200 V (ON Semi 1N4001/D maximum ratings) |
@@ -63,7 +58,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | mosfet | `IRF510` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 172 | Rds(on) 0.54 vs 0.077 ohm (IRF510 doc 91015) |
 | missed equivalent | mosfet | `IRF530PbF` | `SiHF530-GE3` | EQUIVALENT | 0.0000 | 177 | Vishay ordering table lists both as lead-free versions of IRF530/SiHF530 |
 | false equivalence | mosfet | `IRF540` | `IRF540N` | NOT_EQUIVALENT | 0.9836 | 182 | Vishay IRF540 0.077 ohm vs Infineon IRF540N 44 mohm 33 A |
-| missed equivalent | mosfet | `2N7002KT1G` | `2N7002KT7G` | EQUIVALENT | 0.3600 | 188 | ordering table: same SOT-23 device, 3000 vs 3500 reel |
 | missed equivalent | mosfet | `BS170` | `BS170-D26Z` | EQUIVALENT | 0.2000 | 190 | ordering table: same TO-92 device, bulk vs tape and reel |
 | missed equivalent | mosfet | `BS170-D74Z` | `BS170-D75Z` | EQUIVALENT | 0.3600 | 191 | ordering table: both TO-92 ammo forming |
 | false equivalence | memory | `24LC256` | `24AA256` | NOT_EQUIVALENT | 0.9562 | 192 | Device selection table: 24LC256 VCC 2.5-5.5V, 24AA256 VCC 1.8-5.5V |
@@ -80,11 +74,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-22/221 pairs.
+23/221 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
 | capacitor | `C0805C104K5RACTU` | `C0805C104K3RACTU` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
+| capacitor | `GRM188B11H102KA01D` | `GRM188B11E102KA01D` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
 | diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4004` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4002` | `1N4003` | NOT_EQUIVALENT | 0.9857 | 0.0000 |

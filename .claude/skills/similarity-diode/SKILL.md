@@ -22,11 +22,13 @@ Guidance for working with `DiodeSimilarityCalculator` in the lib-electronic-comp
 `DiodeSimilarityCalculator.calculateSimilarity(original, candidate, registry)` answers "can the candidate replace the
 original". It is not symmetric.
 
+0. Shared rules first: a packaging suffix listed in `PackagingSuffix` (cited ordering tables only) is dropped from both
+   part numbers; the same text (ignoring case and blanks) is 1.0 (`GatedSpecScore.sameText`).
 1. `DiodePartNumberDecoder.decode` reads function, voltage, current (zener: power) and package from each part number.
    It only knows type numbers and ordering suffixes that a manufacturer document lists; each table in the class cites
    its document. Anything else is `Decoded.EMPTY`: no guess, no default.
-2. Neither part decodes: `UndecodedPartScore` (string similarity, never above 0.4), or 0.0 when a part number does not
-   start with a diode prefix.
+2. Neither part decodes: `UndecodedPartScore` (string similarity, never above 0.4, and 0.0 when the two parts are
+   detected as different component families), or 0.0 when a part number does not start with a diode prefix.
 3. Otherwise `GatedSpecScore` with the `DIODE` metadata:
 
 | Spec | Importance | Rule | Mismatch gives |
