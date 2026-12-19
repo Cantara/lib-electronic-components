@@ -69,6 +69,25 @@ old behaviour). `OpAmpCharacteristics` is deprecated and delegates. 30 truth row
 NOT_EQUIVALENT). Not decoded: MC1458, RC4558, MC3403, OP27/OP37, OPA1xx/2xx/3xx, AD8xxx, MCP62xx, LMV7xx, ST and NXP
 suffixes (LM358N), LM324K/LM2902K versions. No document read says that any two different device numbers are
 pin and function compatible, so none is called equivalent.
+### Tolerance is a scored spec for resistors and capacitors (behaviour change)
+
+`CRCW0603562RFKEA` against `...562RJNEA` (1 % against 5 %) and `C0805C104K5RACTU` against `...M5RACTU` (10 % against 20 %)
+scored 1.0 because no tolerance was read.
+
+- **Decoding** (from the numbering documents the decoders cite, URL next to each table): Vishay CRCW F 1 % / J 5 %, Yageo RC
+  F / J, Panasonic ERJ D 0.5 % / F 1 % / J 5 % (series 1, 2, 3, 6, 8, 12, 14), Murata GRM F/G/J/K/M and D from 10 pF, KEMET
+  X7R J/K/M, X5R K/M, C0G F/G/J/K/M. Absolute pF tolerances (Murata B/C/W, D below 10 pF; KEMET C0G B/C/D) are converted to a
+  percentage of the decoded capacitance. Any other letter (Vishay Z jumper, D; Yageo B/D/G; Panasonic G; Murata R) is empty.
+- **Scoring** through `GatedSpecScore`, directional like voltage: the second argument is the replacement, a tighter or equal
+  tolerance is accepted (0.98 on that spec), a looser one is not. Resistor tolerance stays CRITICAL (a BOM line names the
+  tolerance; looser = 0.0). Capacitor tolerance moves from MEDIUM (never scored) to HIGH: a looser capacitor is held at 0.74,
+  not 0.0, because a 20 % part can still decouple. Neither part reads one: not scored. Only one reads it: the other is a
+  mismatch (a bare `562R` against `CRCW0603562RFKEA` is now 0.0, was 0.67).
+- **TCR** is readable in the Vishay (K 100 / N 200 ppm) and Panasonic 3R (B/E) numbers but is not scored: the spec is LOW and
+  the Yageo and most Panasonic numbers do not carry it.
+- **Golden:** 293 existing rows changed (163 resistor, 130 capacitor), 64 new rows; the causes are listed in the PR text.
+- **Truth set:** 18 new tolerance rows (each with its source URL). All 239 rows, false equivalence at t=0.75: 53/166 before,
+  30/166 after; recall unchanged 65/73.
 
 ### Consolidation: shared packaging-suffix rule, one home for same-text and 0.74, cross-type undecoded is 0 (behaviour change)
 

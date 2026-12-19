@@ -64,6 +64,14 @@ only when a manufacturer ordering table that someone read lists it (the table an
 suffix is not in that table stays a mismatch and shows in the report as a missed equivalent. Do not add a code to
 make a row pass: read the table first.
 
+## Tolerance rows are directional in the library, symmetric in the labels
+
+A row such as `CRCW0603562RFKEA` / `CRCW0603562RJNEA` (1 % against 5 %) is `NOT_EQUIVALENT` as a pair. The library scores
+tolerance in one direction: the second part is the replacement, so a tighter or equal replacement is accepted and a looser one
+is not. The truth test scores `(A, B)`, so a row whose first part is the looser one (`...RJNEA` then `...RFKEA`) is a false
+equivalence in the report by design, not by error; the reverse order is the missed-looser case the test is for. Put the part
+that is looser second when you add a tolerance row.
+
 ## What the numbers do NOT mean
 
 - They are measured **only on this set**. They are not a statement about all parts.

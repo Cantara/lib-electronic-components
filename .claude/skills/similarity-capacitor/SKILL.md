@@ -180,4 +180,10 @@ if (normalized.contains("UF")) { // Matches both µF and plain UF
 
 **Lesson**: Always handle Greek-origin SI prefixes (µ, Ω) carefully in string normalization logic.
 
+### Tolerance (scored, directional)
+- `CapacitorPartNumberDecoder.Decoded.tolerancePercent`: Murata F/G/J/K/M (1/2/5/10/20 %), D 0.5 % from 10 pF; KEMET by dielectric (X7R J/K/M, X5R K/M, C0G F/G/J/K/M). pF tolerances (Murata B/C/W, D below 10 pF; KEMET C0G B/C/D) are turned into a percentage of the decoded capacitance. Letters the part's own table does not list (Murata R, KEMET F on X7R) are unreadable: empty.
+- Scored as the `tolerance` spec (HIGH, `maximumAllowed(1.0)`): the second argument is the replacement and must be as tight or tighter. A looser replacement is held at 0.74 (not a drop-in, but not 0.0: a 20 % decoupling capacitor can still stand in). Equal or tighter is accepted.
+- Skipped when neither part reads a tolerance; if only one does, the other is a mismatch (held at 0.74).
+- Tests: `ToleranceHostilePairTest`, `ToleranceDecoderTest`.
+
 <!-- Add new learnings above this line -->

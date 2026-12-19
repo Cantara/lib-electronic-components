@@ -10,7 +10,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| capacitor | 205 | 70 | 135 | 27/135 | 39/70 | 27/135 | 39/70 | 16/135 | 39/70 | 16/135 | 39/70 |
+| capacitor | 215 | 70 | 145 | 37/145 | 39/70 | 37/145 | 39/70 | 9/145 | 39/70 | 9/145 | 39/70 |
 | diode | 163 | 41 | 122 | 45/122 | 16/41 | 45/122 | 16/41 | 41/122 | 16/41 | 33/122 | 16/41 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
 | led | 172 | 26 | 146 | 0/146 | 0/26 | 0/146 | 0/26 | 0/146 | 0/26 | 0/146 | 0/26 |
@@ -18,7 +18,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | 144 | 38 | 106 | 57/106 | 23/38 | 57/106 | 23/38 | 43/106 | 23/38 | 43/106 | 23/38 |
 | mosfet | 166 | 41 | 125 | 6/125 | 7/41 | 6/125 | 7/41 | 6/125 | 7/41 | 6/125 | 7/41 |
 | opamp | 233 | 81 | 152 | 43/152 | 33/81 | 32/152 | 33/81 | 0/152 | 33/81 | 0/152 | 33/81 |
-| resistor | 291 | 93 | 198 | 20/198 | 30/93 | 14/198 | 30/93 | 14/198 | 30/93 | 14/198 | 30/93 |
+| resistor | 299 | 93 | 206 | 12/206 | 30/93 | 12/206 | 30/93 | 6/206 | 30/93 | 6/206 | 30/93 |
 | transistor | 172 | 68 | 104 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 |
 | voltage_regulator | 297 | 78 | 219 | 21/219 | 21/78 | 21/219 | 21/78 | 0/219 | 21/78 | 0/219 | 21/78 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
@@ -27,26 +27,23 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 2712 | 758 | 1954 | 270/1954 | 245/758 | 251/1954 | 245/758 | 161/1954 | 241/758 | 152/1954 | 241/758 |
-| **ALL excluding easy-* and xvendor-*** | 2105 | 642 | 1463 | 258/1463 | 235/642 | 241/1463 | 235/642 | 159/1463 | 235/642 | 151/1463 | 235/642 |
+| **ALL** | 2730 | 758 | 1972 | 272/1972 | 245/758 | 259/1972 | 245/758 | 146/1972 | 241/758 | 137/1972 | 241/758 |
+| **ALL excluding easy-* and xvendor-*** | 2123 | 642 | 1481 | 260/1481 | 235/642 | 249/1481 | 235/642 | 144/1481 | 235/642 | 136/1481 | 235/642 |
 
 ## Misclassified at t=0.75
 
-678 of 2712 pairs.
+663 of 2730 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
-| false equivalence | capacitor | `C0805C102J5GACTU` | `C0805C102K5GACTU` | NOT_EQUIVALENT | 1.0000 | 18 | KEMET C0G: tolerance J=5% vs K=10% |
-| false equivalence | capacitor | `C0805C102J5GACTU` | `C0805C102J1GACTU` | NOT_EQUIVALENT | 0.9857 | 21 | KEMET C0G: voltage code 5=50V vs 1=100V |
-| false equivalence | capacitor | `C0603C101J5GACTU` | `C0603C101G5GACTU` | NOT_EQUIVALENT | 1.0000 | 22 | KEMET C0G: tolerance J=5% vs G=2% |
-| false equivalence | capacitor | `C0603C509C5GACTU` | `C0603C509D5GACTU` | NOT_EQUIVALENT | 1.0000 | 25 | KEMET C0G: tolerance C=+-0.25pF vs D=+-0.5pF (5.0pF, code 509) |
-| false equivalence | capacitor | `C0603C102J5GACTU` | `C0603C102J2GACTU` | NOT_EQUIVALENT | 0.9857 | 28 | KEMET C0G: voltage code 5=50V vs 2=200V |
-| false equivalence | capacitor | `C0805C104K8PACTU` | `C0805C104M8PACTU` | NOT_EQUIVALENT | 1.0000 | 45 | KEMET X5R: tolerance K=10% vs M=20% |
-| false equivalence | capacitor | `C0805C104K8PACTU` | `C0805C104K4PACTU` | NOT_EQUIVALENT | 0.9857 | 46 | KEMET X5R: voltage code 8=10V vs 4=16V |
-| false equivalence | capacitor | `C0805C104K8PACTU` | `C0805C104K3PACTU` | NOT_EQUIVALENT | 0.9857 | 48 | KEMET X5R: voltage code 8=10V vs 3=25V |
-| false equivalence | capacitor | `C0805C104K6PACTU` | `C0805C104K5PACTU` | NOT_EQUIVALENT | 0.9857 | 50 | KEMET X5R: voltage code 6=35V vs 5=50V |
-| false equivalence | capacitor | `C1206C107M9PACTU` | `C1206C107M8PACTU` | NOT_EQUIVALENT | 0.9857 | 52 | KEMET X5R: voltage code 9=6.3V vs 8=10V (100uF) |
-| false equivalence | capacitor | `C0603C104K7PACTU` | `C0603C104K1PACTU` | NOT_EQUIVALENT | 0.9857 | 54 | KEMET X5R: voltage code 7=4V vs 1=100V |
+| false equivalence | capacitor | `C0805C102J5GACTU` | `C0805C102J1GACTU` | NOT_EQUIVALENT | 0.9874 | 21 | KEMET C0G: voltage code 5=50V vs 1=100V |
+| false equivalence | capacitor | `C0603C101J5GACTU` | `C0603C101G5GACTU` | NOT_EQUIVALENT | 0.9975 | 22 | KEMET C0G: tolerance J=5% vs G=2% |
+| false equivalence | capacitor | `C0603C102J5GACTU` | `C0603C102J2GACTU` | NOT_EQUIVALENT | 0.9874 | 28 | KEMET C0G: voltage code 5=50V vs 2=200V |
+| false equivalence | capacitor | `C0805C104K8PACTU` | `C0805C104K4PACTU` | NOT_EQUIVALENT | 0.9874 | 46 | KEMET X5R: voltage code 8=10V vs 4=16V |
+| false equivalence | capacitor | `C0805C104K8PACTU` | `C0805C104K3PACTU` | NOT_EQUIVALENT | 0.9874 | 48 | KEMET X5R: voltage code 8=10V vs 3=25V |
+| false equivalence | capacitor | `C0805C104K6PACTU` | `C0805C104K5PACTU` | NOT_EQUIVALENT | 0.9874 | 50 | KEMET X5R: voltage code 6=35V vs 5=50V |
+| false equivalence | capacitor | `C1206C107M9PACTU` | `C1206C107M8PACTU` | NOT_EQUIVALENT | 0.9874 | 52 | KEMET X5R: voltage code 9=6.3V vs 8=10V (100uF) |
+| false equivalence | capacitor | `C0603C104K7PACTU` | `C0603C104K1PACTU` | NOT_EQUIVALENT | 0.9874 | 54 | KEMET X5R: voltage code 7=4V vs 1=100V |
 | missed equivalent | capacitor | `T491A475K010AT` | `T491A475K010AT7280` | EQUIVALENT | 0.3111 | 55 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
 | missed equivalent | capacitor | `T491B226K016AT` | `T491B226K016AT7280` | EQUIVALENT | 0.3111 | 56 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
 | missed equivalent | capacitor | `T491C106K016AT` | `T491C106K016AT7280` | EQUIVALENT | 0.3111 | 57 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
@@ -450,16 +447,9 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | resistor | `WR12X1003FTL` | `WR12X1003FGL` | EQUIVALENT | 0.0000 | 119 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs G = 13 inch reel) |
 | missed equivalent | resistor | `WR12X1003FTL` | `WR12X1003FBL` | EQUIVALENT | 0.0000 | 120 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs B = bulk) |
 | missed equivalent | resistor | `WR12X1001FTL` | `WR12X1001FT` | EQUIVALENT | 0.0000 | 121 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only termination code differs (L = Sn base lead free vs blank = SnPb base); size, 1001, F=1% same |
-| false equivalence | capacitor | `GRM188R71H154KAC4` | `GRM188R71H154MAC4` | NOT_EQUIVALENT | 1.0000 | 152 | Murata GRM/GJM/GQM catalogue part number list (Farnell copy): list shows 0.15uF +/-10% (K) vs +/-20% (M), same voltage and TC |
-| false equivalence | capacitor | `GRM185R61C475KE11` | `GRM185R61C475ME11` | NOT_EQUIVALENT | 1.0000 | 155 | Murata GRM/GJM/GQM catalogue part number list (Farnell copy): 4.7uF X5R 16Vdc: +/-10% (K) vs +/-20% (M) |
-| false equivalence | capacitor | `GRM185R61A475KE11` | `GRM185R61C475KE11` | NOT_EQUIVALENT | 0.9857 | 156 | Murata GRM/GJM/GQM catalogue part number list (Farnell copy): 4.7uF X5R +/-10%: 10Vdc (1A) vs 16Vdc (1C) |
-| false equivalence | resistor | `RC0402FR-0710KL` | `RC0402JR-0710KL` | NOT_EQUIVALENT | 1.0000 | 12 | Yageo RC_L ordering key: tolerance F=1% vs J=5% |
-| false equivalence | resistor | `RC0805BR-0710KL` | `RC0805FR-0710KL` | NOT_EQUIVALENT | 1.0000 | 13 | Yageo RC_L ordering key: tolerance B=0.1% vs F=1% |
-| false equivalence | resistor | `RC1206DR-0710KL` | `RC1206FR-0710KL` | NOT_EQUIVALENT | 1.0000 | 14 | Yageo RC_L ordering key: tolerance D=0.5% vs F=1% |
-| false equivalence | resistor | `RC1210JR-07100RL` | `RC1210FR-07100RL` | NOT_EQUIVALENT | 1.0000 | 23 | Yageo RC_L ordering key: tolerance J=5% vs F=1% |
+| false equivalence | capacitor | `GRM185R61A475KE11` | `GRM185R61C475KE11` | NOT_EQUIVALENT | 0.9874 | 156 | Murata GRM/GJM/GQM catalogue part number list (Farnell copy): 4.7uF X5R +/-10%: 10Vdc (1A) vs 16Vdc (1C) |
+| false equivalence | resistor | `RC1210JR-07100RL` | `RC1210FR-07100RL` | NOT_EQUIVALENT | 0.9920 | 23 | Yageo RC_L ordering key: tolerance J=5% vs F=1% |
 | false equivalence | resistor | `RC0603BR-0710KL` | `RC0603DR-0710KL` | NOT_EQUIVALENT | 1.0000 | 25 | Yageo RC_L ordering key: tolerance B=0.1% vs D=0.5% |
-| false equivalence | resistor | `RC0603FR-0710KP` | `RC0603DR-0710KP` | NOT_EQUIVALENT | 1.0000 | 31 | Yageo RC_P ordering key: tolerance F=1% vs D=0.5% |
-| false equivalence | resistor | `RC0603FR-0710KP` | `RC0603JR-0710KP` | NOT_EQUIVALENT | 1.0000 | 32 | Yageo RC_P ordering key: tolerance F=1% vs J=5% |
 | missed equivalent | resistor | `RL0603FR-070R56L` | `RL0603FR-100R56L` | EQUIVALENT | 0.3500 | 39 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
 | missed equivalent | resistor | `RL0603FR-070R56L` | `RL0603FR-130R56L` | EQUIVALENT | 0.3500 | 40 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
 | missed equivalent | resistor | `RL0805FR-070R1L` | `RL0805FR-130R1L` | EQUIVALENT | 0.3467 | 41 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
@@ -674,14 +664,9 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-logic | `74HC125T14-13` | `MC74HC125ADTR2G` | EQUIVALENT | 0.0000 | 167 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Diodes Inc 74HC125T14-13 listed as Direct replacement for onsemi MC74HC125ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `SN74HC125DR` | `MC74HC125ADR2G` | EQUIVALENT | 0.0000 | 168 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): TI SN74HC125DR listed as Direct replacement for onsemi MC74HC125ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | false equivalence | resistor | `CRCW0603562RFKEA` | `CRCW0603560RFKEA` | NOT_EQUIVALENT | 1.0000 | 7 | Vishay CRCW: resistance field 562R vs 560R |
-| false equivalence | resistor | `CRCW0603562RFKEA` | `CRCW0603562RJNEA` | NOT_EQUIVALENT | 1.0000 | 10 | Vishay CRCW: tolerance F=1% vs J=5% and TCR K=100ppm vs N=200ppm |
-| false equivalence | resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 1.0000 | 12 | Vishay CRCW: tolerance J=5%/N=200ppm vs F=1%/K=100ppm |
-| false equivalence | resistor | `RC0603FR-0756RL` | `RC0603JR-0756RL` | NOT_EQUIVALENT | 1.0000 | 17 | Yageo RC0603: tolerance F=1% vs J=5% |
-| false equivalence | resistor | `ERJ-3EKF1002V` | `ERJ-3RBD1002V` | NOT_EQUIVALENT | 1.0000 | 23 | Panasonic: tolerance F=1% (3EK) vs D=0.5% (3R series, TCR B=50ppm) |
+| false equivalence | resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9920 | 12 | Vishay CRCW: tolerance J=5%/N=200ppm vs F=1%/K=100ppm |
+| false equivalence | resistor | `ERJ-3EKF1002V` | `ERJ-3RBD1002V` | NOT_EQUIVALENT | 0.9920 | 23 | Panasonic: tolerance F=1% (3EK) vs D=0.5% (3R series, TCR B=50ppm) |
 | false equivalence | resistor | `ERJ-3RBD1002V` | `ERJ-3RED1002V` | NOT_EQUIVALENT | 1.0000 | 24 | Panasonic ERJ3R: TCR code B=+-50ppm vs E=+-100ppm |
-| false equivalence | resistor | `ERJ-3EKF1002V` | `ERJ-3GEYJ103V` | NOT_EQUIVALENT | 1.0000 | 25 | Panasonic: 3EK 1% (F) 4-digit 1002 vs 3GE 5% (J) 3-digit 103; same 10k nominal, tolerance differs (3EK doc P1 also cited: https://docs.rs-online.com/7dc0/A700000015191638.pdf) |
-| false equivalence | capacitor | `C0805C104K5RACTU` | `C0805C104M5RACTU` | NOT_EQUIVALENT | 1.0000 | 33 | KEMET: tolerance K=10% vs M=20% |
-| false equivalence | capacitor | `GRM188B11H102KA01D` | `GRM188B11H102MA01D` | NOT_EQUIVALENT | 1.0000 | 43 | Murata GRM: tolerance K=10% vs M=20% |
 | false equivalence | diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 64 | VRRM 50 V vs 400 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N4004` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 65 | VRRM 400 V vs 1000 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N4002` | `1N4003` | NOT_EQUIVALENT | 0.9857 | 66 | VRRM 100 V vs 200 V (ON Semi 1N4001/D maximum ratings) |
@@ -717,20 +702,24 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-102/2712 pairs.
+136/2730 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
-| capacitor | `C0805C102J5GACTU` | `C0805C102J3GACTU` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
-| capacitor | `C0805C102J5GACTU` | `C0805C102J1GACTU` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
-| capacitor | `C0603C101J5GACTU` | `C0603C101J4GACTU` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
-| capacitor | `C0603C102J5GACTU` | `C0603C102J2GACTU` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
-| capacitor | `C0805C104K8PACTU` | `C0805C104K4PACTU` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
-| capacitor | `C0805C104K8PACTU` | `C0805C104K9PACTU` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
-| capacitor | `C0805C104K8PACTU` | `C0805C104K3PACTU` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
-| capacitor | `C0805C104K6PACTU` | `C0805C104K5PACTU` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
-| capacitor | `C1206C107M9PACTU` | `C1206C107M8PACTU` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
-| capacitor | `C0603C104K7PACTU` | `C0603C104K1PACTU` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| capacitor | `C0805C102J5GACTU` | `C0805C102K5GACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0805C102J5GACTU` | `C0805C102J3GACTU` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `C0805C102J5GACTU` | `C0805C102J1GACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `C0603C101J5GACTU` | `C0603C101G5GACTU` | NOT_EQUIVALENT | 0.9975 | 0.7400 |
+| capacitor | `C0603C101J5GACTU` | `C0603C101J4GACTU` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `C0603C509C5GACTU` | `C0603C509D5GACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0603C102J5GACTU` | `C0603C102J2GACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `C0805C104K8PACTU` | `C0805C104M8PACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0805C104K8PACTU` | `C0805C104K4PACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `C0805C104K8PACTU` | `C0805C104K9PACTU` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `C0805C104K8PACTU` | `C0805C104K3PACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `C0805C104K6PACTU` | `C0805C104K5PACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `C1206C107M9PACTU` | `C1206C107M8PACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `C0603C104K7PACTU` | `C0603C104K1PACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | diode | `1N4001` | `1N4002` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4003` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4004` | `1N4005` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
@@ -763,8 +752,13 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | opamp | `TL084CN` | `TL084MJ` | NOT_EQUIVALENT | 0.5665 | 0.7400 |
 | opamp | `LM741` | `LM741C` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
 | opamp | `LM741A` | `LM741C` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
-| capacitor | `GRM185R61A475KE11` | `GRM185R61C475KE11` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
-| capacitor | `GRM185R60J106ME15` | `GRM185R60G106ME15` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
+| capacitor | `GRM188R71H154KAC4` | `GRM188R71H154MAC4` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `GRM185R61C475KE11` | `GRM185R61C475ME11` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `GRM185R61A475KE11` | `GRM185R61C475KE11` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `GRM185R60J106ME15` | `GRM185R60G106ME15` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| resistor | `RC0402FR-0710KL` | `RC0402JR-0710KL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `RC1210JR-07100RL` | `RC1210FR-07100RL` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `RC0603FR-0710KP` | `RC0603JR-0710KP` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
 | transistor | `BC846ALT1G` | `BC847ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC847ALT1G` | `BC848ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
@@ -796,8 +790,15 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | `LM2904VQPWRG4` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
 | xvendor-opamp | `LM2904BIDR` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
 | xvendor-opamp | `LM2904BAIDR` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
-| capacitor | `C0805C104K5RACTU` | `C0805C104K3RACTU` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
-| capacitor | `GRM188B11H102KA01D` | `GRM188B11E102KA01D` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
+| resistor | `CRCW0603562RFKEA` | `CRCW0603562RJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `RC0603FR-0756RL` | `RC0603JR-0756RL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `ERJ-3EKF1002V` | `ERJ-3RBD1002V` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `ERJ-3EKF1002V` | `ERJ-3GEYJ103V` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| capacitor | `C0805C104K5RACTU` | `C0805C104M5RACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0805C104K5RACTU` | `C0805C104K3RACTU` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `GRM188B11H102KA01D` | `GRM188B11H102MA01D` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `GRM188B11H102KA01D` | `GRM188B11E102KA01D` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
 | diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4004` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4002` | `1N4003` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
@@ -823,12 +824,30 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | opamp | `LM358` | `LM2904` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
 | opamp | `LM358P` | `LM2904P` | NOT_EQUIVALENT | 0.4411 | 0.6274 |
 | opamp | `LM358P` | `NE5532P` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
+| resistor | `CRCW0805100KFKEA` | `CRCW0805100KJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `CRCW1206100KFKEA` | `CRCW1206100KJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `CRCW040210K0FKEA` | `CRCW040210K0JNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `RC0603FR-07100KL` | `RC0603JR-07100KL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `RC0603FR-0710KL` | `RC0603JR-0710KL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `RC0603FR-07100RL` | `RC0603JR-07100RL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `ERJ-3EKF1003V` | `ERJ-3GEYJ104V` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `ERJ-6ENF1002V` | `ERJ-6GEYJ103V` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| capacitor | `C0805C104J5RACTU` | `C0805C104K5RACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0603C104K5RACTU` | `C0603C104M5RACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0402C103K4RACTU` | `C0402C103M4RACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0805C106K8PACTU` | `C0805C106M8PACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0603C100J5GACTU` | `C0603C100K5GACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `C0603C101F5GACTU` | `C0603C101J5GACTU` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `GRM188R71H104KA93D` | `GRM188R71H104MA93D` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `GRM1885C1H101GA01D` | `GRM1885C1H101JA01D` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `GRM1885C1H101FA01D` | `GRM1885C1H101JA01D` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `GRM1555C1H1R0BA01D` | `GRM1555C1H1R0CA01D` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
 
 ## 95% intervals at t=0.75 (Wilson, per type)
 
 | type | false-equivalence | interval | recall | interval |
 |---|---|---|---|---|
-| capacitor | 16/135 | 7-18% | 39/70 | 44-67% |
+| capacitor | 9/145 | 3-11% | 39/70 | 44-67% |
 | diode | 41/122 | 26-42% | 16/41 | 26-54% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
 | led | 0/146 | 0-3% | 0/26 | 0-13% |
@@ -836,7 +855,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | 43/106 | 32-50% | 23/38 | 45-74% |
 | mosfet | 6/125 | 2-10% | 7/41 | 9-31% |
 | opamp | 0/152 | 0-2% | 33/81 | 31-52% |
-| resistor | 14/198 | 4-12% | 30/93 | 24-42% |
+| resistor | 6/206 | 1-6% | 30/93 | 24-42% |
 | transistor | 24/104 | 16-32% | 59/68 | 77-93% |
 | voltage_regulator | 0/219 | 0-2% | 21/78 | 18-38% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
@@ -845,8 +864,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 161/1954 | 7-10% | 241/758 | 29-35% |
-| **ALL excluding easy-* and xvendor-*** | 159/1463 | 9-13% | 235/642 | 33-40% |
+| **ALL** | 146/1972 | 6-9% | 241/758 | 29-35% |
+| **ALL excluding easy-* and xvendor-*** | 144/1481 | 8-11% | 235/642 | 33-40% |
 
 ## Exceptions thrown by the library
 

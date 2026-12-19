@@ -31,11 +31,11 @@ public final class ResistorValueExtractor {
 
     /** Vishay CRCW: CRCW + 4-digit case size + value (RKM code or 0000) + tolerance letter. */
     private static final Pattern VISHAY_CRCW =
-            Pattern.compile("^CRCW(\\d{4})(" + RKM + "|0000)(?=[A-Z])");
+            Pattern.compile("^CRCW(\\d{4})(" + RKM + "|0000)(?<tol>[A-Z])");
 
     /** Yageo RC: RC + case size + tolerance and packaging letters + dash + 2-digit reel code + value + suffix. */
     private static final Pattern YAGEO_RC =
-            Pattern.compile("^RC(\\d{4})[A-Z]{1,2}-\\d{2}(" + RKM + ")[A-Z]*$");
+            Pattern.compile("^RC(\\d{4})(?<tol>[A-Z])[A-Z]?-\\d{2}(" + RKM + ")[A-Z]*$");
 
     /**
      * Panasonic ERJ: ERJ + size + series letters + 3 or 4 digit EIA code or RKM code + suffix letter.
@@ -43,11 +43,18 @@ public final class ResistorValueExtractor {
      * is not swallowed by them.
      */
     private static final Pattern PANASONIC_ERJ =
-            Pattern.compile("^ERJ-?(\\d{1,2}|P\\d{2})[A-Z]{2,4}?(" + RKM + "|\\d{3,4})[A-Z]?$");
+            Pattern.compile("^ERJ-?(\\d{1,2}|P\\d{2})(?<series>[A-Z]{2,4}?)(" + RKM + "|\\d{3,4})[A-Z]?$");
 
     /** Panasonic ERJ size codes, from the datasheets (ERJ2 = 0402, ERJ3 = 0603, ERJ6 = 0805, ERJ8 = 1206). */
     private static final Map<String, String> PANASONIC_SIZES =
             Map.of("2", "0402", "3", "0603", "6", "0805", "8", "1206");
+
+    /** Panasonic ERJ size codes whose "Explanation of part numbers" the two cited documents print (1, 2, 3, 6, 8, 12, 14). */
+    private static final java.util.Set<String> PANASONIC_TOLERANCE_SERIES =
+            java.util.Set.of("1", "2", "3", "6", "8", "12", "14");
+    private static final Map<String, Double> VISHAY_TOLERANCE = Map.of("F", 1.0, "J", 5.0);
+    private static final Map<String, Double> YAGEO_TOLERANCE = Map.of("F", 1.0, "J", 5.0);
+    private static final Map<String, Double> PANASONIC_TOLERANCE = Map.of("D", 0.5, "F", 1.0, "J", 5.0);
 
     /** A bare value: an RKM code with at least one digit, a leading R with at most three digits. */
     private static final Pattern BARE_RKM = Pattern.compile("^(?:\\d+[RKM]\\d*|R\\d{1,3}|[KM]\\d+)$");
@@ -69,16 +76,59 @@ public final class ResistorValueExtractor {
         }
         m = YAGEO_RC.matcher(s);
         if (m.matches()) {
-            return decode(m.group(2));
+            return decode(m.group(3));
         }
         m = PANASONIC_ERJ.matcher(s);
         if (m.matches()) {
-            return decode(m.group(2));
+            return decode(m.group(3));
         }
         if (BARE_RKM.matcher(s).matches()) {
             return decode(s);
         }
         return OptionalDouble.empty();
+    }
+
+    /**
+     * Tolerance of the resistance in percent, read from the tolerance letter of the part number, or empty. Only the
+     * letters that a numbering document lists are read; any other letter (a jumper code, a tolerance this class has
+     * no document for) is empty, never a guess. A bare value has no tolerance.
+     *
+     * <ul>
+     *   <li>Vishay CRCW, letter after the value: F = 1 %, J = 5 % (Z = jumper is not a tolerance).
+     *       https://www.vishay.com/docs/20035/dcrcwe3.pdf, "Part numbering" (tolerance column).</li>
+     *   <li>Yageo RC, first letter after the size: F = 1 %, J = 5 %.
+     *       https://izoteh.perm.ru/GoodsRes/110715_6447.pdf, "Yageo ordering code" (1) TOLERANCE.</li>
+     *   <li>Panasonic ERJ, last series letter before the value: D = 0.5 % (ERJ 1R/2R/3R/6R), F = 1 %
+     *       (ERJ 1GN/2RK/3EK/6EN/14N/12N ...), J = 5 % (ERJ 1GJ/2GE/3GE/6GE ...). Only for the size codes of
+     *       the series the two documents explain ({@link #PANASONIC_TOLERANCE_SERIES}).
+     *       https://docs.rs-online.com/7dc0/A700000015191638.pdf (D, F) and
+     *       https://www.farnell.com/datasheets/3928847.pdf (J), "Explanation of part numbers".</li>
+     * </ul>
+     */
+    public static OptionalDouble tolerancePercent(String input) {
+        String s = clean(input);
+        if (s == null) {
+            return OptionalDouble.empty();
+        }
+        Matcher m = VISHAY_CRCW.matcher(s);
+        if (m.find()) {
+            return lookup(VISHAY_TOLERANCE, m.group("tol"));
+        }
+        m = YAGEO_RC.matcher(s);
+        if (m.matches()) {
+            return lookup(YAGEO_TOLERANCE, m.group("tol"));
+        }
+        m = PANASONIC_ERJ.matcher(s);
+        if (m.matches() && PANASONIC_TOLERANCE_SERIES.contains(m.group(1))) {
+            String series = m.group("series");
+            return lookup(PANASONIC_TOLERANCE, series.substring(series.length() - 1));
+        }
+        return OptionalDouble.empty();
+    }
+
+    private static OptionalDouble lookup(Map<String, Double> table, String letter) {
+        Double v = table.get(letter);
+        return v == null ? OptionalDouble.empty() : OptionalDouble.of(v);
     }
 
     /** Imperial case size (0402, 0603, ...) from a recognised part number, or empty. */
