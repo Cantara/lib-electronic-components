@@ -20,19 +20,19 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | opamp | 213 | 73 | 140 | 36/140 | 17/73 | 36/140 | 17/73 | 36/140 | 17/73 | 36/140 | 17/73 |
 | resistor | 291 | 93 | 198 | 20/198 | 30/93 | 14/198 | 30/93 | 14/198 | 30/93 | 14/198 | 30/93 |
 | transistor | 172 | 68 | 104 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 |
-| voltage_regulator | 275 | 68 | 207 | 4/207 | 9/68 | 4/207 | 9/68 | 4/207 | 9/68 | 4/207 | 9/68 |
+| voltage_regulator | 297 | 78 | 219 | 21/219 | 21/78 | 21/219 | 21/78 | 0/219 | 21/78 | 0/219 | 21/78 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
 | xvendor-logic | 36 | 32 | 4 | 1/4 | 0/32 | 1/4 | 0/32 | 1/4 | 0/32 | 0/4 | 0/32 |
 | xvendor-mosfet | 1 | 1 | 0 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 |
 | xvendor-opamp | 61 | 36 | 25 | 17/25 | 27/36 | 17/25 | 27/36 | 17/25 | 27/36 | 17/25 | 27/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 2670 | 740 | 1930 | 253/1930 | 240/740 | 247/1930 | 240/740 | 218/1930 | 240/740 | 209/1930 | 240/740 |
-| **ALL excluding easy-* and xvendor-*** | 2063 | 624 | 1439 | 234/1439 | 207/624 | 228/1439 | 207/624 | 199/1439 | 207/624 | 191/1439 | 207/624 |
+| **ALL** | 2692 | 750 | 1942 | 270/1942 | 252/750 | 264/1942 | 252/750 | 214/1942 | 252/750 | 205/1942 | 252/750 |
+| **ALL excluding easy-* and xvendor-*** | 2085 | 634 | 1451 | 251/1451 | 219/634 | 245/1451 | 219/634 | 195/1451 | 219/634 | 187/1451 | 219/634 |
 
 ## Misclassified at t=0.75
 
-718 of 2670 pairs.
+712 of 2692 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -550,65 +550,58 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | transistor | `TIP42C` | `TIP42CTU` | EQUIVALENT | 0.0000 | 123 | onsemi/Fairchild TIP42C ordering table: same TO-220 PNP device, bulk vs rail only |
 | missed equivalent | transistor | `MMBT2222A-7-F` | `MMBT2222A-13-F` | EQUIVALENT | 0.0000 | 126 | Diodes MMBT2222A ordering table: same SOT23 part, reel size 7 in (3000) vs 13 in (10000) only |
 | missed equivalent | transistor | `MMBT3904-7-F` | `MMBT3904-13-F` | EQUIVALENT | 0.0000 | 128 | Diodes MMBT3904 ordering table: same SOT23 part, reel size 7 in (3000) vs 13 in (10000) only |
-| missed equivalent | voltage_regulator | `L7805CV` | `L7805CV-DG` | EQUIVALENT | 0.0000 | 2 | ST L78 Table 27 order codes: same TO-220 part number row (same voltage and grade); only single-gauge vs dual-gauge lead-frame column differs |
-| missed equivalent | voltage_regulator | `L7812CV` | `L7812CV-DG` | EQUIVALENT | 0.0000 | 3 | ST L78 Table 27 order codes: same TO-220 part number row (same voltage and grade); only single-gauge vs dual-gauge lead-frame column differs |
-| missed equivalent | voltage_regulator | `L7815CV` | `L7815CV-DG` | EQUIVALENT | 0.0000 | 4 | ST L78 Table 27 order codes: same TO-220 part number row (same voltage and grade); only single-gauge vs dual-gauge lead-frame column differs |
-| missed equivalent | voltage_regulator | `L7805ABV` | `L7805ABV-DG` | EQUIVALENT | 0.0000 | 5 | ST L78 Table 27 order codes: same TO-220 part number row (same voltage and grade); only single-gauge vs dual-gauge lead-frame column differs |
-| missed equivalent | voltage_regulator | `L7809CV` | `L7809CV-DG` | EQUIVALENT | 0.0000 | 6 | ST L78 Table 27 order codes: same TO-220 part number row (same voltage and grade); only single-gauge vs dual-gauge lead-frame column differs |
-| missed equivalent | voltage_regulator | `L7824CV` | `L7824CV-DG` | EQUIVALENT | 0.0000 | 7 | ST L78 Table 27 order codes: same TO-220 part number row (same voltage and grade); only single-gauge vs dual-gauge lead-frame column differs |
-| missed equivalent | voltage_regulator | `L7905CV` | `L7905CV-DG` | EQUIVALENT | 0.0000 | 31 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
-| missed equivalent | voltage_regulator | `L7912CV` | `L7912CV-DG` | EQUIVALENT | 0.0000 | 32 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
-| missed equivalent | voltage_regulator | `L7915CV` | `L7915CV-DG` | EQUIVALENT | 0.0000 | 33 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
-| missed equivalent | voltage_regulator | `L7908CV` | `L7908CV-DG` | EQUIVALENT | 0.0000 | 34 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
-| missed equivalent | voltage_regulator | `L7905ACV` | `L7905ACV-DG` | EQUIVALENT | 0.0000 | 35 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
-| missed equivalent | voltage_regulator | `L7912ACV` | `L7912ACV-DG` | EQUIVALENT | 0.0000 | 36 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
-| missed equivalent | voltage_regulator | `L7915ACV` | `L7915ACV-DG` | EQUIVALENT | 0.0000 | 37 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
-| missed equivalent | voltage_regulator | `LM2576HVS-12/NOPB` | `LM2576HVSX-12/NOPB` | EQUIVALENT | 0.0000 | 65 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576HVS-3.3/NOPB` | `LM2576HVSX-3.3/NOPB` | EQUIVALENT | 0.0000 | 66 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576HVS-5.0/NOPB` | `LM2576HVSX-5.0/NOPB` | EQUIVALENT | 0.0000 | 67 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576HVS-ADJ/NOPB` | `LM2576HVSX-ADJ/NOPB` | EQUIVALENT | 0.0000 | 68 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576S-3.3/NOPB` | `LM2576SX-3.3/NOPB` | EQUIVALENT | 0.0000 | 69 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576S-5.0/NOPB` | `LM2576SX-5.0/NOPB` | EQUIVALENT | 0.0000 | 70 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2937ES-12/NOPB` | `LM2937ESX-12/NOPB` | EQUIVALENT | 0.0000 | 85 | TI LM2937 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2937ES-15/NOPB` | `LM2937ESX-15/NOPB` | EQUIVALENT | 0.0000 | 86 | TI LM2937 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940CS-12/NOPB` | `LM2940CSX-12/NOPB` | EQUIVALENT | 0.0000 | 97 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940CS-15/NOPB` | `LM2940CSX-15/NOPB` | EQUIVALENT | 0.0000 | 98 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940CS-5.0/NOPB` | `LM2940CSX-5.0/NOPB` | EQUIVALENT | 0.0000 | 99 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940CS-9.0/NOPB` | `LM2940CSX-9.0/NOPB` | EQUIVALENT | 0.0000 | 100 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940S-5.0/NOPB` | `LM2940SX-5.0/NOPB` | EQUIVALENT | 0.0000 | 101 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940S-8.0/NOPB` | `LM2940SX-8.0/NOPB` | EQUIVALENT | 0.0000 | 102 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940S-9.0/NOPB` | `LM2940SX-9.0/NOPB` | EQUIVALENT | 0.0000 | 103 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940S-10/NOPB` | `LM2940SX-10/NOPB` | EQUIVALENT | 0.0000 | 104 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2940S-12/NOPB` | `LM2940SX-12/NOPB` | EQUIVALENT | 0.0000 | 105 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `TLV75507PDQNR` | `TLV75507PDQNT` | EQUIVALENT | 0.0000 | 140 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75509PDQNR` | `TLV75509PDQNT` | EQUIVALENT | 0.0000 | 141 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75510PDQNR` | `TLV75510PDQNT` | EQUIVALENT | 0.0000 | 142 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75512PDQNR` | `TLV75512PDQNT` | EQUIVALENT | 0.0000 | 143 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75515PDQNR` | `TLV75515PDQNT` | EQUIVALENT | 0.0000 | 144 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75518PDQNR` | `TLV75518PDQNT` | EQUIVALENT | 0.0000 | 145 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75525PDQNR` | `TLV75525PDQNT` | EQUIVALENT | 0.0000 | 146 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75528PDQNR` | `TLV75528PDQNT` | EQUIVALENT | 0.0000 | 147 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75530PDQNR` | `TLV75530PDQNT` | EQUIVALENT | 0.0000 | 148 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75533PDQNR` | `TLV75533PDQNT` | EQUIVALENT | 0.0000 | 149 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TPS5430DDA` | `TPS5430DDAR` | EQUIVALENT | 0.0000 | 165 | TI TPS5430/31 package option addendum: same SO PowerPAD (DDA) 8-pin and -40 to 125 C; only carrier differs (tube 75 vs large T&R 2500) |
-| missed equivalent | voltage_regulator | `TPS5431DDA` | `TPS5431DDAR` | EQUIVALENT | 0.0000 | 166 | TI TPS5430/31 package option addendum: same SO PowerPAD (DDA) 8-pin and -40 to 125 C; only carrier differs (tube 75 vs large T&R 2500) |
-| missed equivalent | voltage_regulator | `MC78M05CDTG` | `MC78M05CDTRKG` | EQUIVALENT | 0.0000 | 170 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M05ABDTG` | `MC78M05ABDTRKG` | EQUIVALENT | 0.0000 | 171 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M05BDTG` | `MC78M05BDTRKG` | EQUIVALENT | 0.0000 | 172 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M12CDTG` | `MC78M12CDTRKG` | EQUIVALENT | 0.0000 | 173 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M12BDTG` | `MC78M12BDTRKG` | EQUIVALENT | 0.0000 | 174 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M15CDTG` | `MC78M15CDTRKG` | EQUIVALENT | 0.0000 | 175 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78L05ABDG` | `MC78L05ABDR2G` | EQUIVALENT | 0.0000 | 191 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L05ACDG` | `MC78L05ACDR2G` | EQUIVALENT | 0.0000 | 192 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L05ABPG` | `MC78L05ABPRAG` | EQUIVALENT | 0.0000 | 193 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L05ACPG` | `MC78L05ACPRAG` | EQUIVALENT | 0.0000 | 194 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L05ABPG` | `MC78L05ABPRMG` | EQUIVALENT | 0.0000 | 195 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L08ABDG` | `MC78L08ABDR2G` | EQUIVALENT | 0.0000 | 196 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931AD-5.0G` | `LM2931AD-5.0R2G` | EQUIVALENT | 0.0000 | 204 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931AZ-5.0G` | `LM2931AZ-5.0RAG` | EQUIVALENT | 0.0000 | 205 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931AZ-5.0G` | `LM2931AZ-5.0RPG` | EQUIVALENT | 0.0000 | 206 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931Z-5.0G` | `LM2931Z-5.0RAG` | EQUIVALENT | 0.0000 | 207 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931Z-5.0G` | `LM2931Z-5.0RPG` | EQUIVALENT | 0.0000 | 208 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `L7905CV` | `L7905CV-DG` | EQUIVALENT | 0.2800 | 28 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
+| missed equivalent | voltage_regulator | `L7912CV` | `L7912CV-DG` | EQUIVALENT | 0.2800 | 29 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
+| missed equivalent | voltage_regulator | `L7915CV` | `L7915CV-DG` | EQUIVALENT | 0.2800 | 30 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
+| missed equivalent | voltage_regulator | `L7908CV` | `L7908CV-DG` | EQUIVALENT | 0.2800 | 31 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
+| missed equivalent | voltage_regulator | `L7905ACV` | `L7905ACV-DG` | EQUIVALENT | 0.2909 | 32 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
+| missed equivalent | voltage_regulator | `L7912ACV` | `L7912ACV-DG` | EQUIVALENT | 0.2909 | 33 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
+| missed equivalent | voltage_regulator | `L7915ACV` | `L7915ACV-DG` | EQUIVALENT | 0.2909 | 34 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
+| missed equivalent | voltage_regulator | `LM2576HVS-12/NOPB` | `LM2576HVSX-12/NOPB` | EQUIVALENT | 0.0000 | 62 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2576HVS-3.3/NOPB` | `LM2576HVSX-3.3/NOPB` | EQUIVALENT | 0.0000 | 63 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2576HVS-5.0/NOPB` | `LM2576HVSX-5.0/NOPB` | EQUIVALENT | 0.0000 | 64 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2576HVS-ADJ/NOPB` | `LM2576HVSX-ADJ/NOPB` | EQUIVALENT | 0.0000 | 65 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2576S-3.3/NOPB` | `LM2576SX-3.3/NOPB` | EQUIVALENT | 0.0000 | 66 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2576S-5.0/NOPB` | `LM2576SX-5.0/NOPB` | EQUIVALENT | 0.0000 | 67 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2937ES-12/NOPB` | `LM2937ESX-12/NOPB` | EQUIVALENT | 0.0000 | 82 | TI LM2937 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2937ES-15/NOPB` | `LM2937ESX-15/NOPB` | EQUIVALENT | 0.0000 | 83 | TI LM2937 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2940CS-12/NOPB` | `LM2940CSX-12/NOPB` | EQUIVALENT | 0.0000 | 93 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2940CS-15/NOPB` | `LM2940CSX-15/NOPB` | EQUIVALENT | 0.0000 | 94 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2940CS-9.0/NOPB` | `LM2940CSX-9.0/NOPB` | EQUIVALENT | 0.0000 | 95 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2940S-5.0/NOPB` | `LM2940SX-5.0/NOPB` | EQUIVALENT | 0.0000 | 96 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2940S-8.0/NOPB` | `LM2940SX-8.0/NOPB` | EQUIVALENT | 0.0000 | 97 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2940S-9.0/NOPB` | `LM2940SX-9.0/NOPB` | EQUIVALENT | 0.0000 | 98 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2940S-10/NOPB` | `LM2940SX-10/NOPB` | EQUIVALENT | 0.0000 | 99 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `LM2940S-12/NOPB` | `LM2940SX-12/NOPB` | EQUIVALENT | 0.0000 | 100 | TI LM2940 package option addendum: same DDPAK/TO-263 (KTT) 3-pin, output and temperature range; only carrier differs (tube 45 vs large T&R 500) |
+| missed equivalent | voltage_regulator | `TLV75507PDQNR` | `TLV75507PDQNT` | EQUIVALENT | 0.0000 | 135 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75509PDQNR` | `TLV75509PDQNT` | EQUIVALENT | 0.0000 | 136 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75510PDQNR` | `TLV75510PDQNT` | EQUIVALENT | 0.0000 | 137 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75512PDQNR` | `TLV75512PDQNT` | EQUIVALENT | 0.0000 | 138 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75515PDQNR` | `TLV75515PDQNT` | EQUIVALENT | 0.0000 | 139 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75518PDQNR` | `TLV75518PDQNT` | EQUIVALENT | 0.0000 | 140 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75525PDQNR` | `TLV75525PDQNT` | EQUIVALENT | 0.0000 | 141 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75528PDQNR` | `TLV75528PDQNT` | EQUIVALENT | 0.0000 | 142 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75530PDQNR` | `TLV75530PDQNT` | EQUIVALENT | 0.0000 | 143 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TLV75533PDQNR` | `TLV75533PDQNT` | EQUIVALENT | 0.0000 | 144 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
+| missed equivalent | voltage_regulator | `TPS5430DDA` | `TPS5430DDAR` | EQUIVALENT | 0.0000 | 160 | TI TPS5430/31 package option addendum: same SO PowerPAD (DDA) 8-pin and -40 to 125 C; only carrier differs (tube 75 vs large T&R 2500) |
+| missed equivalent | voltage_regulator | `TPS5431DDA` | `TPS5431DDAR` | EQUIVALENT | 0.0000 | 161 | TI TPS5430/31 package option addendum: same SO PowerPAD (DDA) 8-pin and -40 to 125 C; only carrier differs (tube 75 vs large T&R 2500) |
+| missed equivalent | voltage_regulator | `MC78M05CDTG` | `MC78M05CDTRKG` | EQUIVALENT | 0.0000 | 165 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
+| missed equivalent | voltage_regulator | `MC78M05ABDTG` | `MC78M05ABDTRKG` | EQUIVALENT | 0.0000 | 166 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
+| missed equivalent | voltage_regulator | `MC78M05BDTG` | `MC78M05BDTRKG` | EQUIVALENT | 0.0000 | 167 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
+| missed equivalent | voltage_regulator | `MC78M12CDTG` | `MC78M12CDTRKG` | EQUIVALENT | 0.0000 | 168 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
+| missed equivalent | voltage_regulator | `MC78M12BDTG` | `MC78M12BDTRKG` | EQUIVALENT | 0.0000 | 169 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
+| missed equivalent | voltage_regulator | `MC78M15CDTG` | `MC78M15CDTRKG` | EQUIVALENT | 0.0000 | 170 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
+| missed equivalent | voltage_regulator | `MC78L05ABDG` | `MC78L05ABDR2G` | EQUIVALENT | 0.0000 | 186 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `MC78L05ACDG` | `MC78L05ACDR2G` | EQUIVALENT | 0.0000 | 187 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `MC78L05ABPG` | `MC78L05ABPRAG` | EQUIVALENT | 0.0000 | 188 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `MC78L05ACPG` | `MC78L05ACPRAG` | EQUIVALENT | 0.0000 | 189 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `MC78L05ABPG` | `MC78L05ABPRMG` | EQUIVALENT | 0.0000 | 190 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `MC78L08ABDG` | `MC78L08ABDR2G` | EQUIVALENT | 0.0000 | 191 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `LM2931AD-5.0G` | `LM2931AD-5.0R2G` | EQUIVALENT | 0.0000 | 199 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `LM2931AZ-5.0G` | `LM2931AZ-5.0RAG` | EQUIVALENT | 0.0000 | 200 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `LM2931AZ-5.0G` | `LM2931AZ-5.0RPG` | EQUIVALENT | 0.0000 | 201 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `LM2931Z-5.0G` | `LM2931Z-5.0RAG` | EQUIVALENT | 0.0000 | 202 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
+| missed equivalent | voltage_regulator | `LM2931Z-5.0G` | `LM2931Z-5.0RPG` | EQUIVALENT | 0.0000 | 203 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
 | false equivalence | xvendor-opamp | `LM358ADGKRG4` | `LM358ADR2G` | NOT_EQUIVALENT | 1.0000 | 16 | onsemi cross-reference tool, search "LM358": TI LM358ADGKRG4 listed only as Similar for onsemi LM358ADR2G; stated difference: Package Equivalence=No |
 | false equivalence | xvendor-opamp | `LM358APW` | `LM358ADR2G` | NOT_EQUIVALENT | 0.9739 | 17 | onsemi cross-reference tool, search "LM358": TI LM358APW listed only as Similar for onsemi LM358ADR2G; stated difference: Package Equivalence=No |
 | false equivalence | xvendor-opamp | `LM358APWRG4` | `LM358ADR2G` | NOT_EQUIVALENT | 1.0000 | 18 | onsemi cross-reference tool, search "LM358": TI LM358APWRG4 listed only as Similar for onsemi LM358ADR2G; stated difference: Package Equivalence=No |
@@ -727,10 +720,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | diode | `1N4001` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 68 | VRRM 50 V vs 1000 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N5817` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 69 | VRRM 20 V vs 40 V |
 | false equivalence | diode | `1N5818` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 70 | VRRM 30 V vs 40 V |
-| false equivalence | voltage_regulator | `MC7805CTG` | `MC7805BTG` | NOT_EQUIVALENT | 1.0000 | 101 | both 5.0 V TO-220 but C is 0-125 C vs B -40..125 C (different tolerance/temp class) |
-| false equivalence | voltage_regulator | `MC7805CTG` | `MC7805CD2TG` | NOT_EQUIVALENT | 1.0000 | 102 | same 5.0 V C grade but TO-220 vs D2PAK package |
-| false equivalence | voltage_regulator | `MC7905CTG` | `MC7905BTG` | NOT_EQUIVALENT | 1.0000 | 109 | both -5 V TO-220; 0-125 C vs -40..125 C temperature range |
-| false equivalence | voltage_regulator | `LM317TG` | `LM317BTG` | NOT_EQUIVALENT | 1.0000 | 110 | both TO-220; 0-125 C vs -40..125 C |
 | false equivalence | transistor | `BC547A` | `BC547B` | NOT_EQUIVALENT | 0.9562 | 140 | hFE group A 110-220 vs group B 200-450 at Ic 2 mA |
 | false equivalence | transistor | `BC547B` | `BC547C` | NOT_EQUIVALENT | 0.9562 | 141 | hFE group B 200-450 vs group C 420-800 |
 | false equivalence | transistor | `BC847A` | `BC847B` | NOT_EQUIVALENT | 0.9562 | 156 | hFE group A 110-220 vs B 200-450 |
@@ -754,10 +743,15 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | logic | `SN74HC00DR` | `SN74HC00DRG4` | EQUIVALENT | 0.0000 | 220 | TI orderable table: both SOIC(D) 14 T&R 2500, -40 to 85C; G4 suffix variant |
 | missed equivalent | logic | `SN74HC00N` | `SN74HC00NE4` | EQUIVALENT | 0.0000 | 221 | TI orderable table: both PDIP(N) 14 tube 25; E4 suffix variant |
 | missed equivalent | logic | `MC74HC00ADG` | `MC74HC00ADR2G` | EQUIVALENT | 0.0000 | 222 | onsemi ordering table: both SOIC-14 NB HC00A; rail (55) vs tape and reel (2500) |
+| missed equivalent | voltage_regulator | `LM7805CT/NOPB` | `LM340T-5.0/NOPB` | EQUIVALENT | 0.0000 | 223 | TI lists both as TO-220 (NDE), 0 to 125 C with the same marking LM340T5 7805: one device under two orderable names |
+| missed equivalent | voltage_regulator | `LM1117MP-3.3/NOPB` | `LM1117MPX-3.3/NOPB` | EQUIVALENT | 0.0000 | 225 | same 3.3 V SOT-223 (DCY), 0 to 125 C; small (1000) vs large (2000) tape and reel |
+| missed equivalent | voltage_regulator | `LM1117DT-3.3/NOPB` | `LM1117DTX-3.3/NOPB` | EQUIVALENT | 0.0000 | 226 | same 3.3 V TO-252 (NDP), 0 to 125 C; tube (75) vs large tape and reel (2500) |
+| missed equivalent | voltage_regulator | `LM2940CS-5.0/NOPB` | `LM2940CSX-5.0/NOPB` | EQUIVALENT | 0.0000 | 227 | same 5.0 V DDPAK/TO-263, 0 to 125 C; tube vs large tape and reel |
+| missed equivalent | voltage_regulator | `LM2937ES-5.0/NOPB` | `LM2937ESX-5.0/NOPB` | EQUIVALENT | 0.0000 | 228 | same 5.0 V DDPAK/TO-263, -40 to 125 C; tube vs large tape and reel |
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-77/2670 pairs.
+77/2692 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -853,15 +847,15 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | opamp | 36/140 | 19-34% | 17/73 | 15-34% |
 | resistor | 14/198 | 4-12% | 30/93 | 24-42% |
 | transistor | 24/104 | 16-32% | 59/68 | 77-93% |
-| voltage_regulator | 4/207 | 1-5% | 9/68 | 7-23% |
+| voltage_regulator | 0/219 | 0-2% | 21/78 | 18-38% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
 | xvendor-logic | 1/4 | 5-70% | 0/32 | 0-11% |
 | xvendor-mosfet | 0/0 | n/a | 0/1 | 0-79% |
 | xvendor-opamp | 17/25 | 48-83% | 27/36 | 59-86% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 218/1930 | 10-13% | 240/740 | 29-36% |
-| **ALL excluding easy-* and xvendor-*** | 199/1439 | 12-16% | 207/624 | 30-37% |
+| **ALL** | 214/1942 | 10-12% | 252/750 | 30-37% |
+| **ALL excluding easy-* and xvendor-*** | 195/1451 | 12-15% | 219/634 | 31-38% |
 
 ## Exceptions thrown by the library
 

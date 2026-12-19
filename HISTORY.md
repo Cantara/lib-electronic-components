@@ -11,6 +11,38 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Voltage regulator decoder and calculator on GatedSpecScore (behaviour change, S14)
+
+New `VoltageRegulatorPartNumberDecoder`, read from the manufacturers' ordering documents (URL beside each grammar):
+onsemi MC7800, MC7900, LM317; ST L78, L78L, LD1117; TI LM340/LM7805/12/15, LM317, LM337, LM1117, LM2940, LM2937, LM2596,
+LM2576; AMS1117; Diodes AP2112. It gives topology (linear or step-down), fixed or adjustable, polarity, output voltage,
+current class, package, temperature range and tolerance class; every other part number is empty (bare `7805`, `LM7809`,
+`LM338`, `LM350`, `LM337T`, `NCV78xx`, Microchip MCP1700/1702, TPS7xxxx, TLV7xx and MP1584 are not decoded).
+`VoltageRegulatorSimilarityCalculator` is rewritten on `GatedSpecScore`: regulator type, output voltage and polarity are
+CRITICAL (7805 vs 7812 = 0.0, 7805 vs 7905 = 0.0, fixed vs adjustable = 0.0, buck vs linear = 0.0); a lower current, another
+package (TO-220 vs D2PAK, or a package one part does not name), another temperature range or tolerance class, or another
+series is held at 0.74; unknown against known is 0.0. New `PackagingSuffix` rules (onsemi `G`/`R4G`/`RKG`, ST `-TR`, L78L
+`-TR`/`TR`/`-AP`, Diodes `TRG1`), each with its table URL.
+
+- **The two package regexes** (`CT|T|KC|KV|MP|DT` for the base part, `... |K|H|S` for the package code) are removed, not
+  merged. The base-part boost ("same base or same voltage and polarity: at least 0.9, whatever the package") is replaced by
+  the package gate. `K` (TO-3) and `H` (TO-39) are in no document read and are unknown.
+- **Golden (`pairs.txt`, 12 changed rows, 257 new rows from the new `vreg_pairs` section, no other baseline file changed).**
+  Better (a critical mismatch is 0.0 instead of 0.3): `LM7805/LM7905`, `LM7805/LM7812`, `MC7812CT/MC7815CT`, `MC7805/MC7812CT`
+  (0.300 to 0.000), `LM317T/LM337T` (0.300 to 0.000: LM337T is in no document read). Worse, because the name is in no
+  document read: `LM317/LM317K` 1.000 to 0.000, `LM350/LM350T` 1.000 to 0.333, `LM7805MP/LM7805T` 0.956 to 0.000, and
+  `MC7912CT/MC7924CT` 0.300 to 0.000 (no MC7924 in the MC7900 table; this one is 0.0 for the right reason). Neutral or other:
+  `L7805ABD2T/L7805CV` 0.000 to 0.740 (both now decoded, different package and grade, held below the minimum), `LM7905CT/LM7912`
+  0.300 to 0.200 and `MP1584/MP1584DN` 0.000 to 0.300 (both undecoded: capped string score).
+- **Truth set (30 new voltage_regulator rows, 63 in all).** voltage_regulator, false-equivalence / recall at t=0.50, 0.70,
+  0.75, 0.90: old code 6/42, 11/21 at every t; new code 11/42, 15/21 at t=0.50 and 0.70, 0/42, 15/21 at t=0.75 and 0.90 (the
+  five extra false equivalences at 0.50 are package or grade pairs held at 0.74). ALL: 47/166, 67/85 to 52/166, 71/85 at
+  t=0.50; 37/166, 67/85 to 31/166, 71/85 at t=0.75 and t=0.90. The six missed equivalents (LM340, LM1117, LM2940, LM2937,
+  LM2596 tape-and-reel pairs) are the routing gap below.
+- **Routing gap (not fixed here):** `ComponentTypeDetector` gives no type to `LM340`, `LM1117`, `AMS1117`, `LD1117`,
+  `LM2596`, `LM2940`, `LM2937`, and `LM337*` is an op amp; `MPNUtils.calculateSimilarity` answers 0.0 for pairs of these
+  although the calculator scores them correctly.
+
 ### Consolidation: shared packaging-suffix rule, one home for same-text and 0.74, cross-type undecoded is 0 (behaviour change)
 
 The rules that every calculator repeated now live in `GatedSpecScore` / `UndecodedPartScore` / the new `PackagingSuffix`.

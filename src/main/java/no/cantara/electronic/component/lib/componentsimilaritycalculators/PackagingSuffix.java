@@ -60,7 +60,41 @@ final class PackagingSuffix {
             // Micro Commercial Components DO-41 zener 1N4736AP thru 1N4764AP: (Part Number)-TP tape and reel,
             // -AP ammo packing, -BP bulk. (Verified for this range only: the 1N4733A range is another document.)
             new Rule("Micro Commercial DO-41 zener", "1N47(?:3[6-9]|[45]\\d|6[0-4])AP?", List.of("-TP", "-AP", "-BP"),
-                    "https://www.qdatasheet.com/pdf-view/1N4736AP-MCC.pdf")
+                    "https://www.qdatasheet.com/pdf-view/1N4736AP-MCC.pdf"),
+            // onsemi MC7800 ordering table: G = Pb-free (rail, TO-220 T and D2PAK D2T and DPAK DT), R4G = D2PAK
+            // 800 per tape and reel, RKG = DPAK 2500 per tape and reel
+            new Rule("onsemi MC7800 TO-220", "MC78\\d\\d(?:AE|A)?[BC]T", List.of("G"),
+                    "https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf"),
+            new Rule("onsemi MC7800 D2PAK", "MC78\\d\\d(?:AE|A)?[BC]D2T", List.of("G", "R4G"),
+                    "https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf"),
+            new Rule("onsemi MC7800 DPAK", "MC78\\d\\d(?:AE|A)?[BC]DT", List.of("G", "RKG"),
+                    "https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf"),
+            // onsemi MC7900 ordering table: (Pb-Free) G, R4G = D2PAK 800 per tape and reel
+            new Rule("onsemi MC7900 TO-220", "MC79\\d\\dA?[BC]T", List.of("G"),
+                    "https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf"),
+            new Rule("onsemi MC7900 D2PAK", "MC79\\d\\dA?[BC]D2T", List.of("G", "R4G"),
+                    "https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf"),
+            // onsemi LM317 ordering table: TG = TO-220 Pb-free rail, D2TG = D2PAK-3 rail, D2TR4G = 800 tape and reel
+            new Rule("onsemi LM317 TO-220", "LM317B?T", List.of("G"),
+                    "https://www.onsemi.com/download/data-sheet/pdf/lm317-d.pdf"),
+            new Rule("onsemi LM317 D2PAK", "LM317B?D2T", List.of("G", "R4G"),
+                    "https://www.onsemi.com/download/data-sheet/pdf/lm317-d.pdf"),
+            // STMicroelectronics L78 order codes (Table 27): DPAK and D2PAK parts end -TR (tape and reel)
+            new Rule("ST L78 DPAK/D2PAK", "L78\\d\\d(?:AB|AC|C)(?:DT|D2T)", List.of("-TR"),
+                    "https://www.st.com/resource/en/datasheet/l78.pdf"),
+            // STMicroelectronics L78L order codes (Table 29): SO-8 -TR / TR on D13, TO-92 -AP (ammopack) or -TR / TR
+            // (tape and reel), SOT-89 TR
+            new Rule("ST L78L SO-8", "L78L\\d\\d(?:AB|AC|C)D", List.of("-TR"),
+                    "https://www.st.com/resource/en/datasheet/l78l.pdf"),
+            new Rule("ST L78L SO-8 13 inch", "L78L\\d\\d(?:AB|AC|C)D13", List.of("TR"),
+                    "https://www.st.com/resource/en/datasheet/l78l.pdf"),
+            new Rule("ST L78L TO-92", "L78L\\d\\d(?:AB|AC|C)Z", List.of("-AP", "-TR", "TR"),
+                    "https://www.st.com/resource/en/datasheet/l78l.pdf"),
+            new Rule("ST L78L SOT-89", "L78L\\d\\d(?:AB|AC|C)U", List.of("TR"),
+                    "https://www.st.com/resource/en/datasheet/l78l.pdf"),
+            // Diodes Incorporated AP2112 ordering information: TR = tape and reel, G1 = green; every listed part ends TRG1
+            new Rule("Diodes AP2112", "AP2112(?:K|M|R5A|R5)-(?:1\\.2|1\\.8|2\\.5|2\\.6|3\\.3)", List.of("TRG1"),
+                    "https://www.diodes.com/assets/Datasheets/AP2112.pdf")
     );
 
     private static final List<Pattern> PATTERNS = RULES.stream().map(Rule::pattern).toList();

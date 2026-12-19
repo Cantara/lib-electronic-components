@@ -125,7 +125,11 @@ small positive cross-family score to 0.0 (see HISTORY.md).
 - Transistor coverage: `make-pairs.py` appends transistor pairs after every other section (every type of
   `TransistorPartNumberDecoder` against the next one, NPN against PNP, lower and higher ratings, ordering suffixes,
   gain groups, undecoded types). Their part numbers are not merged into `corpus-mpns.txt`: the neighbour and cross-type
-  sections index the corpus, so new corpus entries would move those rows. They therefore have pair rows only. Regenerate with
+  sections index the corpus, so new corpus entries would move those rows. They therefore have pair rows only. - Voltage regulator coverage: `make-pairs.py` appends regulator pairs after the transistor pairs
+  (`vreg_pairs`: every part of `VoltageRegulatorPartNumberDecoder`'s tables against the next one, voltage, polarity,
+  fixed against adjustable, package, grade, buck against linear, the same spec across onsemi, ST and TI, ordering
+  suffixes, unknown against known, unknown against unknown). Their part numbers are not in `corpus-mpns.txt` either.
+  Regenerate with
   `python3 make-pairs.py > corpus-pairs.txt` from this directory.
 
 ## How to run
