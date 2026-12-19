@@ -59,6 +59,10 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
     private static final Pattern PA_SERIES_PATTERN = Pattern.compile(
             "^(PA)[-]?(\\d+)([A-Z]*)$", Pattern.CASE_INSENSITIVE);
 
+    // PA series as registered in the PatternRegistry: PA, optional dash, digits, optional ".ddd" value code,
+    // letters only up to the end. See initializePatterns for the sources.
+    static final String PA_REGISTRY_PATTERN = "^PA[-]?\\d+(?:\\.\\d{3})?[A-Z]*$";
+
     // PE series - Power electronics (PE- followed by digits)
     private static final Pattern PE_SERIES_PATTERN = Pattern.compile(
             "^(PE)[-](\\d+)([A-Z]*)$", Pattern.CASE_INSENSITIVE);
@@ -114,9 +118,17 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
         registry.addPattern(ComponentType.IC, "^T\\d{4}.*");
 
         // PA series - Power adapters / Automotive inductors
-        registry.addPattern(ComponentType.INDUCTOR, "^PA[-]?\\d+.*");
-        registry.addPattern(ComponentType.TRANSFORMER_BOURNS, "^PA[-]?\\d+.*");
-        registry.addPattern(ComponentType.IC, "^PA[-]?\\d+.*");
+        // Until December 2026 this was "PA, optional dash, digits, then anything", which also claimed chip
+        // resistor numbers of the form PA0805-10R0F (size code, dash, value code).
+        // FROM A DOCUMENT: Pulse data sheet P761 (PA4332.XXXNLT series, PA4332.102NLT ... PA4332.103NLT,
+        // https://www.mouser.com/datasheet/2/336/P761-1526784.pdf): PA, digits, a dot and a three-digit value
+        // code, a letter suffix (NL, NLT).
+        // NARROWED BY EXCLUSION, not from a document: the dash after PA and the open number of digits are kept
+        // from the old pattern and from PA_SERIES_PATTERN (the handler tests use PA-1000NL, PA2512G); what is
+        // excluded is anything other than letters after the number, such as a second dash group.
+        registry.addPattern(ComponentType.INDUCTOR, PA_REGISTRY_PATTERN);
+        registry.addPattern(ComponentType.TRANSFORMER_BOURNS, PA_REGISTRY_PATTERN);
+        registry.addPattern(ComponentType.IC, PA_REGISTRY_PATTERN);
 
         // PE series - Power electronics transformers / SMD inductors
         registry.addPattern(ComponentType.INDUCTOR, "^PE[-]\\d+.*");

@@ -12,6 +12,9 @@ import java.util.Set;
  * Handler for Samsung Electro-Mechanics components
  */
 public class SamsungHandler implements ManufacturerHandler {
+    /** STW followed by a digit other than 8 or 9 (STW8... / STW9... are Seoul Semiconductor LEDs). */
+    static final String STW_NOT_SEOUL = "^STW[0-7].*";
+
     @Override
     public void initializePatterns(PatternRegistry registry) {
         // Ceramic Capacitors
@@ -41,10 +44,17 @@ public class SamsungHandler implements ManufacturerHandler {
         registry.addPattern(ComponentType.IC, "^CBA[0-9].*");               // RF antenna components
 
         // LED Components
-        registry.addPattern(ComponentType.LED, "^STW[0-9].*");              // White LEDs
+        // Until December 2026 the two STW patterns were ^STW[0-9].*, which claimed Seoul Semiconductor mid-power
+        // LEDs as Samsung parts. NARROWED BY EXCLUSION: STW8... and STW9... are Seoul Semiconductor type numbers
+        // (STW8Q14BE: https://www.mouser.com/datasheet/2/363/5630_STW8Q14BE_Rev2.0-769879-1203096.pdf,
+        // STW9Q14C: https://www.mouser.com/datasheet/2/363/STW9Q14C_datasheet-271893.pdf, STW8C2SB:
+        // https://www.mouser.com/datasheet/2/363/Seoul_Semicon_05032021_Specification_3030_STW8C2SB-2321172.pdf).
+        // No Samsung document was found that shows an STW, STP or STR part number at all; the rest of these
+        // patterns is kept unchanged only because nothing was verified about it.
+        registry.addPattern(ComponentType.LED, STW_NOT_SEOUL);              // White LEDs
         registry.addPattern(ComponentType.LED, "^STP[0-9].*");              // Power LEDs
         registry.addPattern(ComponentType.LED, "^STR[0-9].*");              // RGB LEDs
-        registry.addPattern(ComponentType.LED_HIGHPOWER_SAMSUNG, "^STW[0-9].*");
+        registry.addPattern(ComponentType.LED_HIGHPOWER_SAMSUNG, STW_NOT_SEOUL);
         registry.addPattern(ComponentType.LED_HIGHPOWER_SAMSUNG, "^STP[0-9].*");
 
         // Power Modules

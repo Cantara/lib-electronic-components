@@ -623,16 +623,19 @@ class NXPHandlerTest {
         }
 
         @Test
-        @DisplayName("QorIQ pattern too broad - may match unrelated parts")
-        void qoriqPatternTooBroad() {
-            // Pattern ^P[0-9]+.* is very broad
-            // Could match parts from other manufacturers starting with P + digit
-            String pattern = "^P[0-9]+.*";
-            assertTrue("P1020".matches(pattern), "P1020 matches (correct - QorIQ)");
-            assertTrue("P2041".matches(pattern), "P2041 matches (correct - QorIQ)");
-            // But also:
-            assertTrue("P123ABC".matches(pattern), "P123ABC also matches - potentially too broad");
-            System.out.println("NOTE: QorIQ pattern ^P[0-9]+.* may be too broad");
+        @DisplayName("QorIQ pattern is no longer P + any digit")
+        void qoriqPatternNarrowed() {
+            // Changed in December 2026 (S05b). This test used to pin the string "^P[0-9]+.*" and noted that it was
+            // too broad ("P123ABC also matches"). With handlers matched against their own patterns that pattern
+            // turned Puya P25Q/P25D flash into MICROCONTROLLER_NXP, so it was replaced by the QorIQ P-series,
+            // 80C51 and SmartMX families. The old assertions on a string literal are replaced by assertions on
+            // the handler. More cases: BroadPatternNarrowingTest.
+            assertTrue(handler.matches("P1020", ComponentType.MICROCONTROLLER_NXP, registry), "P1020 is QorIQ");
+            assertTrue(handler.matches("P2041", ComponentType.MICROCONTROLLER_NXP, registry), "P2041 is QorIQ");
+            assertFalse(handler.matches("P123ABC", ComponentType.MICROCONTROLLER_NXP, registry),
+                    "P123ABC is not an NXP family");
+            assertFalse(handler.matches("P25Q80H", ComponentType.MICROCONTROLLER_NXP, registry),
+                    "P25Q80H is Puya flash");
         }
     }
 

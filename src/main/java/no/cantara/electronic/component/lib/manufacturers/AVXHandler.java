@@ -11,6 +11,12 @@ import java.util.Set;
  * Handler for AVX Corporation components
  */
 public class AVXHandler implements ManufacturerHandler {
+    /**
+     * What follows the first two letters of a tantalum order code: third type letter, optional case size letter,
+     * three-digit capacitance code, tolerance letter, three-digit rated voltage.
+     */
+    static final String TANTALUM_ORDER_CODE = "[A-Z][A-Z]?[0-9]{3}[A-Z][0-9]{3}.*";
+
     @Override
     public void initializePatterns(PatternRegistry registry) {
         // Tantalum Capacitors
@@ -19,10 +25,19 @@ public class AVXHandler implements ManufacturerHandler {
         registry.addPattern(ComponentType.CAPACITOR, "^TPM[A-Z][0-9].*");     // Multianode polymer
         registry.addPattern(ComponentType.CAPACITOR, "^TRJ[A-Z][0-9].*");     // High reliability
         registry.addPattern(ComponentType.CAPACITOR, "^TCJ[A-Z][0-9].*");     // Commercial grade
-        registry.addPattern(ComponentType.CAPACITOR_TANTALUM_AVX, "^TA[A-Z][0-9].*");
-        registry.addPattern(ComponentType.CAPACITOR_TANTALUM_AVX, "^TP[A-Z][0-9].*");
-        registry.addPattern(ComponentType.CAPACITOR_TANTALUM_AVX, "^TR[A-Z][0-9].*");
-        registry.addPattern(ComponentType.CAPACITOR_TANTALUM_AVX, "^TC[A-Z][0-9].*");
+        // Until December 2026 these four were ^TA[A-Z][0-9].*, ^TP[A-Z][0-9].*, ^TR[A-Z][0-9].*, ^TC[A-Z][0-9].*
+        // (T, two letters, a digit), which also claimed TI TPS5xxxx/TPS6xxxx and TCA9548A, ams TCS34xx, Toshiba
+        // TPD/TPC/TAR and TPH parts, and could not match an AVX part with a case size letter (TAJA106K016RNJ).
+        // FROM DOCUMENTS: "HOW TO ORDER" in https://datasheets.kyocera-avx.com/TAJ.pdf (TAJ C 106 M 035 R NJ) and
+        // https://datasheets.kyocera-avx.com/TPS.pdf (TPS C 107 M 010 R 0100): type (three letters), case size
+        // (one letter), capacitance code (three digits), tolerance (K or M), rated voltage (three digits).
+        // NOT FROM A DOCUMENT: the case size letter is optional here, because the old patterns matched only
+        // numbers written without one (three letters followed directly by a digit), and the tolerance is any
+        // letter, because only the TAJ and TPS documents were read.
+        registry.addPattern(ComponentType.CAPACITOR_TANTALUM_AVX, "^TA" + TANTALUM_ORDER_CODE);
+        registry.addPattern(ComponentType.CAPACITOR_TANTALUM_AVX, "^TP" + TANTALUM_ORDER_CODE);
+        registry.addPattern(ComponentType.CAPACITOR_TANTALUM_AVX, "^TR" + TANTALUM_ORDER_CODE);
+        registry.addPattern(ComponentType.CAPACITOR_TANTALUM_AVX, "^TC" + TANTALUM_ORDER_CODE);
 
         // Ceramic Capacitors
         registry.addPattern(ComponentType.CAPACITOR, "^08[0-9].*");           // Standard MLCC

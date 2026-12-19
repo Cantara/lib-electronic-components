@@ -11,6 +11,33 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Four broad handler patterns narrowed (behaviour change, S05b)
+
+Since handlers are matched against their own patterns, four broad patterns counted for the first time and made 41
+golden-master rows worse. The pattern data of those four handlers is narrowed. Measured on the golden master: 75 rows
+changed, all 41 fixed, 34 other rows changed (none worse), 0 worse.
+
+- **NXPHandler**: `^P[0-9]+.*` (any P + digit) is replaced by three families: QorIQ P-series
+  (`^P[1-5]0[0-9]{2}(?![0-9]).*`, device list from the NXP P-series page), the 80C51 family
+  (`^P8[0379](?:C|CV|V|LV|LPC)[0-9].*`) and SmartMX (`^P(?:5C[CDN]|60D|71D)[0-9]{3}.*`). Puya P25Q/P25D flash is
+  `MEMORY_FLASH` again (18 rows); Littelfuse TVS, Pulse P-series inductors and Seoul P4/P7 LEDs no longer carry
+  `MICROCONTROLLER_NXP`. Other NXP names of the form P + digit (for example P3T1755) are no longer claimed.
+- **AVXHandler**: the four `CAPACITOR_TANTALUM_AVX` patterns (`^TA[A-Z][0-9].*` and the same for TP, TR, TC) now
+  require the order code from the AVX data sheets (type, optional case size, three-digit capacitance, tolerance letter,
+  three-digit voltage). TI TPS/TCA, ams TCS and Toshiba TPD parts are no longer tantalum capacitors (16 rows). The old
+  patterns did not match a real AVX part with a case size letter (`TAJA106K016RNJ`); the new ones do, so 5 AVX rows
+  go from `CAPACITOR` to `CAPACITOR_TANTALUM_AVX`.
+- **PulseElectronicsHandler**: the registered PA pattern ends with letters only
+  (`^PA[-]?\d+(?:\.\d{3})?[A-Z]*$`), so chip resistor numbers such as `PA0805-10R0F` are `RESISTOR` again (4 rows).
+  `PA4332.102NLT` (data sheet form) still matches.
+- **SamsungHandler**: `^STW[0-9].*` is `^STW[0-7].*`. STW8 / STW9 are Seoul Semiconductor LEDs; they are `LED` and
+  resolve to `SeoulSemiHandler` (3 rows). This is a narrowing by exclusion: no Samsung document was found for any
+  STW, STP or STR part number, and the rest of those patterns is unchanged.
+- Each pattern has a comment in the handler that says what comes from a manufacturer document (with the URL) and what
+  is a narrowing by exclusion. New test: `BroadPatternNarrowingTest` (foreign part numbers are not matched, own part
+  numbers are). `NXPHandlerTest.qoriqPatternTooBroad` pinned the old pattern as a string and is replaced.
+- Golden-master baseline regenerated: `columns-pure.txt` and `columns-cursor.txt` 75 rows each, `pairs.txt` 1 row.
+
 ### Golden master no longer pins the identity hash
 
 The capture was started with `-XX:+UnlockExperimentalVMOptions -XX:hashCode=2` because four handlers took the first
