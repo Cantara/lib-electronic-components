@@ -1,1 +1,222 @@
-diode	1N4001	1N4007	NOT_EQUIVALENT	https://example.org/placeholder	placeholder
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+resistor	CRCW0603562RFKEA	CRCW0603562RFKEC	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EA vs EC; reel size/qty per packaging table); size, 562R, F=1%, K=100ppm same
+resistor	CRCW0603562RFKEA	CRCW0603562RFKED	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EA vs ED; reel size/qty per packaging table); size, 562R, F=1%, K=100ppm same
+resistor	CRCW0603562RFKEC	CRCW0603562RFKEE	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EC vs EE; reel size/qty per packaging table); size, 562R, F=1%, K=100ppm same
+resistor	CRCW0805562RFKEA	CRCW0805562RFKEC	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EA vs EC; reel size/qty per packaging table); size, 562R, F=1%, K=100ppm same
+resistor	CRCW1206562RFKEA	CRCW1206562RFKEC	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EA vs EC; reel size/qty per packaging table); size, 562R, F=1%, K=100ppm same
+resistor	CRCW0603562RFKEA	CRCW0603560RFKEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: resistance field 562R vs 560R
+resistor	CRCW0603562RFKEA	CRCW060356R2FKEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: resistance 562R (562 ohm) vs 56R2 (R=decimal, 56.2 ohm)
+resistor	CRCW0603562RFKEA	CRCW0603562KFKEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: resistance 562R vs 562K (K=thousand)
+resistor	CRCW0603562RFKEA	CRCW0603562RJNEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: tolerance F=1% vs J=5% and TCR K=100ppm vs N=200ppm
+resistor	CRCW0603562RFKEA	CRCW0805562RFKEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: size 0603 vs 0805
+resistor	CRCW0805562RJNEA	CRCW0805562RFKEA	NOT_EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: tolerance J=5%/N=200ppm vs F=1%/K=100ppm
+resistor	RC0603FR-0756RL	RC0603FR-1356RL	EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: only taping reel code differs (07 vs 13 inch reel); F=1%, R paper, value same
+resistor	RC0603FR-0756RL	RC0603FR-1056RL	EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: only taping reel code differs (07 vs 10 inch reel); F=1%, R paper, value same
+resistor	RC0603FR-075K6L	RC0603FR-135K6L	EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: only taping reel code differs (07 vs 13 inch reel); F=1%, R paper, value same
+resistor	RC0603JR-0756RL	RC0603JR-1356RL	EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: only taping reel code differs (07 vs 13); J=5%, value 56R same
+resistor	RC0603FR-0756RL	RC0603JR-0756RL	NOT_EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: tolerance F=1% vs J=5%
+resistor	RC0603FR-0756RL	RC0603FR-07560RL	NOT_EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: value 56R vs 560R
+resistor	RC0603FR-0756RL	RC0603FR-075R6L	NOT_EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: value 56R vs 5R6
+resistor	RC0603FR-0756RL	RC0603FR-0756KL	NOT_EQUIVALENT	https://izoteh.perm.ru/GoodsRes/110715_6447.pdf	Yageo RC0603: value 56R vs 56K
+resistor	ERJ-3EKF1002V	ERJ-3EKF1003V	NOT_EQUIVALENT	https://docs.rs-online.com/7dc0/A700000015191638.pdf	Panasonic ERJ3EK: value code 1002 (10k) vs 1003 (100k)
+resistor	ERJ-3EKF1002V	ERJ-6ENF1002V	NOT_EQUIVALENT	https://docs.rs-online.com/7dc0/A700000015191638.pdf	Panasonic: size/series 3EK (0603) vs 6EN (0805)
+resistor	ERJ-3EKF1002V	ERJ-3RBD1002V	NOT_EQUIVALENT	https://docs.rs-online.com/7dc0/A700000015191638.pdf	Panasonic: tolerance F=1% (3EK) vs D=0.5% (3R series, TCR B=50ppm)
+resistor	ERJ-3RBD1002V	ERJ-3RED1002V	NOT_EQUIVALENT	https://docs.rs-online.com/7dc0/A700000015191638.pdf	Panasonic ERJ3R: TCR code B=+-50ppm vs E=+-100ppm
+resistor	ERJ-3EKF1002V	ERJ-3GEYJ103V	NOT_EQUIVALENT	https://www.farnell.com/datasheets/3928847.pdf	Panasonic: 3EK 1% (F) 4-digit 1002 vs 3GE 5% (J) 3-digit 103; same 10k nominal, tolerance differs (3EK doc P1 also cited: https://docs.rs-online.com/7dc0/A700000015191638.pdf)
+resistor	ERJ-3GEYJ103V	ERJ-3GEYJ104V	NOT_EQUIVALENT	https://www.farnell.com/datasheets/3928847.pdf	Panasonic ERJ3GE: value code 103 (10k) vs 104 (100k)
+resistor	ERJ-3GEYJ472V	ERJ-3GEYJ4R7V	NOT_EQUIVALENT	https://www.farnell.com/datasheets/3928847.pdf	Panasonic ERJ3GE: 472 (4.7k) vs 4R7 (4.7 ohm)
+capacitor	C0805C104K5RACTU	C0805C104K5RAC7210	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET C-Spec: only packaging differs (TU 7in reel vs 7210 13in reel, 0805); 100nF K 50V X7R same
+capacitor	C0805C104K5RACTU	C0805C104K5RAC	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET C-Spec: only packaging differs (TU 7in reel vs blank = bulk bag)
+capacitor	C0603C104K5RACTU	C0603C104K5RAC7411	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET C-Spec: only packaging differs (TU 7in vs 7411 13in for 0603)
+capacitor	C1206C106M4RACTU	C1206C106M4RAC7210	EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET C-Spec: only packaging differs (TU vs 7210 13in, 1206)
+capacitor	C0805C104K5RACTU	C0805C105K5RACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET: capacitance code 104 (100nF) vs 105 (1uF)
+capacitor	C0805C104K5RACTU	C0805C104M5RACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET: tolerance K=10% vs M=20%
+capacitor	C0805C104K5RACTU	C0805C104K3RACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET: voltage code 5=50V vs 3=25V
+capacitor	C0805C104K5RACTU	C0603C104K5RACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf	KEMET: case size 0805 vs 0603
+capacitor	C1206T104J5GACTU	C1206T104K5GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1026_C0G_COTS_SMD.pdf	KEMET C0G COTS: tolerance J=5% vs K=10%
+capacitor	C1206T104K5GACTU	C1206T104K3GACTU	NOT_EQUIVALENT	https://content.kemet.com/datasheets/KEM_C1026_C0G_COTS_SMD.pdf	KEMET C0G COTS: voltage code 5=50V vs 3=25V
+capacitor	GRM329B11H433KA01D	GRM329B11H433KA01J	EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM329B11H433KA01-01-EN_PDF_CERAMICCAPACITORSMD	Murata product spec: only packaging code differs (D 180mm reel 4000 vs J 330mm reel 10000); GRM32 9 B1 1H 433 K A01 same
+capacitor	GRM188B11H102KA01D	GRM188B11H102KA01J	EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: only packaging code differs (D 180mm paper vs J/F 330mm paper)
+capacitor	GRM188B11H102KA01D	GRM188B11H102KA01L	EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: only packaging code differs (D 180mm paper vs L 180mm embossed)
+capacitor	GRM188B11H102KA01D	GRM188B11H102KA01T	EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: only packaging code differs (D paper reel vs T bulk tray)
+capacitor	GRM188B11H102KA01D	GRM188B11H103KA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: capacitance code 102 (1000pF) vs 103 (10000pF)
+capacitor	GRM188B11H102KA01D	GRM188B11H102MA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: tolerance K=10% vs M=20%
+capacitor	GRM188B11H102KA01D	GRM188B11E102KA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: voltage code 1H=50Vdc vs 1E=25Vdc
+capacitor	GRM188B11H102KA01D	GRM188R71H102KA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: temp char B1 (B, +-10%) vs R7 (X7R, +-15%)
+capacitor	GRM188R71H102KA01D	GRM188C71H102KA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: temp char R7 (X7R) vs C7 (X7S)
+capacitor	GRM188B11H102KA01D	GRM1885C1H102KA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: temp char B1 (+-10%) vs 5C (C0G, 0+-30ppm)
+capacitor	GRM188B11H102KA01D	GRM21BB11H102KA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: dimension code 18 (1.6x0.8, 0603) vs 21 (2.0x1.25, 0805), thickness B
+capacitor	GRM188B11H102KA01D	GRM155B11H102KA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: dimension code 18 (0603) vs 15 (1.0x0.5, 0402), thickness 5
+resistor	CRCW0402562RFKED	CRCW0402562RFKEE	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (ED vs EE per packaging table); size 0402, 562R, F=1%, K=100ppm same
+resistor	CRCW1210562RFKEA	CRCW1210562RFKEC	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EA vs EC per packaging table); size 1210, 562R, F=1%, K=100ppm same
+resistor	CRCW2512562RFKEG	CRCW2512562RFKEH	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EG vs EH per packaging table); size 2512, 562R, F=1%, K=100ppm same
+resistor	CRCW2010562RFKEF	CRCW2010562RFKEG	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EF vs EG per packaging table); size 2010, 562R, F=1%, K=100ppm same
+resistor	CRCW0603562RJNEA	CRCW0603562RJNEC	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EA vs EC); J=5%, N=200ppm, 562R same
+resistor	CRCW0805562RJNEA	CRCW0805562RJNEC	EQUIVALENT	https://www.vishay.com/docs/20035/dcrcwe3.pdf	Vishay CRCW: only packaging code differs (EA vs EC); 0805 J N 562R same
+diode	1N4001G	1N4001RLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	same 1N4001 axial part; G bag 1000 vs RLG tape&reel 5000 per ordering table
+diode	1N4007G	1N4007RLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	same 1N4007; bag vs tape&reel packaging only
+diode	1N4004	1N4004RL	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	RL suffix = tape and reel 5000 per Features list; same part
+diode	1N4003	1N4003RL	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	RL suffix = tape and reel; same part
+diode	1N5819G	1N5819RLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf	same 1N5819; bag vs tape&reel per ordering table
+diode	1N4148-TAP	1N4148TR	EQUIVALENT	https://www.vishay.com/docs/81857/1n4148.pdf	both ordering codes of the single part 1N4148 (ammopack vs reel)
+diode	BAT54-V-GS18	BAT54-V-GS08	EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BAT54%20-%20Schottky%20Diode%20-%20VISHAY.pdf	same BAT54-V; 13in vs 7in reel packaging codes
+diode	BAT54A-V-GS18	BAT54A-V-GS08	EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BAT54%20-%20Schottky%20Diode%20-%20VISHAY.pdf	same BAT54A-V; reel size codes only
+diode	1N4001	1N4004	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	VRRM 50 V vs 400 V (ON Semi 1N4001/D maximum ratings)
+diode	1N4004	1N4007	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	VRRM 400 V vs 1000 V (ON Semi 1N4001/D maximum ratings)
+diode	1N4002	1N4003	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	VRRM 100 V vs 200 V (ON Semi 1N4001/D maximum ratings)
+diode	1N4005	1N4006	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	VRRM 600 V vs 800 V (ON Semi 1N4001/D maximum ratings)
+diode	1N4001	1N4007	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf	VRRM 50 V vs 1000 V (ON Semi 1N4001/D maximum ratings)
+diode	1N5817	1N5819	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf	VRRM 20 V vs 40 V
+diode	1N5818	1N5819	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf	VRRM 30 V vs 40 V
+diode	SS14	SS12	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/ss19-d.pdf	VRRM 40 V vs 20 V (SS12-S100 table)
+diode	SS14	SS16	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/ss19-d.pdf	VRRM 40 V vs 60 V (SS12-S100 table)
+diode	SS13	SS14	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/ss19-d.pdf	VRRM 30 V vs 40 V (SS12-S100 table)
+diode	SS15	SS14	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/ss19-d.pdf	VRRM 50 V vs 40 V (SS12-S100 table)
+diode	SS18	SS19	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/ss19-d.pdf	VRRM 80 V vs 90 V (SS12-S100 table)
+diode	BAT54	BAT54A	NOT_EQUIVALENT	https://diotec.com/request/datasheet/bat54.pdf	SOT-23 configuration differs: single diode vs common anode (Diotec pin table; marking L4/L42/L43/L44)
+diode	BAT54A	BAT54C	NOT_EQUIVALENT	https://diotec.com/request/datasheet/bat54.pdf	SOT-23 configuration differs: common anode vs common cathode (Diotec pin table; marking L4/L42/L43/L44)
+diode	BAT54C	BAT54S	NOT_EQUIVALENT	https://diotec.com/request/datasheet/bat54.pdf	SOT-23 configuration differs: common cathode vs series connection (Diotec pin table; marking L4/L42/L43/L44)
+diode	BAT54	BAT54S	NOT_EQUIVALENT	https://diotec.com/request/datasheet/bat54.pdf	SOT-23 configuration differs: single diode vs series dual (Diotec pin table; marking L4/L42/L43/L44)
+diode	BZX84-C3V3	BZX84-C5V1	NOT_EQUIVALENT	https://dmf.unisalento.it/~panareo/Data_Sheet/bzx84.pdf	Vz 3.1-3.5 V vs 4.8-5.4 V at 5 mA
+diode	BZX84-C5V1	BZX84-C12	NOT_EQUIVALENT	https://dmf.unisalento.it/~panareo/Data_Sheet/bzx84.pdf	Vz 4.8-5.4 V vs 11.4-12.7 V at 5 mA
+diode	BZX84-C4V7	BZX84-C5V1	NOT_EQUIVALENT	https://dmf.unisalento.it/~panareo/Data_Sheet/bzx84.pdf	Vz 4.4-5.0 V vs 4.8-5.4 V at 5 mA
+diode	BZX84-C9V1	BZX84-C10	NOT_EQUIVALENT	https://dmf.unisalento.it/~panareo/Data_Sheet/bzx84.pdf	Vz 8.5-9.6 V vs 9.4-10.6 V at 5 mA
+diode	BZX84-C12	BZX84-C15	NOT_EQUIVALENT	https://dmf.unisalento.it/~panareo/Data_Sheet/bzx84.pdf	Vz 11.4-12.7 V vs 13.8-15.6 V at 5 mA
+diode	BZX84-C5V1	BZX84-B5V1	NOT_EQUIVALENT	https://dmf.unisalento.it/~panareo/Data_Sheet/bzx84.pdf	C = 4.80-5.40 V, B = 5.00-5.20 V tolerance class, different marking at 5 mA
+voltage_regulator	MC7805BD2TG	MC7805BD2TR4G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	5.0 V B: same package, voltage and temp range; rail vs tape&reel per ordering table
+voltage_regulator	MC7805CD2TG	MC7805CD2TR4G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	5.0 V C: same package, voltage and temp range; rail vs tape&reel per ordering table
+voltage_regulator	MC7805ACD2TG	MC7805ACD2TR4G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	5.0 V AC: same package, voltage and temp range; rail vs tape&reel per ordering table
+voltage_regulator	MC7805BDTG	MC7805BDTRKG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	5.0 V B DPAK: same package, voltage and temp range; rail vs tape&reel per ordering table
+voltage_regulator	MC7805CDTG	MC7805CDTRKG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	5.0 V C DPAK: same package, voltage and temp range; rail vs tape&reel per ordering table
+voltage_regulator	MC7815CD2TG	MC7815CD2TR4G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	15 V C: same package, voltage and temp range; rail vs tape&reel per ordering table
+voltage_regulator	MC7915ACD2TG	MC7915ACD2TR4G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf	-15 V 2% D2PAK, same ratings; rail vs tape&reel
+voltage_regulator	LM317D2TG	LM317D2TR4G	EQUIVALENT	https://www.onsemi.com/download/data-sheet/pdf/lm317-d.pdf	same D2PAK-3, 0-125 C; rail vs tape&reel
+voltage_regulator	LM317BD2TG	LM317BD2TR4G	EQUIVALENT	https://www.onsemi.com/download/data-sheet/pdf/lm317-d.pdf	same D2PAK-3, -40..125 C; rail vs tape&reel
+voltage_regulator	MC7805CTG	MC7808CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	output voltage 5.0 V vs 8.0 V (same TO-220, 0-125 C)
+voltage_regulator	MC7805CTG	MC7812CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	output voltage 5.0 V vs 12 V (same TO-220, 0-125 C)
+voltage_regulator	MC7812CTG	MC7815CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	output voltage 12 V vs 15 V (same TO-220, 0-125 C)
+voltage_regulator	MC7808CTG	MC7809CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	output voltage 8.0 V vs 9.0 V (same TO-220, 0-125 C)
+voltage_regulator	MC7815CTG	MC7818CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	output voltage 15 V vs 18 V (same TO-220, 0-125 C)
+voltage_regulator	MC7818CTG	MC7824CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	output voltage 18 V vs 24 V (same TO-220, 0-125 C)
+voltage_regulator	MC7805CTG	MC7805BTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	both 5.0 V TO-220 but C is 0-125 C vs B -40..125 C (different tolerance/temp class)
+voltage_regulator	MC7805CTG	MC7805CD2TG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf	same 5.0 V C grade but TO-220 vs D2PAK package
+voltage_regulator	MC7805CTG	MC7905CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf	polarity: +5 V vs -5 V (MC7900 negative series vs MC7800 positive; also pinout differs) ; MC78xx table at https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf
+voltage_regulator	MC7812CTG	MC7912CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf	polarity: +12 V vs -12 V (MC7900 negative series vs MC7800 positive; also pinout differs) ; MC78xx table at https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf
+voltage_regulator	MC7815CTG	MC7915CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf	polarity: +15 V vs -15 V (MC7900 negative series vs MC7800 positive; also pinout differs) ; MC78xx table at https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf
+voltage_regulator	MC7905CTG	MC7912CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf	-5.0 V vs -12 V
+voltage_regulator	MC7912CTG	MC7915CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf	-12 V vs -15 V
+voltage_regulator	MC7905CTG	MC7906CTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf	-5.0 V vs -6.0 V
+voltage_regulator	MC7905CTG	MC7905BTG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf	both -5 V TO-220; 0-125 C vs -40..125 C temperature range
+voltage_regulator	LM317TG	LM317BTG	NOT_EQUIVALENT	https://www.onsemi.com/download/data-sheet/pdf/lm317-d.pdf	both TO-220; 0-125 C vs -40..125 C
+voltage_regulator	LM1117-3.3	LM1117-5.0	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm1117.pdf	TI LM1117 electrical characteristics: 3.3 V vs 5 V
+voltage_regulator	LM1117-1.8	LM1117-2.5	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm1117.pdf	TI LM1117 electrical characteristics: 1.8 V vs 2.5 V
+voltage_regulator	LM1117-ADJ	LM1117-3.3	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm1117.pdf	TI LM1117 electrical characteristics: adjustable 1.25 V ref vs fixed 3.3 V
+voltage_regulator	LM1117-2.5	LM1117-3.3	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm1117.pdf	TI LM1117 electrical characteristics: 2.5 V vs 3.3 V
+voltage_regulator	AMS1117-3.3	AMS1117-5.0	NOT_EQUIVALENT	https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf	AMS1117 electrical characteristics: 3.3 V vs 5.0 V
+voltage_regulator	AMS1117-1.8	AMS1117-2.5	NOT_EQUIVALENT	https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf	AMS1117 electrical characteristics: 1.8 V vs 2.5 V
+voltage_regulator	AMS1117-1.5	AMS1117-1.8	NOT_EQUIVALENT	https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf	AMS1117 electrical characteristics: 1.5 V vs 1.8 V
+voltage_regulator	AMS1117-3.3	AMS1117-2.85	NOT_EQUIVALENT	https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf	AMS1117 electrical characteristics: 3.3 V vs 2.85 V
+led	WP7113VGC/E	WP7113VGC/Z	NOT_EQUIVALENT	https://mouser.com/datasheet/2/216/WP7113VGC__E-1173707.pdf	both green InGaN 5mm; /E Iv min 1800 mcd, dom 525 nm vs /Z 5700 mcd, 535 nm (brightness/wavelength bin; /Z doc https://mouser.com/datasheet/2/216/wp7113vgc-z-1173778.pdf)
+led	WP7113SECK/J3	WP7113SEC/J2	NOT_EQUIVALENT	https://mouser.com/datasheet/2/216/WP7113SECK-J3-1173546.pdf	Hyper Red lD 625 nm vs Hyper Orange lD 630 nm (SEC/J2 doc https://mouser.com/datasheet/2/216/WP7113SEC-J2-48816.pdf)
+led	WP7113VGC/E	WP7113SECK/J3	NOT_EQUIVALENT	https://mouser.com/datasheet/2/216/WP7113VGC__E-1173707.pdf	Green vs Hyper Red (SECK doc https://mouser.com/datasheet/2/216/WP7113SECK-J3-1173546.pdf)
+led	WP7113NT	WP7113SEC/J2	NOT_EQUIVALENT	https://mouser.com/datasheet/2/216/WP7113NT-83729.pdf	Pure Orange 602 nm GaAsP vs Hyper Orange 630 nm AlInGaP (SEC/J2 doc https://mouser.com/datasheet/2/216/WP7113SEC-J2-48816.pdf)
+led	WP7113VRVC1C	WP7113VGC/Z	NOT_EQUIVALENT	https://mouser.com/datasheet/2/216/WP7113VRVC1C-1152432.pdf	Pink InGaN vs Green InGaN (VGC/Z doc https://mouser.com/datasheet/2/216/wp7113vgc-z-1173778.pdf)
+led	WP7113NT	WP7113SECK/J3	NOT_EQUIVALENT	https://mouser.com/datasheet/2/216/WP7113NT-83729.pdf	Pure Orange vs Hyper Red (SECK doc https://mouser.com/datasheet/2/216/WP7113SECK-J3-1173546.pdf)
+led	WP7113VRVC1C	WP7113SECK/J3	NOT_EQUIVALENT	https://mouser.com/datasheet/2/216/WP7113VRVC1C-1152432.pdf	Pink vs Hyper Red (SECK doc https://mouser.com/datasheet/2/216/WP7113SECK-J3-1173546.pdf)
+transistor	2N3904	2N3904BU	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf	onsemi 2N3904 ordering table lists 2N3904BU as TO-92-3 LF Pb-free packaging variant of same device
+transistor	2N3904	2N3904TA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf	onsemi 2N3904 ordering table lists 2N3904TA as TO-92-3 LF Pb-free packaging variant of same device
+transistor	2N3904	2N3904TAR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf	onsemi 2N3904 ordering table lists 2N3904TAR as TO-92-3 LF Pb-free packaging variant of same device
+transistor	2N3904	2N3904TF	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf	onsemi 2N3904 ordering table lists 2N3904TF as TO-92-3 LF Pb-free packaging variant of same device
+transistor	2N3904	2N3904TFR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf	onsemi 2N3904 ordering table lists 2N3904TFR as TO-92-3 LF Pb-free packaging variant of same device
+transistor	2N3904BU	2N3904TA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf	same die/rating, bulk vs fan-fold packaging per ordering table
+transistor	2N3904	2N3906	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf	2N3906 doc: PNP Vceo -40; onsemi 2N3904 doc (2n3904-d.pdf): NPN Vceo 40
+transistor	2N3906	2N3906G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf	ordering table: G suffix = Pb-free, same TO-92 device
+transistor	2N3906	2N3906RL1	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf	ordering table: RL1 = tape and reel packaging of same TO-92 device
+transistor	2N3906G	2N3906RLRMG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf	ordering table: Pb-free TO-92, tape and ammo packaging only
+transistor	2N3906RLRA	2N3906RLRAG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf	ordering table: G suffix Pb-free only
+transistor	BC546	BC547	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc546-d.pdf	Vceo 65 V vs 45 V per max ratings table
+transistor	BC547	BC548	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc546-d.pdf	Vceo 45 V vs 30 V per max ratings table
+transistor	BC546	BC548	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc546-d.pdf	Vceo 65 V vs 30 V per max ratings table
+transistor	BC547A	BC547B	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc546-d.pdf	hFE group A 110-220 vs group B 200-450 at Ic 2 mA
+transistor	BC547B	BC547C	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc546-d.pdf	hFE group B 200-450 vs group C 420-800
+transistor	BC546B	BC546BG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc546-d.pdf	ordering table: G = Pb-free, both TO-92 same device
+transistor	BC546B	BC546BRL1	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc546-d.pdf	ordering table: RL1 = tape and reel, same TO-92 device
+transistor	BC547ARL	BC547ARLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc546-d.pdf	ordering table: G = Pb-free only, TO-92 tape and reel
+transistor	BC547	BC557	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf	BC547 NPN Vce0 45 (bc546-d) vs BC557 PNP Vceo -45 (bc556b-d)
+transistor	BC546	BC556	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf	BC546 NPN 65 V vs BC556 PNP -65 V polarity differs
+transistor	BC548	BC558	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf	BC548 NPN 30 V vs BC558 PNP -30 V polarity differs
+transistor	BC556	BC557	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf	Vceo -65 V vs -45 V per max ratings
+transistor	BC557	BC558	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf	Vceo -45 V vs -30 V per max ratings
+transistor	BC556BG	BC556BZL1G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf	ordering table: bulk vs ammo box, same TO-92 Pb-free device
+transistor	BC557BG	BC557BRL1	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc556b-d.pdf	ordering table: bulk vs tape and reel, same TO-92 device
+transistor	BC847	BC857	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BC847_NPN%20BJT_Nexperia.pdf	Table 1 lists BC857 as PNP complement of NPN BC847
+transistor	BC847A	BC857A	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BC847_NPN%20BJT_Nexperia.pdf	Table 1: BC857A is PNP complement of NPN BC847A
+transistor	BC847	BC847W	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BC847_NPN%20BJT_Nexperia.pdf	package SOT23 vs SOT323 per Table 1
+transistor	BC847A	BC847AM	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BC847_NPN%20BJT_Nexperia.pdf	package SOT23 vs SOT883 per Table 1
+transistor	BC847A	BC847B	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BC847_NPN%20BJT_Nexperia.pdf	hFE group A 110-220 vs B 200-450
+transistor	BC847B	BC847C	NOT_EQUIVALENT	https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BC847_NPN%20BJT_Nexperia.pdf	hFE group B 200-450 vs C 420-800
+transistor	TIP31AG	TIP32AG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf	NPN vs PNP, same 60 V Vceo
+transistor	TIP31AG	TIP31BG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf	Vceo 60 V vs 80 V
+transistor	TIP31BG	TIP31CG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf	Vceo 80 V vs 100 V
+transistor	TIP32G	TIP32AG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf	Vceo 40 V vs 60 V
+transistor	TIP31G	TIP31CG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf	Vceo 40 V vs 100 V
+transistor	MMBT3906	MMBT3904	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds30069.pdf	Diodes MMBT3906 PNP -40 V; doc names MMBT3904 as NPN complementary type
+transistor	MMBT3906	MMBT3906T	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds30271.pdf	package SOT23 (ds30069) vs SOT523 (ds30271)
+transistor	MMBT3904T	MMBT3906T	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds30271.pdf	NPN vs PNP, both SOT523 (MMBT3904T doc names MMBT3906T as PNP complement)
+transistor	2N2222A	2N2907A	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/2n2907a.pdf	2N2222A NPN Vceo 40 V (cd00003223), 2N2907A PNP Vceo -60 V
+transistor	2N2219A	2N2222A	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/cd00003223.pdf	same family datasheet: 2N2219A TO-39 vs 2N2222A TO-18 package
+transistor	2N2905A	2N2907A	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/2n2907a.pdf	2N2905A TO-39 vs 2N2907A TO-18 package
+mosfet	IRF510	IRF520	NOT_EQUIVALENT	https://www.vishay.com/docs/91017/irf520.pdf	both 100 V N-ch TO-220AB; Rds(on) 0.54 vs 0.27 ohm (IRF510 doc 91015)
+mosfet	IRF520	IRF530	NOT_EQUIVALENT	https://www.vishay.com/docs/91019/irf530.pdf	Rds(on) 0.27 vs 0.16 ohm, both 100 V TO-220AB (IRF520 doc 91017)
+mosfet	IRF530	IRF540	NOT_EQUIVALENT	https://www.vishay.com/docs/91021/irf540.pdf	Rds(on) 0.16 vs 0.077 ohm, Qg 26 vs 72 nC (IRF530 doc 91019)
+mosfet	IRF510	IRF540	NOT_EQUIVALENT	https://www.vishay.com/docs/91021/irf540.pdf	Rds(on) 0.54 vs 0.077 ohm (IRF510 doc 91015)
+mosfet	IRF510	IRF510PbF	EQUIVALENT	https://www.vishay.com/docs/91015/irf510.pdf	ordering table: PbF is lead-free version of same TO-220AB device
+mosfet	IRF520	IRF520PbF	EQUIVALENT	https://www.vishay.com/docs/91017/irf520.pdf	ordering table: PbF Pb-free version, TO-220AB
+mosfet	IRF520PbF	IRF520PbF-BE3	EQUIVALENT	https://www.vishay.com/docs/91017/irf520.pdf	ordering table: -BE3 = halogen-free version, same device
+mosfet	IRF530	IRF530PbF	EQUIVALENT	https://www.vishay.com/docs/91019/irf530.pdf	ordering table: PbF Pb-free version
+mosfet	IRF530PbF	SiHF530-GE3	EQUIVALENT	https://www.vishay.com/docs/91019/irf530.pdf	Vishay ordering table lists both as lead-free versions of IRF530/SiHF530
+mosfet	IRF540	IRF540PbF	EQUIVALENT	https://www.vishay.com/docs/91021/irf540.pdf	ordering table: PbF Pb-free version
+mosfet	IRF9540	IRF9540PbF	EQUIVALENT	https://users.ece.utexas.edu/%7Evalvano/Datasheets/IRF9540.pdf	ordering table: IRF9540 SnPb vs IRF9540PbF Pb-free, TO-220AB
+mosfet	IRF540	IRF9540	NOT_EQUIVALENT	https://users.ece.utexas.edu/%7Evalvano/Datasheets/IRF9540.pdf	IRF540 N-ch 100 V 0.077 ohm vs IRF9540 P-ch -100 V 0.20 ohm
+mosfet	IRF520	IRF9540	NOT_EQUIVALENT	https://users.ece.utexas.edu/%7Evalvano/Datasheets/IRF9540.pdf	N-ch 0.27 ohm vs P-ch -100 V 0.20 ohm
+mosfet	IRF540	IRF540N	NOT_EQUIVALENT	https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf	Vishay IRF540 0.077 ohm vs Infineon IRF540N 44 mohm 33 A
+mosfet	IRF540N	IRL540N	NOT_EQUIVALENT	https://infineon.com/dgdl/irl540npbf.pdf?fileId=5546d462533600a40153565fc2a62567	IRF540N 44 mohm 33 A vs IRL540N 36 A, logic-level spec at VGS 5 V
+mosfet	2N7000	2N7002	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/nds7002a-d.pdf	TO-92 ID 200 mA vs SOT-23 ID 115 mA
+mosfet	2N7002	NDS7002A	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/nds7002a-d.pdf	both SOT-23 60 V; ID 115 vs 280 mA, Rds(on) max 7.5 vs 2 ohm
+mosfet	2N7000	NDS7002A	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/nds7002a-d.pdf	package TO-92 vs SOT-23, ID 200 vs 280 mA
+mosfet	2N7002	2N7002K	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n7002k-d.pdf	2N7002K: 380 mA 1.6 ohm (2n7002k-d) vs 2N7002 115 mA 7.5 ohm (nds7002a-d)
+mosfet	2N7002KT1G	2N7002KT7G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n7002k-d.pdf	ordering table: same SOT-23 device, 3000 vs 3500 reel
+mosfet	BS170	MMBF170	NOT_EQUIVALENT	https://ee-kit.stores.utwente.nl/assets/datasheets/2021/BS170.pdf	TO-92 vs SOT-23 package per ordering table
+mosfet	BS170	BS170-D26Z	EQUIVALENT	https://ee-kit.stores.utwente.nl/assets/datasheets/2021/BS170.pdf	ordering table: same TO-92 device, bulk vs tape and reel
+mosfet	BS170-D74Z	BS170-D75Z	EQUIVALENT	https://ee-kit.stores.utwente.nl/assets/datasheets/2021/BS170.pdf	ordering table: both TO-92 ammo forming
+memory	24LC256	24AA256	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/21203M.pdf	Device selection table: 24LC256 VCC 2.5-5.5V, 24AA256 VCC 1.8-5.5V
+memory	24LC256	24FC256	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/21203M.pdf	Device selection table: 24LC256 400 kHz, 24FC256 1 MHz (VCC 1.8-5.5V)
+memory	24AA256	24FC256	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/21203M.pdf	Device selection table: 24AA256 400 kHz (100 kHz below 2.5V) vs 24FC256 1 MHz
+memory	24LC256	24LC512	NOT_EQUIVALENT	https://docs.rs-online.com/003f/A700000006402469.pdf	256 Kbit (32K x 8) per 21203M vs 512 Kbit (64K x 8) per 24XX512 datasheet
+memory	24AA256	24AA512	NOT_EQUIVALENT	https://docs.rs-online.com/003f/A700000006402469.pdf	256 Kbit vs 512 Kbit; also VCC 1.8V vs 1.7V min per respective selection tables
+memory	24AA512	24LC512	NOT_EQUIVALENT	https://docs.rs-online.com/003f/A700000006402469.pdf	Device selection table: 24AA512 VCC 1.7-5.5V vs 24LC512 VCC 2.5-5.5V
+memory	24LC512	24FC512	NOT_EQUIVALENT	https://docs.rs-online.com/003f/A700000006402469.pdf	Device selection table: 24LC512 400 kHz vs 24FC512 1 MHz
+memory	W25Q32JV	W25Q64JV	NOT_EQUIVALENT	https://store.comet.bg/download-file.php?id=23239	W25Q32JV is 32M-bit/4M-byte; W25Q64JV datasheet (pjrc copy) states 64M-bit
+memory	W25Q32JVSSIQ	W25Q32JVSSJQ	NOT_EQUIVALENT	https://store.comet.bg/download-file.php?id=23239	Ordering info: I = -40..+85C, J = Industrial Plus -40..+105C
+memory	AT24C32D	AT24C64D	NOT_EQUIVALENT	https://www.onlinecomponents.com/upload/parts/datasheets/mf-mip/at24c32-64d.pdf	Combined datasheet: density code 32 = 32 Kbit vs 64 = 64 Kbit
+opamp	LM358	LM324	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm324.pdf	LM324 datasheet titled Quadruple Operational Amplifiers and refers dual versions to LM358B; LM358 is dual
+opamp	TL071	TL072	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TL07x family table: TL071x Single vs TL072x Dual
+opamp	TL072	TL074	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TL07x family table: TL072x Dual vs TL074x Quad
+opamp	LM741	NE5532	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/ne5532.pdf	NE5532 GBW 12 MHz typ, slew 5 V/us, dual; LM741 slew 0.5 V/us, single (LM741 datasheet)
+opamp	LM358	NE5532	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/ne5532.pdf	NE5532 unity-gain BW 12 MHz typ; LM358 datasheet GBW 0.7 MHz (non-B)
+opamp	LM741	TL071H	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TL07xH slew 20 V/us typ per TL07x datasheet vs LM741 0.5 V/us (LM741 datasheet)
+opamp	LM358DG	LM258DG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm358-d.pdf	onsemi ordering table: LM358 0 to +70C vs LM258 -25 to +85C, same SOIC-8 rail
+opamp	LM358	LM2904	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm358-d.pdf	onsemi datasheet: LM358 0 to +70C vs LM2904 -40 to +105C
+opamp	LM358DG	LM358DR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm358-d.pdf	onsemi ordering table: same LM358 SOIC-8 0-70C; rail (98 units) vs tape and reel (2500)
+opamp	TL072CPS	TL072CPSR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TI orderable table: both SO(PS) 8, 0 to 70C; tube (80) vs tape and reel (2000)
+opamp	TL071CP	TL071CPE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TI orderable table: both PDIP(P) 8 tube 0 to 70C; E4 suffix variant
+opamp	LM324ANSR	LM324ANSRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm324.pdf	TI orderable table: both SOP(NS) 14 T&R 2000; G4 suffix variant
+opamp	LM2904P	LM2904PE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm358.pdf	TI orderable table: both PDIP(P) 8 tube -40 to 125C; E4 suffix variant
+logic	SN74HC00	SN74HC02	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc02.pdf	HC00 = quadruple 2-input NAND (TI sn74hc00); HC02 = quadruple 2-input NOR
+logic	SN74HC138	SN74HC139	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc139.pdf	HC138 = 3-line to 8-line decoder; HC139 = dual 2-line to 4-line decoder
+logic	SN74HC00	SN74HCT00	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hct00.pdf	HC00 supply 2-6V; HCT00 supply 4.5-5.5V (TTL-level inputs family)
+logic	SN74HCT00	SN74LS00	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74ls00.pdf	HCT00 VCC 4.5-5.5V CMOS vs SN74LS00 VCC 4.75-5.25V bipolar LS
+logic	SN74HC00	SN74LS00	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74ls00.pdf	HC00 wide 2-6V CMOS vs SN74LS00 4.75-5.25V (SN74 recommended) bipolar LS
+logic	SN74HC00DR	SN74HC00DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc00.pdf	TI orderable table: both SOIC(D) 14 T&R 2500, -40 to 85C; G4 suffix variant
+logic	SN74HC00N	SN74HC00NE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc00.pdf	TI orderable table: both PDIP(N) 14 tube 25; E4 suffix variant
+logic	MC74HC00ADG	MC74HC00ADR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc74hc00a-d.pdf	onsemi ordering table: both SOIC-14 NB HC00A; rail (55) vs tape and reel (2500)

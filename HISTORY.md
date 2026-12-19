@@ -11,6 +11,17 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Truth set and coverage report (test only, no behaviour change)
+
+A labelled truth set measures `MPNUtils.calculateSimilarity` against labels that come from documents (datasheet
+ordering tables, manufacturer numbering schemes), not from the library's own code. `TruthSetTest` validates
+`src/test/resources/truth/truth-pairs.tsv` (221 rows, 73 EQUIVALENT and 148 NOT_EQUIVALENT, every row with a source URL),
+fails only on a malformed file, and writes `target/truth-report.md`: per type and overall, false-equivalence and recall
+as fractions at t = 0.50, 0.70, 0.75 and 0.90, plus every misclassified pair at 0.75. `CoverageReportTest` counts detected
+types, manufacturers and decoder results over the golden-master corpus into `target/coverage-report.md`. Both baselines are
+committed beside the set (`baseline-report.md`, `baseline-coverage.md`) and regenerated with `TRUTH_UPDATE=1`. No main code
+and no golden file changed. See `src/test/resources/truth/README.md` for the label rule and what the numbers do not mean.
+
 ### Four broad handler patterns narrowed (behaviour change, S05b)
 
 Since handlers are matched against their own patterns, four broad patterns counted for the first time and made 41
