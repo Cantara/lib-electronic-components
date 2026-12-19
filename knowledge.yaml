@@ -104,6 +104,13 @@ units:
     intent: "How are channel count, input stage, supply range, gain-bandwidth product, temperature range and package read from an op-amp part number, which families are decoded from which datasheet, and what comes back for anything else?"
     description: "Per-device tables and the TI orderable tables with the cited datasheet URLs (LM358, LM324, TL07x, TL08x, NE5532, NE5534, LMV3xx, OP07, onsemi LM358, Microchip MCP600x); the Javadoc lists what is not decoded."
     audience: [developer, agent]
+  - id: logic-ic-part-number-decoding
+    name: Logic IC part number decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/LogicICPartNumberDecoder.java
+    intent: "How are series, family, function, gate count, package and revision read from a 74-series or 4000-series logic IC part number, which vendors and packing codes are decoded from which document, and why do HC, HCT, LS and LVC parts not score as equivalent?"
+    description: "TI, onsemi and bare-name schemes with the cited documents; the Javadoc lists the vendors and codes that are not decoded."
+    audience: [developer, agent]
   - id: similarity-scoring
     name: Gated similarity scoring
     type: knowledge

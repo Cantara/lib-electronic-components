@@ -240,7 +240,7 @@ The library includes 17 similarity calculator classes. MPNUtils.calculateSimilar
 | LEDSimilarityCalculator | LEDs | Color bin, brightness bin, package |
 | ConnectorSimilarityCalculator | Connectors | Pin count (must match), pitch, mounting type |
 | VoltageRegulatorSimilarityCalculator | Regulators | Fixed (78xx) vs adjustable (LM317), voltage |
-| LogicICSimilarityCalculator | Logic ICs | Function (NAND/NOR), technology (LS/HC/HCT) |
+| LogicICSimilarityCalculator | Logic ICs | Function number and gate count (critical), series, technology (HC, HCT, LS, AHC, LVC ... must match), package, grade |
 
 #### Similarity Thresholds
 
@@ -263,8 +263,9 @@ sim = MPNUtils.calculateSimilarity("TL071CP", "TL071CPE4");  // 1.0
 // Rectifier diode, higher voltage rating in the same series and package
 sim = MPNUtils.calculateSimilarity("1N4001", "1N4007");  // 0.986 (50 V replaced by 1000 V; the reverse is 0.0)
 
-// Logic IC - same function, different technology
-sim = MPNUtils.calculateSimilarity("74LS00", "74HC00"); // 0.9
+// Logic IC - same function, different technology: not a drop-in (supply range and input thresholds differ)
+sim = MPNUtils.calculateSimilarity("74LS00", "74HC00"); // 0.74 (held below the 0.75 minimum)
+sim = MPNUtils.calculateSimilarity("74HC00", "74HC04"); // 0.0 (NAND against inverter)
 
 // MCU - same family, different series
 sim = MPNUtils.calculateSimilarity("STM32F103C8T6", "STM32F407VGT6"); // ~0.7

@@ -88,6 +88,45 @@ scored 1.0 because no tolerance was read.
 - **Golden:** 293 existing rows changed (163 resistor, 130 capacitor), 64 new rows; the causes are listed in the PR text.
 - **Truth set:** 18 new tolerance rows (each with its source URL). All 239 rows, false equivalence at t=0.75: 53/166 before,
   30/166 after; recall unchanged 65/73.
+### Logic IC similarity: documented decoding and gated scoring (S15, behaviour change)
+
+`LogicICSimilarityCalculator` no longer treats LS, ALS, F, HC and HCT as compatible technologies, groups function
+numbers (00 with 10, 20, 30, 40 as "NAND"), boosts "same base part" or reads the package from the last letters.
+`LogicICPartNumberDecoder` reads series, grade (54/74), family and special feature, bit width (`1G/2G/3G`), function
+number, revision letter and package from the numbering and ordering documents of TI (`SN54/SN74`, `CD74HC/HCT`,
+`CD4xxx` B and UB), onsemi (`MC74HC/HCT/VHC/VHCT/LCX/AC/ACT`, six `MC14xxxB`) and bare `74xx` names; each table cites
+its document. Nexperia, ST, `HEF`, `NC7S`, `MM74`, the onsemi `N` suffix, `-Q`, TI `G3` are not decoded (no readable
+document, or no document that defines the code).
+
+Scoring through `GatedSpecScore`: function number with gate count (critical, 0.0), series, technology (gate, held at 0.74),
+package (gate: different or unreadable held at 0.74; a bare name states none), grade and same-vendor revision (held at 0.74).
+Tube against reel (`R`, `T`, `M96`, `R2`) and the TI `G4` and `E4` codes are the same device (TI SLYB236: "no difference in
+performance"); `PackagingSuffix` is not used for them because the code follows the package code and is read by the decoder.
+
+HC against HCT is not a silent swap: HC is specified 2 to 6 V with VIH 3.15 V at 4.5 V, HCT 4.5 to 5.5 V with VIH 2 V
+(TI SN74HC00, SN74HCT00). Measured, calculator called directly:
+
+| Pair | Before | After |
+|------|--------|-------|
+| 74HC00 / 74LS00 | 0.903 | 0.740 |
+| 74HC04 / 74AHC04 | 0.903 | 0.740 |
+| 74HC04 / 74HCT04 | 0.903 | 0.740 |
+| 74HC00 / 74HC04, 74HC244 / 74HC245 | 0.300 | 0.000 |
+| SN74LVC1G00DBVR / SN74LVC00AD (single against quad gate) | not decoded | 0.000 |
+| CD4001BE / CD4001BM (PDIP against SOIC) | 0.974 | 0.740 |
+| SN74HC00DR / SN74HC00DRG4, SN74HC00N / SN74HC00NE4 | not decoded | 1.000 |
+
+Golden master: 261 of 5,961 existing pair rows changed, 143 logic pairs added. By cause: 3 technology or package held at
+0.74; 12 function mismatch 0.30 to 0.0; 3 a decoded part against an undecoded one 0.30 to 0.0; 4 a bare family prefix
+(`74HC`) against a part 1.0 to 0.0; 46 unrelated undecoded IC pairs that the old calculator scored 0.9 or 1.0
+(`CRCW040210K0DKEA` / `ST7567A`, `TP2304-TR` / `TP2345-QR`) now at most 0.4; 191 undecoded IC pairs that the old
+calculator scored 0.0 now get the capped string score of `UndecodedPartScore` (`AB1540` / `AB1552` 0.267), the one
+direction that is worse; 2 undecoded 0.30 to 0.32 and 0.33.
+
+Not fixed: `ComponentTypeDetector` returns null for vendor-prefixed names (`SN74HC00DR`, `MC74HC00ADR2G`, `CD74HC00E`)
+and `MPNUtils.calculateSimilarity` answers 0.0 when a type is null, so the facade reaches the new calculator only for bare
+`74xx` and `CD4xxx` names. Truth set (facade, development set; 23 new logic rows from documents read for this change, 15 NOT_EQUIVALENT and 8 EQUIVALENT): all types false equivalence at 0.50 / 0.70 / 0.75 / 0.90 was 253/1930, 247/1930, 218/1930, 209/1930 before (without the new rows) and is 253/1945, 247/1945, 201/1945, 193/1945 after, recall 240/740 before and 241/748 after; logic false equivalence at 0.50 and 0.70 stays 16/171 and at 0.75 and 0.90 went from 16/171 to 0/171;
+recall stayed 8/114 for that reason. Called directly the calculator gets 103/114 at 0.75 with 0/171 false equivalences (132/171 at t=0.50, because a held pair scores 0.74).
 
 ### Consolidation: shared packaging-suffix rule, one home for same-text and 0.74, cross-type undecoded is 0 (behaviour change)
 
