@@ -228,6 +228,16 @@ public final class TruthSetReport {
             sb.append(line(e.getKey(), e.getValue()));
         }
         sb.append(line("**ALL**", scored));
+        List<Scored> hard = new ArrayList<>();
+        for (Scored x : scored) {
+            String ty = x.row().type();
+            if (!ty.startsWith("easy-") && !ty.startsWith("xvendor-")) {
+                hard.add(x);
+            }
+        }
+        if (hard.size() != scored.size()) {
+            sb.append(line("**ALL excluding easy-* and xvendor-***", hard));
+        }
 
         sb.append("\n## Misclassified at t=").append(t(REPORT_THRESHOLD)).append("\n\n");
         List<Scored> wrong = new ArrayList<>();
@@ -282,6 +292,9 @@ public final class TruthSetReport {
             sb.append(intervalLine(e.getKey(), e.getValue()));
         }
         sb.append(intervalLine("**ALL**", scored));
+        if (hard.size() != scored.size()) {
+            sb.append(intervalLine("**ALL excluding easy-* and xvendor-***", hard));
+        }
 
         sb.append("\n## Exceptions thrown by the library\n\n");
         if (errs.isEmpty()) {

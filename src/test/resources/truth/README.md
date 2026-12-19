@@ -104,3 +104,30 @@ Known limits of the set: skewed to onsemi, TI, Vishay, ST, Diodes Inc, Microchip
 Nexperia, TDK, Samsung, Yageo and Wuerth could not be fetched); very few easy negatives (different function), so
 false-equivalence rates are higher than a real BOM would show; almost no cross-vendor equivalent pairs (no
 manufacturer states one with matching ratings); equivalent rows are mostly packaging-only differences.
+
+## Strata: hard, easy and cross-vendor rows
+
+- Rows with an ordinary type (`diode`, `resistor` ...) are the main set: same-family pairs documented by one source.
+- `easy-cross-type` (`dev-easy.tsv`, `heldout-easy.tsv`): pairs of two parts of different component types, generated
+  with a fixed seed from part numbers that appear literally in their own cited documents (the reason names the second
+  document). They are trivially NOT_EQUIVALENT and exist so the false-equivalence rate is not measured on look-alike
+  negatives only. About one easy negative per three hard ones.
+- `xvendor-<type>` (`dev-xvendor.tsv`, `heldout-xvendor.tsv`): cross-vendor pairs taken from onsemi's competitor
+  cross-reference tool (one search page = one document). Weaker evidence: the tool states "Direct replacement" or
+  "Similar" with flags (pinout, package, electrical), not numeric ratings, and onsemi calls its list a best estimate.
+  They are reported as their own types and are left out of the "ALL excluding easy-* and xvendor-*" line.
+- The report prints "ALL" and "ALL excluding easy-* and xvendor-*": read the second one for the hard-case rates.
+
+## Ranking view (opt-in)
+
+`TRUTH_RANKING=1` runs `TruthRankingTest`, which ranks, for each documented equivalent pair (A, B), B among the other
+parts of the same type by `score(A, x)`, and writes `target/truth-ranking-report.md` (and a held-out one that is
+never printed). Recall@1/5/10 and MRR do not depend on how negatives were sampled.
+
+## Independent re-labelling (2026-12-19)
+
+Two agents that never saw the labels re-labelled a random 250 of the 2,499 new rows from the cited documents alone.
+37 rows could not be decided from the single cited document (mostly LED and MOSFET rows whose second part is
+documented elsewhere). On the other 213 rows the independent label matched in 212 (99.5%); the one difference was
+a TI "drop-in replacement" B-version pair, and both such pairs were removed. This measures that the labels can be
+reproduced from the documents, by the same kind of reader; it does not prove the documents are right.
