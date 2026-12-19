@@ -69,6 +69,13 @@ units:
     intent: "How are capacitance, voltage and dielectric read from a ceramic capacitor part number, which vendor formats are decoded, and what comes back when a code is unknown?"
     description: "Javadoc lists the decoded schemes and the capacitance code rules."
     audience: [developer, agent]
+  - id: transistor-part-decoding
+    name: Transistor part number decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/TransistorPartNumberDecoder.java
+    intent: "Which bipolar transistor types are read from a part number, from which datasheets, how is NPN or PNP known, and what comes back when a part number is not in the table?"
+    description: "Type table with polarity, VCEO, collector current, package and gain groups, each with its datasheet URL; JIS polarity letters; empty for anything else."
+    audience: [developer, agent]
   - id: similarity-scoring
     name: Gated similarity scoring
     type: knowledge

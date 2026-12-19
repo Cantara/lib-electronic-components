@@ -15,16 +15,16 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | led | 7 | 0 | 7 | 0/7 | 0/0 | 0/7 | 0/0 | 0/7 | 0/0 | 0/7 | 0/0 |
 | logic | 8 | 3 | 5 | 0/5 | 0/3 | 0/5 | 0/3 | 0/5 | 0/3 | 0/5 | 0/3 |
 | memory | 10 | 0 | 10 | 6/10 | 0/0 | 6/10 | 0/0 | 6/10 | 0/0 | 6/10 | 0/0 |
-| mosfet | 23 | 10 | 13 | 7/13 | 7/10 | 7/13 | 7/10 | 7/13 | 7/10 | 7/13 | 7/10 |
+| mosfet | 23 | 10 | 13 | 5/13 | 6/10 | 5/13 | 6/10 | 5/13 | 6/10 | 5/13 | 6/10 |
 | opamp | 13 | 5 | 8 | 1/8 | 3/5 | 1/8 | 3/5 | 1/8 | 3/5 | 1/8 | 3/5 |
 | resistor | 32 | 15 | 17 | 9/17 | 15/15 | 7/17 | 15/15 | 7/17 | 15/15 | 7/17 | 15/15 |
-| transistor | 43 | 15 | 28 | 15/28 | 15/15 | 13/28 | 14/15 | 13/28 | 14/15 | 13/28 | 11/15 |
+| transistor | 43 | 15 | 28 | 4/28 | 15/15 | 4/28 | 15/15 | 4/28 | 15/15 | 4/28 | 15/15 |
 | voltage_regulator | 33 | 9 | 24 | 4/24 | 9/9 | 4/24 | 9/9 | 4/24 | 9/9 | 4/24 | 9/9 |
-| **ALL** | 221 | 73 | 148 | 60/148 | 61/73 | 56/148 | 60/73 | 55/148 | 60/73 | 53/148 | 57/73 |
+| **ALL** | 221 | 73 | 148 | 47/148 | 60/73 | 45/148 | 60/73 | 44/148 | 60/73 | 42/148 | 60/73 |
 
 ## Misclassified at t=0.75
 
-68 of 221 pairs.
+57 of 221 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -60,28 +60,17 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | voltage_regulator | `MC7805CTG` | `MC7805CD2TG` | NOT_EQUIVALENT | 1.0000 | 102 | same 5.0 V C grade but TO-220 vs D2PAK package |
 | false equivalence | voltage_regulator | `MC7905CTG` | `MC7905BTG` | NOT_EQUIVALENT | 1.0000 | 109 | both -5 V TO-220; 0-125 C vs -40..125 C temperature range |
 | false equivalence | voltage_regulator | `LM317TG` | `LM317BTG` | NOT_EQUIVALENT | 1.0000 | 110 | both TO-220; 0-125 C vs -40..125 C |
-| missed equivalent | transistor | `2N3904BU` | `2N3904TA` | EQUIVALENT | 0.5731 | 131 | same die/rating, bulk vs fan-fold packaging per ordering table |
-| false equivalence | transistor | `BC547` | `BC548` | NOT_EQUIVALENT | 0.9000 | 138 | Vceo 45 V vs 30 V per max ratings table |
-| false equivalence | transistor | `BC546` | `BC548` | NOT_EQUIVALENT | 1.0000 | 139 | Vceo 65 V vs 30 V per max ratings table |
-| false equivalence | transistor | `BC547A` | `BC547B` | NOT_EQUIVALENT | 0.9000 | 140 | hFE group A 110-220 vs group B 200-450 at Ic 2 mA |
-| false equivalence | transistor | `BC547B` | `BC547C` | NOT_EQUIVALENT | 1.0000 | 141 | hFE group B 200-450 vs group C 420-800 |
-| false equivalence | transistor | `BC557` | `BC558` | NOT_EQUIVALENT | 0.9000 | 149 | Vceo -45 V vs -30 V per max ratings |
-| false equivalence | transistor | `BC847` | `BC857` | NOT_EQUIVALENT | 1.0000 | 152 | Table 1 lists BC857 as PNP complement of NPN BC847 |
-| false equivalence | transistor | `BC847A` | `BC857A` | NOT_EQUIVALENT | 1.0000 | 153 | Table 1: BC857A is PNP complement of NPN BC847A |
-| false equivalence | transistor | `BC847` | `BC847W` | NOT_EQUIVALENT | 1.0000 | 154 | package SOT23 vs SOT323 per Table 1 |
-| false equivalence | transistor | `BC847A` | `BC847AM` | NOT_EQUIVALENT | 1.0000 | 155 | package SOT23 vs SOT883 per Table 1 |
-| false equivalence | transistor | `BC847A` | `BC847B` | NOT_EQUIVALENT | 1.0000 | 156 | hFE group A 110-220 vs B 200-450 |
-| false equivalence | transistor | `BC847B` | `BC847C` | NOT_EQUIVALENT | 1.0000 | 157 | hFE group B 200-450 vs C 420-800 |
-| false equivalence | transistor | `2N2219A` | `2N2222A` | NOT_EQUIVALENT | 0.9799 | 167 | same family datasheet: 2N2219A TO-39 vs 2N2222A TO-18 package |
-| false equivalence | transistor | `2N2905A` | `2N2907A` | NOT_EQUIVALENT | 0.9799 | 168 | 2N2905A TO-39 vs 2N2907A TO-18 package |
+| false equivalence | transistor | `BC547A` | `BC547B` | NOT_EQUIVALENT | 0.9562 | 140 | hFE group A 110-220 vs group B 200-450 at Ic 2 mA |
+| false equivalence | transistor | `BC547B` | `BC547C` | NOT_EQUIVALENT | 0.9562 | 141 | hFE group B 200-450 vs group C 420-800 |
+| false equivalence | transistor | `BC847A` | `BC847B` | NOT_EQUIVALENT | 0.9562 | 156 | hFE group A 110-220 vs B 200-450 |
+| false equivalence | transistor | `BC847B` | `BC847C` | NOT_EQUIVALENT | 0.9562 | 157 | hFE group B 200-450 vs C 420-800 |
 | false equivalence | mosfet | `IRF510` | `IRF520` | NOT_EQUIVALENT | 0.9836 | 169 | both 100 V N-ch TO-220AB; Rds(on) 0.54 vs 0.27 ohm (IRF510 doc 91015) |
 | false equivalence | mosfet | `IRF520` | `IRF530` | NOT_EQUIVALENT | 0.9836 | 170 | Rds(on) 0.27 vs 0.16 ohm, both 100 V TO-220AB (IRF520 doc 91017) |
 | false equivalence | mosfet | `IRF530` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 171 | Rds(on) 0.16 vs 0.077 ohm, Qg 26 vs 72 nC (IRF530 doc 91019) |
 | false equivalence | mosfet | `IRF510` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 172 | Rds(on) 0.54 vs 0.077 ohm (IRF510 doc 91015) |
 | missed equivalent | mosfet | `IRF530PbF` | `SiHF530-GE3` | EQUIVALENT | 0.0000 | 177 | Vishay ordering table lists both as lead-free versions of IRF530/SiHF530 |
 | false equivalence | mosfet | `IRF540` | `IRF540N` | NOT_EQUIVALENT | 0.9836 | 182 | Vishay IRF540 0.077 ohm vs Infineon IRF540N 44 mohm 33 A |
-| false equivalence | mosfet | `2N7000` | `2N7002` | NOT_EQUIVALENT | 1.0000 | 184 | TO-92 ID 200 mA vs SOT-23 ID 115 mA |
-| false equivalence | mosfet | `2N7002` | `2N7002K` | NOT_EQUIVALENT | 1.0000 | 187 | 2N7002K: 380 mA 1.6 ohm (2n7002k-d) vs 2N7002 115 mA 7.5 ohm (nds7002a-d) |
+| missed equivalent | mosfet | `2N7002KT1G` | `2N7002KT7G` | EQUIVALENT | 0.3600 | 188 | ordering table: same SOT-23 device, 3000 vs 3500 reel |
 | missed equivalent | mosfet | `BS170` | `BS170-D26Z` | EQUIVALENT | 0.2000 | 190 | ordering table: same TO-92 device, bulk vs tape and reel |
 | missed equivalent | mosfet | `BS170-D74Z` | `BS170-D75Z` | EQUIVALENT | 0.3600 | 191 | ordering table: both TO-92 ammo forming |
 | false equivalence | memory | `24LC256` | `24FC256` | NOT_EQUIVALENT | 0.9259 | 193 | Device selection table: 24LC256 400 kHz, 24FC256 1 MHz (VCC 1.8-5.5V) |
@@ -99,7 +88,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-20/221 pairs.
+19/221 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -109,12 +98,11 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | diode | `1N4002` | `1N4003` | NOT_EQUIVALENT | 0.9857 | 0.7135 |
 | diode | `1N4005` | `1N4006` | NOT_EQUIVALENT | 0.9857 | 0.7135 |
 | diode | `1N4001` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 0.7135 |
-| transistor | `2N3904` | `2N3904BU` | EQUIVALENT | 0.8453 | 0.5731 |
-| transistor | `2N3904BU` | `2N3904TA` | EQUIVALENT | 0.5731 | 0.8453 |
-| transistor | `2N3906` | `2N3906RL1` | EQUIVALENT | 0.8453 | 0.5731 |
-| transistor | `2N3906G` | `2N3906RLRMG` | EQUIVALENT | 0.8453 | 0.5731 |
-| transistor | `2N2219A` | `2N2222A` | NOT_EQUIVALENT | 0.9799 | 0.5984 |
-| transistor | `2N2905A` | `2N2907A` | NOT_EQUIVALENT | 0.9799 | 0.5984 |
+| transistor | `BC546` | `BC547` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `BC547` | `BC548` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `BC546` | `BC548` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `BC556` | `BC557` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `BC557` | `BC558` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | mosfet | `IRF510` | `IRF520` | NOT_EQUIVALENT | 0.9836 | 0.0000 |
 | mosfet | `IRF520` | `IRF530` | NOT_EQUIVALENT | 0.9836 | 0.0000 |
 | mosfet | `IRF530` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 0.0000 |

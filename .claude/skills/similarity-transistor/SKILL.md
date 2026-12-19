@@ -1,6 +1,6 @@
 ---
 name: similarity-transistor
-description: Use when working with transistor similarity calculations - comparing BJT MPNs, understanding NPN/PNP polarity matching, equivalent groups like 2N2222/PN2222, or transistor-specific similarity logic.
+description: Use when working with transistor similarity calculations - comparing BJT MPNs, understanding NPN/PNP polarity gating, which types are decoded from which datasheet, or transistor-specific similarity logic.
 ---
 
 # Transistor Similarity Calculator Skill
@@ -19,110 +19,52 @@ Guidance for working with `TransistorSimilarityCalculator` in the lib-electronic
 
 ## Overview
 
-The `TransistorSimilarityCalculator` compares bipolar junction transistors (BJTs) based on:
-- **Equivalent groups** - Known interchangeable parts
-- **Polarity** - NPN vs PNP (must match)
-- **Family/series** - BC, 2N, PN, etc.
+`TransistorSimilarityCalculator` scores two bipolar transistor part numbers from what
+`TransistorPartNumberDecoder` can read, with the shared `GatedSpecScore`:
+
+| Spec | Importance | Rule | Source |
+|------|------------|------|--------|
+| polarity | CRITICAL | exact | datasheet table, or the JIS letter (2SA/2SB PNP, 2SC/2SD NPN) |
+| voltageRating (VCEO) | CRITICAL | candidate >= original | datasheet table |
+| currentRating (IC) | CRITICAL | candidate >= original | datasheet table |
+| package | HIGH | exact | datasheet table (empty when vendors differ, e.g. 2N2222A) |
+| hfe | MEDIUM | same gain class | type, or the datasheet's gain group (A/B/C, -16/-25/-40, -10/-16) |
+
+The second part number is the candidate replacement, so the score is directional for ratings.
+
+## What the result means
+
+| Situation | Result |
+|-----------|--------|
+| Same part number (ignoring case) | 1.0 |
+| NPN against PNP (polarity known for both) | 0.0 |
+| Both types in the table, a rating of the candidate is lower | 0.0 |
+| Both in the table, ratings met, package differs or unknown | below 0.75 (REPLACEMENT minimum) |
+| Both in the table, ratings and package met | 0.9 or above |
+| Only one of the two is in the table | 0.0 (the other's ratings are unreadable) |
+| Neither is in the table | string similarity capped at 0.4 (`UndecodedPartScore`) |
+| One side is not a 2N/PN/BC/BD/TIP/2SA/2SB/2SC/2SD/MPS number | 0.0 |
+
+## Rules for changing it
+
+- No default ratings, no equivalence groups. A type is added to the decoder's table only with the datasheet URL
+  next to it and its row in `TransistorPartNumberDecoderTest`.
+- A part number decodes only as type + documented gain group + a suffix of that datasheet's ordering table.
+  An unknown suffix is not ignored (it may be another package: BC847BW is SOT-323).
+- A JEDEC number (2N...) and the Pro Electron letters (BC, BD) do not encode polarity. Only JIS does.
+- Hostile pairs are asserted at two levels in `TransistorHostilePairTest`: the calculator directly and
+  `MPNUtils.calculateSimilarity`.
 
 ## Applicable Types
 
-```java
-ComponentType.TRANSISTOR
-ComponentType.TRANSISTOR_NXP
-ComponentType.TRANSISTOR_VISHAY
-// Any type starting with "TRANSISTOR_"
-```
+`ComponentType.TRANSISTOR`, any type named `TRANSISTOR_*`, and types whose base type is `TRANSISTOR`.
+MOSFETs go to `MosfetSimilarityCalculator`.
 
-Note: Does NOT apply to MOSFETs - use `MosfetSimilarityCalculator` for those.
+## Known limits
 
-## Similarity Thresholds
-
-```java
-HIGH_SIMILARITY = 0.9;   // Equivalent parts
-MEDIUM_SIMILARITY = 0.7; // Same family, compatible
-LOW_SIMILARITY = 0.3;    // Same category, different specs or polarity
-```
-
-## Equivalent Groups
-
-The calculator knows these equivalent groups:
-
-| Group | Members |
-|-------|---------|
-| 2N2222 family | 2N2222, 2N2222A, PN2222, PN2222A |
-| 2N3904 family | 2N3904, PN3904 |
-| 2N3906 family | 2N3906, PN3906 |
-| 2N2907 family | 2N2907, 2N2907A, PN2907, PN2907A |
-| BC547 family | BC547, BC547A, BC547B, BC547C |
-| BC557 family | BC557, BC557A, BC557B, BC557C |
-
-## Polarity Rules
-
-**NPN and PNP transistors always return LOW_SIMILARITY (0.3)**
-
-| Comparison | Result |
-|------------|--------|
-| 2N2222 (NPN) vs PN2222 (NPN) | 0.9 (equivalent) |
-| 2N2222 (NPN) vs 2N2907 (PNP) | 0.3 (different polarity) |
-| 2N3904 (NPN) vs 2N3906 (PNP) | 0.3 (complementary pair, different polarity) |
-
-## Suffix Handling
-
-The calculator ignores common suffixes:
-- `-T`, `-TR`, `-TA` (tape/reel packaging)
-- `A`, `B`, `C` (grade suffixes on BC series)
-
-```java
-calculator.calculateSimilarity("2N2222", "2N2222-T", registry);
-// Returns 0.9 (same transistor, different packaging)
-
-calculator.calculateSimilarity("2n2222", "2N2222", registry);
-// Returns 0.9 (case insensitive)
-```
-
-## Test Examples
-
-```java
-// Equivalent parts
-calculator.calculateSimilarity("2N2222", "PN2222", registry);
-// Returns 0.9
-
-// Same part with variant
-calculator.calculateSimilarity("2N2222", "2N2222A", registry);
-// Returns 0.9
-
-// NPN vs PNP
-calculator.calculateSimilarity("2N2222", "2N2907", registry);
-// Returns 0.3
-
-// Different families
-calculator.calculateSimilarity("2N2222", "BC547", registry);
-// Returns 0.3
-
-// Non-transistor parts
-calculator.calculateSimilarity("LM358", "MC1458", registry);
-// Returns 0.0
-```
-
-## Implementation Notes
-
-- Returns 0.0 for non-transistor MPNs
-- Returns 0.0 for mixed transistor/non-transistor comparison
-- Symmetry: `sim(A,B) == sim(B,A)`
-
----
-
-## Learnings & Quirks
-
-### Part Number Patterns
-- `2N` prefix: JEDEC standard (2N2222, 2N3904, etc.)
-- `PN` prefix: Often equivalent to 2N (PN2222 ≈ 2N2222)
-- `BC` prefix: European standard (BC547, BC557)
-- `MPS` prefix: Motorola/ON Semi (MPS2222A ≈ 2N2222A)
-
-### Complementary Pairs
-- 2N3904 (NPN) / 2N3906 (PNP)
-- BC547 (NPN) / BC557 (PNP)
-- These are designed to work together but are NOT equivalent
+- Through `MPNUtils.calculateSimilarity` several transistor numbers never reach this calculator, because the
+  type detector does not classify them as transistors (BD139 is detected as a ROHM voltage regulator, TIP31C and
+  2SC945 get no type). That is a detection problem, pinned by the facade assertions of the hostile-pair test.
+- Only maximum ratings, package and gain class are compared. Transition frequency, noise and pinout are not.
 
 <!-- Add new learnings above this line -->

@@ -61,42 +61,43 @@ class TransistorSimilarityCalculatorTest {
     }
 
     @Nested
-    @DisplayName("Equivalent groups tests")
+    @DisplayName("No equivalence without a document")
     class EquivalentGroupTests {
 
+        // The calculator used to carry hand-written equivalence groups (2N2222 = PN2222, 2N3904 = PN3904,
+        // BC547 = BC337). No datasheet was found that states them, so they are gone: two types are replacements
+        // only through their documented ratings (see TransistorPartNumberDecoder for the documents).
+
         @Test
-        @DisplayName("2N2222 and PN2222 should be high similarity (equivalent)")
-        void shouldMatch2N2222andPN2222() {
+        @DisplayName("2N2222 and PN2222: neither bare number is in a cited datasheet, capped string score")
+        void shouldNotMatch2N2222andPN2222() {
             double similarity = calculator.calculateSimilarity("2N2222", "PN2222", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "2N2222 and PN2222 are equivalent");
+            assertTrue(similarity <= 0.4, "nothing is known about either part (got: " + similarity + ")");
         }
 
         @Test
-        @DisplayName("2N2222 and 2N2222A should be high similarity")
-        void shouldMatch2N2222andVariant() {
-            double similarity = calculator.calculateSimilarity("2N2222", "2N2222A", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "2N2222 and 2N2222A are equivalent (got: " + similarity + ")");
+        @DisplayName("2N2222 and 2N2222A: only 2N2222A is in a cited datasheet")
+        void shouldNotMatch2N2222andVariant() {
+            assertEquals(0.0, calculator.calculateSimilarity("2N2222", "2N2222A", registry));
         }
 
         @Test
-        @DisplayName("2N3904 and PN3904 should be high similarity")
-        void shouldMatch2N3904andPN3904() {
-            double similarity = calculator.calculateSimilarity("2N3904", "PN3904", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "2N3904 and PN3904 are equivalent (got: " + similarity + ")");
+        @DisplayName("2N3904 and PN3904: only 2N3904 is in a cited datasheet")
+        void shouldNotMatch2N3904andPN3904() {
+            assertEquals(0.0, calculator.calculateSimilarity("2N3904", "PN3904", registry));
         }
 
         @Test
-        @DisplayName("2N2907 and PN2907 should be high similarity (PNP)")
-        void shouldMatch2N2907andPN2907() {
-            double similarity = calculator.calculateSimilarity("2N2907", "PN2907", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "2N2907 and PN2907 are equivalent PNP");
+        @DisplayName("2N2907 and PN2907: only PN2907 is in a cited datasheet")
+        void shouldNotMatch2N2907andPN2907() {
+            assertEquals(0.0, calculator.calculateSimilarity("2N2907", "PN2907", registry));
         }
 
         @Test
-        @DisplayName("BC547 variants should be high similarity")
+        @DisplayName("BC547 and BC547B: same type, the gain group of BC547 is not stated")
         void shouldMatchBC547Variants() {
             double similarity = calculator.calculateSimilarity("BC547", "BC547B", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01, "BC547 and BC547B should match");
+            assertTrue(similarity >= HIGH_SIMILARITY && similarity < 1.0, "got: " + similarity);
         }
     }
 
@@ -107,8 +108,9 @@ class TransistorSimilarityCalculatorTest {
         @Test
         @DisplayName("NPN and PNP transistors should have low similarity")
         void npnAndPnpShouldBeLowSimilarity() {
-            // 2N2222 is NPN, 2N2907 is PNP - completely incompatible
-            double similarity = calculator.calculateSimilarity("2N2222", "2N2907", registry);
+            // 2N2222A is NPN, 2N2907A is PNP (ST datasheets) - completely incompatible
+            double similarity = calculator.calculateSimilarity("2N2222A", "2N2907A", registry);
+            assertEquals(0.0, similarity);
             assertTrue(similarity <= LOW_SIMILARITY, "NPN and PNP should have low similarity (got: " + similarity + ")");
         }
 
@@ -125,21 +127,20 @@ class TransistorSimilarityCalculatorTest {
     class SameSeriesTests {
 
         @Test
-        @DisplayName("Same transistor family different models")
+        @DisplayName("BC337 (800 mA) replaced by BC547 (100 mA) is 0.0; the other way the ratings are met")
         void sameFamily() {
-            // Both BC series but different models
-            double similarity = calculator.calculateSimilarity("BC547", "BC337", registry);
-            assertTrue(similarity >= LOW_SIMILARITY, "Same BC series should have some similarity");
+            assertEquals(0.0, calculator.calculateSimilarity("BC337", "BC547", registry));
+            double up = calculator.calculateSimilarity("BC547", "BC337", registry);
+            assertTrue(up >= HIGH_SIMILARITY && up < 1.0, "45 V and TO-92 on both, 800 mA covers 100 mA (got: " + up + ")");
         }
 
         @Test
         @DisplayName("Different transistor families")
         void differentFamilies() {
-            // 2N series vs BC series - both NPN general purpose, but different current ratings
-            // 2N2222: 800mA, BC547: 100mA - NOT truly interchangeable despite similar voltage
-            double similarity = calculator.calculateSimilarity("2N2222", "BC547", registry);
-            assertTrue(similarity >= 0.5 && similarity < MEDIUM_SIMILARITY,
-                    "Different families with different current ratings should have moderate similarity (got: " + similarity + ")");
+            // PN2222A: 1 A, BC547: 100 mA - not a replacement
+            assertEquals(0.0, calculator.calculateSimilarity("PN2222A", "BC547", registry));
+            // 2N2222 is in no cited datasheet: its ratings are unreadable
+            assertEquals(0.0, calculator.calculateSimilarity("2N2222", "BC547", registry));
         }
     }
 
@@ -181,9 +182,13 @@ class TransistorSimilarityCalculatorTest {
         @Test
         @DisplayName("Similarity should be symmetric")
         void similarityShouldBeSymmetric() {
+            // Symmetric when nothing is decoded and for the same type; not for ratings (a higher rating replaces
+            // a lower one, not the other way round)
             double sim1 = calculator.calculateSimilarity("2N2222", "PN2222", registry);
             double sim2 = calculator.calculateSimilarity("PN2222", "2N2222", registry);
             assertEquals(sim1, sim2, 0.001, "Similarity should be symmetric");
+            assertEquals(calculator.calculateSimilarity("BC547B", "BC547BTA", registry),
+                    calculator.calculateSimilarity("BC547BTA", "BC547B", registry), 0.001);
         }
 
         @Test
@@ -216,11 +221,15 @@ class TransistorSimilarityCalculatorTest {
         @DisplayName("Should ignore common suffixes")
         void shouldIgnoreCommonSuffixes() {
             // -T, -TR, -TA are common tape/reel suffixes
-            double sim1 = calculator.calculateSimilarity("2N2222", "2N2222-T", registry);
-            double sim2 = calculator.calculateSimilarity("2N2222", "2N2222-TR", registry);
+            // Only suffixes of the datasheet's ordering table are read: 2N3904TA (ammo) and 2N3904TFR (tape and reel)
+            double sim1 = calculator.calculateSimilarity("2N3904", "2N3904TA", registry);
+            double sim2 = calculator.calculateSimilarity("2N3904", "2N3904TFR", registry);
 
-            assertTrue(sim1 >= HIGH_SIMILARITY, "Should ignore -T suffix (got: " + sim1 + ")");
-            assertTrue(sim2 >= HIGH_SIMILARITY, "Should ignore -TR suffix (got: " + sim2 + ")");
+            assertTrue(sim1 >= HIGH_SIMILARITY, "Should read the TA suffix (got: " + sim1 + ")");
+            assertTrue(sim2 >= HIGH_SIMILARITY, "Should read the TFR suffix (got: " + sim2 + ")");
+            // A suffix that is in no ordering table is not ignored
+            assertEquals(0.0, calculator.calculateSimilarity("2N3904", "2N3904-T", registry));
+            assertTrue(calculator.calculateSimilarity("2N2222", "2N2222-T", registry) <= 0.4);
         }
 
         @Test
@@ -239,9 +248,9 @@ class TransistorSimilarityCalculatorTest {
         @Test
         @DisplayName("Transistors with similar characteristics should match")
         void similarCharacteristicsShouldMatch() {
-            // 2N2222 and PN2222 have similar characteristics
-            double similarity = calculator.calculateSimilarity("2N2222", "PN2222", registry);
-            assertEquals(HIGH_SIMILARITY, similarity, 0.01);
+            // BC548 (30 V) replaced by BC547 (45 V): same polarity, current, package and gain class
+            double similarity = calculator.calculateSimilarity("BC548", "BC547", registry);
+            assertTrue(similarity >= HIGH_SIMILARITY, "got: " + similarity);
         }
 
         @Test

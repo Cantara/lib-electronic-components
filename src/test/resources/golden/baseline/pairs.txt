@@ -25,7 +25,7 @@ IRF530	IRF5305	sim=0.000000/0.000000	equiv=false/false	calc.Mosfet=0.000000/0.00
 STP55NF06	IRF540N	sim=0.000000/0.000000	equiv=false/false	calc.Mosfet=0.000000/0.000000
 IRF540N	IRF9540N	sim=0.000000/0.000000	equiv=false/false	calc.Mosfet=0.000000/0.000000
 BD139	BD140	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
-2N3055	2N3906	sim=0.401606/0.783133	equiv=false/false	calc.Transistor=0.401606/0.783133
+2N3055	2N3906	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
 2SC945	2SA733	sim=0.000000/0.000000	equiv=false/false
 TIP31C	TIP32C	sim=0.000000/0.000000	equiv=false/false
 LM358	TL072	sim=0.900000/0.900000	equiv=false/false	calc.OpAmp=0.900000/0.900000
@@ -1532,7 +1532,7 @@ IPP060N06N	BSC0902NS	sim=0.080000/0.080000	equiv=false/false	calc.Mosfet=0.08000
 BSC0902NS	TK39A60W	sim=0.044444/0.044444	equiv=false/false	calc.Mosfet=0.044444/0.044444
 TK39A60W	DMP3099L	sim=0.000000/0.000000	equiv=false/false	calc.Mosfet=0.000000/0.000000
 DMP3099L	2N7000	sim=0.050000/0.050000	equiv=false/false	calc.Mosfet=0.050000/0.050000	calc.Transistor=0.000000/0.000000
-2N7000	2N7002	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N7000	2N7002	sim=0.333333/0.333333	equiv=false/false	calc.Transistor=0.333333/0.333333
 2N7002	BSS138	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
 BSS138	BSS84	sim=0.000000/0.000000	equiv=false/false
 BSS84	IRF1404	sim=0.000000/0.000000	equiv=false/false	calc.Mosfet=0.057143/0.057143
@@ -1643,9 +1643,9 @@ IRF1404	2N2222	sim=0.000000/0.000000	equiv=false/false	calc.Mosfet=0.000000/0.00
 27310110ANG3SUT	27310140ANSNSUT	sim=0.000000/0.000000	equiv=false/false	calc.Connector=0.000000/0.000000
 27310202ANSNRUT	27310202ANSNSUT	sim=0.000000/0.000000	equiv=false/false	calc.Connector=0.000000/0.000000
 27310202ansnsut	27310220ANSNSUT	sim=0.000000/0.000000	equiv=false/false	calc.Connector=0.000000/0.000000
-2N2907	2N2907A	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N2907	2N2907A	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
 2N4401	2N4403	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
-2N7002BK	2N7008	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N7002BK	2N7008	sim=0.250000/0.250000	equiv=false/false	calc.Transistor=0.250000/0.250000
 2SA1015	2SA1943	sim=0.000000/0.000000	equiv=false/false
 333-2SURC/S400-A3	333-2SUYC/S530-A4	sim=0.900000/0.900000	equiv=false/false	calc.LED=0.900000/0.900000
 4P-5.08mm	4P-5.0mm	sim=0.000000/0.000000	equiv=false/false
@@ -1762,11 +1762,11 @@ At32F403AvCt7	At32f421C8t7	sim=0.000000/0.000000	equiv=false/false
 B3FS-1000	B3FS-1002P	sim=0.900000/0.900000	equiv=false/false
 BAS16	BAS19	sim=0.000000/0.000000	equiv=false/false
 BAV20	BAV21	sim=0.000000/0.000000	equiv=false/false
-BC547	BC547B	sim=0.900000/0.900000	equiv=false/false	calc.Transistor=0.900000/0.900000
-BC557	BC557C	sim=0.699140/0.699140	equiv=false/false	calc.Transistor=0.699140/0.699140
-BC846	BC847	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
-BC847AW	BC847B	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
-BC857A	BC857C	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC547	BC547B	sim=0.956164/0.956164	equiv=false/false	calc.Transistor=0.956164/0.956164
+BC557	BC557C	sim=0.956164/0.956164	equiv=false/false	calc.Transistor=0.956164/0.956164
+BC846	BC847	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC847AW	BC847B	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC857A	BC857C	sim=0.956164/0.956164	equiv=false/false	calc.Transistor=0.956164/0.956164
 BCM43752	BCM4389	sim=0.000000/0.000000	equiv=false/false	calc.LogicIC=0.000000/0.000000
 BCM48BT120T250A00	BCM48BT120T300A00	sim=0.000000/0.000000	equiv=false/false
 BCM54820	BCM56870	sim=0.000000/0.000000	equiv=false/false	calc.LogicIC=0.000000/0.000000
@@ -2388,7 +2388,7 @@ MPM3530	MPM3610	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.
 MPM3650	MPM3833	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 MPQ4560	MPQ4560GQ	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 MPRLS0015PA0000SA	MPRLS0025PA00001A	sim=0.900000/0.900000	equiv=false/false
-MPSA13	MPSA14	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+MPSA13	MPSA14	sim=0.333333/0.333333	equiv=false/false	calc.Transistor=0.333333/0.333333
 MPU-6000	MPU-6050-LGA	sim=0.000000/0.000000	equiv=false/false	calc.Sensor=0.000000/0.000000
 MPU-6500	MPU-6515	sim=0.000000/0.000000	equiv=false/false	calc.Sensor=0.000000/0.000000
 MPU-9150	MPU-9250-QFN	sim=0.000000/0.000000	equiv=false/false	calc.Sensor=0.000000/0.000000
@@ -2499,7 +2499,7 @@ PL2501A	PL2571	sim=0.000000/0.000000	equiv=false/false
 PL2734A	PL2773	sim=0.000000/0.000000	equiv=false/false
 PL3805A	PL3899	sim=0.000000/0.000000	equiv=false/false
 PMEG3010AED	PMEG4005AET	sim=0.000000/0.000000	equiv=false/false	calc.Diode=0.000000/0.000000
-PN3904	PN3906	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+PN3904	PN3906	sim=0.333333/0.333333	equiv=false/false	calc.Transistor=0.333333/0.333333
 PPPC101LFBN-RC	PPPC201LFBN-RC	sim=0.000000/0.000000	equiv=false/false	calc.Connector=0.000000/0.000000
 PROP-400	PROP-400-CBL-SEN	sim=0.000000/0.000000	equiv=false/false
 PROP-400-CON-S	PROP-400-HUB	sim=0.000000/0.000000	equiv=false/false
@@ -2877,7 +2877,7 @@ spec1	spec2	sim=0.000000/0.000000	equiv=false/false
 1N5819	1N5821	sim=1.000000/1.000000	equiv=false/false	calc.Diode=1.000000/1.000000
 24LC256-E/SN	24LC256A	sim=0.956164/0.956164	equiv=false/false	calc.Memory=0.956164/0.956164
 27310102ANG3SUT	27310140ANSNSUT	sim=0.000000/0.000000	equiv=false/false	calc.Connector=0.000000/0.000000
-2N2222	2N2222A	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N2222	2N2222A	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
 2SC1815	2SC5200	sim=0.000000/0.000000	equiv=false/false
 6N135	6N137	sim=0.300000/0.300000	equiv=false/false	calc.LogicIC=0.300000/0.300000
 74AHC1G04GW	74AHCT125PW	sim=0.300000/0.300000	equiv=false/false	calc.LogicIC=0.300000/0.300000
@@ -2922,8 +2922,8 @@ ATMEGA88P-PU	ATMXT336S	sim=0.000000/0.000000	equiv=false/false	calc.Microcontrol
 ATTINY45-20PU	ATTINY84A-SSU	sim=0.601538/0.601538	equiv=false/false	calc.Microcontroller=0.601538/0.601538
 B3F-1002	B3F-2000	sim=0.900000/0.900000	equiv=false/false
 BAV21	BAV70-7-F	sim=0.000000/0.000000	equiv=false/false
-BC557	BC558	sim=0.900000/0.900000	equiv=false/false	calc.Transistor=0.900000/0.900000
-BC849	BC857A	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC557	BC558	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC849	BC857A	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
 BCM4389	BCM48BT120T250A00	sim=0.000000/0.000000	equiv=false/false
 BCM5719-B0	BCM5762	sim=0.000000/0.000000	equiv=false/false	calc.LogicIC=0.000000/0.000000
 BK7231N	BK7231S	sim=0.900000/0.900000	equiv=false/false	calc.LogicIC=0.900000/0.900000
@@ -4840,3 +4840,146 @@ LTC2053HMS8	UF4001	sim=0.000000/0.000000	equiv=false/false	calc.Diode=0.000000/0
 M031LD2AE	C0805C909J3PACTU	sim=0.900000/0.900000	equiv=false/false	calc.Microcontroller=0.900000/0.900000	calc.Capacitor=0.000000/0.000000
 MAX31856	ISP817-4X	sim=0.000000/0.000000	equiv=false/false	calc.LogicIC=0.000000/0.000000
 MBI5024GF	S29GL256P	sim=0.000000/0.000000	equiv=false/false	calc.LED=0.000000/0.000000
+2N3903	2N3904	sim=0.956164/0.956164	equiv=false/false	calc.Transistor=0.956164/0.956164
+2N3904	2N3906	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N3906	2N4401	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N4403	2N5550	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N5550	2N5401	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N5401	2N2222A	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N2222A	2N2907A	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N2907A	PN2222A	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+PN2222A	PN2907	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+PN2907	MPS2222	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000	calc.Capacitor=0.114286/0.114286
+MPS2222	MPS2222A	sim=0.350000/0.350000	equiv=false/false	calc.Capacitor=0.350000/0.350000
+MPS2222A	MPSA05	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000	calc.Capacitor=0.150000/0.150000
+MPSA05	MPSA06	sim=0.942466/0.000000	equiv=false/false	calc.Transistor=0.942466/0.000000
+MPSA06	MPSA55	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+MPSA55	MPSA56	sim=0.942466/0.000000	equiv=false/false	calc.Transistor=0.942466/0.000000
+MPSA56	MPSA42	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+MPSA42	MPSA43	sim=0.000000/0.942466	equiv=false/false	calc.Transistor=0.000000/0.942466
+MPSA43	MPSA92	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+MPSA92	MPSA93	sim=0.000000/0.942466	equiv=false/false	calc.Transistor=0.000000/0.942466
+MPSA93	BC546	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC546	BC547	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC547	BC548	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC548	BC549	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC549	BC550	sim=0.986301/0.000000	equiv=false/false	calc.Transistor=0.986301/0.000000
+BC550	BC556	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC556	BC557	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC558	BC337	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC337	BC338	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC338	BC327	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC327	BC328	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC328	BC846	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC847	BC848	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC848	BC849	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC849	BC850	sim=0.986301/0.000000	equiv=false/false	calc.Transistor=0.986301/0.000000
+BC850	BC856	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC856	BC857	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC857	BC858	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC858	BC859	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC859	BC817	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC817	BC807	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC807	BD135	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.Transistor=0.000000/0.000000
+BD135	BD137	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BD137	BD139	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BD139	BD136	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BD136	BD138	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BD138	BD140	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BD140	TIP29	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+TIP29	TIP29A	sim=0.000000/0.000000	equiv=false/false
+TIP29A	TIP29B	sim=0.000000/0.000000	equiv=false/false
+TIP29B	TIP29C	sim=0.000000/0.000000	equiv=false/false
+TIP29C	TIP30	sim=0.000000/0.000000	equiv=false/false
+TIP30	TIP30A	sim=0.000000/0.000000	equiv=false/false
+TIP30A	TIP30B	sim=0.000000/0.000000	equiv=false/false
+TIP30B	TIP30C	sim=0.000000/0.000000	equiv=false/false
+TIP30C	TIP31	sim=0.000000/0.000000	equiv=false/false
+TIP31	TIP31A	sim=0.000000/0.000000	equiv=false/false
+TIP31A	TIP31B	sim=0.000000/0.000000	equiv=false/false
+TIP31B	TIP31C	sim=0.000000/0.000000	equiv=false/false
+TIP31C	TIP32	sim=0.000000/0.000000	equiv=false/false
+TIP32	TIP32A	sim=0.000000/0.000000	equiv=false/false
+TIP32A	TIP32B	sim=0.000000/0.000000	equiv=false/false
+TIP32B	TIP32C	sim=0.000000/0.000000	equiv=false/false
+TIP32C	TIP41	sim=0.000000/0.000000	equiv=false/false
+TIP41	TIP41A	sim=0.000000/0.000000	equiv=false/false
+TIP41A	TIP41B	sim=0.000000/0.000000	equiv=false/false
+TIP41B	TIP41C	sim=0.000000/0.000000	equiv=false/false
+TIP41C	TIP42	sim=0.000000/0.000000	equiv=false/false
+TIP42	TIP42A	sim=0.000000/0.000000	equiv=false/false
+TIP42A	TIP42B	sim=0.000000/0.000000	equiv=false/false
+TIP42B	TIP42C	sim=0.000000/0.000000	equiv=false/false
+TIP42C	2N3903	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BD135	BD136	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+TIP41C	TIP42C	sim=0.000000/0.000000	equiv=false/false
+TIP29A	TIP30A	sim=0.000000/0.000000	equiv=false/false
+2SC1815	2SA1015	sim=0.000000/0.000000	equiv=false/false
+2SC5200	2SA1943	sim=0.000000/0.000000	equiv=false/false
+2SD882	2SB772	sim=0.000000/0.000000	equiv=false/false
+BC547	BC557	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC547B	BC557B	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC847B	BC857B	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC337	BC327	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC817-25	BC807-25	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+MPSA42	MPSA92	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+MPSA06	MPSA56	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC546	BC548	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC556	BC558	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+BC846B	BC848B	sim=0.000000/0.986301	equiv=false/false	calc.Transistor=0.000000/0.986301
+2N4401	2N3904	sim=0.000000/0.942466	equiv=false/false	calc.Transistor=0.000000/0.942466
+PN2222A	2N3904	sim=0.000000/0.942466	equiv=false/false	calc.Transistor=0.000000/0.942466
+2N5550	2N3904	sim=0.000000/0.928767	equiv=false/false	calc.Transistor=0.000000/0.928767
+MPSA42	MPSA06	sim=0.000000/0.942466	equiv=false/false	calc.Transistor=0.000000/0.942466
+TIP31C	TIP31A	sim=0.000000/0.000000	equiv=false/false
+TIP41C	TIP31C	sim=0.000000/0.000000	equiv=false/false
+BD139	BD135	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BD136	BD140	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BC337	BC547	sim=0.000000/0.942466	equiv=false/false	calc.Transistor=0.000000/0.942466
+BC548B	BC546B	sim=0.986301/0.000000	equiv=false/false	calc.Transistor=0.986301/0.000000
+TIP29	TIP29C	sim=0.000000/0.000000	equiv=false/false
+2N3904	2N3904BU	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N3904	2N3904TA	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N3904	2N3904TFR	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N3904	2N3904RLRAG	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N3904	2N3904-AP	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N3904	2N3904-TP	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N3906	2N3906G	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+2N4401	2N4401RLRAG	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC547B	BC547BTA	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC547C	BC547CZL1G	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC557B	BC557BZL1G	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+PN2222A	PN2222ATFR	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC847B	BC847BLT1G	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+MPSA42	MPSA42RLRAG	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+TIP31C	TIP31CG	sim=0.000000/0.000000	equiv=false/false
+BD139	BD139G	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BD139	BD139-16	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BD140	BD14016STU	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+BC337	BC337-25	sim=0.956164/0.956164	equiv=false/false	calc.Transistor=0.956164/0.956164
+BC337-16	BC337-40	sim=0.956164/0.956164	equiv=false/false	calc.Transistor=0.956164/0.956164
+BC327-25	BC32725BU	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC817-25	BC817-25LT1G	sim=1.000000/1.000000	equiv=false/false	calc.Transistor=1.000000/1.000000
+BC817-16	BC817-40	sim=0.956164/0.956164	equiv=false/false	calc.Transistor=0.956164/0.956164
+BC547A	BC547C	sim=0.956164/0.956164	equiv=false/false	calc.Transistor=0.956164/0.956164
+2N3904	2n3904	sim=1.000000/1.000000	equiv=true/true	calc.Transistor=1.000000/1.000000
+2N3904	BC547B	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N3904	PN3904	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2SC945	2SC1815	sim=0.000000/0.000000	equiv=false/false
+2N3904	2N3904X	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC847B	BC847BW	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC847B	BC847BPN	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+TIP31C	TIP120	sim=0.000000/0.000000	equiv=false/false
+BD139	BD9215AFV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+2N2222A	PN2222A	sim=0.740000/0.000000	equiv=false/false	calc.Transistor=0.740000/0.000000
+2N2222A	2N4401	sim=0.740000/0.740000	equiv=false/false	calc.Transistor=0.740000/0.740000
+2N2222	PN2222	sim=0.333333/0.333333	equiv=false/false	calc.Transistor=0.333333/0.333333
+2N2907	PN2907	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N2222	2N2222-T	sim=0.300000/0.300000	equiv=false/false	calc.Transistor=0.300000/0.300000
+2N2222	2N2907	sim=0.200000/0.200000	equiv=false/false	calc.Transistor=0.200000/0.200000
+2N2222	BC547	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+BC547	BC847	sim=0.740000/0.740000	equiv=false/false	calc.Transistor=0.740000/0.740000
+BC547B	BC847B	sim=0.740000/0.740000	equiv=false/false	calc.Transistor=0.740000/0.740000
+2N3904	MMBT3904	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
+2N3904	LM358	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000	calc.Transistor=0.000000/0.000000
+2SC945	2SC945-Y	sim=0.000000/0.000000	equiv=false/false

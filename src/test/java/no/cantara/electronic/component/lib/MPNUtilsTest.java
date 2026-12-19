@@ -150,8 +150,13 @@ public class MPNUtilsTest {
                 "A MOSFET with unknown ratings is not a replacement");
         assertTrue(MPNUtils.calculateSimilarity("LM358", "MC1458") > 0.6,
                 "Op-amp cross-manufacturer similarity should be high");
-        assertTrue(MPNUtils.calculateSimilarity("2N2222", "PN2222") > 0.7,
-                "Transistor cross-manufacturer similarity should be high");
+        // Transistors are compared on documented ratings (TransistorPartNumberDecoder): BC548 (30 V) replaced by
+        // BC547 (45 V), same polarity, current and package. No datasheet states that 2N2222 and PN2222 are
+        // equivalent, and neither bare number is decoded, so that pair gets the capped string score.
+        assertTrue(MPNUtils.calculateSimilarity("BC548", "BC547") > 0.7,
+                "Transistor with a higher documented rating should be high");
+        assertTrue(MPNUtils.calculateSimilarity("2N2222", "PN2222") <= 0.4,
+                "Transistors that are in no cited datasheet are capped");
 
         // Different components
         assertTrue(MPNUtils.calculateSimilarity("IRF530", "LM358") < 0.5,

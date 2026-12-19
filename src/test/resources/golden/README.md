@@ -97,7 +97,7 @@ removed.
   the baseline stays under 4 MB). The file is committed so that adding a test elsewhere does not move unrelated rows.
 - `corpus-pairs.txt`: tab separated pairs, generated from the corpus by `make-pairs.py` (same-family neighbours,
   skip-one neighbours, cross-type pairs by a fixed stride, the hostile pairs from the independent review probe and
-  the survey notes, and the decoder pairs). The header of the file says how many of each.
+  the survey notes, the decoder pairs and the transistor pairs). The header of the file says how many of each.
 - Decoder coverage: `make-pairs.py` builds resistor and capacitor part numbers from small tables (every code in the
   decoders' tables, every notation, unreadable and truncated inputs, other vendors such as Samsung CL, tantalum T491,
   TDK) and pairs them: same value across vendors and notations, one decade apart, adjacent EIA values, other sizes,
@@ -108,7 +108,11 @@ removed.
   suffixes no cited datasheet prints, other vendors) and pairs them: order code against device, every device against
   every other, unknown against known, unknown against unknown, MOSFET against other component types.
   To extend the decoders, extend the tables in `make-pairs.py`, merge the part numbers into the corpus, regenerate the
-  pairs and the baseline. Regenerate with
+  pairs and the baseline.
+- Transistor coverage: `make-pairs.py` appends transistor pairs after every other section (every type of
+  `TransistorPartNumberDecoder` against the next one, NPN against PNP, lower and higher ratings, ordering suffixes,
+  gain groups, undecoded types). Their part numbers are not merged into `corpus-mpns.txt`: the neighbour and cross-type
+  sections index the corpus, so new corpus entries would move those rows. They therefore have pair rows only. Regenerate with
   `python3 make-pairs.py > corpus-pairs.txt` from this directory.
 
 ## How to run
