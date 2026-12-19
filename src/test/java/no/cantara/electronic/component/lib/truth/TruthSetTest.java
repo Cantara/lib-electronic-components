@@ -57,15 +57,11 @@ class TruthSetTest {
         if (held.isEmpty()) {
             return;
         }
+        // Written to a file only, never printed and never committed: calculator work must not see held-out results.
         String report = TruthSetReport.render(TruthSetReport.score(held));
-        System.out.println(report);
         Path target = Path.of("target", "truth-heldout-report.md");
         Files.createDirectories(target.getParent());
         Files.writeString(target, report, StandardCharsets.UTF_8);
-        if ("1".equals(System.getenv("TRUTH_UPDATE")) || Boolean.getBoolean("truth.update")) {
-            Files.writeString(Path.of("src", "test", "resources", "truth", "baseline-heldout-report.md"), report,
-                    StandardCharsets.UTF_8);
-        }
     }
 
     @Test

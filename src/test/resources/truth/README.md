@@ -83,3 +83,24 @@ make a row pass: read the table first.
   set only. `TruthSetTest` fails if a source URL appears in both sets.
 - The report adds a 95% Wilson interval per type at t=0.75. With few rows the interval is wide; read it before reading
   the fraction.
+
+## How the held-out numbers are kept
+
+The held-out report is written to `target/truth-heldout-report.md` only. It is not printed by the test and there is
+no committed baseline for it, so a calculator change cannot be tuned against it by accident. The owner measures it
+at release points and records the fractions in the PR text.
+
+## Provenance of the rows, as checked on 2026-12-19
+
+Every row cites one source URL. All 457 distinct URLs were fetched again; 455 answered HTTP 200, one 403 and one
+no answer. No two documents with identical content appear on both sides of the split (content hash). In 1,650 of
+2,499 new rows both part numbers appear literally in the cited document. The remaining rows are of three kinds and
+rest on the research agent's reading, not on a literal match: part numbers composed from the numbering scheme the
+document explains (most resistor and capacitor rows, Microchip memory), pairs whose second part comes from another
+document in the same set (MOSFET, LED), and a few mirror copies of a manufacturer document. Treat a disagreement
+between the library and one of these rows as "check the row first".
+
+Known limits of the set: skewed to onsemi, TI, Vishay, ST, Diodes Inc, Microchip, KEMET and AVX (documents of
+Nexperia, TDK, Samsung, Yageo and Wuerth could not be fetched); very few easy negatives (different function), so
+false-equivalence rates are higher than a real BOM would show; almost no cross-vendor equivalent pairs (no
+manufacturer states one with matching ratings); equivalent rows are mostly packaging-only differences.

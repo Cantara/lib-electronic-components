@@ -1,0 +1,134 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+diode	1N4004-E3/54	1N4004-E3/73	EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	Vishay 1N4001 ordering table: package codes 54 (5500) vs 73 (3000) are packaging only; same 1N4004
+diode	1N4001	1N4002	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 50 V vs 100 V (Vishay 1N4001 maximum ratings)
+diode	1N4003	1N4004	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 200 V vs 400 V (Vishay 1N4001 maximum ratings)
+diode	1N4004	1N4005	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 400 V vs 600 V (Vishay 1N4001 maximum ratings)
+diode	1N4002	1N4005	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 100 V vs 600 V (Vishay 1N4001 maximum ratings)
+diode	1N4003	1N4005	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 200 V vs 600 V (Vishay 1N4001 maximum ratings)
+diode	1N4005	1N4007	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 600 V vs 1000 V (Vishay 1N4001 maximum ratings)
+diode	1N4006	1N4007	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 800 V vs 1000 V (Vishay 1N4001 maximum ratings)
+diode	1N4002	1N4004	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 100 V vs 400 V (Vishay 1N4001 maximum ratings)
+diode	1N4001	1N4005	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 50 V vs 600 V (Vishay 1N4001 maximum ratings)
+diode	1N4003	1N4007	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 200 V vs 1000 V (Vishay 1N4001 maximum ratings)
+diode	1N4004-E3/54	1N4007-E3/54	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 400 V vs 1000 V; same package code 54 (Vishay 1N4001 maximum ratings)
+diode	1N4004-E3/73	1N4005-E3/73	NOT_EQUIVALENT	https://www.vishay.com/docs/88503/1n4001.pdf	VRRM 400 V vs 600 V; same package code 73 (Vishay 1N4001 maximum ratings)
+diode	1N5819-E3/54	1N5819-E3/73	EQUIVALENT	https://www.vishay.com/docs/88525/1n5817.pdf	Vishay 1N5817-1N5819 ordering table: package codes 54 (5500) vs 73 (3000) are packaging only; same 1N5819
+diode	1N5817	1N5818	NOT_EQUIVALENT	https://www.vishay.com/docs/88525/1n5817.pdf	VRRM 20 V vs 30 V (Vishay 1N5817 maximum ratings)
+diode	1N5817-E3/54	1N5819-E3/54	NOT_EQUIVALENT	https://www.vishay.com/docs/88525/1n5817.pdf	VRRM 20 V vs 40 V; same package code 54
+diode	1N5818-E3/73	1N5819-E3/73	NOT_EQUIVALENT	https://www.vishay.com/docs/88525/1n5817.pdf	VRRM 30 V vs 40 V; same package code 73
+diode	MMSZ4690T1G	MMSZ4690T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123
+diode	MMSZ4678T1G	MMSZ4678T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123
+diode	MMSZ4682T1G	MMSZ4682T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123
+diode	MMSZ4695T1G	MMSZ4695T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123
+diode	MMSZ4699T1G	MMSZ4699T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123
+diode	MMSZ4705T1G	MMSZ4705T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123
+diode	SZMMSZ4687T1G	SZMMSZ4687T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	onsemi ordering table: SZ T1G 3000 vs T3G 10000 reel only; same Vz 4.3 V
+diode	MMSZ4688T1G	MMSZ4689T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 4.7 V vs 5.1 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4689T1G	MMSZ4690T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 5.1 V vs 5.6 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4690T1G	MMSZ4691T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 5.6 V vs 6.2 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4695T1G	MMSZ4696T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 8.7 V vs 9.1 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4697T1G	MMSZ4699T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 10 V vs 12 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4682T1G	MMSZ4683T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 2.7 V vs 3.0 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4678T1G	MMSZ4679T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 1.8 V vs 2.0 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4705T1G	MMSZ4706T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 18 V vs 19 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4713T1G	MMSZ4714T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 30 V vs 33 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	MMSZ4696T1G	MMSZ4697T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmsz4678t1-d.pdf	Vz nom 9.1 V vs 10 V at 50 uA (onsemi MMSZ4xxx electrical table)
+diode	1N4148-A	1N4148-T	EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds12019.pdf	Diodes Inc 1N4148/1N4448 ordering table: -A ammo pack vs -T 13in tape and reel, 10K each; same DO-35 part
+diode	1N4448-A	1N4448-T	EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds12019.pdf	Diodes Inc ordering table: -A ammo pack vs -T tape and reel, 10K each; same part
+diode	1N4148-T	1N4448-T	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds12019.pdf	Diodes Inc ratings: 1N4148 IFM 300 mA, VF max 1.0 V at 10 mA vs 1N4448 IFM 500 mA, VF 0.62-0.72 V at 5 mA
+diode	1N4148-A	1N4448-A	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds12019.pdf	Diodes Inc ratings: 1N4148 IFM 300 mA, VF max 1.0 V at 10 mA vs 1N4448 IFM 500 mA, VF 0.62-0.72 V at 5 mA
+diode	1N4148	1N4448	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds12019.pdf	Diodes Inc ratings: 1N4148 IFM 300 mA, VF max 1.0 V at 10 mA vs 1N4448 IFM 500 mA, VF 0.62-0.72 V at 5 mA
+diode	STPS1L60A	STPS1L60RL	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stps1l60.pdf	same 60 V 1 A die but package SMA vs DO-41 (ST STPS1L60 ordering table)
+diode	STPS1L60A	STPS1L60AFN	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stps1l60.pdf	same 60 V 1 A die but package SMA vs SMA Flat Notch (ST STPS1L60 ordering table)
+diode	STPS1L60A	STPS1L60MF	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stps1l60.pdf	same 60 V 1 A die but package SMA vs STmite flat (ST STPS1L60 ordering table)
+diode	STPS1L60A	STPS1L60ZF	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stps1l60.pdf	same 60 V 1 A die but package SMA vs SOD123 Flat (ST STPS1L60 ordering table)
+diode	STPS1L60RL	STPS1L60MF	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stps1l60.pdf	same 60 V 1 A die but package DO-41 vs STmite flat (ST STPS1L60 ordering table)
+diode	STPS1L60RL	STPS1L60ZF	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stps1l60.pdf	same 60 V 1 A die but package DO-41 vs SOD123 Flat (ST STPS1L60 ordering table)
+diode	STPS1L60AFN	STPS1L60MF	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stps1l60.pdf	same 60 V 1 A die but package SMA Flat Notch vs STmite flat (ST STPS1L60 ordering table)
+diode	STPS1L60ZF	STPS1L60MF	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stps1l60.pdf	same 60 V 1 A die but package SOD123 Flat vs STmite flat (ST STPS1L60 ordering table)
+diode	1N4007	1N4007-13	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4001.pdf	VRRM 1000 V vs 1300 V (Diotec 1N4001...EM518 maximum ratings)
+diode	1N4007-13	EM513	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4001.pdf	VRRM 1300 V vs 1600 V (Diotec 1N4001...EM518 maximum ratings)
+diode	EM513	EM516	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4001.pdf	VRRM 1600 V vs 1800 V (Diotec 1N4001...EM518 maximum ratings)
+diode	EM516	EM518	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4001.pdf	VRRM 1800 V vs 2000 V (Diotec 1N4001...EM518 maximum ratings)
+diode	1N4007	EM518	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4001.pdf	VRRM 1000 V vs 2000 V (Diotec 1N4001...EM518 maximum ratings)
+diode	1N4003	1N4007-13	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4001.pdf	VRRM 200 V vs 1300 V (Diotec 1N4001...EM518 maximum ratings)
+diode	1N4148	1N4150	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4148.pdf	VRRM 100 V vs 50 V; IFAV 200 mA vs 300 mA (Diotec 1N4148/1N4150/1N4151/1N4448 ratings)
+diode	1N4148	1N4151	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4148.pdf	VRRM 100 V vs 75 V; VR 75 V vs 50 V (Diotec ratings)
+diode	1N4150	1N4151	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4148.pdf	VRRM 50 V vs 75 V; IFAV 300 mA vs 200 mA (Diotec ratings)
+diode	1N4448	1N4150	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4148.pdf	VRRM 100 V vs 50 V; IFAV 200 mA vs 300 mA (Diotec ratings)
+diode	1N4448	1N4151	NOT_EQUIVALENT	https://diotec.com/request/datasheet/1n4148.pdf	VRRM 100 V vs 75 V; VR 75 V vs 50 V (Diotec ratings)
+diode	BAV99	BAV99L	NOT_EQUIVALENT	https://diotec.com/request/datasheet/bav99.pdf	VRRM 85 V vs 100 V (Diotec BAV99/BAV99L/BAV199 ratings)
+diode	BAV99	BAV199	NOT_EQUIVALENT	https://diotec.com/request/datasheet/bav99.pdf	BAV199 is the extremely-low-leakage variant, different leakage spec (Diotec BAV99/BAV199 features)
+diode	BAV99	BAV99-C	NOT_EQUIVALENT	https://diotec.com/request/datasheet/bav99.pdf	VRRM 85 V vs 70 V and Ptot 350 mW vs 225 mW (Diotec ratings)
+diode	BAV99L	BAV199	NOT_EQUIVALENT	https://diotec.com/request/datasheet/bav99.pdf	VRRM 100 V vs 85 V; BAV199 extremely low leakage (Diotec ratings)
+diode	P6KE10A	P6KE12A	NOT_EQUIVALENT	https://www.vishay.com/docs/88369/p6ke.pdf	VWM 8.55 V vs 10.2 V (Vishay P6KE electrical table)
+diode	P6KE15A	P6KE18A	NOT_EQUIVALENT	https://www.vishay.com/docs/88369/p6ke.pdf	VWM 12.8 V vs 15.3 V (Vishay P6KE electrical table)
+diode	P6KE20A	P6KE24A	NOT_EQUIVALENT	https://www.vishay.com/docs/88369/p6ke.pdf	VWM 17.1 V vs 20.5 V (Vishay P6KE electrical table)
+diode	P6KE6.8A	P6KE10A	NOT_EQUIVALENT	https://www.vishay.com/docs/88369/p6ke.pdf	VWM 5.8 V vs 8.55 V (Vishay P6KE electrical table)
+diode	P6KE24A	P6KE33A	NOT_EQUIVALENT	https://www.vishay.com/docs/88369/p6ke.pdf	VWM 20.5 V vs 28.2 V (Vishay P6KE electrical table)
+diode	P6KE12A	P6KE12CA	NOT_EQUIVALENT	https://www.vishay.com/docs/88369/p6ke.pdf	Unidirectional vs bidirectional: CA suffix = bidirectional (Vishay P6KE note)
+diode	P6KE15A	P6KE15CA	NOT_EQUIVALENT	https://www.vishay.com/docs/88369/p6ke.pdf	Unidirectional vs bidirectional: CA suffix = bidirectional (Vishay P6KE note)
+diode	P6KE20A	P6KE20CA	NOT_EQUIVALENT	https://www.vishay.com/docs/88369/p6ke.pdf	Unidirectional vs bidirectional: CA suffix = bidirectional (Vishay P6KE note)
+diode	BZX55C5V1-TR	BZX55C5V1-TAP	EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vishay BZX55 ordering table: -TR 10000 per 14in reel vs -TAP 10000 per ammopack; same Vz
+diode	BZX55C4V7-TR	BZX55C4V7-TAP	EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vishay BZX55 ordering table: -TR 10000 per 14in reel vs -TAP 10000 per ammopack; same Vz
+diode	BZX55C6V8-TR	BZX55C6V8-TAP	EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vishay BZX55 ordering table: -TR 10000 per 14in reel vs -TAP 10000 per ammopack; same Vz
+diode	BZX55C10-TR	BZX55C10-TAP	EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vishay BZX55 ordering table: -TR 10000 per 14in reel vs -TAP 10000 per ammopack; same Vz
+diode	BZX55C12-TR	BZX55C12-TAP	EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vishay BZX55 ordering table: -TR 10000 per 14in reel vs -TAP 10000 per ammopack; same Vz
+diode	BZX55C15-TR	BZX55C15-TAP	EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vishay BZX55 ordering table: -TR 10000 per 14in reel vs -TAP 10000 per ammopack; same Vz
+diode	BZX55C4V7	BZX55C5V1	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 4.4-5.0 V vs 4.8-5.4 V (Vishay BZX55 table)
+diode	BZX55C5V6	BZX55C6V2	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 5.2-6.0 V vs 5.8-6.6 V (Vishay BZX55 table)
+diode	BZX55C6V8	BZX55C7V5	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 6.4-7.2 V vs 7.0-7.9 V (Vishay BZX55 table)
+diode	BZX55C9V1	BZX55C10	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 8.5-9.6 V vs 9.4-10.6 V (Vishay BZX55 table)
+diode	BZX55C12	BZX55C13	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 11.4-12.7 V vs 12.4-14.1 V (Vishay BZX55 table)
+diode	BZX55C15	BZX55C16	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 13.8-15.6 V vs 15.3-17.1 V (Vishay BZX55 table)
+diode	BZX55C18	BZX55C20	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 16.8-19.1 V vs 18.8-21.2 V (Vishay BZX55 table)
+diode	BZX55C24	BZX55C27	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 22.8-25.6 V vs 25.1-28.9 V (Vishay BZX55 table)
+diode	BZX55C3V3	BZX55C3V6	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 3.1-3.5 V vs 3.4-3.8 V (Vishay BZX55 table)
+diode	BZX55C5V1-TR	BZX55C5V6-TR	NOT_EQUIVALENT	https://www.vishay.com/docs/85604/bzx55.pdf	Vz 4.8-5.4 V vs 5.2-6.0 V (Vishay BZX55 table)
+diode	BAS16LT1G	BAS16LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bas16lt1-d.pdf	onsemi BAS16L ordering table: 3000 vs 10000 tape and reel only; same part, SOT-23, A6
+diode	SBAS16LT1G	SBAS16LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bas16lt1-d.pdf	onsemi BAS16L ordering table: 3000 vs 10000 tape and reel only; same S-prefix part
+diode	BZX84C4V7LT1G	BZX84C4V7LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	onsemi BZX84C ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz
+diode	BZX84C5V1LT1G	BZX84C5V1LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	onsemi BZX84C ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz
+diode	BZX84C5V6LT1G	BZX84C5V6LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	onsemi BZX84C ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz
+diode	BZX84C12LT1G	BZX84C12LT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	onsemi BZX84C ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz
+diode	BZX84C5V1LT1G	BZX84B5V1LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	Tolerance class differs: C Vz 4.8-5.4 V vs B Vz 5.00-5.20 V (onsemi BZX84 electrical table)
+diode	BZX84C4V7LT1G	BZX84B4V7LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	Tolerance class differs: C Vz 4.4-5.0 V vs B Vz 4.61-4.79 V (onsemi BZX84 electrical table)
+diode	BZX84C3V3LT1G	BZX84B3V3LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	Tolerance class differs: C Vz 3.1-3.5 V vs B Vz 3.23-3.37 V (onsemi BZX84 electrical table)
+diode	BZX84C12LT1G	BZX84B12LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	Tolerance class differs: C Vz 11.4-12.7 V vs B Vz 11.8-12.2 V (onsemi BZX84 electrical table)
+diode	BZX84C4V7LT1G	BZX84C5V1LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	Vz 4.4-5.0 V vs 4.8-5.4 V (onsemi BZX84C table)
+diode	BZX84C5V1LT1G	BZX84C5V6LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	Vz 4.8-5.4 V vs 5.2-6.0 V (onsemi BZX84C table)
+diode	BZX84C3V3LT1G	BZX84C4V7LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	Vz 3.1-3.5 V vs 4.4-5.0 V (onsemi BZX84C table)
+diode	BZX84C5V6LT1G	BZX84C12LT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf	Vz 5.2-6.0 V vs 11.4-12.7 V (onsemi BZX84C table)
+diode	MMBZ5231BLT1G	MMBZ5231BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	onsemi MMBZ52xxB ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz
+diode	MMBZ5232BLT1G	MMBZ5232BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	onsemi MMBZ52xxB ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz
+diode	MMBZ5234BLT1G	MMBZ5234BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	onsemi MMBZ52xxB ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz
+diode	MMBZ5221BLT1G	MMBZ5221BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	onsemi MMBZ52xxB ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz
+diode	MMBZ5226BLT1G	MMBZ5227BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	Vz nom 3.3 V vs 3.6 V (onsemi MMBZ52xxB table)
+diode	MMBZ5230BLT1G	MMBZ5231BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	Vz nom 4.7 V vs 5.1 V (onsemi MMBZ52xxB table)
+diode	MMBZ5232BLT1G	MMBZ5233BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	Vz nom 5.6 V vs 6.0 V (onsemi MMBZ52xxB table)
+diode	MMBZ5234BLT1G	MMBZ5235BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	Vz nom 6.2 V vs 6.8 V (onsemi MMBZ52xxB table)
+diode	MMBZ5221BLT1G	MMBZ5222BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	Vz nom 2.4 V vs 2.5 V (onsemi MMBZ52xxB table)
+diode	MMBZ5228BLT1G	MMBZ5229BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf	Vz nom 3.9 V vs 4.3 V (onsemi MMBZ52xxB table)
+diode	1N5338BG	1N5338BRLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener
+diode	1N5340BG	1N5340BRLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener
+diode	1N5342BG	1N5342BRLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener
+diode	1N5334BG	1N5334BRLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener
+diode	1N5336BG	1N5336BRLG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener
+diode	1N5333B	1N5334B	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	Vz nom 3.3 V vs 3.6 V (onsemi 1N53xx 5 W table)
+diode	1N5337B	1N5338B	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	Vz nom 4.7 V vs 5.1 V (onsemi 1N53xx 5 W table)
+diode	1N5338B	1N5339B	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	Vz nom 5.1 V vs 5.6 V (onsemi 1N53xx 5 W table)
+diode	1N5340B	1N5341B	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	Vz nom 6.0 V vs 6.2 V (onsemi 1N53xx 5 W table)
+diode	1N5341B	1N5342B	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf	Vz nom 6.2 V vs 6.8 V (onsemi 1N53xx 5 W table)
+diode	B120-13-F	B120B-13-F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds13002.pdf	Same 20 V 1 A part but package SMA vs SMB (Diodes Inc B120 ordering table)
+diode	B140-13-F-N	B140B-13-F-N	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds13002.pdf	Same 40 V 1 A part but package SMA vs SMB (Diodes Inc ordering table)
+diode	B120-13-F	B140-13-F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds13002.pdf	VRRM 20 V vs 40 V (Diodes Inc B120-B160 product summary)
+diode	B130-13-F	B140-13-F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds13002.pdf	VRRM 30 V vs 40 V (Diodes Inc product summary)
+diode	B140-13-F	B150-13-F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds13002.pdf	VRRM 40 V vs 50 V; VF max 0.5 V vs 0.7 V (Diodes Inc product summary)
+diode	B150-13-F	B160-13-F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds13002.pdf	VRRM 50 V vs 60 V (Diodes Inc product summary)
+diode	B120B-13-F	B140B-13-F	NOT_EQUIVALENT	https://www.diodes.com/assets/Datasheets/ds13002.pdf	VRRM 20 V vs 40 V (Diodes Inc product summary)
+diode	STTH1L06	STTH1L06RL	EQUIVALENT	https://www.st.com/resource/en/datasheet/stth1l06.pdf	ST STTH1L06 ordering table: DO-41 ammopack 2000 vs DO-41 tape and reel 5000; same part
+diode	STTH1L06	STTH1L06U	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stth1l06.pdf	same 600 V 1 A die, package DO-41 vs SMB (ST STTH1L06 ordering table)
+diode	STTH1L06	STTH1L06A	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stth1l06.pdf	same 600 V 1 A die, package DO-41 vs SMA (ST STTH1L06 ordering table)
+diode	STTH1L06RL	STTH1L06U	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stth1l06.pdf	same 600 V 1 A die, package DO-41 vs SMB (ST STTH1L06 ordering table)
+diode	STTH1L06RL	STTH1L06A	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stth1l06.pdf	same 600 V 1 A die, package DO-41 vs SMA (ST STTH1L06 ordering table)
+diode	STTH1L06U	STTH1L06A	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/stth1l06.pdf	same 600 V 1 A die, package SMB vs SMA (ST STTH1L06 ordering table)

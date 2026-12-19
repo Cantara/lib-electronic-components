@@ -1,0 +1,58 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+capacitor	TAJA106K010RNJ	TAJA106K010SNJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ ordering: only packaging code differs (R = pure tin 7in reel vs S = pure tin 13in reel); same case, capacitance, tolerance, voltage
+capacitor	TAJB475K016RNJ	TAJB475K016SNJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ ordering: only packaging code differs (R = pure tin 7in reel vs S = pure tin 13in reel); same case, capacitance, tolerance, voltage
+capacitor	TAJC106K010RNJ	TAJC106K010SNJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ ordering: only packaging code differs (R = pure tin 7in reel vs S = pure tin 13in reel); same case, capacitance, tolerance, voltage
+capacitor	TAJA475K016RNJ	TAJA475K016SNJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ ordering: only packaging code differs (R = pure tin 7in reel vs S = pure tin 13in reel); same case, capacitance, tolerance, voltage
+capacitor	TAJB106M020RNJ	TAJB106M020SNJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ ordering: only packaging code differs (R = pure tin 7in reel vs S = pure tin 13in reel); same case, capacitance, tolerance, voltage
+capacitor	TAJA106M006RNJ	TAJA106M006SNJ	EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ ordering: only packaging code differs (R = pure tin 7in reel vs S = pure tin 13in reel); same case, capacitance, tolerance, voltage
+capacitor	TAJA106K010RNJ	TAJA106M010RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: tolerance K=10% vs M=20%
+capacitor	TAJA106K010RNJ	TAJA106K016RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: rated voltage 010=10V vs 016=16V
+capacitor	TAJA106K010RNJ	TAJA475K010RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: capacitance 106 (10uF) vs 475 (4.7uF)
+capacitor	TAJA106K010RNJ	TAJB106K010RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: case A vs B (different dimensions and ESR in table)
+capacitor	TAJB475K016RNJ	TAJB475K020RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: rated voltage 016=16V vs 020=20V
+capacitor	TAJC106K016RNJ	TAJC106K010RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: rated voltage 016=16V vs 010=10V
+capacitor	TAJB106K020RNJ	TAJC106K020RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: case B vs C
+capacitor	TAJA106M006RNJ	TAJA106M010RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: rated voltage 006=6.3V vs 010=10V
+capacitor	TAJA475K016RNJ	TAJA475K020RNJ	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TAJ.pdf	AVX TAJ: rated voltage 016=16V vs 020=20V
+capacitor	08055A101JAT2A	08055A101JAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	06033A102JAT2A	06033A102JAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	12065A103JAT2A	12065A103JAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	08051A471JAT2A	08051A471JAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	04025A100JAT2A	04025A100JAT4A	EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance
+capacitor	08055A101JAT2A	08055A101KAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G: tolerance J=5% vs K=10%
+capacitor	08055A101JAT2A	08055A102JAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G: capacitance code 101 (100pF) vs 102 (1nF)
+capacitor	08055A101JAT2A	08053A101JAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G: voltage code 5=50V vs 3=25V
+capacitor	08055A101JAT2A	06035A101JAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G: size 0805 vs 0603
+capacitor	08055A101JAT2A	08051A101JAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G: voltage code 5=50V vs 1=100V
+capacitor	08055A101JAT2A	08055A101GAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G: tolerance J=5% vs G=2%
+capacitor	12065A103JAT2A	12065A103FAT2A	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/C0GNP0-Dielectric.pdf	AVX C0G: tolerance J=5% vs F=1%
+capacitor	TCJB227M002R0035E	TCJB227M002S0035E	EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ ordering: only packaging code differs (R = leadfree 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TCJB227M002R0035E	TCJB227M002R0035	EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ ordering: additional character E (black resin) is optional; the document states the PN without E is an identical product
+capacitor	TCJB337M002R0045E	TCJB337M002S0045E	EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ ordering: only packaging code differs (R = leadfree 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TCJB337M002R0045E	TCJB337M002R0045	EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ ordering: additional character E (black resin) is optional; the document states the PN without E is an identical product
+capacitor	TCJA107M002R0200E	TCJA107M002S0200E	EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ ordering: only packaging code differs (R = leadfree 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR
+capacitor	TCJA107M002R0200E	TCJA107M002R0200	EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ ordering: additional character E (black resin) is optional; the document states the PN without E is an identical product
+capacitor	TCJB227M002R0035E	TCJB227M002R0045E	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ: ESR code 0035 vs 0045 mOhm (220uF 2.5V B)
+capacitor	TCJB227M002R0045E	TCJB227M002R0070E	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ: ESR code 0045 vs 0070 mOhm
+capacitor	TCJB227M002R0035E	TCJB227M002R0070E	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ: ESR code 0035 vs 0070 mOhm
+capacitor	TCJB107M002R0055E	TCJB107M002R0070E	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ: ESR code 0055 vs 0070 mOhm (100uF 2.5V B)
+capacitor	TCJB227M002R0035E	TCJB337M002R0035E	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ: capacitance 227 (220uF) vs 337 (330uF)
+capacitor	TCJB337M002R0035E	TCJY337M002R0025E	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ: case B vs Y and ESR 0035 vs 0025 mOhm (330uF 2.5V)
+capacitor	TCJA107M002R0200E	TCJB107M002R0055E	NOT_EQUIVALENT	https://datasheets.kyocera-avx.com/TCJ.pdf	AVX TCJ: case A vs B and ESR 0200 vs 0055 mOhm (100uF 2.5V)
+capacitor	293D475X9010B2TE3	293D475X9010B2WE3	EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D ordering: only termination/packaging code differs (7in vs 13in reel, matte tin both); same capacitance, tolerance, voltage, case
+capacitor	293D475X9010B2TE3	293D475X9010B2DE3	EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D ordering: only termination/packaging code differs (7in reel vs 7in reel dry pack, matte tin both); same capacitance, tolerance, voltage, case
+capacitor	293D475X9010B2WE3	293D475X9010B2RE3	EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D ordering: only termination/packaging code differs (13in reel vs 13in reel dry pack, matte tin both); same capacitance, tolerance, voltage, case
+capacitor	293D106X96R3A2TE3	293D106X96R3A2WE3	EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D ordering: only packaging code differs (7in vs 13in reel, matte tin); same capacitance, tolerance, voltage, case
+capacitor	293D226X9004B2TE3	293D226X9004B2WE3	EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D ordering: only packaging code differs (7in vs 13in reel, matte tin); same capacitance, tolerance, voltage, case
+capacitor	293D476X96R3C2TE3	293D476X96R3C2RE3	EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D ordering: only packaging code differs (7in reel vs 13in reel dry pack, matte tin); same capacitance, tolerance, voltage, case
+capacitor	293D107X96R3D2WE3	293D107X96R3D2DE3	EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D ordering: only packaging code differs (13in vs 7in dry pack, matte tin); same capacitance, tolerance, voltage, case
+capacitor	293D475X9010B2TE3	293D475X0010B2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: tolerance X9=10% vs X0=20%
+capacitor	293D475X9010B2TE3	293D475X96R3B2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: DC voltage 010 (10V) vs 6R3 (6.3V)
+capacitor	293D475X9010B2TE3	293D475X9010A2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: case code B vs A
+capacitor	293D106X96R3A2TE3	293D475X96R3A2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: capacitance 106 (10uF) vs 475 (4.7uF)
+capacitor	293D226X9004B2TE3	293D226X9004C2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: case code B vs C (22uF 4V)
+capacitor	293D476X96R3C2TE3	293D476X96R3D2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: case code C vs D (47uF 6.3V)
+capacitor	293D107X96R3D2TE3	293D107X96R3E2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: case code D vs E (100uF 6.3V)
+capacitor	293D226X9004B2TE3	293D226X96R3B2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: DC voltage 004 (4V) vs 6R3 (6.3V)
+capacitor	293D475X9010C2TE3	293D475X9010B2TE3	NOT_EQUIVALENT	https://www.vishay.com/docs/40002/293d.pdf	Vishay 293D: case code C vs B (4.7uF 10V)
+capacitor	GCM188R71H104KA57D	GCM188R71H104KA57J	EQUIVALENT	https://uploadcdn.oneyac.com/attachments/files/brand_pdf/murata/GCM188R71H104KA57D.pdf	Murata datasheet: package code D (180mm paper taping, 4000) vs J (330mm paper taping, 10000); same 0.1uF 50V X7R 10% 0603

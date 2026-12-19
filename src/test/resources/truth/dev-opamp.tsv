@@ -1,0 +1,202 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+opamp	LM258ADR	LM258ADRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, NIPDAU, -25 to 85C, same marking LM258A; only the G4 green suffix differs
+opamp	LM258AP	LM258APE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both PDIP(P) 8, tube of 50, -25 to 85C, marking LM258AP; only the E4 lead-free suffix differs
+opamp	LM258DR	LM258DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, -25 to 85C, marking LM258; only the G4 suffix differs
+opamp	LM2904BIDR	LM2904BIDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking L2904B; only the G4 suffix differs
+opamp	LM2904VQDR	LM2904VQDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking L2904V; only the G4 suffix differs
+opamp	LM2904VQPWR	LM2904VQPWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both TSSOP(PW) 8, 2000 T&R, -40 to 125C, marking L2904V; only the G4 suffix differs
+opamp	LM358BAIDDFR	LM358BAIDDFRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both SOT-23-THIN(DDF) 8, 3000 T&R, -40 to 85C, marking 358BA; only the G4 suffix differs
+opamp	LM358BIPWR	LM358BIPWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both TSSOP(PW) 8, 2000 T&R, -40 to 85C, marking LM358B; only the G4 suffix differs
+opamp	LM358BAIDR	LM358BAIDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 85C, marking L358BA; only the G4 suffix differs
+opamp	LM358AP	LM358APE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C, marking LM358AP; only the E4 suffix differs
+opamp	LM358DR	LM2904DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 family comparison and addendum: LM358 is 0 to 70C and 3-30V supply, LM2904 is -40 to 125C and 3-26V
+opamp	LM358DR	LM258DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: LM358 is 0 to 70C, LM258 is -25 to 85C (same SOIC D 8)
+opamp	LM358DR	LM358BIDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 family comparison: LM358 3-30V, 0.7MHz GBW, 0 to 70C vs LM358B 3-36V, 1.2MHz GBW, -40 to 85C
+opamp	LM358BIDR	LM358BAIDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 family comparison: LM358B offset 3mV max vs LM358BA 2mV max (different offset grade, both SOIC D 8 -40 to 85C)
+opamp	LM2904BIDR	LM2904BAIDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 family comparison: LM2904B offset 3mV max vs LM2904BA 2mV max (different offset grade, both SOIC D 8)
+opamp	LM2904DR	LM2904VQDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 family comparison: LM2904 supply 3-26V vs LM2904V 3-30V (both SOIC D 8, -40 to 125C)
+opamp	LM358BIDR	LM2904BIDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: LM358B is -40 to 85C, LM2904B is -40 to 125C (both 3-36V SOIC D 8)
+opamp	LM358DR	LM358PWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: SOIC(D) 8 vs TSSOP(PW) 8, different package for the same LM358 die
+opamp	LM358DR	LM358P	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: SOIC(D) 8 T&R vs PDIP(P) 8 tube, different package
+opamp	LM358BIDR	LM358BIDDFR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: SOIC(D) 8 vs SOT-23-THIN(DDF) 8, different package
+opamp	LM358BIDR	LM358BIDGKR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: SOIC(D) 8 vs VSSOP(DGK) 8, different package
+opamp	LM2904BIDR	LM2904BIPWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: SOIC(D) 8 vs TSSOP(PW) 8, different package
+opamp	LM2904DR	LM2904PSR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: SOIC(D) 8 vs SO(PS) 8, different package
+opamp	LM258DR	LM258DGKR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 addendum: SOIC(D) 8 vs VSSOP(DGK) 8, different package
+opamp	LM258ADR	LM258DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2904.pdf	TI SLOS068 family comparison: LM258A offset 3mV max vs LM258 7mV max (different grade)
+opamp	TL082BCDR	TL082BCDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both SOIC(D) 8, 2500 T&R, 0 to 70C, marking 082BC; only the G4 suffix differs
+opamp	TL082CPSR	TL082CPSRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both SO(PS) 8, 2000 T&R, 0 to 70C, marking T082; only the G4 suffix differs
+opamp	TL082CPWR	TL082CPWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both TSSOP(PW) 8, 2000 T&R, 0 to 70C, marking T082; only the G4 suffix differs
+opamp	TL082CDR	TL082CDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both SOIC(D) 8, 2500 T&R, 0 to 70C; only the G4 suffix differs
+opamp	TL081CP	TL081CPE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C; only the E4 suffix differs
+opamp	TL084BCN	TL084BCNE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both PDIP(N) 14, tube of 25, 0 to 70C; only the E4 suffix differs
+opamp	TL082IP	TL082IPE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both PDIP(P) 8, tube of 50, -40 to 85C; only the E4 suffix differs
+opamp	TL084QDR	TL084QDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C, marking TL084Q; only the G4 suffix differs
+opamp	TL082ACDR	TL082ACDRE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both SOIC(D) 8, 2500 T&R, 0 to 70C; only the E4 suffix differs
+opamp	TL084HIDYYR	TL084HIDYYRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 orderable addendum: both SOT-23-THIN 14, 3000 T&R, -40 to 125C, marking T084HDYY; only the G4 suffix differs
+opamp	TL081CDR	TL082CDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 device table: TL081x is single channel, TL082x is dual channel (both SOIC D 8)
+opamp	TL082CDR	TL084CDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 device table: TL082x dual in SOIC D 8 vs TL084x quad in SOIC D 14
+opamp	TL081CP	TL082CP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 device table: single (TL081x) vs dual (TL082x), both PDIP P 8
+opamp	TL081CP	TL084CN	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 device table: single PDIP 8 vs quad PDIP N 14
+opamp	TL081CP	TL081IP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: TL081C is 0 to 70C, TL081I is -40 to 85C (both PDIP P 8)
+opamp	TL082CDR	TL082IDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: TL082C 0 to 70C vs TL082I -40 to 85C (both SOIC D 8)
+opamp	TL084CDR	TL084QDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: TL084C 0 to 70C vs TL084Q -40 to 125C (both SOIC D 14)
+opamp	TL082CDR	TL082ACDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 electrical characteristics: TL08xC offset 10mV max vs TL08xAC 6mV max
+opamp	TL082ACDR	TL082BCDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 electrical characteristics: TL08xAC offset 6mV max vs TL08xBC 3mV max
+opamp	TL082CDR	TL082BCDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 electrical characteristics: TL08xC offset 10mV max vs TL08xBC 3mV max
+opamp	TL082CDR	TL082CPWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: SOIC(D) 8 vs TSSOP(PW) 8, different package
+opamp	TL082CDR	TL082CP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: SOIC(D) 8 T&R vs PDIP(P) 8 tube, different package
+opamp	TL082CDR	TL082CPSR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: SOIC(D) 8 vs SO(PS) 8, different package
+opamp	TL084CDR	TL084CN	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: SOIC(D) 14 vs PDIP(N) 14, different package
+opamp	TL084CDR	TL084CNSR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: SOIC(D) 14 vs SOP(NS) 14, different package
+opamp	TL084CDR	TL084CPWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: SOIC(D) 14 vs TSSOP(PW) 14, different package
+opamp	TL082CDR	TL082MJG	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: TL082C 0 to 70C SOIC vs TL082M -55 to 125C CDIP (JG) 8
+opamp	TL084CN	TL084MJ	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl081.pdf	TI SLOS081 addendum: TL084C 0 to 70C PDIP vs TL084M -55 to 125C CDIP (J) 14
+opamp	LM139ADR	LM139ADRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -55 to 125C, marking LM139A; only the G4 suffix differs
+opamp	LM139DR	LM139DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -55 to 125C, marking LM139; only the G4 suffix differs
+opamp	LM239ADR	LM239ADRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -25 to 85C, marking LM239A; only the G4 suffix differs
+opamp	LM339DR	LM339DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, 0 to 70C, marking LM339; only the G4 suffix differs
+opamp	LM339APWR	LM339APWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, 0 to 70C, marking L339A; only the G4 suffix differs
+opamp	LM339PWR	LM339PWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, 0 to 70C, marking L339; only the G4 suffix differs
+opamp	LM339N	LM339NE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both PDIP(N) 14, tube of 25, 0 to 70C, marking LM339N; only the E4 suffix differs
+opamp	LM2901PWR	LM2901PWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901; only the G4 suffix differs
+opamp	LM2901DR	LM2901DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C, marking LM2901; only the G4 suffix differs
+opamp	LM2901AVQDR	LM2901AVQDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C; only the G4 suffix differs
+opamp	LM2901VQPWR	LM2901VQPWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901V; only the G4 suffix differs
+opamp	LM2901DR	LM2901BIDR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 features: LM2901B is a drop-in replacement for LM2901; both SOIC(D) 14 and -40 to 125C in the addendum
+opamp	LM339DR	LM2901DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339 is 0 to 70C, LM2901 is -40 to 125C and offset 15mV max (both SOIC D 14 quad comparators)
+opamp	LM339DR	LM239DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339 is 0 to 70C, LM239 is -25 to 85C
+opamp	LM339DR	LM139DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339 is 0 to 70C, LM139 is -55 to 125C
+opamp	LM339DR	LM339ADR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339 offset 9mV max vs LM339A 4mV max
+opamp	LM2901DR	LM2901AVQDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM2901 offset 15mV max, 2 to 30V vs LM2901AV 4mV max, 2 to 32V
+opamp	LM2901DR	LM2901VQDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM2901 supply 2 to 30V vs LM2901V 2 to 32V
+opamp	LM339DR	LM339BIDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339 2 to 30V, 0 to 70C vs LM339B 2 to 36V, -40 to 85C
+opamp	LM339BIDR	LM2901BIDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339B is -40 to 85C, LM2901B is -40 to 125C
+opamp	LM339DR	LM339PWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 addendum: SOIC(D) 14 vs TSSOP(PW) 14, different package
+opamp	LM339DR	LM339N	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 addendum: SOIC(D) 14 T&R vs PDIP(N) 14 tube, different package
+opamp	LM339DR	LM339NSR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 addendum: SOIC(D) 14 vs SOP(NS) 14, different package
+opamp	LM339DR	LM339DBR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 addendum: SOIC(D) 14 vs SSOP(DB) 14, different package
+opamp	LM2901DR	LM2901NSR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 addendum: SOIC(D) 14 vs SOP(NS) 14, different package
+opamp	LM339BIPWR	LM339BIRTER	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 addendum: TSSOP(PW) 14 vs WQFN(RTE) 16, different package and pin count
+opamp	LM239DR	LM239PWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 addendum: SOIC(D) 14 vs TSSOP(PW) 14, different package
+opamp	LM211DR	LM211DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 85C, marking LM211; only the G4 suffix differs
+opamp	LM211QDR	LM211QDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking LM211Q; only the G4 suffix differs
+opamp	LM311PWR	LM311PWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both TSSOP(PW) 8, 2000 T&R, 0 to 70C, marking L311; only the G4 suffix differs
+opamp	LM311PW	LM311PWG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both TSSOP(PW) 8, tube of 150, 0 to 70C; only the G4 suffix differs
+opamp	LM311P	LM311PE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C; only the E4 suffix differs
+opamp	LM211P	LM211PE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, -40 to 85C; only the E4 suffix differs
+opamp	LM311D	LM311DR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both SOIC(D) 8, 0 to 70C, marking LM311; tube of 75 vs 2500 T&R is the only difference
+opamp	LM211D	LM211DR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both SOIC(D) 8, -40 to 85C, marking LM211; tube of 75 vs 2500 T&R is the only difference
+opamp	LM211PW	LM211PWR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both TSSOP(PW) 8, -40 to 85C, marking L211; tube of 150 vs 2000 T&R is the only difference
+opamp	LM311PW	LM311PWR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 orderable addendum: both TSSOP(PW) 8, 0 to 70C, marking L311; tube of 150 vs 2000 T&R is the only difference
+opamp	LM311DR	LM211DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 addendum: LM311 is 0 to 70C, LM211 is -40 to 85C (both SOIC D 8)
+opamp	LM311DR	LM111JG	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 addendum: LM311 is 0 to 70C SOIC, LM111 is -55 to 125C CDIP (JG) 8
+opamp	LM211DR	LM211QDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 addendum: LM211 is -40 to 85C vs LM211Q -40 to 125C (both SOIC D 8)
+opamp	LM311DR	LM311PWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 addendum: SOIC(D) 8 vs TSSOP(PW) 8, different package
+opamp	LM311DR	LM311P	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 addendum: SOIC(D) 8 T&R vs PDIP(P) 8 tube, different package
+opamp	LM311DR	LM311PSR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 addendum: SOIC(D) 8 vs SO(PS) 8, different package
+opamp	LM211DR	LM211PWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 addendum: SOIC(D) 8 vs TSSOP(PW) 8, different package
+opamp	LM211P	LM211PWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm311.pdf	TI SLCS007 addendum: PDIP(P) 8 vs TSSOP(PW) 8, different package
+opamp	OP07DP	OP07DPE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C, marking OP07DP; only the E4 suffix differs
+opamp	OP07DD	OP07DDR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 orderable addendum: both SOIC(D) 8, 0 to 70C, marking OP07D; tube of 75 vs 2500 T&R is the only difference
+opamp	OP-07DPS	OP-07DPSR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 orderable addendum: both SO(PS) 8, 0 to 70C, marking OP-07D; tube of 80 vs 2000 T&R is the only difference
+opamp	OP07CDR	OP07DDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 electrical characteristics: OP07C offset 60uV typ (85uV over 0-70C), drift 0.5uV/C vs OP07D 150uV max (250uV), drift 2.5uV/C max
+opamp	OP07CP	OP07DP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 electrical characteristics: OP07C offset 60uV typ vs OP07D 150uV max, drift 0.5 vs 2.5 uV/C (both PDIP P 8)
+opamp	OP07CDR	OP07CP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 addendum: SOIC(D) 8 T&R vs PDIP(P) 8 tube, different package
+opamp	OP07DDR	OP07DP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 addendum: SOIC(D) 8 T&R vs PDIP(P) 8 tube, different package
+opamp	OP07DDR	OP-07DPSR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 addendum: SOIC(D) 8 vs SO(PS) 8, different package
+opamp	OP07DP	OP-07DPS	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/op07.pdf	TI SLOS099 addendum: PDIP(P) 8 vs SO(PS) 8, different package
+opamp	LM741	LM741C	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm741.pdf	TI SNOSC25 description and ratings: LM741C is identical except guaranteed 0 to 70C instead of -55 to 125C, and supply max +/-18V vs +/-22V
+opamp	LM741	LM741A	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm741.pdf	TI SNOSC25 electrical characteristics: LM741 input offset 5mV max (25C) vs LM741A 3mV max, offset current 200nA vs 30nA
+opamp	LM741A	LM741C	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm741.pdf	TI SNOSC25 ratings: LM741A -55 to 125C and +/-22V vs LM741C 0 to 70C and +/-18V
+opamp	MCP6002-I/SN	MCP6002T-I/SN	EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: T = tape and reel; same device, -40 to 85C, 8-lead SOIC
+opamp	MCP6002-I/MS	MCP6002T-I/MS	EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system and ordering examples: T = tape and reel only; 8-lead MSOP, industrial
+opamp	MCP6002-E/MC	MCP6002T-E/MC	EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system and ordering examples: T = tape and reel only; 8-lead DFN, extended
+opamp	MCP6004-I/SL	MCP6004T-I/SL	EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 ordering examples: T = tape and reel only; 14-lead SOIC, industrial
+opamp	MCP6004-I/ST	MCP6004T-I/ST	EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 ordering examples: T = tape and reel only; 14-lead TSSOP, industrial
+opamp	MCP6001-I/OT	MCP6001T-I/OT	EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: T = tape and reel only; 5-lead SOT-23, industrial
+opamp	MCP6002-I/MS	MCP6002-E/MS	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: I = -40 to 85C vs E = -40 to 125C (same MSOP package)
+opamp	MCP6002-I/P	MCP6002-E/P	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 ordering examples: industrial (I) -40 to 85C vs extended (E) -40 to 125C, 8-lead PDIP
+opamp	MCP6004-I/SL	MCP6004-E/SL	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 ordering examples: industrial vs extended temperature, 14-lead SOIC
+opamp	MCP6002-I/SN	MCP6002-I/MS	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: SN 8-lead SOIC vs MS 8-lead MSOP, different package
+opamp	MCP6002-I/P	MCP6002-I/SN	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: P 8-lead PDIP vs SN 8-lead SOIC, different package
+opamp	MCP6002-E/MC	MCP6002-E/P	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 ordering examples: 8-lead DFN vs 8-lead PDIP, different package
+opamp	MCP6004-I/SL	MCP6004-I/ST	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: SL 14-lead SOIC vs ST 14-lead TSSOP, different package
+opamp	MCP6004-I/P	MCP6004-I/SL	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: 14-lead PDIP vs 14-lead SOIC, different package
+opamp	MCP6002-I/SN	MCP6004-I/SL	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: MCP6002 dual op amp 8-lead vs MCP6004 quad op amp 14-lead
+opamp	MCP6002-I/P	MCP6004-I/P	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: MCP6002 dual (8-lead PDIP) vs MCP6004 quad (14-lead PDIP)
+opamp	MCP6001T-I/OT	MCP6002T-I/MS	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: MCP6001 single 5-lead SOT-23 vs MCP6002 dual 8-lead MSOP
+opamp	MCP6001T-I/OT	MCP6001RT-I/OT	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 package types: MCP6001 pin 2 is VSS and pin 5 is VDD, MCP6001R pin 2 is VDD and pin 5 is VSS (different pinout, same SOT-23)
+opamp	MCP6001T-I/OT	MCP6001UT-I/OT	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 package types: MCP6001U has VIN+ on pin 1 and VOUT on pin 4, MCP6001 has VOUT on pin 1 (different pinout, same SOT-23)
+opamp	MCP6001RT-I/OT	MCP6001UT-I/OT	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 package types: MCP6001R and MCP6001U have different SOT-23 pin assignments
+opamp	MCP6001T-I/OT	MCP6001T-E/OT	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: I -40 to 85C vs E -40 to 125C
+opamp	MCP6001T-I/OT	MCP6001T-I/LT	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Microchip DS20001733 product identification system: OT 5-lead SOT-23 vs LT 5-lead SC-70, different package
+opamp	LM358DT	LM258DT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 order codes: LM358 is 0 to 70C, LM258 is -40 to 105C (both SO8 tape and reel)
+opamp	LM358DT	LM158DT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 order codes: LM358 is 0 to 70C, LM158 is -55 to 125C (both SO8)
+opamp	LM258DT	LM158DT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 order codes: LM258 is -40 to 105C, LM158 is -55 to 125C (both SO8)
+opamp	LM358DT	LM358ADT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 electrical characteristics: LM358 offset 7mV max vs LM358A 3mV max at 25C
+opamp	LM258DT	LM258ADT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 electrical characteristics: LM258 offset 5mV max vs LM258A 3mV max at 25C
+opamp	LM358DT	LM358PT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 order codes: SO8 vs TSSOP8, different package
+opamp	LM358PT	LM358ST	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 order codes: TSSOP8 vs MiniSO8, different package
+opamp	LM358DT	LM358QT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 order codes: SO8 vs DFN8 2x2, different package
+opamp	LM358APT	LM358AST	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 order codes: TSSOP8 vs MiniSO8, different package
+opamp	LM258ADT	LM258APT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm358.pdf	ST LM158/LM258/LM358 order codes: SO8 vs TSSOP8, different package
+opamp	LM2904D	LM2904DT	EQUIVALENT	https://www.st.com/resource/en/datasheet/lm2904.pdf	ST LM2904 order codes: both SO8, -40 to 125C, marking 2904; tube vs tape and reel is the only difference
+opamp	LM2904DT	LM2904PT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm2904.pdf	ST LM2904 order codes: SO8 vs TSSOP8, different package
+opamp	LM2904DT	LM2904ST	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm2904.pdf	ST LM2904 order codes: SO8 vs MiniSO8, different package
+opamp	LM2904PT	LM2904ST	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm2904.pdf	ST LM2904 order codes: TSSOP8 vs MiniSO8, different package
+opamp	LM2904DT	LM2904Q2T	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm2904.pdf	ST LM2904 order codes: SO8 vs DFN8 2x2, different package
+opamp	LM2904DT	LM2904WDT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm2904.pdf	ST LM2904 absolute maximum ratings: LM2904W has its own differential input, input voltage and 2000V HBM limits (different part from LM2904)
+opamp	LM393D	LM393DT	EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 ordering table: both SO8, 0 to 70C, marking 393; tube vs tape and reel is the only difference
+opamp	LM293D	LM293DT	EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 ordering table: both SO8, -40 to 105C, marking 293; tube vs tape and reel is the only difference
+opamp	LM393DT	LM293DT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 ordering table: LM393 is 0 to 70C, LM293 is -40 to 105C (both SO8)
+opamp	LM393DT	LM193DT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 ordering table: LM393 is 0 to 70C, LM193 is -55 to 125C (both SO8)
+opamp	LM393DT	LM393ADT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 electrical characteristics: LM393 offset 9mV max over temperature vs LM393A 4mV max
+opamp	LM393DT	LM393PT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 ordering table: SO8 vs TSSOP8, different package
+opamp	LM393DT	LM393ST	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 ordering table: SO8 vs MiniSO8, different package
+opamp	LM393DT	LM393QT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 ordering table: SO8 vs DFN8 2x2, different package
+opamp	LM293DT	LM293PT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm393.pdf	ST LM193/LM293/LM393 ordering table: SO8 vs TSSOP8, different package
+opamp	MC33078DG	MC33078DR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D ordering information: both SOIC-8 Pb-free; 98 units per rail vs 2500 tape and reel is the only difference
+opamp	MC33079DG	MC33079DR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D ordering information: both SOIC-14 Pb-free; 55 units per rail vs 2500 tape and reel is the only difference
+opamp	MC33078P	MC33078PG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D ordering information: both PDIP-8, 50 units per rail; PG is the Pb-free version of P
+opamp	MC33079P	MC33079PG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D ordering information: both PDIP-14, 25 units per rail; PG is the Pb-free version of P
+opamp	MC33078DR2G	MC33079DR2G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D: MC33078 is the dual (SOIC-8) and MC33079 the quad (SOIC-14) amplifier
+opamp	MC33078P	MC33079P	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D: MC33078 dual PDIP-8 vs MC33079 quad PDIP-14
+opamp	MC33078DG	MC33078PG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D ordering information: SOIC-8 vs PDIP-8, different package
+opamp	MC33079DG	MC33079PG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D ordering information: SOIC-14 vs PDIP-14, different package
+opamp	MC33078DG	MC33079DG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc33078-d.pdf	onsemi MC33078/D: dual SOIC-8 vs quad SOIC-14
+opamp	LM393DG	LM393DR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: both SOIC-8, 0 to +70C; 98 units per rail vs 2500 tape and reel is the only difference
+opamp	LM293DG	LM293DR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: both SOIC-8, -25 to +85C; rail vs tape and reel is the only difference
+opamp	LM2903DG	LM2903DR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: both SOIC-8, -40 to +105C; rail vs tape and reel is the only difference
+opamp	LM2903VDG	LM2903VDR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: both SOIC-8, -40 to +125C; rail vs tape and reel is the only difference
+opamp	LM393DR2G	LM393NG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: SOIC-8 vs PDIP-8, different package
+opamp	LM393DR2G	LM393DMR2G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: SOIC-8 vs Micro8, different package
+opamp	LM393DR2G	LM2903DR2G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: LM393 is 0 to +70C, LM2903 is -40 to +105C
+opamp	LM393DR2G	LM293DR2G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: LM393 is 0 to +70C, LM293 is -25 to +85C
+opamp	LM2903DR2G	LM2903VDR2G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: LM2903 is -40 to +105C, LM2903V is -40 to +125C
+opamp	LM2903DR2G	LM2903NG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm393-d.pdf	onsemi LM393/D ordering information: SOIC-8 vs PDIP-8, different package
+opamp	TLV9062IDGKR	TLV9062IDGKRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 orderable addendum: both VSSOP(DGK) 8, 2500 T&R, -40 to 125C, marking T062; only the G4 suffix differs
+opamp	TLV9062IDR	TLV9062IDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking TL9062; only the G4 suffix differs
+opamp	TLV9061IDBVR	TLV9061IDBVRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 orderable addendum: both SOT-23(DBV) 5, 3000 T&R, -40 to 125C, marking 1OAF; only the G4 suffix differs
+opamp	TLV9062IDGKR	TLV9062IDGKT	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 orderable addendum: both VSSOP(DGK) 8, -40 to 125C, marking T062; large (2500) vs small (250) reel is the only difference
+opamp	TLV9062IDSGR	TLV9062IDSGT	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 orderable addendum: both WSON(DSG) 8, -40 to 125C, marking T062; large (3000) vs small (250) reel is the only difference
+opamp	TLV9064IPWR	TLV9064IPWT	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 orderable addendum: both TSSOP(PW) 14, -40 to 125C, marking TLV9064; large (2000) vs small (250) reel is the only difference
+opamp	TLV9064IRUCR	TLV9064IRUCRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 orderable addendum: both QFN(RUC) 14, 3000 T&R, -40 to 125C; only the G4 suffix differs
+opamp	TLV9061IDBVR	TLV9062IDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 description: TLV9061 is single, TLV9062 is dual channel
+opamp	TLV9062IDR	TLV9064IDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 description: TLV9062 dual (SOIC 8) vs TLV9064 quad (SOIC 14)
+opamp	TLV9061IDBVR	TLV9064IDR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 description: TLV9061 single (SOT-23 5) vs TLV9064 quad (SOIC 14)
+opamp	TLV9061IDBVR	TLV9061SIDBVR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 addendum: TLV9061 is SOT-23 5 pin, TLV9061S (shutdown version) is SOT-23 6 pin
+opamp	TLV9062IDR	TLV9062SIDGSR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 addendum: TLV9062 SOIC 8 vs TLV9062S shutdown version VSSOP 10, different pin count and function
+opamp	TLV9062IDR	TLV9062IPWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 addendum: SOIC(D) 8 vs TSSOP(PW) 8, different package
+opamp	TLV9062IDGKR	TLV9062IDSGR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 addendum: VSSOP(DGK) 8 vs WSON(DSG) 8, different package
+opamp	TLV9064IDR	TLV9064IPWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 addendum: SOIC(D) 14 vs TSSOP(PW) 14, different package
+opamp	TLV9064IPWR	TLV9064IRTER	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv9062.pdf	TI SBOS839 addendum: TSSOP(PW) 14 vs WQFN(RTE) 16, different package
+opamp	LM324DT	LM324ADT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: LM324 Vio 5mV max and 250V HBM vs LM324A 3mV max and 800V HBM (both SO14, 0 to 70C)
+opamp	LM324DT	LM324WDT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: LM324 ESD 250V HBM vs LM324W 700V HBM (both SO14, 0 to 70C)
+opamp	LM324ADT	LM324AWDT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: LM324A 800V HBM vs LM324AW 700V HBM (both SO14, 0 to 70C, 3mV)
+opamp	LM324DT	LM224DT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: LM324 is 0 to 70C, LM224 is -40 to 105C (both SO14)
+opamp	LM324DT	LM124DT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: LM324 is 0 to 70C, LM124 is -55 to 125C (both SO14)
+opamp	LM224DT	LM224ADT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: LM224 Vio 5mV max vs LM224A 3mV max (both SO14, -40 to 105C)
+opamp	LM324DT	LM324PT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: SO14 vs TSSOP14, different package
+opamp	LM324PT	LM324QT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: TSSOP14 vs QFN16 3x3, different package
+opamp	LM324ADT	LM324APT	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/lm324.pdf	ST LM124/LM224/LM324 order codes: SO14 vs TSSOP14, different package

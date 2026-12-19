@@ -1,0 +1,57 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+transistor	BD135G	BD135TG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd135-d.pdf	onsemi BD135 ordering table: both TO-225 Pb-Free NPN BD135, only shipping differs (500/box vs 50/rail)
+transistor	BD135G	BD137G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd135-d.pdf	Max ratings table: NPN BD135G VCEO 45 V, BD137G 60 V, BD139G 80 V
+transistor	BD137G	BD139G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd135-d.pdf	Max ratings table: NPN BD135G VCEO 45 V, BD137G 60 V, BD139G 80 V
+transistor	BD135G	BD139G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd135-d.pdf	Max ratings table: NPN BD135G VCEO 45 V, BD137G 60 V, BD139G 80 V
+transistor	BD135TG	BD137G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd135-d.pdf	Max ratings table: NPN BD135G VCEO 45 V, BD137G 60 V, BD139G 80 V
+transistor	BD135TG	BD139G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd135-d.pdf	Max ratings table: NPN BD135G VCEO 45 V, BD137G 60 V, BD139G 80 V
+transistor	PN2907ABU	PN2907ATF	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	onsemi PN2907A/MMBT2907A/PZT2907A ordering table: same TO-92 3L PN2907A (top mark 2907A), only packing (bulk, tape and reel, ammo) differs
+transistor	PN2907ATF	PN2907ATFR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	onsemi PN2907A/MMBT2907A/PZT2907A ordering table: same TO-92 3L PN2907A (top mark 2907A), only packing (bulk, tape and reel, ammo) differs
+transistor	PN2907ATA	PN2907ATAR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	onsemi PN2907A/MMBT2907A/PZT2907A ordering table: same TO-92 3L PN2907A (top mark 2907A), only packing (bulk, tape and reel, ammo) differs
+transistor	PN2907ABU	PN2907ATA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	onsemi PN2907A/MMBT2907A/PZT2907A ordering table: same TO-92 3L PN2907A (top mark 2907A), only packing (bulk, tape and reel, ammo) differs
+transistor	PN2907ATFR	PN2907ATAR	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	onsemi PN2907A/MMBT2907A/PZT2907A ordering table: same TO-92 3L PN2907A (top mark 2907A), only packing (bulk, tape and reel, ammo) differs
+transistor	MMBT2907A	MMBT2907A-D87Z	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	onsemi ordering table: MMBT2907A and MMBT2907A-D87Z both SOT-23 3L, marking 2F, tape and reel
+transistor	PN2907A	MMBT2907A	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	Same datasheet: PN2907A is TO-92, MMBT2907A is SOT-23, PZT2907A is SOT-223 (different package); 2222A types are the NPN complements of the 60 V PNP 2907A types
+transistor	MMBT2907A	PZT2907A	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	Same datasheet: PN2907A is TO-92, MMBT2907A is SOT-23, PZT2907A is SOT-223 (different package); 2222A types are the NPN complements of the 60 V PNP 2907A types
+transistor	PN2907ABU	PZT2907A	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	Same datasheet: PN2907A is TO-92, MMBT2907A is SOT-23, PZT2907A is SOT-223 (different package); 2222A types are the NPN complements of the 60 V PNP 2907A types
+transistor	PZT2907A	PZT2222A	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	Same datasheet: PN2907A is TO-92, MMBT2907A is SOT-23, PZT2907A is SOT-223 (different package); 2222A types are the NPN complements of the 60 V PNP 2907A types
+transistor	MMBT2907A	MMBT2222A	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	Same datasheet: PN2907A is TO-92, MMBT2907A is SOT-23, PZT2907A is SOT-223 (different package); 2222A types are the NPN complements of the 60 V PNP 2907A types
+transistor	PN2907A	PN2222A	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	Same datasheet: PN2907A is TO-92, MMBT2907A is SOT-23, PZT2907A is SOT-223 (different package); 2222A types are the NPN complements of the 60 V PNP 2907A types
+transistor	PN2907ATA	MMBT2907A-D87Z	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/pzt2907a-d.pdf	Same datasheet: PN2907A is TO-92, MMBT2907A is SOT-23, PZT2907A is SOT-223 (different package); 2222A types are the NPN complements of the 60 V PNP 2907A types
+transistor	2N4401	2N4401G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf	onsemi 2N4401 ordering table: same TO-92 NPN 40 V device; G = Pb-Free, RL/RLRA/RLRM/RLRP = reel or ammo packing only
+transistor	2N4401RLRA	2N4401RLRAG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf	onsemi 2N4401 ordering table: same TO-92 NPN 40 V device; G = Pb-Free, RL/RLRA/RLRM/RLRP = reel or ammo packing only
+transistor	2N4401RLRP	2N4401RLRPG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf	onsemi 2N4401 ordering table: same TO-92 NPN 40 V device; G = Pb-Free, RL/RLRA/RLRM/RLRP = reel or ammo packing only
+transistor	2N4401	2N4401RLRA	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf	onsemi 2N4401 ordering table: same TO-92 NPN 40 V device; G = Pb-Free, RL/RLRA/RLRM/RLRP = reel or ammo packing only
+transistor	2N4401G	2N4401RLRAG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf	onsemi 2N4401 ordering table: same TO-92 NPN 40 V device; G = Pb-Free, RL/RLRA/RLRM/RLRP = reel or ammo packing only
+transistor	2N4401RLRAG	2N4401RLRMG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf	onsemi 2N4401 ordering table: same TO-92 NPN 40 V device; G = Pb-Free, RL/RLRA/RLRM/RLRP = reel or ammo packing only
+transistor	2N4401RLRMG	2N4401RLRPG	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf	onsemi 2N4401 ordering table: same TO-92 NPN 40 V device; G = Pb-Free, RL/RLRA/RLRM/RLRP = reel or ammo packing only
+transistor	BC856BLT1G	BC856BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	onsemi BC856ALT1G series ordering table: same PNP device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC857BLT1G	BC857BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	onsemi BC856ALT1G series ordering table: same PNP device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC857CLT1G	BC857CLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	onsemi BC856ALT1G series ordering table: same PNP device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC858BLT1G	BC858BLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	onsemi BC856ALT1G series ordering table: same PNP device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC858CLT1G	BC858CLT3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	onsemi BC856ALT1G series ordering table: same PNP device in SOT-23, only reel size differs (T1 3000 vs T3 10000)
+transistor	BC856ALT1G	BC857ALT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	Max ratings: PNP VCEO BC856 -65 V, BC857 -45 V, BC858 -30 V
+transistor	BC857ALT1G	BC858ALT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	Max ratings: PNP VCEO BC856 -65 V, BC857 -45 V, BC858 -30 V
+transistor	BC856BLT1G	BC858BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	Max ratings: PNP VCEO BC856 -65 V, BC857 -45 V, BC858 -30 V
+transistor	BC857ALT1G	BC857BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	Electrical table: hFE at 2 mA group A 125-250, B 220-475, C 420-800
+transistor	BC857BLT1G	BC857CLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	Electrical table: hFE at 2 mA group A 125-250, B 220-475, C 420-800
+transistor	BC858BLT1G	BC858CLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	Electrical table: hFE at 2 mA group A 125-250, B 220-475, C 420-800
+transistor	BC856ALT1G	BC856BLT1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bc856alt1-d.pdf	Electrical table: hFE at 2 mA group A 125-250, B 220-475, C 420-800
+transistor	BCP56T1G	BCP56T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bcp56t1-d.pdf	onsemi BCP56 ordering table: same SOT-223 device, only reel size differs (T1 1000 vs T3 4000)
+transistor	BCP56-16T1G	BCP56-16T3G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bcp56t1-d.pdf	onsemi BCP56 ordering table: same SOT-223 device, only reel size differs (T1 1000 vs T3 4000)
+transistor	BCP56T1G	BCP56-10T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bcp56t1-d.pdf	Electrical table: hFE at 150 mA BCP56 40-250, BCP56-10 63-160, BCP56-16 100-250; datasheet says PNP complement is BCP53T1G
+transistor	BCP56-10T1G	BCP56-16T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bcp56t1-d.pdf	Electrical table: hFE at 150 mA BCP56 40-250, BCP56-10 63-160, BCP56-16 100-250; datasheet says PNP complement is BCP53T1G
+transistor	BCP56T1G	BCP56-16T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bcp56t1-d.pdf	Electrical table: hFE at 150 mA BCP56 40-250, BCP56-10 63-160, BCP56-16 100-250; datasheet says PNP complement is BCP53T1G
+transistor	BCP56T1G	BCP53T1G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bcp56t1-d.pdf	Electrical table: hFE at 150 mA BCP56 40-250, BCP56-10 63-160, BCP56-16 100-250; datasheet says PNP complement is BCP53T1G
+transistor	TIP140G	TIP141G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP141G	TIP142G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP140G	TIP142G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP145G	TIP146G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP146G	TIP147G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP145G	TIP147G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP140G	TIP145G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP141G	TIP146G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP142G	TIP147G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP140G	TIP147G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
+transistor	TIP41C	TIP42C	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip41c.pdf	ST TIP41C datasheet: TIP41C is NPN, complementary PNP type is TIP42C (VCEO 100 V both)
+transistor	2N3055	MJ2955	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/2n3055.pdf	ST 2N3055/MJ2955 datasheet: complementary pair, 2N3055 NPN and MJ2955 PNP, TO-3
