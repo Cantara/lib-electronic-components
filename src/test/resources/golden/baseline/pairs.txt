@@ -38,9 +38,9 @@ TLHR5400	TLHG5400	sim=0.000000/0.000000	equiv=false/false	calc.LED=0.000000/0.00
 1-292161-0	1-284392-0	sim=1.000000/1.000000	equiv=false/false	calc.Connector=1.000000/1.000000
 1-284392-0	1-284392-1	sim=0.800000/0.800000	equiv=false/false	calc.Connector=0.800000/0.800000
 61300211021	61300411121	sim=0.300000/0.300000	equiv=false/false	calc.Connector=0.300000/0.300000
-LM7805	LM7905	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000
-LM7805	LM7812	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000
-LM317T	LM337T	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000	calc.OpAmp=0.000000/0.000000
+LM7805	LM7905	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7805	LM7812	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM317T	LM337T	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.OpAmp=0.000000/0.000000
 LM7805	LM78L05	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 RC0603FR-0710KL	RC0603FR-07100KL	sim=0.000000/0.000000	equiv=false/false	calc.Resistor=0.000000/0.000000
 CRCW060310K0FKEA	CRCW06031K00FKEA	sim=0.000000/0.000000	equiv=false/false	calc.Resistor=0.000000/0.000000
@@ -3216,20 +3216,20 @@ KPTR1200-TR	KPTR1201	sim=0.000000/0.000000	equiv=false/false	calc.Sensor=0.00000
 L130-5580CT	L130-CW80002000000	sim=0.000000/0.000000	equiv=false/false	calc.LED=0.000000/0.000000
 L150-TEST	L150-WW27002000000	sim=0.000000/0.000000	equiv=false/false	calc.LED=0.000000/0.000000
 L1T2-4090000000000	L1T2-TEST	sim=0.000000/0.000000	equiv=false/false	calc.LED=0.000000/0.000000
-L7805ABD2T	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7805ABD2T	L7805CV	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
 LCS712HG	LCS716	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 LGA-20	LGA-39	sim=0.000000/0.000000	equiv=false/false
 LM300	LM301B-K	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
-LM317	LM317K	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM317	LM317K	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 LM324D	LM324N	sim=0.977401/0.977401	equiv=false/false	calc.OpAmp=0.977401/0.977401
-LM350	LM350T	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM350	LM350T	sim=0.333333/0.333333	equiv=false/false	calc.VoltageRegulator=0.333333/0.333333
 LM358AN	LM358D	sim=0.977401/0.977401	equiv=false/false	calc.OpAmp=0.977401/0.977401
 LM358NDS	LM358P	sim=0.977401/0.977401	equiv=false/false	calc.OpAmp=0.977401/0.977401
 LM35A	LM35AZ	sim=0.976331/0.976331	equiv=false/false	calc.Sensor=0.976331/0.976331
 LM35C	LM35CZ	sim=0.976331/0.976331	equiv=false/false	calc.Sensor=0.976331/0.976331
 LM35DT	LM35DZ	sim=1.000000/1.000000	equiv=false/false	calc.Sensor=1.000000/1.000000
-LM7805MP	LM7805T	sim=0.956164/0.956164	equiv=false/false	calc.VoltageRegulator=0.956164/0.956164
-LM7905CT	LM7912	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000
+LM7805MP	LM7805T	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7905CT	LM7912	sim=0.200000/0.200000	equiv=false/false	calc.VoltageRegulator=0.200000/0.200000
 LNK304	LNK304GN	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 LNK306	LNK306GN	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 LNK362DN	LNK363DN	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
@@ -3279,8 +3279,8 @@ MBR2045PT	MBR2060	sim=0.000000/0.000000	equiv=false/false	calc.Diode=0.000000/0.
 MC1458	MC1458D	sim=0.977401/0.977401	equiv=false/false	calc.OpAmp=0.977401/0.977401
 MC324	MC324D	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
 MC34063	MC34063ADR	sim=0.000000/0.000000	equiv=false/false
-MC7812CT	MC7815CT	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000
-MC7912CT	MC7924CT	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000
+MC7812CT	MC7815CT	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7912CT	MC7924CT	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 MCP2515	MCP2551-I	sim=0.000000/0.000000	equiv=false/false
 MCPA0504-2R2MN	MCPA0605	sim=0.000000/0.000000	equiv=false/false
 MCPA0807	MCPA0807-100MN	sim=0.000000/0.000000	equiv=false/false
@@ -3325,7 +3325,7 @@ MOC3042	MOC3043	sim=0.000000/0.000000	equiv=false/false	calc.LogicIC=0.000000/0.
 MOC3062	MOC3063	sim=0.000000/0.000000	equiv=false/false	calc.LogicIC=0.000000/0.000000
 MOC3140	MOC3141	sim=0.000000/0.000000	equiv=false/false	calc.LogicIC=0.000000/0.000000
 MOC3161	MOC3162	sim=0.000000/0.000000	equiv=false/false	calc.LogicIC=0.000000/0.000000
-MP1584	MP1584DN	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MP1584	MP1584DN	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000
 MP1591	MP1593	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 MP2307	MP2307DN-LF-Z	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 MP2315	MP2336	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
@@ -4109,7 +4109,7 @@ MBI5353	MBI6651GS	sim=0.000000/0.000000	equiv=false/false	calc.LED=0.000000/0.00
 MBI6657	MBI6659	sim=0.000000/0.000000	equiv=false/false	calc.LED=0.000000/0.000000
 MBR2045PT	MBR3045	sim=0.000000/0.000000	equiv=false/false	calc.Diode=0.000000/0.000000
 MC324D	MC33063AD	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.OpAmp=0.000000/0.000000
-MC7805	MC7812CT	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000
+MC7805	MC7812CT	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
 MCP2551-I/SN	MCPA0504-1R0MN	sim=0.000000/0.000000	equiv=false/false
 MCR03EZPFX1002	MCR10EZPF1002	sim=0.000000/0.000000	equiv=false/false
 MCZ1E101MNN06F08	MCZ1V471MNN08F12	sim=0.000000/0.000000	equiv=false/false
@@ -5962,3 +5962,260 @@ BC547B	BC847B	sim=0.740000/0.740000	equiv=false/false	calc.Transistor=0.740000/0
 2N3904	MMBT3904	sim=0.000000/0.000000	equiv=false/false	calc.Transistor=0.000000/0.000000
 2N3904	LM358	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000	calc.Transistor=0.000000/0.000000
 2SC945	2SC945-Y	sim=0.000000/0.000000	equiv=false/false
+MC7805CTG	MC7805ACTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805ACTG	MC7805BTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805BTG	MC7805ABTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805ABTG	MC7805CD2TG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805CD2TG	MC7805CD2TR4G	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+MC7805CD2TR4G	MC7805BD2TR4G	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805BD2TR4G	MC7805ABD2TR4G	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805ABD2TR4G	MC7805CDTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805CDTG	MC7805CDTRKG	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+MC7805CDTRKG	MC7805BDTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805BDTG	MC7808CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7808CTG	MC7808AEBTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7808AEBTG	MC7809CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7809CTG	MC7812CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7812CTG	MC7812ACTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7812ACTG	MC7812BTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7812BTG	MC7815CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7815CTG	MC7815CD2TG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7815CD2TG	MC7818CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7818CTG	MC7824CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7824CTG	MC7824BTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7824BTG	MC7805	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805	MC7905CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7905CTG	MC7905BTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7905BTG	MC7905ACD2TR4G	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7905ACD2TR4G	MC7906CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7906CTG	MC7912CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7912CTG	MC7912ACTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7912ACTG	MC7912BD2TR4G	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7912BD2TR4G	MC7915CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7915CTG	MC7915ACD2TG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7915ACD2TG	MC7915ACD2TR4G	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+MC7915ACD2TR4G	MC7918CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7918CTG	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7805CV	L7805ABV	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L7805ABV	L7805ACV	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L7805ACV	L7805CV-DG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L7805CV-DG	L7805CDT-TR	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L7805CDT-TR	L7805CD2T-TR	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L7805CD2T-TR	L7805ABD2T-TR	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L7805ABD2T-TR	L7805CP	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L7805CP	L7806CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7806CV	L7808CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7808CV	L7885CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7885CV	L7809CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7809CV	L7812CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7812CV	L7812ABV	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L7812ABV	L7815CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7815CV	L7818CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7818CV	L7824CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7824CV	L7805C	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7805C	LM7805CT/NOPB	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM7805CT/NOPB	LM7805S/NOPB	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM7805S/NOPB	LM7805SX/NOPB	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM7805SX/NOPB	LM7805MP/NOPB	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM7805MP/NOPB	LM7805MPX/NOPB	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM7805MPX/NOPB	LM7812CT/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7812CT/NOPB	LM7812S/NOPB	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM7812S/NOPB	LM7815CT/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7815CT/NOPB	LM7815MP	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM7815MP	LM7805	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7812	LM7815	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7815	LM340T-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM340T-5.0/NOPB	LM340AT-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM340AT-5.0/NOPB	LM340S-12/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM340S-12/NOPB	LM340MP-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM340MP-5.0/NOPB	LM340T-15/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM340T-15/NOPB	L78L05ACZ	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L78L05ACZ	L78L05ABZ	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L78L05ABZ	L78L05CZ	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L78L05CZ	L78L05ACD13TR	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L78L05ACD13TR	L78L05ACD-TR	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+L78L05ACD-TR	L78L05ABUTR	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L78L05ABUTR	L78L05ACZ-AP	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L78L05ACZ-AP	L78L12ACZ	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L78L12ACZ	L78L12CZ	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L78L12CZ	L78L33ACZ	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L78L33ACZ	L78L08ACZ	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L78L08ACZ	L78L24ACZ	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L78L24ACZ	LM317TG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM317TG	LM317BTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317BTG	LM317T	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317T	LM317D2TG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317D2TG	LM317D2TR4G	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM317D2TR4G	LM317BD2TG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317BD2TG	LM317KCS	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317KCS	LM317KTTR	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317KTTR	LM317DCYR	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317DCYR	LM317	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317	LM337KCSE3	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.OpAmp=0.000000/0.000000
+LM337KCSE3	LM337KTTR	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
+LM337KTTR	LM337	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
+LM337	LM337T	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
+LM337T	LM338K	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.OpAmp=0.000000/0.000000
+LM338K	LM350T	sim=0.200000/0.200000	equiv=false/false	calc.VoltageRegulator=0.200000/0.200000
+LM350T	LM317LZ	sim=0.171429/0.171429	equiv=false/false	calc.VoltageRegulator=0.171429/0.171429
+LM317LZ	LM1117-3.3	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM1117-3.3	LM1117-5.0	sim=0.000000/0.000000	equiv=false/false
+LM1117-5.0	LM1117-1.8	sim=0.000000/0.000000	equiv=false/false
+LM1117-1.8	LM1117-2.5	sim=0.000000/0.000000	equiv=false/false
+LM1117-2.5	LM1117-ADJ	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
+LM1117-ADJ	LM1117MP-3.3/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
+LM1117MP-3.3/NOPB	LM1117MPX-3.3/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM1117MPX-3.3/NOPB	LM1117IMP-3.3/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM1117IMP-3.3/NOPB	LM1117DT-3.3/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM1117DT-3.3/NOPB	LM1117T-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM1117T-5.0/NOPB	LM1117LD-1.8/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM1117LD-1.8/NOPB	LM1117IDT-ADJ/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM1117IDT-ADJ/NOPB	LM1117MP-1.2/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM1117MP-1.2/NOPB	AMS1117	sim=0.000000/0.000000	equiv=false/false
+AMS1117	AMS1117CD	sim=0.000000/0.000000	equiv=false/false
+AMS1117CD	AMS1117-1.5	sim=0.000000/0.000000	equiv=false/false
+AMS1117-1.5	AMS1117-1.8	sim=0.000000/0.000000	equiv=false/false
+AMS1117-1.8	AMS1117-2.5	sim=0.000000/0.000000	equiv=false/false
+AMS1117-2.5	AMS1117-2.85	sim=0.000000/0.000000	equiv=false/false
+AMS1117-2.85	AMS1117-3.3	sim=0.000000/0.000000	equiv=false/false
+AMS1117-3.3	AMS1117-5.0	sim=0.000000/0.000000	equiv=false/false
+AMS1117-5.0	AMS1117CD-3.3	sim=0.000000/0.000000	equiv=false/false
+AMS1117CD-3.3	AMS1117CD-5.0	sim=0.000000/0.000000	equiv=false/false
+AMS1117CD-5.0	AMS1117-ADJ	sim=0.000000/0.000000	equiv=false/false
+AMS1117-ADJ	AMS1117-1.2	sim=0.000000/0.000000	equiv=false/false
+AMS1117-1.2	LD1117S33TR	sim=0.000000/0.000000	equiv=false/false
+LD1117S33TR	LD1117S50TR	sim=0.000000/0.000000	equiv=false/false
+LD1117S50TR	LD1117S12TR	sim=0.000000/0.000000	equiv=false/false
+LD1117S12TR	LD1117DT33TR	sim=0.000000/0.000000	equiv=false/false
+LD1117DT33TR	LD1117D33TR	sim=0.000000/0.000000	equiv=false/false
+LD1117D33TR	LD1117V33	sim=0.000000/0.000000	equiv=false/false
+LD1117V33	LD1117V33C	sim=0.000000/0.000000	equiv=false/false
+LD1117V33C	LD1117V50-DG	sim=0.000000/0.000000	equiv=false/false
+LD1117V50-DG	LD1117STR	sim=0.000000/0.000000	equiv=false/false
+LD1117STR	LD1117V	sim=0.000000/0.000000	equiv=false/false
+LD1117V	LD1117S33CTR	sim=0.000000/0.000000	equiv=false/false
+LD1117S33CTR	LM2940CT-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2940CT-5.0/NOPB	LM2940CT-12/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2940CT-12/NOPB	LM2940IMP-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2940IMP-5.0/NOPB	LM2940S-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2940S-5.0/NOPB	LM2940T-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2940T-5.0/NOPB	LM2937ET-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2937ET-5.0/NOPB	LM2937ET-3.3/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2937ET-3.3/NOPB	LM2937IMP-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2937IMP-5.0/NOPB	AP2112K-3.3TRG1	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+AP2112K-3.3TRG1	AP2112K-1.8TRG1	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+AP2112K-1.8TRG1	AP2112K-3.3	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+AP2112K-3.3	AP2112M-3.3TRG1	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+AP2112M-3.3TRG1	AP2112R5-3.3TRG1	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+AP2112R5-3.3TRG1	AP2112R5A-3.3TRG1	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+AP2112R5A-3.3TRG1	AP2112K-2.5TRG1	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+AP2112K-2.5TRG1	LM2596T-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM2596T-5.0/NOPB	LM2596T-3.3/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2596T-3.3/NOPB	LM2596T-12/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2596T-12/NOPB	LM2596T-ADJ/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2596T-ADJ/NOPB	LM2596SX-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2596SX-5.0/NOPB	LM2596S-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2596S-5.0/NOPB	LM2576T-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2576T-5.0/NOPB	LM2576T-12/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2576T-12/NOPB	LM2576T-ADJ/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2576T-ADJ/NOPB	LM2576HVT-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2576HVT-5.0/NOPB	LM2576HVSX-ADJ/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2576HVSX-ADJ/NOPB	7805	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+7805	7812	sim=0.200000/0.200000	equiv=false/false	calc.VoltageRegulator=0.200000/0.200000
+7812	7905	sim=0.100000/0.100000	equiv=false/false	calc.VoltageRegulator=0.100000/0.100000
+7905	7912	sim=0.200000/0.200000	equiv=false/false	calc.VoltageRegulator=0.200000/0.200000
+7912	NCV7805BTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.040000/0.040000
+NCV7805BTG	MC7805CK	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.200000/0.200000
+MC7805CK	MC7805.2CT	sim=0.280000/0.280000	equiv=false/false	calc.VoltageRegulator=0.280000/0.280000
+MC7805.2CT	LM7809CT/NOPB	sim=0.092308/0.092308	equiv=false/false	calc.VoltageRegulator=0.092308/0.092308
+LM7809CT/NOPB	LM7808	sim=0.153846/0.153846	equiv=false/false	calc.VoltageRegulator=0.153846/0.153846
+LM7808	L7807CV	sim=0.171429/0.171429	equiv=false/false	calc.VoltageRegulator=0.171429/0.171429
+L7807CV	L7905CV	sim=0.285714/0.285714	equiv=false/false	calc.VoltageRegulator=0.285714/0.285714
+L7905CV	MCP1700-3302E/TT	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.050000/0.050000
+MCP1700-3302E/TT	MCP1700-5002E/TT	sim=0.000000/0.000000	equiv=false/false
+MCP1700-5002E/TT	MCP1702-3302E/CB	sim=0.000000/0.000000	equiv=false/false
+MCP1702-3302E/CB	TPS73233DBVR	sim=0.000000/0.000000	equiv=false/false
+TPS73233DBVR	TPS73250DBVR	sim=0.000000/0.000000	equiv=false/false
+TPS73250DBVR	TLV70033DBVR	sim=0.000000/0.000000	equiv=false/false
+TLV70033DBVR	MP1584EN	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MP1584EN	LM2596-5.0	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.040000/0.040000
+LM2596-5.0	LM2596S-6.0	sim=0.000000/0.000000	equiv=false/false
+LM2596S-6.0	LM358	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
+LM358	NE555	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
+NE555	BD139	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.OpAmp=0.000000/0.000000
+BD139	BC547B	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.Transistor=0.000000/0.740000
+BC547B	IRF540N	sim=0.000000/0.000000	equiv=false/false	calc.Mosfet=0.000000/0.000000	calc.Transistor=0.000000/0.000000
+IRF540N	1N4148	sim=0.000000/0.000000	equiv=false/false	calc.Diode=0.000000/0.000000	calc.Mosfet=0.000000/0.000000
+1N4148	LM7805CT	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.Diode=0.000000/0.000000
+LM7805CT	MC7805CTG	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+MC7805CTG	MC7812CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	MC7905CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7812CTG	MC7912CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7905CTG	MC7912CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7905CTG	MC7906CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	MC7805BTG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+MC7805CTG	MC7805CD2TG	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM317TG	MC7805CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM317TG	LM337KCSE3	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.OpAmp=0.000000/0.000000
+LM7805CT/NOPB	MC7805CTG	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+MC7805CTG	L7805CV	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+L7805CV	LM7805CT/NOPB	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM7805CT/NOPB	LM340T-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+MC7805CD2TG	L7805CD2T-TR	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+MC7805BD2TG	MC7805BD2TR4G	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM317TG	LM317T	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM317KTTR	LM317D2TR4G	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+LM1117MP-3.3/NOPB	AMS1117-3.3	sim=0.000000/0.000000	equiv=false/false
+AMS1117-3.3	LD1117S33TR	sim=0.000000/0.000000	equiv=false/false
+LD1117DT33TR	AMS1117CD-3.3	sim=0.000000/0.000000	equiv=false/false
+LM1117-ADJ	LM1117-3.3	sim=0.000000/0.000000	equiv=false/false	calc.OpAmp=0.000000/0.000000
+AMS1117-3.3	AMS1117CD	sim=0.000000/0.000000	equiv=false/false
+LM2940CT-5.0/NOPB	LM1117T-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2596T-5.0/NOPB	LM7805CT/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM2596T-5.0/NOPB	LM2576T-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM2576T-5.0/NOPB	LM2576HVT-5.0/NOPB	sim=0.000000/0.000000	equiv=false/false
+LM7805CT/NOPB	L78L05ACZ	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+L78L05ACZ	L78L05ACZ-AP	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+AP2112K-3.3TRG1	AP2112K-3.3	sim=1.000000/1.000000	equiv=false/false	calc.VoltageRegulator=1.000000/1.000000
+MC7805CTG	7805	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+7805	7905	sim=0.300000/0.300000	equiv=false/false	calc.VoltageRegulator=0.300000/0.300000
+MC7805CTG	NCV7805BTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	MC7805CK	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM317TG	LM317LZ	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7805	MC7805	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+LM7805	LM7805CT/NOPB	sim=0.740000/0.740000	equiv=false/false	calc.VoltageRegulator=0.740000/0.740000
+BD139	LM7805	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7805CT/NOPB	LM358	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.OpAmp=0.000000/0.000000
+MC7805CTG	IRF540N	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000	calc.Mosfet=0.000000/0.000000
+1N4148	LM1117-3.3	sim=0.000000/0.000000	equiv=false/false	calc.Diode=0.000000/0.000000
+MC7805CTG	MC7808CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7808CTG	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	MC7809CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7809CTG	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7812CTG	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	MC7815CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7815CTG	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	MC7818CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7818CTG	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	MC7824CTG	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7824CTG	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	L7806CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7806CV	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	L7808CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7808CV	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	L7885CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7885CV	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	L7809CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7809CV	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	L7812CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7812CV	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	L7815CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7815CV	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	L7818CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7818CV	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	L7824CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+L7824CV	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	LM7812CT/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7812CT/NOPB	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+MC7805CTG	LM7815CT/NOPB	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000
+LM7815CT/NOPB	L7805CV	sim=0.000000/0.000000	equiv=false/false	calc.VoltageRegulator=0.000000/0.000000

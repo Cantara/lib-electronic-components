@@ -220,3 +220,31 @@ logic	SN74HC00	SN74LS00	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74ls0
 logic	SN74HC00DR	SN74HC00DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc00.pdf	TI orderable table: both SOIC(D) 14 T&R 2500, -40 to 85C; G4 suffix variant
 logic	SN74HC00N	SN74HC00NE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc00.pdf	TI orderable table: both PDIP(N) 14 tube 25; E4 suffix variant
 logic	MC74HC00ADG	MC74HC00ADR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc74hc00a-d.pdf	onsemi ordering table: both SOIC-14 NB HC00A; rail (55) vs tape and reel (2500)
+voltage_regulator	LM7805CT/NOPB	LM340T-5.0/NOPB	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm340.pdf	TI lists both as TO-220 (NDE), 0 to 125 C with the same marking LM340T5 7805: one device under two orderable names
+voltage_regulator	LM7805S/NOPB	LM7805SX/NOPB	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm340.pdf	same 5 V DDPAK/TO-263 (KTT), 0 to 125 C; tube (45) vs large tape and reel (500)
+voltage_regulator	LM1117MP-3.3/NOPB	LM1117MPX-3.3/NOPB	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm1117.pdf	same 3.3 V SOT-223 (DCY), 0 to 125 C; small (1000) vs large (2000) tape and reel
+voltage_regulator	LM1117DT-3.3/NOPB	LM1117DTX-3.3/NOPB	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm1117.pdf	same 3.3 V TO-252 (NDP), 0 to 125 C; tube (75) vs large tape and reel (2500)
+voltage_regulator	LM2940CS-5.0/NOPB	LM2940CSX-5.0/NOPB	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2940-n.pdf	same 5.0 V DDPAK/TO-263, 0 to 125 C; tube vs large tape and reel
+voltage_regulator	LM2937ES-5.0/NOPB	LM2937ESX-5.0/NOPB	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2937.pdf	same 5.0 V DDPAK/TO-263, -40 to 125 C; tube vs large tape and reel
+voltage_regulator	L78L05ACZ	L78L05ACZ-AP	EQUIVALENT	https://www.st.com/resource/en/datasheet/l78l.pdf	same 5 V 100 mA TO-92 AC grade; bag vs ammopack per Table 29
+voltage_regulator	LM7805CT/NOPB	MC7805CTG	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm340.pdf	cross-vendor, read from two documents: TI LM7805CT is 5 V TO-220 0 to 125 C (this URL); onsemi MC7805CTG is 5.0 V TO-220 0 to 125 C (https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf)
+voltage_regulator	L7805CV	MC7805CTG	EQUIVALENT	https://www.st.com/resource/en/datasheet/l78.pdf	cross-vendor, read from two documents: ST L7805CV is 5 V TO-220 TJ 0 to 125 C (this URL); onsemi MC7805CTG is 5.0 V TO-220 0 to 125 C (https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf)
+voltage_regulator	L7812CV	MC7812CTG	EQUIVALENT	https://www.st.com/resource/en/datasheet/l78.pdf	cross-vendor, read from two documents: ST L7812CV is 12 V TO-220 0 to 125 C (this URL); onsemi MC7812CTG is 12 V TO-220 0 to 125 C (https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf)
+voltage_regulator	L7805ABD2T-TR	MC7805ABD2TR4G	EQUIVALENT	https://www.st.com/resource/en/datasheet/l78.pdf	cross-vendor, read from two documents: ST L7805ABD2T-TR is 5 V D2PAK TJ -40 to 125 C 2 % (this URL); onsemi MC7805ABD2TR4G is 5.0 V D2PAK -40 to 125 C (https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf)
+voltage_regulator	LM7805CT/NOPB	LM7812CT/NOPB	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm340.pdf	output voltage 5 V vs 12 V (same TO-220, 0 to 125 C)
+voltage_regulator	LM7812CT/NOPB	LM7815CT/NOPB	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm340.pdf	output voltage 12 V vs 15 V (same TO-220, 0 to 125 C)
+voltage_regulator	LM7805CT/NOPB	LM7805S/NOPB	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm340.pdf	same 5 V but TO-220 (NDE) vs DDPAK/TO-263 (KTT) package
+voltage_regulator	LM7805CT/NOPB	LM7805MP/NOPB	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm340.pdf	same 5 V but TO-220 (NDE) vs SOT-223 (DCY) package
+voltage_regulator	L7805CV	L7812CV	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/l78.pdf	output voltage 5 V vs 12 V (same TO-220, 0 to 125 C)
+voltage_regulator	L7805CV	L7805CD2T-TR	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/l78.pdf	same 5 V C grade but TO-220 vs D2PAK package
+voltage_regulator	L7805CV	L7805ABV	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/l78.pdf	both 5 V TO-220 but C is TJ 0 to 125 C vs AB -40 to 125 C and 2 % tolerance
+voltage_regulator	L7805CV	L78L05ACZ	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/l78l.pdf	both 5 V but 1 A TO-220 (L78, up to 1.5 A) vs 100 mA TO-92 (L78L, up to 100 mA); L78 URL https://www.st.com/resource/en/datasheet/l78.pdf
+voltage_regulator	L78L05ACZ	L78L12ACZ	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/l78l.pdf	output voltage 5 V vs 12 V (same TO-92, 0 to 125 C)
+voltage_regulator	L78L05ACZ	L78L05ACD13TR	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/l78l.pdf	same 5 V 100 mA but TO-92 vs SO-8 package
+voltage_regulator	LM317KCS	LM337KCSE3	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm337.pdf	polarity: LM317 positive adjustable vs LM337 negative adjustable regulator; both TO-220 (KCS); LM317 URL https://www.ti.com/lit/ds/symlink/lm317.pdf
+voltage_regulator	LM1117MP-3.3/NOPB	LM1117DT-3.3/NOPB	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm1117.pdf	same 3.3 V but SOT-223 (DCY) vs TO-252 (NDP) package
+voltage_regulator	LM2940CT-5.0/NOPB	LM2940CT-12/NOPB	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2940-n.pdf	output voltage 5.0 V vs 12 V (same TO-220, 0 to 125 C)
+voltage_regulator	LM2937ET-3.3/NOPB	LM2937ET-5.0/NOPB	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm2937.pdf	output voltage 3.3 V vs 5.0 V (same TO-220, -40 to 125 C)
+voltage_regulator	AMS1117-3.3	AMS1117CD-3.3	NOT_EQUIVALENT	https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf	same 3.3 V but SOT-223 vs TO-252 package per the ordering table
+voltage_regulator	AMS1117-3.3	AMS1117	NOT_EQUIVALENT	https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf	fixed 3.3 V vs the adjustable version (bare AMS1117 in the ordering table)
+

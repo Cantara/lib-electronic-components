@@ -16,7 +16,8 @@ class VoltageRegulatorSimilarityCalculatorTest {
 
     private static final double HIGH_SIMILARITY = 0.9;
     private static final double MEDIUM_SIMILARITY = 0.7;
-    private static final double LOW_SIMILARITY = 0.3;
+    /** Output voltage, polarity and fixed/adjustable are CRITICAL specs: a mismatch is 0.0, not a low score. */
+    private static final double MISMATCH = 0.0;
 
     private VoltageRegulatorSimilarityCalculator calculator;
     private PatternRegistry registry;
@@ -57,37 +58,44 @@ class VoltageRegulatorSimilarityCalculatorTest {
     class FixedVoltageRegulatorTests {
 
         @Test
-        @DisplayName("Same 7805 with different packages should have high similarity")
+        @DisplayName("Same 7805 with different packages is held below the replacement minimum")
         void same7805DifferentPackagesShouldHaveHighSimilarity() {
-            double similarity = calculator.calculateSimilarity("LM7805CT", "LM7805T", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Same regulator different package should have high similarity >= " + HIGH_SIMILARITY + ", was: " + similarity);
+            // TI orderable codes: LM7805CT/NOPB (TO-220) and LM7805S/NOPB (TO-263): the same 5 V regulator, two packages.
+            // The package differs, so the pair is held below the replacement minimum (it is no drop-in).
+            double similarity = calculator.calculateSimilarity("LM7805CT/NOPB", "LM7805S/NOPB", registry);
+            assertTrue(similarity < 0.75 && similarity > 0.5, "Same regulator in another package is below the minimum, was: " + similarity);
         }
 
         @Test
         @DisplayName("Same voltage 7805 from different manufacturers should match")
         void sameVoltage7805FromDifferentManufacturersShouldMatch() {
-            double similarity = calculator.calculateSimilarity("LM7805", "MC7805", registry);
+            // Both are bare device names: no package is named, so the pair cannot be a drop-in (below the minimum).
+            double bare = calculator.calculateSimilarity("LM7805", "MC7805", registry);
+            assertTrue(bare < 0.75 && bare > 0.5, "Bare names name no package, was: " + bare);
+            double similarity = calculator.calculateSimilarity("LM7805CT/NOPB", "MC7805CTG", registry);
             assertTrue(similarity >= HIGH_SIMILARITY, "Same voltage regulators should have high similarity >= " + HIGH_SIMILARITY + ", was: " + similarity);
         }
 
         @Test
-        @DisplayName("Different voltage 7805 vs 7812 should have low similarity")
+        @DisplayName("Different voltage 7805 vs 7812 is a critical mismatch")
         void differentVoltage7805vs7812ShouldHaveLowSimilarity() {
             double similarity = calculator.calculateSimilarity("LM7805", "LM7812", registry);
-            assertEquals(LOW_SIMILARITY, similarity, 0.01, "Different voltage should have low similarity");
+            assertEquals(MISMATCH, similarity, 1e-9, "Different voltage is a critical mismatch");
         }
 
         @Test
-        @DisplayName("Positive vs negative regulators should have low similarity")
+        @DisplayName("Positive vs negative regulators is a critical mismatch")
         void positiveVsNegativeRegulatorsShouldHaveLowSimilarity() {
-            double similarity = calculator.calculateSimilarity("LM7805", "LM7905", registry);
-            assertEquals(LOW_SIMILARITY, similarity, 0.01, "Positive vs negative should have low similarity");
+            // LM7905 is not in a document read (TI prints no LM79xx): unknown against known is 0.0 either way.
+            assertEquals(MISMATCH, calculator.calculateSimilarity("LM7805", "LM7905", registry), 1e-9);
+            assertEquals(MISMATCH, calculator.calculateSimilarity("MC7805CTG", "MC7905CTG", registry), 1e-9,
+                    "Positive vs negative is a critical mismatch");
         }
 
         @Test
         @DisplayName("7815 variants should match")
         void voltage7815VariantsShouldMatch() {
-            double similarity = calculator.calculateSimilarity("LM7815CT", "MC7815CT", registry);
+            double similarity = calculator.calculateSimilarity("LM7815CT/NOPB", "MC7815CT", registry);
             assertTrue(similarity >= HIGH_SIMILARITY, "Same voltage regulators should have high similarity >= " + HIGH_SIMILARITY + ", was: " + similarity);
         }
     }
@@ -99,29 +107,31 @@ class VoltageRegulatorSimilarityCalculatorTest {
         @Test
         @DisplayName("Same LM317 with different packages should have high similarity")
         void sameLm317DifferentPackagesShouldHaveHighSimilarity() {
-            double similarity = calculator.calculateSimilarity("LM317T", "LM317K", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Same adjustable regulator should have high similarity");
+            // onsemi LM317T (TO-220) and LM317D2T (D2PAK-3); LM317K (TO-3) is in no document read: unknown, 0.0.
+            double similarity = calculator.calculateSimilarity("LM317T", "LM317D2T", registry);
+            assertTrue(similarity < 0.75 && similarity > 0.5, "Same adjustable regulator in another package is below the minimum, was " + similarity);
+            assertEquals(0.0, calculator.calculateSimilarity("LM317T", "LM317K", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("LM317 and LM350 should be compatible (positive adjustable)")
+        @DisplayName("LM350 has no document read: it is never a replacement for a known LM317")
         void lm317AndLm350ShouldBeCompatible() {
             double similarity = calculator.calculateSimilarity("LM317", "LM350", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Positive adjustable regulators should be compatible");
+            assertEquals(0.0, similarity, 1e-9, "LM350 is unknown (1.5 A vs 3 A parts are not interchangeable by name)");
         }
 
         @Test
-        @DisplayName("LM317 and LM338 should be compatible (positive adjustable)")
+        @DisplayName("LM338 has no document read: it is never a replacement for a known LM317")
         void lm317AndLm338ShouldBeCompatible() {
             double similarity = calculator.calculateSimilarity("LM317", "LM338", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Positive adjustable regulators should be compatible");
+            assertEquals(0.0, similarity, 1e-9, "LM338 is unknown (5 A part against a 1.5 A part)");
         }
 
         @Test
-        @DisplayName("LM317 (positive) and LM337 (negative) should have low similarity")
+        @DisplayName("LM317 (positive) and LM337 (negative) is a critical mismatch")
         void lm317AndLm337ShouldHaveLowSimilarity() {
             double similarity = calculator.calculateSimilarity("LM317", "LM337", registry);
-            assertEquals(LOW_SIMILARITY, similarity, 0.01, "Positive and negative adjustable should have low similarity");
+            assertEquals(MISMATCH, similarity, 1e-9, "Positive and negative adjustable is a polarity mismatch");
         }
     }
 
@@ -180,17 +190,18 @@ class VoltageRegulatorSimilarityCalculatorTest {
     class PackageCodeTests {
 
         @Test
-        @DisplayName("TO-220 package variants should be compatible")
+        @DisplayName("TO-220 ordering variants of one device are the same part")
         void to220PackageVariantsShouldBeCompatible() {
-            double similarity = calculator.calculateSimilarity("LM7805CT", "LM7805T", registry);
+            // TI lm340.pdf: LM7805CT/NOPB and LM340T-5.0/NOPB are both TO-220 (NDE), 0..125 C, marked LM340T5 7805
+            double similarity = calculator.calculateSimilarity("LM7805CT/NOPB", "LM340T-5.0/NOPB", registry);
             assertTrue(similarity >= HIGH_SIMILARITY, "TO-220 variants should be compatible");
         }
 
         @Test
-        @DisplayName("Different packages same regulator should have high similarity")
+        @DisplayName("Different packages of the same regulator are below the replacement minimum")
         void differentPackagesSameRegulatorShouldHaveHighSimilarity() {
-            double similarity = calculator.calculateSimilarity("LM7805T", "LM7805MP", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY, "Different packages should still have high similarity");
+            double similarity = calculator.calculateSimilarity("LM7805CT/NOPB", "LM7805MP/NOPB", registry);
+            assertTrue(similarity < 0.75, "TO-220 against SOT-223 is not a drop-in, was " + similarity);
         }
     }
 }

@@ -83,6 +83,13 @@ units:
     intent: "How are function, voltage, current and package read from a diode part number, which families and ordering suffixes are decoded from which manufacturer document, and what comes back for anything else?"
     description: "Tables per family with the cited data sheets; the Javadoc lists what is not decoded."
     audience: [developer, agent]
+  - id: voltage-regulator-part-decoding
+    name: Voltage regulator part number decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/VoltageRegulatorPartNumberDecoder.java
+    intent: "Which voltage regulator families are read from a part number (78xx, 79xx, LM317, LM337, the 1117 family, LM2940, LM2937, AP2112, LM2596, LM2576), from which manufacturer ordering documents, and what comes back for anything else?"
+    description: "Grammar per family with the cited ordering documents: topology, fixed or adjustable, polarity, output voltage, current class, package, temperature range, tolerance class; empty for anything not printed in a document."
+    audience: [developer, agent]
   - id: similarity-scoring
     name: Gated similarity scoring
     type: knowledge

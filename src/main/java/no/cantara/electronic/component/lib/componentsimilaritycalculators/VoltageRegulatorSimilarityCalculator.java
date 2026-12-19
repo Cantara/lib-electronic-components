@@ -4,34 +4,40 @@ import no.cantara.electronic.component.lib.ComponentType;
 import no.cantara.electronic.component.lib.PatternRegistry;
 import no.cantara.electronic.component.lib.similarity.config.ComponentTypeMetadata;
 import no.cantara.electronic.component.lib.similarity.config.ComponentTypeMetadataRegistry;
-import no.cantara.electronic.component.lib.similarity.config.SimilarityProfile;
-import no.cantara.electronic.component.lib.similarity.config.ToleranceRule;
 import no.cantara.electronic.component.lib.specs.base.SpecUnit;
 import no.cantara.electronic.component.lib.specs.base.SpecValue;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Optional;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
- * Similarity calculator for voltage regulator components.
+ * Similarity calculator for voltage regulators.
  *
- * Uses metadata-driven comparison based on extracted specs (regulatorType, outputVoltage, polarity, currentRating).
- * Fixed regulators (78xx/79xx) and adjustable regulators (LM317/LM337) are compared using their electrical
- * specifications with known equivalent families as boost.
+ * <p>The first part number is the original, the second the candidate replacement. Regulator type (linear or
+ * step-down, fixed or adjustable), output voltage, polarity, output current class and package come from
+ * {@link VoltageRegulatorPartNumberDecoder}, which knows a part only from the manufacturers' ordering documents. The
+ * specs are scored with {@link GatedSpecScore}: another regulator type, output voltage or polarity is a mismatch on a
+ * CRITICAL spec and gives 0.0 (7805 against 7812, 7805 against 7905, fixed against adjustable). A candidate with a
+ * lower current rating, another package (TO-220 against D2PAK; also a package one of the part numbers does not
+ * name), another temperature range or tolerance class, or from another equivalence series (the 1 A LM2940 against
+ * the 800 mA LM1117; LM2596 against LM2576) is not a drop-in replacement: it is held below the profile minimum.
+ * The same regulator from another vendor ({@code LM7805CT}, {@code MC7805CTG}, {@code L7805CV}: same series, voltage,
+ * package, grade and current class) scores like the same device. A part the decoder does not know has no readable
+ * spec, so it is never a replacement for a known part (0.0); when neither part is known the result is
+ * {@link UndecodedPartScore} (string similarity, capped at 0.4). Two part numbers that are the same text are the
+ * same part: 1.0.</p>
  *
- * Fallback to pattern-based matching for unknown regulator types.
+ * <p>Two package regexes used to disagree: {@code extractBasePart} stripped {@code CT|T|KC|KV|MP|DT} while
+ * {@code extractPackageCode} also took {@code K|H|S}, and a part with a stripped suffix was boosted to at least 0.9
+ * ("same base part"). Both are gone. The packaging and ordering suffixes are the documented codes of
+ * {@link PackagingSuffix}, and the package is the one the ordering table names ({@code K} as TO-3 and {@code H} as
+ * TO-39 appear in no document read, so they are unknown). The old boost, which made any two 78xx parts of the same
+ * voltage 0.9 whatever their package, is replaced by the package gate above.</p>
  */
 public class VoltageRegulatorSimilarityCalculator implements ComponentSimilarityCalculator {
     private static final Logger logger = LoggerFactory.getLogger(VoltageRegulatorSimilarityCalculator.class);
     private final ComponentTypeMetadataRegistry metadataRegistry;
-
-    private static final double HIGH_SIMILARITY = 0.9;
-    private static final double MEDIUM_SIMILARITY = 0.7;
-    private static final double LOW_SIMILARITY = 0.3;
 
     public VoltageRegulatorSimilarityCalculator() {
         this.metadataRegistry = ComponentTypeMetadataRegistry.getInstance();
@@ -39,465 +45,100 @@ public class VoltageRegulatorSimilarityCalculator implements ComponentSimilarity
 
     @Override
     public boolean isApplicable(ComponentType type) {
-        // Handle null type
         if (type == null) {
             return false;
         }
-
-        return type == ComponentType.VOLTAGE_REGULATOR ||
-                //type == ComponentType.VOLTAGE_REGULATOR_LINEAR_TI ||
-                //type == ComponentType.VOLTAGE_REGULATOR_LINEAR_ON ||
-                type.name().startsWith("VOLTAGE_REGULATOR");
+        return type == ComponentType.VOLTAGE_REGULATOR || type.name().startsWith("VOLTAGE_REGULATOR");
     }
-
 
     @Override
     public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry registry) {
-        if (mpn1 == null || mpn2 == null) return 0.0;
-
-        // First check if both MPNs match voltage regulator patterns
-        if (!isVoltageRegulator(mpn1) || !isVoltageRegulator(mpn2)) {
+        if (mpn1 == null || mpn2 == null) {
             return 0.0;
         }
-
         logger.debug("Comparing voltage regulators: {} vs {}", mpn1, mpn2);
 
-        // Get metadata for spec-based comparison
+        // The same part number is the same part, known or not.
+        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+            return GatedSpecScore.SAME_PART;
+        }
+
+        VoltageRegulatorPartNumberDecoder.Decoded spec1 = VoltageRegulatorPartNumberDecoder.decode(mpn1);
+        VoltageRegulatorPartNumberDecoder.Decoded spec2 = VoltageRegulatorPartNumberDecoder.decode(mpn2);
+        logger.trace("Spec1: {}, Spec2: {}", spec1, spec2);
+
         Optional<ComponentTypeMetadata> metadataOpt = metadataRegistry.getMetadata(ComponentType.VOLTAGE_REGULATOR);
-        if (metadataOpt.isPresent()) {
-            logger.trace("Using metadata-driven comparison for voltage regulators");
-            return calculateMetadataDrivenSimilarity(mpn1, mpn2, metadataOpt.get());
+
+        // Neither part number is in a document table (or there are no rules to score with): nothing is known
+        // about the ratings, so this is a capped pattern score, never "equivalent".
+        if ((spec1.isEmpty() && spec2.isEmpty()) || metadataOpt.isEmpty()) {
+            // The type detector sends parts that are not regulators here (BD139 is detected as a ROHM regulator), so
+            // the capped string score only applies when both part numbers carry a regulator family stem.
+            if (!hasRegulatorStem(mpn1) || !hasRegulatorStem(mpn2)) {
+                return 0.0;
+            }
+            return UndecodedPartScore.score(PackagingSuffix.base(mpn1), PackagingSuffix.base(mpn2));
         }
 
-        // Fallback to pattern-based matching if metadata not available
-        logger.trace("No metadata found for VOLTAGE_REGULATOR, using pattern-based fallback");
-        return calculateRegulatorTypeBasedSimilarity(mpn1, mpn2);
-    }
+        ComponentTypeMetadata metadata = metadataOpt.get();
+        boolean both = !spec1.isEmpty() && !spec2.isEmpty();
 
-    /**
-     * Calculate similarity using metadata-driven weighted comparison.
-     * Extracts specs from MPNs and uses tolerance rules for comparison.
-     */
-    private double calculateMetadataDrivenSimilarity(String mpn1, String mpn2, ComponentTypeMetadata metadata) {
-        SimilarityProfile profile = metadata.getDefaultProfile();
+        // The decoder gives the core fields all or none, so with one unknown part every spec is unreadable.
+        GatedSpecScore score = new GatedSpecScore(metadata.getDefaultProfile());
+        score.add(metadata.getSpecConfig("regulatorType"),
+                both ? new SpecValue<>(regulatorType(spec1), SpecUnit.NONE) : null,
+                both ? new SpecValue<>(regulatorType(spec2), SpecUnit.NONE) : null);
+        score.add(metadata.getSpecConfig("outputVoltage"),
+                both ? new SpecValue<>(voltage(spec1), SpecUnit.NONE) : null,
+                both ? new SpecValue<>(voltage(spec2), SpecUnit.NONE) : null);
+        score.add(metadata.getSpecConfig("polarity"),
+                both ? new SpecValue<>(spec1.polarity().get().name(), SpecUnit.NONE) : null,
+                both ? new SpecValue<>(spec2.polarity().get().name(), SpecUnit.NONE) : null);
+        // The replacement must be rated for at least the original's output current
+        score.add(metadata.getSpecConfig("currentRating"),
+                both ? new SpecValue<>(spec1.amps().getAsDouble() * 1000, SpecUnit.MILLIAMPS) : null,
+                both ? new SpecValue<>(spec2.amps().getAsDouble() * 1000, SpecUnit.MILLIAMPS) : null);
+        score.add(metadata.getSpecConfig("package"),
+                both && spec1.packageName().isPresent() ? new SpecValue<>(spec1.packageName().get(), SpecUnit.NONE) : null,
+                both && spec2.packageName().isPresent() ? new SpecValue<>(spec2.packageName().get(), SpecUnit.NONE) : null);
 
-        logger.trace("Using profile: {}", profile);
-
-        // Extract specs from both MPNs
-        String regulatorType1 = extractRegulatorType(mpn1);
-        String regulatorType2 = extractRegulatorType(mpn2);
-        String outputVoltage1 = extractOutputVoltage(mpn1);
-        String outputVoltage2 = extractOutputVoltage(mpn2);
-        String polarity1 = extractPolarity(mpn1);
-        String polarity2 = extractPolarity(mpn2);
-        Integer currentRating1 = extractCurrentRating(mpn1);
-        Integer currentRating2 = extractCurrentRating(mpn2);
-        String package1 = extractPackage(mpn1);
-        String package2 = extractPackage(mpn2);
-
-        logger.trace("MPN1 specs: type={}, voltage={}, polarity={}, current={}A, package={}",
-                regulatorType1, outputVoltage1, polarity1, currentRating1, package1);
-        logger.trace("MPN2 specs: type={}, voltage={}, polarity={}, current={}A, package={}",
-                regulatorType2, outputVoltage2, polarity2, currentRating2, package2);
-
-        // Short-circuit: Different regulator types (fixed vs adjustable) are not interchangeable
-        if (regulatorType1 != null && regulatorType2 != null && !regulatorType1.equals(regulatorType2)) {
-            logger.debug("Different regulator types: {} vs {} -> LOW_SIMILARITY", regulatorType1, regulatorType2);
-            return LOW_SIMILARITY;
+        // The metadata rules alone let non-drop-in candidates through: the package spec is MEDIUM, a current rating
+        // up to 10 % low is "marginal", and nothing compares the series, temperature range or tolerance class. Such
+        // a candidate is held below the profile minimum. A package one of the parts does not name (a bare LM7805) is
+        // unreadable, so it is a mismatch too.
+        boolean hold = false;
+        if (both) {
+            hold = spec2.amps().getAsDouble() < spec1.amps().getAsDouble()
+                    || !spec1.series().equals(spec2.series())
+                    || spec1.packageName().isEmpty() || spec2.packageName().isEmpty()
+                    || !spec1.packageName().equals(spec2.packageName())
+                    || differsWhenBothKnown(spec1.temperatureRange(), spec2.temperatureRange())
+                    || differsWhenBothKnown(spec1.tolerance(), spec2.tolerance());
         }
-
-        // Short-circuit: Different polarity regulators are not interchangeable
-        if (polarity1 != null && polarity2 != null && !polarity1.equals(polarity2)) {
-            logger.debug("Different polarity: {} vs {} -> LOW_SIMILARITY", polarity1, polarity2);
-            return LOW_SIMILARITY;
-        }
-
-        // Short-circuit: For fixed regulators, different output voltages are not interchangeable
-        if ("fixed".equals(regulatorType1) && outputVoltage1 != null && outputVoltage2 != null &&
-                !outputVoltage1.equals(outputVoltage2)) {
-            logger.debug("Fixed regulators with different voltages: {} vs {} -> LOW_SIMILARITY",
-                    outputVoltage1, outputVoltage2);
-            return LOW_SIMILARITY;
-        }
-
-        double totalScore = 0.0;
-        double maxPossibleScore = 0.0;
-
-        // Compare regulatorType (CRITICAL)
-        ComponentTypeMetadata.SpecConfig regulatorTypeConfig = metadata.getSpecConfig("regulatorType");
-        if (regulatorTypeConfig != null && regulatorType1 != null && regulatorType2 != null) {
-            ToleranceRule rule = regulatorTypeConfig.getToleranceRule();
-            SpecValue<String> orig = new SpecValue<>(regulatorType1, SpecUnit.NONE);
-            SpecValue<String> cand = new SpecValue<>(regulatorType2, SpecUnit.NONE);
-            double specScore = rule.compare(orig, cand);
-            double specWeight = profile.getEffectiveWeight(regulatorTypeConfig.getImportance());
-            totalScore += specScore * specWeight;
-            maxPossibleScore += specWeight;
-            logger.trace("RegulatorType comparison: score={}, weight={}, contribution={}",
-                    specScore, specWeight, specScore * specWeight);
-        }
-
-        // Compare outputVoltage (CRITICAL)
-        ComponentTypeMetadata.SpecConfig outputVoltageConfig = metadata.getSpecConfig("outputVoltage");
-        if (outputVoltageConfig != null && outputVoltage1 != null && outputVoltage2 != null) {
-            ToleranceRule rule = outputVoltageConfig.getToleranceRule();
-            SpecValue<String> orig = new SpecValue<>(outputVoltage1, SpecUnit.NONE);
-            SpecValue<String> cand = new SpecValue<>(outputVoltage2, SpecUnit.NONE);
-            double specScore = rule.compare(orig, cand);
-            double specWeight = profile.getEffectiveWeight(outputVoltageConfig.getImportance());
-            totalScore += specScore * specWeight;
-            maxPossibleScore += specWeight;
-            logger.trace("OutputVoltage comparison: score={}, weight={}, contribution={}",
-                    specScore, specWeight, specScore * specWeight);
-        }
-
-        // Compare polarity (CRITICAL)
-        ComponentTypeMetadata.SpecConfig polarityConfig = metadata.getSpecConfig("polarity");
-        if (polarityConfig != null && polarity1 != null && polarity2 != null) {
-            ToleranceRule rule = polarityConfig.getToleranceRule();
-            SpecValue<String> orig = new SpecValue<>(polarity1, SpecUnit.NONE);
-            SpecValue<String> cand = new SpecValue<>(polarity2, SpecUnit.NONE);
-            double specScore = rule.compare(orig, cand);
-            double specWeight = profile.getEffectiveWeight(polarityConfig.getImportance());
-            totalScore += specScore * specWeight;
-            maxPossibleScore += specWeight;
-            logger.trace("Polarity comparison: score={}, weight={}, contribution={}",
-                    specScore, specWeight, specScore * specWeight);
-        }
-
-        // Compare currentRating (HIGH)
-        ComponentTypeMetadata.SpecConfig currentConfig = metadata.getSpecConfig("currentRating");
-        if (currentConfig != null && currentRating1 != null && currentRating2 != null) {
-            ToleranceRule rule = currentConfig.getToleranceRule();
-            SpecValue<Integer> orig = new SpecValue<>(currentRating1, SpecUnit.MILLIAMPS);
-            SpecValue<Integer> cand = new SpecValue<>(currentRating2, SpecUnit.MILLIAMPS);
-            double specScore = rule.compare(orig, cand);
-            double specWeight = profile.getEffectiveWeight(currentConfig.getImportance());
-            totalScore += specScore * specWeight;
-            maxPossibleScore += specWeight;
-            logger.trace("CurrentRating comparison: score={}, weight={}, contribution={}",
-                    specScore, specWeight, specScore * specWeight);
-        }
-
-        // Compare package (MEDIUM)
-        ComponentTypeMetadata.SpecConfig packageConfig = metadata.getSpecConfig("package");
-        if (packageConfig != null && package1 != null && package2 != null) {
-            ToleranceRule rule = packageConfig.getToleranceRule();
-            SpecValue<String> orig = new SpecValue<>(package1, SpecUnit.NONE);
-            SpecValue<String> cand = new SpecValue<>(package2, SpecUnit.NONE);
-            double specScore = rule.compare(orig, cand);
-            double specWeight = profile.getEffectiveWeight(packageConfig.getImportance());
-            totalScore += specScore * specWeight;
-            maxPossibleScore += specWeight;
-            logger.trace("Package comparison: score={}, weight={}, contribution={}",
-                    specScore, specWeight, specScore * specWeight);
-        }
-
-        // Normalize to [0.0, 1.0]
-        double similarity = maxPossibleScore > 0 ? totalScore / maxPossibleScore : 0.0;
-
-        // Check for known equivalent/compatible regulators and boost score if applicable
-        if (areCompatibleRegulators(mpn1, mpn2)) {
-            logger.trace("Known compatible regulators detected, boosting similarity");
-            similarity = Math.max(similarity, HIGH_SIMILARITY);
-        }
-
+        score.holdBelowMinimumIf(hold);
+        double similarity = score.result();
         logger.debug("Final similarity: {}", similarity);
         return similarity;
     }
 
-    /**
-     * Check if two regulators are known to be compatible (e.g., LM317/LM350/LM338 family).
-     */
-    private boolean areCompatibleRegulators(String mpn1, String mpn2) {
-        // Same regulator with different packages
-        String base1 = extractBasePart(mpn1);
-        String base2 = extractBasePart(mpn2);
-        if (base1.equals(base2)) {
-            return true;
-        }
+    /** The device numbers of the regulator families this library meets: 78xx/79xx, 317/337/338/350, 1117 and so on. */
+    private static final java.util.regex.Pattern REGULATOR_STEM = java.util.regex.Pattern.compile(
+            "(?:^|[A-Z])(?:7[89]L?\\d{2}|3(?:17|37|38|50)|1117|29(?:37|40)|25(?:76|96)|1584|2112)"
+                    + "|^(?:MCP170[02]|TPS7|TLV7|LM2[0-9]{3}|AP2112|AMS1117|LD1117)");
 
-        // Compatible adjustable regulator families
-        if (isAdjustableRegulator(mpn1) && isAdjustableRegulator(mpn2)) {
-            return areCompatibleAdjustableRegulators(base1, base2);
-        }
-
-        // Compatible fixed regulators (same voltage, same polarity, different manufacturer)
-        if (isFixedRegulator(mpn1) && isFixedRegulator(mpn2)) {
-            String voltage1 = extractVoltage(mpn1);
-            String voltage2 = extractVoltage(mpn2);
-            boolean samePolarity = (mpn1.contains("78") && mpn2.contains("78")) ||
-                    (mpn1.contains("79") && mpn2.contains("79"));
-            return voltage1.equals(voltage2) && samePolarity;
-        }
-
-        return false;
+    private static boolean hasRegulatorStem(String mpn) {
+        return REGULATOR_STEM.matcher(mpn.trim().toUpperCase(java.util.Locale.ROOT)).find();
     }
 
-    /**
-     * Calculate similarity based on regulator type (fixed/adjustable), voltage, and polarity.
-     * This is the fallback method when metadata is not available.
-     */
-    private double calculateRegulatorTypeBasedSimilarity(String mpn1, String mpn2) {
-
-        // Handle adjustable voltage regulators first
-        if (isAdjustableRegulator(mpn1) && isAdjustableRegulator(mpn2)) {
-            // Extract base parts without package codes
-            String base1 = extractBasePart(mpn1);
-            String base2 = extractBasePart(mpn2);
-
-            if (base1.equals(base2)) {
-                logger.debug("Same adjustable regulator with different packages");
-                return HIGH_SIMILARITY;
-            }
-
-            // Check compatible families (LM317/LM350/LM338)
-            if (areCompatibleAdjustableRegulators(base1, base2)) {
-                logger.debug("Compatible adjustable regulators");
-                return HIGH_SIMILARITY;
-            }
-            return LOW_SIMILARITY;
-        }
-
-        // Handle fixed voltage regulators (78xx/79xx series)
-        if (isFixedRegulator(mpn1) && isFixedRegulator(mpn2)) {
-            String voltage1 = extractVoltage(mpn1);
-            String voltage2 = extractVoltage(mpn2);
-            boolean samePolarity = (mpn1.contains("78") && mpn2.contains("78")) ||
-                    (mpn1.contains("79") && mpn2.contains("79"));
-
-            if (voltage1.equals(voltage2) && samePolarity) {
-                // Check if they're the same part with different packages
-                String base1 = extractBasePart(mpn1);
-                String base2 = extractBasePart(mpn2);
-                if (base1.equals(base2)) {
-                    logger.debug("Same fixed regulator with different package codes");
-                    return HIGH_SIMILARITY;
-                }
-                logger.debug("Compatible fixed regulators. Voltages: {} vs {}", voltage1, voltage2);
-                return HIGH_SIMILARITY;
-            }
-            return LOW_SIMILARITY;
-        }
-
-        return LOW_SIMILARITY;
+    private static boolean differsWhenBothKnown(Optional<String> a, Optional<String> b) {
+        return a.isPresent() && b.isPresent() && !a.get().equals(b.get());
     }
 
-
-
-    private boolean areCompatibleAdjustableRegulators(String base1, String base2) {
-        // Positive adjustable regulators
-        Set<String> positiveAdj = Set.of("LM317", "LM338", "LM350");
-        // Negative adjustable regulators
-        Set<String> negativeAdj = Set.of("LM337");
-
-        return (positiveAdj.contains(base1) && positiveAdj.contains(base2)) ||
-                (negativeAdj.contains(base1) && negativeAdj.contains(base2));
+    private static String regulatorType(VoltageRegulatorPartNumberDecoder.Decoded spec) {
+        return spec.topology().get() + " " + spec.kind().get();
     }
 
-    private String extractBasePart(String mpn) {
-        if (mpn == null) return "";
-        // For adjustable regulators
-        if (isAdjustableRegulator(mpn)) {
-            return mpn.replaceAll("(?:[A-Z]*(?:T|K|H|MP|S))?$", "");
-        }
-        // For fixed regulators
-        return mpn.replaceAll("(?:CT|T|KC|KV|MP|DT)$", "");
-    }
-
-    private boolean isVoltageRegulator(String mpn) {
-        if (mpn == null) return false;
-        return mpn.matches("^(?:LM|MC|UA)7[89][0-9]{2}.*") ||  // Fixed voltage regulators
-                mpn.matches("^(?:LM|MC)3(?:17|37|38|50).*");    // Adjustable regulators
-    }
-
-    private boolean isFixedRegulator(String mpn) {
-        return mpn != null && mpn.matches(".*7[89][0-9]{2}.*");
-    }
-
-    private String extractVoltage(String mpn) {
-        if (mpn == null) return "";
-        Matcher m = Pattern.compile("7[89](\\d{2})").matcher(mpn);
-        return m.find() ? m.group(1) : "";
-    }
-
-
-
-
-    private String extractPackageCode(String mpn) {
-        if (mpn == null) return "";
-        Matcher m = Pattern.compile("(?:CT|T|KC|KV|MP|DT|K|H|S)$").matcher(mpn);
-        return m.find() ? m.group() : "";
-    }
-
-    private boolean areCompatiblePackages(String pkg1, String pkg2) {
-        if (pkg1.equals(pkg2)) return true;
-
-        // Known compatible package sets
-        Set<String> powerPkgs = Set.of("T", "CT", "K", "KC", "KV", "MP", "DT");
-        return powerPkgs.contains(pkg1) && powerPkgs.contains(pkg2);
-    }
-
-
-
-    private boolean isAdjustableRegulator(String mpn) {
-        return mpn != null &&
-                (mpn.startsWith("LM317") || mpn.startsWith("LM337") ||
-                        mpn.startsWith("LM338") || mpn.startsWith("LM350"));
-    }
-
-
-
-    private String extractFamily(String mpn) {
-        if (mpn == null) return "";
-        Matcher m = Pattern.compile("(LM3[0-9]{2})").matcher(mpn);
-        return m.find() ? m.group(1) : "";
-    }
-
-    private boolean areCompatibleFamilies(String family1, String family2) {
-        if (family1.equals(family2)) return true;
-
-        // Known compatible families
-        Set<String> positiveAdj = Set.of("LM317", "LM338", "LM350");
-        Set<String> negativeAdj = Set.of("LM337", "LM333");
-
-        return (positiveAdj.contains(family1) && positiveAdj.contains(family2)) ||
-                (negativeAdj.contains(family1) && negativeAdj.contains(family2));
-    }
-
-    // ========== Spec Extraction Methods for Metadata-Driven Comparison ==========
-
-    /**
-     * Extract regulator type from MPN (fixed or adjustable).
-     */
-    private String extractRegulatorType(String mpn) {
-        if (mpn == null) return null;
-        if (isAdjustableRegulator(mpn)) {
-            return "adjustable";
-        } else if (isFixedRegulator(mpn)) {
-            return "fixed";
-        }
-        return null;
-    }
-
-    /**
-     * Extract output voltage from MPN.
-     * For fixed regulators: 05, 12, 15, 24, etc. (from 78xx/79xx pattern)
-     * For adjustable regulators: null (voltage is variable)
-     */
-    private String extractOutputVoltage(String mpn) {
-        if (mpn == null) return null;
-        if (isFixedRegulator(mpn)) {
-            return extractVoltage(mpn);  // Returns "05", "12", "15", etc.
-        }
-        // Adjustable regulators have variable output voltage
-        return null;
-    }
-
-    /**
-     * Extract polarity from MPN (positive or negative).
-     */
-    private String extractPolarity(String mpn) {
-        if (mpn == null) return null;
-
-        // For fixed regulators
-        if (mpn.contains("78")) {
-            return "positive";
-        } else if (mpn.contains("79")) {
-            return "negative";
-        }
-
-        // For adjustable regulators
-        if (mpn.startsWith("LM317") || mpn.startsWith("LM338") || mpn.startsWith("LM350")) {
-            return "positive";
-        } else if (mpn.startsWith("LM337")) {
-            return "negative";
-        }
-
-        return null;
-    }
-
-    /**
-     * Extract current rating from MPN in milliamps.
-     * Returns null if current rating cannot be determined from MPN alone.
-     *
-     * Note: Most common regulators are 1A (1000mA), but there are variations:
-     * - 78Lxx/79Lxx: 100mA (low power)
-     * - 78Mxx/79Mxx: 500mA (medium power)
-     * - 78xx/79xx: 1000mA (standard)
-     * - 78Hxx/79Hxx: 5000mA (high power)
-     * - LM317: 1500mA
-     * - LM338: 5000mA
-     * - LM350: 3000mA
-     * - LM337: 1500mA
-     */
-    private Integer extractCurrentRating(String mpn) {
-        if (mpn == null) return null;
-
-        // Low power: 78L/79L series
-        if (mpn.matches(".*7[89]L[0-9]{2}.*")) {
-            return 100;
-        }
-
-        // Medium power: 78M/79M series
-        if (mpn.matches(".*7[89]M[0-9]{2}.*")) {
-            return 500;
-        }
-
-        // High power: 78H/79H series
-        if (mpn.matches(".*7[89]H[0-9]{2}.*")) {
-            return 5000;
-        }
-
-        // Standard fixed regulators (78xx/79xx): 1A
-        if (isFixedRegulator(mpn) && !mpn.matches(".*7[89][LMH][0-9]{2}.*")) {
-            return 1000;
-        }
-
-        // Adjustable regulators - known types
-        if (mpn.startsWith("LM317")) {
-            return 1500;
-        } else if (mpn.startsWith("LM338")) {
-            return 5000;
-        } else if (mpn.startsWith("LM350")) {
-            return 3000;
-        } else if (mpn.startsWith("LM337")) {
-            return 1500;
-        }
-
-        return null;
-    }
-
-    /**
-     * Extract package type from MPN.
-     * Returns decoded package name (e.g., "TO-220", "TO-3") instead of package code.
-     */
-    private String extractPackage(String mpn) {
-        if (mpn == null) return null;
-
-        String packageCode = extractPackageCode(mpn);
-        if (packageCode.isEmpty()) {
-            return null;
-        }
-
-        // Decode package codes to standard package names
-        switch (packageCode) {
-            case "T":
-            case "CT":
-                return "TO-220";
-            case "K":
-            case "KC":
-            case "KV":
-                return "TO-3";
-            case "H":
-                return "TO-39";
-            case "S":
-            case "MP":
-                return "SOT-223";
-            case "DT":
-                return "TO-252";
-            default:
-                return packageCode;  // Return as-is if unknown
-        }
+    private static String voltage(VoltageRegulatorPartNumberDecoder.Decoded spec) {
+        return spec.volts().isPresent() ? String.valueOf(spec.volts().getAsDouble()) : "ADJUSTABLE";
     }
 }

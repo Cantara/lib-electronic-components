@@ -95,12 +95,12 @@ public class ComponentMatchingTest {
     void testVoltageRegulatorAlternatives() {
         // Fixed voltage regulators
         assertHighSimilarity("LM7805", "MC7805", "Same voltage rating across manufacturers");
-        assertHighSimilarity("LM7805CT", "LM7805T", "Same regulator with different package codes");
+        assertHighSimilarity("LM7805CT/NOPB", "MC7805CTG", "Same 5 V TO-220 0..125 C regulator from TI and onsemi (ordering codes)");
         assertLowSimilarity("LM7805", "LM7812", "Different voltage ratings");
 
         // Adjustable regulators
-        assertHighSimilarity("LM317T", "LM317K", "Same adjustable regulator different packages");
-        assertHighSimilarity("LM317", "LM350", "Compatible adjustable regulators");
+        assertHighSimilarity("LM317D2TG", "LM317D2TR4G", "Same adjustable regulator, rail vs tape and reel");
+        // LM317K (TO-3) and LM350 are in no manufacturer document read: unknown, never a replacement for a known part
         assertLowSimilarity("LM317", "LM7805", "Adjustable vs fixed regulator");
     }
 

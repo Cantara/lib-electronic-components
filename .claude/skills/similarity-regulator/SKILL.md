@@ -1,191 +1,60 @@
 ---
 name: similarity-regulator
-description: Use when working with voltage regulator similarity calculations - comparing 78xx/79xx fixed regulators, LM317/LM337 adjustable regulators, or voltage regulator-specific similarity logic.
+description: Use when working with voltage regulator similarity - VoltageRegulatorPartNumberDecoder (78xx/79xx, LM317/LM337, 1117 family, LM2940/LM2937, AP2112, LM2596/LM2576), GatedSpecScore gates, PackagingSuffix rules, truth rows for regulators.
 ---
 
-# Voltage Regulator Similarity Calculator Skill
+# Voltage Regulator Similarity Skill
 
-Guidance for working with `VoltageRegulatorSimilarityCalculator` in the lib-electronic-components library.
+`VoltageRegulatorSimilarityCalculator` scores regulators with `GatedSpecScore` from fields given by
+`VoltageRegulatorPartNumberDecoder`. The first part number is the original, the second the candidate replacement.
 
----
+For the metadata architecture see `/similarity-metadata`; for the shared gates see `/similarity-calculator-architecture`.
 
-**For metadata-driven similarity architecture**, see `/similarity-metadata`:
-- SpecImportance levels (CRITICAL, HIGH, MEDIUM, LOW, OPTIONAL)
-- ToleranceRule types (exactMatch, percentageTolerance, minimumRequired, etc.)
-- SimilarityProfile contexts (DESIGN_PHASE, REPLACEMENT, COST_OPTIMIZATION, etc.)
-- Calculator integration patterns and gotchas
+## What is decoded, and from which document
 
----
+A part number is decoded only if it is an ordering code or device name printed in a manufacturer document (the URL is
+next to each rule in the decoder). Anything else is `Decoded.EMPTY`: unknown, never a guess.
 
-## Overview
+| Series (group) | Parts | Document |
+|----------------|-------|----------|
+| `78xx` (1 A, positive) | onsemi `MC78xx`, ST `L78xx`, TI `LM7805/12/15`, `LM340` | mc7800-d, l78, lm340 |
+| `79xx` (1 A, negative) | onsemi `MC79xx` | mc7900-d |
+| `78Lxx` (100 mA) | ST `L78Lxx` | l78l |
+| `LM317` / `LM337` (1.5 A, adjustable, +/-) | onsemi, TI | lm317-d, lm317, lm337 |
+| `1117` (800 mA) | TI `LM1117`, `AMS1117`, ST `LD1117` | lm1117, AMS1117 datasheet, ld1117 |
+| `LM2940` (1 A), `LM2937` (500 mA) | TI | lm2940-n, lm2937 |
+| `AP2112` (600 mA) | Diodes Inc | AP2112 |
+| `LM2596`, `LM2576`, `LM2576HV` (3 A buck) | TI | lm2596, lm2576 |
 
-The `VoltageRegulatorSimilarityCalculator` compares voltage regulators based on:
-- **Regulator type** - Fixed (78xx/79xx) vs Adjustable (LM317/LM337)
-- **Output voltage** - Must match for fixed regulators
-- **Polarity** - Positive vs negative
-- **Compatible families** - LM317/LM338/LM350 are compatible
+Fields: series, topology (LINEAR / BUCK), kind (FIXED / ADJUSTABLE), polarity, volts (empty for adjustable), amps
+(current class), package (`TO-220`, `TO-263` = D2PAK/DDPAK, `TO-252` = DPAK, `SOT-223` ...), temperature range, tolerance
+class. A bare `LM7805` gives series, voltage, polarity and current but no package or grade.
 
-## Applicable Types
+Not decoded (unknown, documents not read or not readable): bare `7805`/`7812`/`7905`, `LM7808`, `LM7809`, `LM79xx`,
+`LM338`, `LM350`, `LM317T` variants not in a table (`LM317LZ`), `NCV78xx`, Microchip `MCP1700/1702`, `TPS7xxxx`,
+`TLV7xx`, `MP1584`, `AMS1117-ADJ`.
 
-```java
-ComponentType.VOLTAGE_REGULATOR
-// Any type starting with "VOLTAGE_REGULATOR"
-```
+## Scoring (all through `GatedSpecScore`)
 
-Returns `false` for `null` type.
+- Critical (mismatch is 0.0): regulator type (topology + fixed/adjustable), output voltage, polarity. 7805 vs 7812 = 0.0,
+  7805 vs 7905 = 0.0, fixed vs adjustable = 0.0, buck vs linear = 0.0.
+- Held below the profile minimum (0.74): candidate current below the original's, another package (TO-220 vs D2PAK; a
+  package one part number does not name counts), another temperature range or tolerance class, another series.
+- Unknown against known is 0.0; unknown against unknown is `UndecodedPartScore` (capped 0.4) only when both carry a
+  regulator family stem, else 0.0 (the type detector sends `BD139` here).
+- Same text is 1.0. `LM7805CT/NOPB`, `MC7805CTG`, `L7805CV` (same voltage, TO-220, 0..125 C, 1 A class) are equal.
 
-## Similarity Thresholds
+## Packaging suffix
 
-```java
-HIGH_SIMILARITY = 0.9;   // Same voltage/compatible adjustable
-MEDIUM_SIMILARITY = 0.7; // Related but different specs
-LOW_SIMILARITY = 0.3;    // Different voltage or polarity
-```
+`PackagingSuffix` drops only codes of a read table: onsemi `G`/`R4G`/`RKG` on MC78, MC79, LM317; ST `-TR` on L78
+DPAK/D2PAK; ST L78L `-TR`/`TR`/`-AP`; Diodes `TRG1`. TI `X` (reel size) and `/NOPB` are part of the TI grammar.
 
-## Fixed Voltage Regulators (78xx/79xx)
+## Routing gap
 
-### Positive Regulators (78xx)
-| Part | Output Voltage |
-|------|----------------|
-| 7805 | +5V |
-| 7809 | +9V |
-| 7812 | +12V |
-| 7815 | +15V |
-| 7824 | +24V |
+The type detector gives no type to `LM340`, `LM1117`, `AMS1117`, `LD1117`, `LM2596`, `LM2940`, `LM2937`, and `LM337` is
+an op amp, so `MPNUtils.calculateSimilarity` answers 0.0 for pairs of these even when the calculator scores them high.
 
-### Negative Regulators (79xx)
-| Part | Output Voltage |
-|------|----------------|
-| 7905 | -5V |
-| 7912 | -12V |
-| 7915 | -15V |
-| 7924 | -24V |
+## Adding a part
 
-### Fixed Regulator Rules
-
-```java
-// Same voltage, different manufacturer = HIGH
-calculator.calculateSimilarity("LM7805", "MC7805", registry);
-// Returns 0.9
-
-// Different voltage = LOW
-calculator.calculateSimilarity("LM7805", "LM7812", registry);
-// Returns 0.3
-
-// Positive vs Negative = LOW
-calculator.calculateSimilarity("LM7805", "LM7905", registry);
-// Returns 0.3
-```
-
-## Adjustable Voltage Regulators
-
-### Positive Adjustable (Compatible Family)
-| Part | Current | Equivalent |
-|------|---------|------------|
-| LM317 | 1.5A | LM317T, LM317K, LM317H |
-| LM338 | 5A | Compatible with LM317 |
-| LM350 | 3A | Compatible with LM317 |
-
-### Negative Adjustable
-| Part | Current | Note |
-|------|---------|------|
-| LM337 | 1.5A | Negative equivalent of LM317 |
-
-### Adjustable Regulator Rules
-
-```java
-// Same adjustable regulator, different package = HIGH
-calculator.calculateSimilarity("LM317T", "LM317K", registry);
-// Returns 0.9
-
-// Compatible positive adjustable regulators = HIGH
-calculator.calculateSimilarity("LM317", "LM350", registry);
-// Returns 0.9
-
-// Positive vs Negative adjustable = LOW
-calculator.calculateSimilarity("LM317", "LM337", registry);
-// Returns 0.3
-```
-
-## Package Code Handling
-
-Common package suffixes:
-| Code | Package |
-|------|---------|
-| T | TO-220 |
-| CT | TO-220 (different pinout) |
-| K | TO-3 |
-| KC | TO-3 |
-| KV | TO-3 |
-| H | TO-39 |
-| S | SOT-223 |
-| MP | SOT-223 |
-| DT | TO-252 |
-
-```java
-// Same regulator, different packages = HIGH
-calculator.calculateSimilarity("LM7805CT", "LM7805T", registry);
-// Returns 0.9
-```
-
-## Manufacturer Prefixes
-
-| Prefix | Manufacturer |
-|--------|--------------|
-| LM | National/TI |
-| MC | Motorola/ON Semi |
-| UA | Fairchild |
-| L78 | ST |
-| KA78 | Fairchild |
-
-## Test Examples
-
-```java
-// Same voltage, different manufacturer
-calculator.calculateSimilarity("LM7805", "MC7805", registry);
-// Returns 0.9
-
-// Same adjustable, different package
-calculator.calculateSimilarity("LM317T", "LM317K", registry);
-// Returns 0.9
-
-// Compatible adjustable family
-calculator.calculateSimilarity("LM317", "LM338", registry);
-// Returns 0.9
-
-// Different voltage
-calculator.calculateSimilarity("LM7805", "LM7812", registry);
-// Returns 0.3
-
-// Positive vs negative
-calculator.calculateSimilarity("LM317", "LM337", registry);
-// Returns 0.3
-
-// Non-regulator parts
-calculator.calculateSimilarity("LM358", "LM324", registry);
-// Returns 0.0
-```
-
----
-
-## Learnings & Quirks
-
-### Voltage Detection
-- The `xx` in 78xx/79xx indicates voltage (05=5V, 12=12V)
-- Pattern: `7[89](\d{2})` extracts the voltage code
-
-### Adjustable Detection
-- LM317, LM337, LM338, LM350 are detected by prefix
-- Package suffixes (T, K, H) come after the number
-
-### Cross-Manufacturer Equivalence
-- LM7805 ≈ MC7805 ≈ UA7805 ≈ L7805
-- All major manufacturers make compatible 78xx parts
-
-### Current Rating
-- 78Lxx = 100mA (low power)
-- 78Mxx = 500mA (medium power)
-- 78xx = 1A (standard)
-- 78Hxx = 5A (high power)
-
-<!-- Add new learnings above this line -->
+Read the ordering table, add the rule with the URL and the fields the document gives, add a decoder test row and a
+hostile pair in both levels (calculator and `MPNUtils`), add truth rows with the URL you read.
