@@ -54,7 +54,8 @@ class PackagingSuffixAndCrossTypeTest {
             "1N4148-TR",       // Vishay prints 1N4148TR and 1N4148-TAP, not 1N4148-TR
             "BC546BXX",
             "2N7002KT5G",
-            "TL071CPE4",       // TI E4: no ordering table read, not dropped
+            "LM324NE4",        // TI lm324.pdf lists LM324N and LM324NE4 but the N row is Obsolete: not dropped
+            "LM358PE3",        // TI E3: the table row is Obsolete and E3 is not verified
     })
     void unknownOrOtherFamilySuffixIsKept(String mpn) {
         assertEquals(mpn, PackagingSuffix.base(mpn));

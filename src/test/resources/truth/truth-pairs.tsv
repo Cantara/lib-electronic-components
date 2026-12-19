@@ -248,3 +248,23 @@ voltage_regulator	LM2937ET-3.3/NOPB	LM2937ET-5.0/NOPB	NOT_EQUIVALENT	https://www
 voltage_regulator	AMS1117-3.3	AMS1117CD-3.3	NOT_EQUIVALENT	https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf	same 3.3 V but SOT-223 vs TO-252 package per the ordering table
 voltage_regulator	AMS1117-3.3	AMS1117	NOT_EQUIVALENT	https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf	fixed 3.3 V vs the adjustable version (bare AMS1117 in the ordering table)
 
+opamp	TL072ACP	TL072ACPE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TI orderable table: both PDIP(P) 8, 50 tube, 0 to 70C; E4 suffix variant, rows identical
+opamp	TL072CPWR	TL072CPWRE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TI orderable table: both TSSOP(PW) 8, 2000 tape and reel, 0 to 70C; E4 suffix variant
+opamp	LM358P	LM358PE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm358.pdf	TI orderable table: both PDIP(P) 8, 50 tube, 0 to 70C, marking LM358P; E4 suffix variant
+opamp	LM324DR	LM324DRE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm324.pdf	TI orderable table: both SOIC(D) 14, 2500 tape and reel, 0 to 70C; E4 suffix variant
+opamp	LM358BIDR	LM358BIDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm358.pdf	TI orderable table: both SOIC(D) 8, 2500 tape and reel, -40 to 85C, marking LM358B; G4 suffix variant
+opamp	NE5532P	NE5532PE4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/ne5532.pdf	TI orderable table: both PDIP(P) 8, 50 tube, 0 to 70C; E4 suffix variant
+opamp	LM258DG	LM258DR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm358-d.pdf	onsemi ordering table: both LM258 SOIC-8 -25 to +85C; rail (98) vs tape and reel (2500)
+opamp	LM2904DG	LM2904DR2G	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm358-d.pdf	onsemi ordering table: both LM2904 SOIC-8 -40 to +105C; rail (98) vs tape and reel (2500)
+opamp	LM358P	TL072CP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TL07x titled FET-Input op amps; LM358 input is a PNP bipolar stage (ST lm158.pdf: input PNP transistor); both dual 8-pin
+opamp	LM324N	TL074CN	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	TL07x FET-Input quad vs LM324 PNP bipolar-input quad (ST lm324.pdf); 3-30V single supply vs TL074 4.5-40V
+opamp	LM358P	LM2904P	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm358.pdf	Family comparison: LM358 3 to 30V and 0 to 70C vs LM2904 3 to 26V and -40 to 125C
+opamp	LM358P	LM258P	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm358.pdf	Orderable table: LM358P 0 to 70C vs LM258P -25 to 85C, both PDIP(P) 8
+opamp	LM324N	LM224N	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm324.pdf	Specification table: LM324 0 to 70C vs LM224 -25 to 85C, both PDIP(N) 14
+opamp	TL072CP	TL072IP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	5.3 Recommended Operating Conditions: TL07xC 0 to 70C vs TL07xI -40 to 85C
+opamp	TL072CP	TL072CPS	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tl072.pdf	5.3: PS (SO) package devices 10 to 30V vs other packages 4.5 to 40V; PDIP(P) vs SO(PS), different package
+opamp	NE5532P	NE5534P	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/ne5532.pdf	NE5532 is a dual (title Dual Low-Noise Operational Amplifiers), NE5534 a single (ne5534.pdf); pinout differs
+opamp	NE5532P	SA5532AP	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/ne5532.pdf	5.3: NE5532 0 to 70C vs SA5532A -40 to 85C
+opamp	LM358P	NE5532P	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/ne5532.pdf	NE5532 unity-gain bandwidth 12 MHz and supply plus or minus 5 to 15V vs LM358 0.7 MHz and 3 to 30V single supply (lm358.pdf)
+opamp	MCP6002-I/SN	MCP6002-E/SN	NOT_EQUIVALENT	https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf	Product Identification System: I = -40 to +85C vs E = -40 to +125C
+opamp	LM2904DG	LM2904VDG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/lm358-d.pdf	onsemi ordering table: LM2904 -40 to +105C vs LM2904V -40 to +125C

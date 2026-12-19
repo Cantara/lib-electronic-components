@@ -17,22 +17,22 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | logic | 262 | 106 | 156 | 15/156 | 7/106 | 15/156 | 7/106 | 15/156 | 7/106 | 15/156 | 7/106 |
 | memory | 144 | 38 | 106 | 57/106 | 23/38 | 57/106 | 23/38 | 43/106 | 23/38 | 43/106 | 23/38 |
 | mosfet | 166 | 41 | 125 | 6/125 | 7/41 | 6/125 | 7/41 | 6/125 | 7/41 | 6/125 | 7/41 |
-| opamp | 213 | 73 | 140 | 36/140 | 17/73 | 36/140 | 17/73 | 36/140 | 17/73 | 36/140 | 17/73 |
+| opamp | 233 | 81 | 152 | 43/152 | 33/81 | 32/152 | 33/81 | 0/152 | 33/81 | 0/152 | 33/81 |
 | resistor | 291 | 93 | 198 | 20/198 | 30/93 | 14/198 | 30/93 | 14/198 | 30/93 | 14/198 | 30/93 |
 | transistor | 172 | 68 | 104 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 | 24/104 | 59/68 |
 | voltage_regulator | 297 | 78 | 219 | 21/219 | 21/78 | 21/219 | 21/78 | 0/219 | 21/78 | 0/219 | 21/78 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
 | xvendor-logic | 36 | 32 | 4 | 1/4 | 0/32 | 1/4 | 0/32 | 1/4 | 0/32 | 0/4 | 0/32 |
 | xvendor-mosfet | 1 | 1 | 0 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 |
-| xvendor-opamp | 61 | 36 | 25 | 17/25 | 27/36 | 17/25 | 27/36 | 17/25 | 27/36 | 17/25 | 27/36 |
+| xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 2692 | 750 | 1942 | 270/1942 | 252/750 | 264/1942 | 252/750 | 214/1942 | 252/750 | 205/1942 | 252/750 |
-| **ALL excluding easy-* and xvendor-*** | 2085 | 634 | 1451 | 251/1451 | 219/634 | 245/1451 | 219/634 | 195/1451 | 219/634 | 187/1451 | 219/634 |
+| **ALL** | 2712 | 758 | 1954 | 270/1954 | 245/758 | 251/1954 | 245/758 | 161/1954 | 241/758 | 152/1954 | 241/758 |
+| **ALL excluding easy-* and xvendor-*** | 2105 | 642 | 1463 | 258/1463 | 235/642 | 241/1463 | 235/642 | 159/1463 | 235/642 | 151/1463 | 235/642 |
 
 ## Misclassified at t=0.75
 
-712 of 2692 pairs.
+678 of 2712 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -359,59 +359,29 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | mosfet | `DMN3060L-7` | `DMN3060L-13` | EQUIVALENT | 0.3273 | 141 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
 | missed equivalent | mosfet | `DMP2008UFG-7` | `DMP2008UFG-13` | EQUIVALENT | 0.3385 | 142 | ordering table: same device and package, -7 vs -13 reel packaging code only |
 | missed equivalent | mosfet | `DMP3099LQ-7` | `DMP3099LQ-13` | EQUIVALENT | 0.3333 | 143 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | opamp | `LM258ADR` | `LM258ADRG4` | EQUIVALENT | 0.0000 | 2 | TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, NIPDAU, -25 to 85C, same marking LM258A; only the G4 green suffix differs |
-| missed equivalent | opamp | `LM258AP` | `LM258APE4` | EQUIVALENT | 0.0000 | 3 | TI SLOS068 orderable addendum: both PDIP(P) 8, tube of 50, -25 to 85C, marking LM258AP; only the E4 lead-free suffix differs |
-| missed equivalent | opamp | `LM258DR` | `LM258DRG4` | EQUIVALENT | 0.0000 | 4 | TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, -25 to 85C, marking LM258; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2904BIDR` | `LM2904BIDRG4` | EQUIVALENT | 0.0000 | 5 | TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking L2904B; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2904VQDR` | `LM2904VQDRG4` | EQUIVALENT | 0.0000 | 6 | TI SLOS068 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking L2904V; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2904VQPWR` | `LM2904VQPWRG4` | EQUIVALENT | 0.0000 | 7 | TI SLOS068 orderable addendum: both TSSOP(PW) 8, 2000 T&R, -40 to 125C, marking L2904V; only the G4 suffix differs |
-| false equivalence | opamp | `LM358DR` | `LM358BIDR` | NOT_EQUIVALENT | 1.0000 | 14 | TI SLOS068 family comparison: LM358 3-30V, 0.7MHz GBW, 0 to 70C vs LM358B 3-36V, 1.2MHz GBW, -40 to 85C |
-| false equivalence | opamp | `LM358BIDR` | `LM358BAIDR` | NOT_EQUIVALENT | 1.0000 | 15 | TI SLOS068 family comparison: LM358B offset 3mV max vs LM358BA 2mV max (different offset grade, both SOIC D 8 -40 to 85C) |
-| false equivalence | opamp | `LM358DR` | `LM358PWR` | NOT_EQUIVALENT | 0.9774 | 19 | TI SLOS068 addendum: SOIC(D) 8 vs TSSOP(PW) 8, different package for the same LM358 die |
-| false equivalence | opamp | `LM358DR` | `LM358P` | NOT_EQUIVALENT | 0.9774 | 20 | TI SLOS068 addendum: SOIC(D) 8 T&R vs PDIP(P) 8 tube, different package |
-| false equivalence | opamp | `LM358BIDR` | `LM358BIDDFR` | NOT_EQUIVALENT | 0.9774 | 21 | TI SLOS068 addendum: SOIC(D) 8 vs SOT-23-THIN(DDF) 8, different package |
-| false equivalence | opamp | `LM358BIDR` | `LM358BIDGKR` | NOT_EQUIVALENT | 0.9774 | 22 | TI SLOS068 addendum: SOIC(D) 8 vs VSSOP(DGK) 8, different package |
-| false equivalence | opamp | `TL081CDR` | `TL082CDR` | NOT_EQUIVALENT | 1.0000 | 37 | TI SLOS081 device table: TL081x is single channel, TL082x is dual channel (both SOIC D 8) |
-| false equivalence | opamp | `TL082CDR` | `TL084CDR` | NOT_EQUIVALENT | 1.0000 | 38 | TI SLOS081 device table: TL082x dual in SOIC D 8 vs TL084x quad in SOIC D 14 |
-| false equivalence | opamp | `TL081CP` | `TL082CP` | NOT_EQUIVALENT | 1.0000 | 39 | TI SLOS081 device table: single (TL081x) vs dual (TL082x), both PDIP P 8 |
-| false equivalence | opamp | `TL081CP` | `TL084CN` | NOT_EQUIVALENT | 0.9245 | 40 | TI SLOS081 device table: single PDIP 8 vs quad PDIP N 14 |
-| false equivalence | opamp | `TL081CP` | `TL081IP` | NOT_EQUIVALENT | 1.0000 | 41 | TI SLOS081 addendum: TL081C is 0 to 70C, TL081I is -40 to 85C (both PDIP P 8) |
-| false equivalence | opamp | `TL082CDR` | `TL082IDR` | NOT_EQUIVALENT | 1.0000 | 42 | TI SLOS081 addendum: TL082C 0 to 70C vs TL082I -40 to 85C (both SOIC D 8) |
-| false equivalence | opamp | `TL084CDR` | `TL084QDR` | NOT_EQUIVALENT | 1.0000 | 43 | TI SLOS081 addendum: TL084C 0 to 70C vs TL084Q -40 to 125C (both SOIC D 14) |
-| false equivalence | opamp | `TL082CDR` | `TL082ACDR` | NOT_EQUIVALENT | 1.0000 | 44 | TI SLOS081 electrical characteristics: TL08xC offset 10mV max vs TL08xAC 6mV max |
-| false equivalence | opamp | `TL082ACDR` | `TL082BCDR` | NOT_EQUIVALENT | 1.0000 | 45 | TI SLOS081 electrical characteristics: TL08xAC offset 6mV max vs TL08xBC 3mV max |
-| false equivalence | opamp | `TL082CDR` | `TL082BCDR` | NOT_EQUIVALENT | 1.0000 | 46 | TI SLOS081 electrical characteristics: TL08xC offset 10mV max vs TL08xBC 3mV max |
-| false equivalence | opamp | `TL082CDR` | `TL082CPWR` | NOT_EQUIVALENT | 0.9739 | 47 | TI SLOS081 addendum: SOIC(D) 8 vs TSSOP(PW) 8, different package |
-| false equivalence | opamp | `TL082CDR` | `TL082CP` | NOT_EQUIVALENT | 0.9739 | 48 | TI SLOS081 addendum: SOIC(D) 8 T&R vs PDIP(P) 8 tube, different package |
-| false equivalence | opamp | `TL082CDR` | `TL082CPSR` | NOT_EQUIVALENT | 0.9739 | 49 | TI SLOS081 addendum: SOIC(D) 8 vs SO(PS) 8, different package |
-| false equivalence | opamp | `TL084CDR` | `TL084CN` | NOT_EQUIVALENT | 0.9245 | 50 | TI SLOS081 addendum: SOIC(D) 14 vs PDIP(N) 14, different package |
-| false equivalence | opamp | `TL084CDR` | `TL084CNSR` | NOT_EQUIVALENT | 0.9245 | 51 | TI SLOS081 addendum: SOIC(D) 14 vs SOP(NS) 14, different package |
-| false equivalence | opamp | `TL084CDR` | `TL084CPWR` | NOT_EQUIVALENT | 0.9245 | 52 | TI SLOS081 addendum: SOIC(D) 14 vs TSSOP(PW) 14, different package |
-| false equivalence | opamp | `TL082CDR` | `TL082MJG` | NOT_EQUIVALENT | 0.9739 | 53 | TI SLOS081 addendum: TL082C 0 to 70C SOIC vs TL082M -55 to 125C CDIP (JG) 8 |
-| false equivalence | opamp | `TL084CN` | `TL084MJ` | NOT_EQUIVALENT | 0.9245 | 54 | TI SLOS081 addendum: TL084C 0 to 70C PDIP vs TL084M -55 to 125C CDIP (J) 14 |
-| missed equivalent | opamp | `LM139ADR` | `LM139ADRG4` | EQUIVALENT | 0.0000 | 55 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -55 to 125C, marking LM139A; only the G4 suffix differs |
-| missed equivalent | opamp | `LM139DR` | `LM139DRG4` | EQUIVALENT | 0.0000 | 56 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -55 to 125C, marking LM139; only the G4 suffix differs |
-| missed equivalent | opamp | `LM239ADR` | `LM239ADRG4` | EQUIVALENT | 0.0000 | 57 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -25 to 85C, marking LM239A; only the G4 suffix differs |
-| missed equivalent | opamp | `LM339DR` | `LM339DRG4` | EQUIVALENT | 0.0000 | 58 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, 0 to 70C, marking LM339; only the G4 suffix differs |
-| missed equivalent | opamp | `LM339APWR` | `LM339APWRG4` | EQUIVALENT | 0.0000 | 59 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, 0 to 70C, marking L339A; only the G4 suffix differs |
-| missed equivalent | opamp | `LM339PWR` | `LM339PWRG4` | EQUIVALENT | 0.0000 | 60 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, 0 to 70C, marking L339; only the G4 suffix differs |
-| missed equivalent | opamp | `LM339N` | `LM339NE4` | EQUIVALENT | 0.0000 | 61 | TI SLCS006 orderable addendum: both PDIP(N) 14, tube of 25, 0 to 70C, marking LM339N; only the E4 suffix differs |
-| missed equivalent | opamp | `LM2901PWR` | `LM2901PWRG4` | EQUIVALENT | 0.0000 | 62 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2901DR` | `LM2901DRG4` | EQUIVALENT | 0.0000 | 63 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C, marking LM2901; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2901AVQDR` | `LM2901AVQDRG4` | EQUIVALENT | 0.0000 | 64 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2901VQPWR` | `LM2901VQPWRG4` | EQUIVALENT | 0.0000 | 65 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901V; only the G4 suffix differs |
-| missed equivalent | opamp | `LM211DR` | `LM211DRG4` | EQUIVALENT | 0.0000 | 81 | TI SLCS007 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 85C, marking LM211; only the G4 suffix differs |
-| missed equivalent | opamp | `LM211QDR` | `LM211QDRG4` | EQUIVALENT | 0.0000 | 82 | TI SLCS007 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking LM211Q; only the G4 suffix differs |
-| missed equivalent | opamp | `LM311PWR` | `LM311PWRG4` | EQUIVALENT | 0.0000 | 83 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, 2000 T&R, 0 to 70C, marking L311; only the G4 suffix differs |
-| missed equivalent | opamp | `LM311PW` | `LM311PWG4` | EQUIVALENT | 0.0000 | 84 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, tube of 150, 0 to 70C; only the G4 suffix differs |
-| missed equivalent | opamp | `LM311P` | `LM311PE4` | EQUIVALENT | 0.0000 | 85 | TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C; only the E4 suffix differs |
-| missed equivalent | opamp | `LM211P` | `LM211PE4` | EQUIVALENT | 0.0000 | 86 | TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, -40 to 85C; only the E4 suffix differs |
-| missed equivalent | opamp | `LM311D` | `LM311DR` | EQUIVALENT | 0.0000 | 87 | TI SLCS007 orderable addendum: both SOIC(D) 8, 0 to 70C, marking LM311; tube of 75 vs 2500 T&R is the only difference |
-| missed equivalent | opamp | `LM211D` | `LM211DR` | EQUIVALENT | 0.0000 | 88 | TI SLCS007 orderable addendum: both SOIC(D) 8, -40 to 85C, marking LM211; tube of 75 vs 2500 T&R is the only difference |
-| missed equivalent | opamp | `LM211PW` | `LM211PWR` | EQUIVALENT | 0.0000 | 89 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, -40 to 85C, marking L211; tube of 150 vs 2000 T&R is the only difference |
-| missed equivalent | opamp | `LM311PW` | `LM311PWR` | EQUIVALENT | 0.0000 | 90 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, 0 to 70C, marking L311; tube of 150 vs 2000 T&R is the only difference |
+| missed equivalent | opamp | `TL084HIDYYR` | `TL084HIDYYRG4` | EQUIVALENT | 0.3385 | 36 | TI SLOS081 orderable addendum: both SOT-23-THIN 14, 3000 T&R, -40 to 125C, marking T084HDYY; only the G4 suffix differs |
+| missed equivalent | opamp | `LM139ADR` | `LM139ADRG4` | EQUIVALENT | 0.3200 | 55 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -55 to 125C, marking LM139A; only the G4 suffix differs |
+| missed equivalent | opamp | `LM139DR` | `LM139DRG4` | EQUIVALENT | 0.3111 | 56 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -55 to 125C, marking LM139; only the G4 suffix differs |
+| missed equivalent | opamp | `LM239ADR` | `LM239ADRG4` | EQUIVALENT | 0.3200 | 57 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -25 to 85C, marking LM239A; only the G4 suffix differs |
+| missed equivalent | opamp | `LM339DR` | `LM339DRG4` | EQUIVALENT | 0.3111 | 58 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, 0 to 70C, marking LM339; only the G4 suffix differs |
+| missed equivalent | opamp | `LM339APWR` | `LM339APWRG4` | EQUIVALENT | 0.3273 | 59 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, 0 to 70C, marking L339A; only the G4 suffix differs |
+| missed equivalent | opamp | `LM339PWR` | `LM339PWRG4` | EQUIVALENT | 0.3200 | 60 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, 0 to 70C, marking L339; only the G4 suffix differs |
+| missed equivalent | opamp | `LM339N` | `LM339NE4` | EQUIVALENT | 0.3000 | 61 | TI SLCS006 orderable addendum: both PDIP(N) 14, tube of 25, 0 to 70C, marking LM339N; only the E4 suffix differs |
+| missed equivalent | opamp | `LM2901PWR` | `LM2901PWRG4` | EQUIVALENT | 0.3273 | 62 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901; only the G4 suffix differs |
+| missed equivalent | opamp | `LM2901DR` | `LM2901DRG4` | EQUIVALENT | 0.3200 | 63 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C, marking LM2901; only the G4 suffix differs |
+| missed equivalent | opamp | `LM2901AVQDR` | `LM2901AVQDRG4` | EQUIVALENT | 0.3385 | 64 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C; only the G4 suffix differs |
+| missed equivalent | opamp | `LM2901VQPWR` | `LM2901VQPWRG4` | EQUIVALENT | 0.3385 | 65 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901V; only the G4 suffix differs |
+| missed equivalent | opamp | `LM211DR` | `LM211DRG4` | EQUIVALENT | 0.3111 | 81 | TI SLCS007 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 85C, marking LM211; only the G4 suffix differs |
+| missed equivalent | opamp | `LM211QDR` | `LM211QDRG4` | EQUIVALENT | 0.3200 | 82 | TI SLCS007 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking LM211Q; only the G4 suffix differs |
+| missed equivalent | opamp | `LM311PWR` | `LM311PWRG4` | EQUIVALENT | 0.3200 | 83 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, 2000 T&R, 0 to 70C, marking L311; only the G4 suffix differs |
+| missed equivalent | opamp | `LM311PW` | `LM311PWG4` | EQUIVALENT | 0.3111 | 84 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, tube of 150, 0 to 70C; only the G4 suffix differs |
+| missed equivalent | opamp | `LM311P` | `LM311PE4` | EQUIVALENT | 0.3000 | 85 | TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C; only the E4 suffix differs |
+| missed equivalent | opamp | `LM211P` | `LM211PE4` | EQUIVALENT | 0.3000 | 86 | TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, -40 to 85C; only the E4 suffix differs |
+| missed equivalent | opamp | `LM311D` | `LM311DR` | EQUIVALENT | 0.3429 | 87 | TI SLCS007 orderable addendum: both SOIC(D) 8, 0 to 70C, marking LM311; tube of 75 vs 2500 T&R is the only difference |
+| missed equivalent | opamp | `LM211D` | `LM211DR` | EQUIVALENT | 0.3429 | 88 | TI SLCS007 orderable addendum: both SOIC(D) 8, -40 to 85C, marking LM211; tube of 75 vs 2500 T&R is the only difference |
+| missed equivalent | opamp | `LM211PW` | `LM211PWR` | EQUIVALENT | 0.3500 | 89 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, -40 to 85C, marking L211; tube of 150 vs 2000 T&R is the only difference |
+| missed equivalent | opamp | `LM311PW` | `LM311PWR` | EQUIVALENT | 0.3500 | 90 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, 0 to 70C, marking L311; tube of 150 vs 2000 T&R is the only difference |
 | missed equivalent | opamp | `OP07DP` | `OP07DPE4` | EQUIVALENT | 0.0000 | 99 | TI SLOS099 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C, marking OP07DP; only the E4 suffix differs |
-| missed equivalent | opamp | `OP07DD` | `OP07DDR` | EQUIVALENT | 0.0000 | 100 | TI SLOS099 orderable addendum: both SOIC(D) 8, 0 to 70C, marking OP07D; tube of 75 vs 2500 T&R is the only difference |
 | missed equivalent | opamp | `OP-07DPS` | `OP-07DPSR` | EQUIVALENT | 0.0000 | 101 | TI SLOS099 orderable addendum: both SO(PS) 8, 0 to 70C, marking OP-07D; tube of 80 vs 2000 T&R is the only difference |
 | missed equivalent | opamp | `MCP6002-I/SN` | `MCP6002T-I/SN` | EQUIVALENT | 0.0000 | 111 | Microchip DS20001733 product identification system: T = tape and reel; same device, -40 to 85C, 8-lead SOIC |
 | missed equivalent | opamp | `MCP6002-I/MS` | `MCP6002T-I/MS` | EQUIVALENT | 0.0000 | 112 | Microchip DS20001733 product identification system and ordering examples: T = tape and reel only; 8-lead MSOP, industrial |
@@ -419,22 +389,17 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | opamp | `MCP6004-I/SL` | `MCP6004T-I/SL` | EQUIVALENT | 0.0000 | 114 | Microchip DS20001733 ordering examples: T = tape and reel only; 14-lead SOIC, industrial |
 | missed equivalent | opamp | `MCP6004-I/ST` | `MCP6004T-I/ST` | EQUIVALENT | 0.0000 | 115 | Microchip DS20001733 ordering examples: T = tape and reel only; 14-lead TSSOP, industrial |
 | missed equivalent | opamp | `MCP6001-I/OT` | `MCP6001T-I/OT` | EQUIVALENT | 0.0000 | 116 | Microchip DS20001733 product identification system: T = tape and reel only; 5-lead SOT-23, industrial |
-| false equivalence | opamp | `LM358DT` | `LM358ADT` | NOT_EQUIVALENT | 1.0000 | 136 | ST LM158/LM258/LM358 electrical characteristics: LM358 offset 7mV max vs LM358A 3mV max at 25C |
-| false equivalence | opamp | `LM358DT` | `LM358PT` | NOT_EQUIVALENT | 1.0000 | 138 | ST LM158/LM258/LM358 order codes: SO8 vs TSSOP8, different package |
-| false equivalence | opamp | `LM358PT` | `LM358ST` | NOT_EQUIVALENT | 1.0000 | 139 | ST LM158/LM258/LM358 order codes: TSSOP8 vs MiniSO8, different package |
-| false equivalence | opamp | `LM358DT` | `LM358QT` | NOT_EQUIVALENT | 1.0000 | 140 | ST LM158/LM258/LM358 order codes: SO8 vs DFN8 2x2, different package |
-| false equivalence | opamp | `LM358APT` | `LM358AST` | NOT_EQUIVALENT | 1.0000 | 141 | ST LM158/LM258/LM358 order codes: TSSOP8 vs MiniSO8, different package |
-| missed equivalent | opamp | `LM2904D` | `LM2904DT` | EQUIVALENT | 0.0000 | 143 | ST LM2904 order codes: both SO8, -40 to 125C, marking 2904; tube vs tape and reel is the only difference |
-| missed equivalent | opamp | `LM393D` | `LM393DT` | EQUIVALENT | 0.0000 | 149 | ST LM193/LM293/LM393 ordering table: both SO8, 0 to 70C, marking 393; tube vs tape and reel is the only difference |
-| missed equivalent | opamp | `LM293D` | `LM293DT` | EQUIVALENT | 0.0000 | 150 | ST LM193/LM293/LM393 ordering table: both SO8, -40 to 105C, marking 293; tube vs tape and reel is the only difference |
+| missed equivalent | opamp | `LM2904D` | `LM2904DT` | EQUIVALENT | 0.3500 | 143 | ST LM2904 order codes: both SO8, -40 to 125C, marking 2904; tube vs tape and reel is the only difference |
+| missed equivalent | opamp | `LM393D` | `LM393DT` | EQUIVALENT | 0.3429 | 149 | ST LM193/LM293/LM393 ordering table: both SO8, 0 to 70C, marking 393; tube vs tape and reel is the only difference |
+| missed equivalent | opamp | `LM293D` | `LM293DT` | EQUIVALENT | 0.3429 | 150 | ST LM193/LM293/LM393 ordering table: both SO8, -40 to 105C, marking 293; tube vs tape and reel is the only difference |
 | missed equivalent | opamp | `MC33078DG` | `MC33078DR2G` | EQUIVALENT | 0.0000 | 158 | onsemi MC33078/D ordering information: both SOIC-8 Pb-free; 98 units per rail vs 2500 tape and reel is the only difference |
 | missed equivalent | opamp | `MC33079DG` | `MC33079DR2G` | EQUIVALENT | 0.0000 | 159 | onsemi MC33078/D ordering information: both SOIC-14 Pb-free; 55 units per rail vs 2500 tape and reel is the only difference |
 | missed equivalent | opamp | `MC33078P` | `MC33078PG` | EQUIVALENT | 0.0000 | 160 | onsemi MC33078/D ordering information: both PDIP-8, 50 units per rail; PG is the Pb-free version of P |
 | missed equivalent | opamp | `MC33079P` | `MC33079PG` | EQUIVALENT | 0.0000 | 161 | onsemi MC33078/D ordering information: both PDIP-14, 25 units per rail; PG is the Pb-free version of P |
-| missed equivalent | opamp | `LM393DG` | `LM393DR2G` | EQUIVALENT | 0.0000 | 167 | onsemi LM393/D ordering information: both SOIC-8, 0 to +70C; 98 units per rail vs 2500 tape and reel is the only difference |
-| missed equivalent | opamp | `LM293DG` | `LM293DR2G` | EQUIVALENT | 0.0000 | 168 | onsemi LM393/D ordering information: both SOIC-8, -25 to +85C; rail vs tape and reel is the only difference |
-| missed equivalent | opamp | `LM2903DG` | `LM2903DR2G` | EQUIVALENT | 0.0000 | 169 | onsemi LM393/D ordering information: both SOIC-8, -40 to +105C; rail vs tape and reel is the only difference |
-| missed equivalent | opamp | `LM2903VDG` | `LM2903VDR2G` | EQUIVALENT | 0.0000 | 170 | onsemi LM393/D ordering information: both SOIC-8, -40 to +125C; rail vs tape and reel is the only difference |
+| missed equivalent | opamp | `LM393DG` | `LM393DR2G` | EQUIVALENT | 0.3111 | 167 | onsemi LM393/D ordering information: both SOIC-8, 0 to +70C; 98 units per rail vs 2500 tape and reel is the only difference |
+| missed equivalent | opamp | `LM293DG` | `LM293DR2G` | EQUIVALENT | 0.3111 | 168 | onsemi LM393/D ordering information: both SOIC-8, -25 to +85C; rail vs tape and reel is the only difference |
+| missed equivalent | opamp | `LM2903DG` | `LM2903DR2G` | EQUIVALENT | 0.3200 | 169 | onsemi LM393/D ordering information: both SOIC-8, -40 to +105C; rail vs tape and reel is the only difference |
+| missed equivalent | opamp | `LM2903VDG` | `LM2903VDR2G` | EQUIVALENT | 0.3273 | 170 | onsemi LM393/D ordering information: both SOIC-8, -40 to +125C; rail vs tape and reel is the only difference |
 | missed equivalent | opamp | `TLV9062IDGKR` | `TLV9062IDGKRG4` | EQUIVALENT | 0.0000 | 177 | TI SBOS839 orderable addendum: both VSSOP(DGK) 8, 2500 T&R, -40 to 125C, marking T062; only the G4 suffix differs |
 | missed equivalent | opamp | `TLV9062IDR` | `TLV9062IDRG4` | EQUIVALENT | 0.0000 | 178 | TI SBOS839 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking TL9062; only the G4 suffix differs |
 | missed equivalent | opamp | `TLV9061IDBVR` | `TLV9061IDBVRG4` | EQUIVALENT | 0.0000 | 179 | TI SBOS839 orderable addendum: both SOT-23(DBV) 5, 3000 T&R, -40 to 125C, marking 1OAF; only the G4 suffix differs |
@@ -442,12 +407,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | opamp | `TLV9062IDSGR` | `TLV9062IDSGT` | EQUIVALENT | 0.0000 | 181 | TI SBOS839 orderable addendum: both WSON(DSG) 8, -40 to 125C, marking T062; large (3000) vs small (250) reel is the only difference |
 | missed equivalent | opamp | `TLV9064IPWR` | `TLV9064IPWT` | EQUIVALENT | 0.0000 | 182 | TI SBOS839 orderable addendum: both TSSOP(PW) 14, -40 to 125C, marking TLV9064; large (2000) vs small (250) reel is the only difference |
 | missed equivalent | opamp | `TLV9064IRUCR` | `TLV9064IRUCRG4` | EQUIVALENT | 0.0000 | 183 | TI SBOS839 orderable addendum: both QFN(RUC) 14, 3000 T&R, -40 to 125C; only the G4 suffix differs |
-| false equivalence | opamp | `LM324DT` | `LM324ADT` | NOT_EQUIVALENT | 1.0000 | 193 | ST LM124/LM224/LM324 order codes: LM324 Vio 5mV max and 250V HBM vs LM324A 3mV max and 800V HBM (both SO14, 0 to 70C) |
-| false equivalence | opamp | `LM324DT` | `LM324WDT` | NOT_EQUIVALENT | 1.0000 | 194 | ST LM124/LM224/LM324 order codes: LM324 ESD 250V HBM vs LM324W 700V HBM (both SO14, 0 to 70C) |
-| false equivalence | opamp | `LM324ADT` | `LM324AWDT` | NOT_EQUIVALENT | 1.0000 | 195 | ST LM124/LM224/LM324 order codes: LM324A 800V HBM vs LM324AW 700V HBM (both SO14, 0 to 70C, 3mV) |
-| false equivalence | opamp | `LM324DT` | `LM324PT` | NOT_EQUIVALENT | 1.0000 | 199 | ST LM124/LM224/LM324 order codes: SO14 vs TSSOP14, different package |
-| false equivalence | opamp | `LM324PT` | `LM324QT` | NOT_EQUIVALENT | 1.0000 | 200 | ST LM124/LM224/LM324 order codes: TSSOP14 vs QFN16 3x3, different package |
-| false equivalence | opamp | `LM324ADT` | `LM324APT` | NOT_EQUIVALENT | 1.0000 | 201 | ST LM124/LM224/LM324 order codes: SO14 vs TSSOP14, different package |
 | missed equivalent | resistor | `AC0402FR-07100KL` | `AC0402FR-13100KL` | EQUIVALENT | 0.0000 | 2 | Yageo AC V.11 ordering code: only reel code differs (07 = 7 inch vs 13 = 13 inch reel); size, tolerance, value same |
 | missed equivalent | resistor | `AC0402FR-0710KL` | `AC0402FR-1310KL` | EQUIVALENT | 0.0000 | 3 | Yageo AC V.11 ordering code: only reel code differs (07 = 7 inch vs 13 = 13 inch reel); size, tolerance, value same |
 | missed equivalent | resistor | `AC0603FR-07100KL` | `AC0603FR-13100KL` | EQUIVALENT | 0.0000 | 4 | Yageo AC V.11 ordering code: only reel code differs (07 = 7 inch vs 13 = 13 inch reel); size, tolerance, value same |
@@ -602,23 +561,33 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | voltage_regulator | `LM2931AZ-5.0G` | `LM2931AZ-5.0RPG` | EQUIVALENT | 0.0000 | 201 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
 | missed equivalent | voltage_regulator | `LM2931Z-5.0G` | `LM2931Z-5.0RAG` | EQUIVALENT | 0.0000 | 202 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
 | missed equivalent | voltage_regulator | `LM2931Z-5.0G` | `LM2931Z-5.0RPG` | EQUIVALENT | 0.0000 | 203 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| false equivalence | xvendor-opamp | `LM358ADGKRG4` | `LM358ADR2G` | NOT_EQUIVALENT | 1.0000 | 16 | onsemi cross-reference tool, search "LM358": TI LM358ADGKRG4 listed only as Similar for onsemi LM358ADR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358APW` | `LM358ADR2G` | NOT_EQUIVALENT | 0.9739 | 17 | onsemi cross-reference tool, search "LM358": TI LM358APW listed only as Similar for onsemi LM358ADR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358APWRG4` | `LM358ADR2G` | NOT_EQUIVALENT | 1.0000 | 18 | onsemi cross-reference tool, search "LM358": TI LM358APWRG4 listed only as Similar for onsemi LM358ADR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358AP` | `LM358ADR2G` | NOT_EQUIVALENT | 0.9739 | 19 | onsemi cross-reference tool, search "LM358": TI LM358AP listed only as Similar for onsemi LM358ADR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358N` | `LM358ADR2G` | NOT_EQUIVALENT | 0.9739 | 20 | onsemi cross-reference tool, search "LM358": TI LM358N listed only as Similar for onsemi LM358ADR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358PE3` | `LM358DR2G` | NOT_EQUIVALENT | 1.0000 | 21 | onsemi cross-reference tool, search "LM358": TI LM358PE3 listed only as Similar for onsemi LM358DR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358PSR` | `LM358DR2G` | NOT_EQUIVALENT | 1.0000 | 22 | onsemi cross-reference tool, search "LM358": TI LM358PSR listed only as Similar for onsemi LM358DR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358P` | `LM358DR2G` | NOT_EQUIVALENT | 0.9739 | 23 | onsemi cross-reference tool, search "LM358": TI LM358P listed only as Similar for onsemi LM358DR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358PWR` | `LM358DMR2G` | NOT_EQUIVALENT | 1.0000 | 24 | onsemi cross-reference tool, search "LM358": TI LM358PWR listed only as Similar for onsemi LM358DMR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358PW` | `LM358DMR2G` | NOT_EQUIVALENT | 0.9739 | 25 | onsemi cross-reference tool, search "LM358": TI LM358PW listed only as Similar for onsemi LM358DMR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM358ADGKR` | `LM358ADR2G` | NOT_EQUIVALENT | 1.0000 | 26 | onsemi cross-reference tool, search "LM358": TI LM358ADGKR listed only as Similar for onsemi LM358ADR2G; stated difference: Pinout Equivalence=No and Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM324ADBR` | `LM324ADR2G` | NOT_EQUIVALENT | 1.0000 | 40 | onsemi cross-reference tool, search "LM324": TI LM324ADBR listed only as Similar for onsemi LM324ADR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM324AN` | `LM324ADR2G` | NOT_EQUIVALENT | 0.9739 | 41 | onsemi cross-reference tool, search "LM324": TI LM324AN listed only as Similar for onsemi LM324ADR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM324ANSR` | `LM324ADR2G` | NOT_EQUIVALENT | 1.0000 | 42 | onsemi cross-reference tool, search "LM324": TI LM324ANSR listed only as Similar for onsemi LM324ADR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM324N` | `LM324DR2G` | NOT_EQUIVALENT | 0.9739 | 43 | onsemi cross-reference tool, search "LM324": TI LM324N listed only as Similar for onsemi LM324DR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM324NSR` | `LM324DR2G` | NOT_EQUIVALENT | 1.0000 | 44 | onsemi cross-reference tool, search "LM324": TI LM324NSR listed only as Similar for onsemi LM324DR2G; stated difference: Package Equivalence=No |
-| false equivalence | xvendor-opamp | `LM324NE3` | `LM324DR2G` | NOT_EQUIVALENT | 1.0000 | 45 | onsemi cross-reference tool, search "LM324": TI LM324NE3 listed only as Similar for onsemi LM324DR2G; stated difference: Package Equivalence=No |
+| missed equivalent | xvendor-opamp | `LM358ADRE4` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 2 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358ADRE4 listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358ADE4` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 3 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358ADE4 listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358ADG4` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 4 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358ADG4 listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358AMX` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 5 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358AMX listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358AM` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 6 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358AM listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358AD` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 7 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358AD listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358DR` | `LM358DR2G` | EQUIVALENT | 0.7400 | 8 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358DR listed as Direct replacement for onsemi LM358DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358DT` | `LM358DR2G` | EQUIVALENT | 0.0000 | 9 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): ST LM358DT listed as Direct replacement for onsemi LM358DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358DRG3` | `LM358DR2G` | EQUIVALENT | 0.0000 | 10 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358DRG3 listed as Direct replacement for onsemi LM358DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358DG4` | `LM358DR2G` | EQUIVALENT | 0.0000 | 11 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358DG4 listed as Direct replacement for onsemi LM358DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358DRE4` | `LM358DR2G` | EQUIVALENT | 0.0000 | 12 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358DRE4 listed as Direct replacement for onsemi LM358DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358M` | `LM358DR2G` | EQUIVALENT | 0.0000 | 13 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358M listed as Direct replacement for onsemi LM358DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358DGKRG4` | `LM358DMR2G` | EQUIVALENT | 0.0000 | 14 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358DGKRG4 listed as Direct replacement for onsemi LM358DMR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM358DGKR` | `LM358DMR2G` | EQUIVALENT | 0.7400 | 15 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358DGKR listed as Direct replacement for onsemi LM358DMR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324PT` | `LM324ADTBR2G` | EQUIVALENT | 0.2000 | 27 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): ST LM324PT listed as Direct replacement for onsemi LM324ADTBR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324KADR` | `LM324DR2G` | EQUIVALENT | 0.2222 | 28 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324KADR listed as Direct replacement for onsemi LM324DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324KAD` | `LM324DR2G` | EQUIVALENT | 0.2222 | 29 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324KAD listed as Direct replacement for onsemi LM324DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324KPW` | `LM324DTBR2G` | EQUIVALENT | 0.1818 | 30 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324KPW listed as Direct replacement for onsemi LM324DTBR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324M` | `LM324DR2G` | EQUIVALENT | 0.2222 | 31 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324M listed as Direct replacement for onsemi LM324DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324AMX` | `LM324ADR2G` | EQUIVALENT | 0.2400 | 32 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324AMX listed as Direct replacement for onsemi LM324ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324AD` | `LM324ADR2G` | EQUIVALENT | 0.0000 | 33 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324AD listed as Direct replacement for onsemi LM324ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324D` | `LM324DR2G` | EQUIVALENT | 0.0000 | 34 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324D listed as Direct replacement for onsemi LM324DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324APW` | `LM324ADTBR2G` | EQUIVALENT | 0.2000 | 35 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324APW listed as Direct replacement for onsemi LM324ADTBR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324PW` | `LM324DTBR2G` | EQUIVALENT | 0.0000 | 36 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324PW listed as Direct replacement for onsemi LM324DTBR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324ADRG4` | `LM324ADR2G` | EQUIVALENT | 0.3200 | 37 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324ADRG4 listed as Direct replacement for onsemi LM324ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324DRG4` | `LM324DR2G` | EQUIVALENT | 0.0000 | 38 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): TI LM324DRG4 listed as Direct replacement for onsemi LM324DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM324DT` | `LM324DR2G` | EQUIVALENT | 0.2667 | 39 | onsemi cross-reference tool, search "LM324" (page https://www.onsemi.com/products/product-services/cross-references?search=LM324): ST LM324DT listed as Direct replacement for onsemi LM324DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `1N4148W-7` | `MMSD4148T1G` | EQUIVALENT | 0.0000 | 49 | onsemi cross-reference tool, search "1N4148" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4148): Diodes Inc 1N4148W-7 listed as Direct replacement for onsemi MMSD4148T1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `1N4148W-7-F` | `MMSD4148T1G` | EQUIVALENT | 0.0000 | 50 | onsemi cross-reference tool, search "1N4148" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4148): Diodes Inc 1N4148W-7-F listed as Direct replacement for onsemi MMSD4148T1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `1N4148W` | `MMSD4148T1G` | EQUIVALENT | 0.0000 | 51 | onsemi cross-reference tool, search "1N4148" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4148): PANJIT 1N4148W listed as Direct replacement for onsemi MMSD4148T1G with Pinout=Yes, Package=Yes, Electrical=Direct |
@@ -629,8 +598,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-diode | `1N4148WSF` | `1N4148WS` | EQUIVALENT | 0.3556 | 56 | onsemi cross-reference tool, search "1N4148" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4148): Lite-On 1N4148WSF listed as Direct replacement for onsemi 1N4148WS with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `1N4148WV` | `SMMSD4148T1G` | EQUIVALENT | 0.0000 | 57 | onsemi cross-reference tool, search "1N4148" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4148): Rectron 1N4148WV listed as Direct replacement for onsemi SMMSD4148T1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `L1N4148WT1G` | `MMSD4148T1G` | EQUIVALENT | 0.0000 | 58 | onsemi cross-reference tool, search "1N4148" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4148): LRC L1N4148WT1G listed as Direct replacement for onsemi MMSD4148T1G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-opamp | `LM2904VQDR` | `LM2904VDR2G` | EQUIVALENT | 0.0000 | 61 | onsemi cross-reference tool, search "LM2904" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2904): TI LM2904VQDR listed as Direct replacement for onsemi LM2904VDR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-opamp | `LM2904VQDRG4` | `LM2904VDR2G` | EQUIVALENT | 0.0000 | 62 | onsemi cross-reference tool, search "LM2904" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2904): TI LM2904VQDRG4 listed as Direct replacement for onsemi LM2904VDR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM2904VQDR` | `LM2904VDR2G` | EQUIVALENT | 0.7400 | 61 | onsemi cross-reference tool, search "LM2904" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2904): TI LM2904VQDR listed as Direct replacement for onsemi LM2904VDR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM2904VQDRG4` | `LM2904VDR2G` | EQUIVALENT | 0.7400 | 62 | onsemi cross-reference tool, search "LM2904" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2904): TI LM2904VQDRG4 listed as Direct replacement for onsemi LM2904VDR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM2904QDRG4Q1` | `NCV2904DR2G` | EQUIVALENT | 0.0000 | 63 | onsemi cross-reference tool, search "LM2904" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2904): TI LM2904QDRG4Q1 listed as Direct replacement for onsemi NCV2904DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM2904DT` | `LM2904DR2G` | EQUIVALENT | 0.0000 | 64 | onsemi cross-reference tool, search "LM2904" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2904): ST LM2904DT listed as Direct replacement for onsemi LM2904DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM2904D` | `LM2904DR2G` | EQUIVALENT | 0.0000 | 65 | onsemi cross-reference tool, search "LM2904" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2904): ST LM2904D listed as Direct replacement for onsemi LM2904DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
@@ -661,17 +630,17 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | xvendor-transistor | `BC857` | `BC857BLT1G` | NOT_EQUIVALENT | 0.9562 | 102 | onsemi cross-reference tool, search "BC857": Nexperia BC857 listed only as Similar for onsemi BC857BLT1G, Electrical Equivalence=Mixed (not Direct); pinout and package Yes |
 | missed equivalent | xvendor-diode | `1N4007GP-E3/54` | `1N4007RLG` | EQUIVALENT | 0.0000 | 106 | onsemi cross-reference tool, search "1N4007" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4007): Vishay 1N4007GP-E3/54 listed as Direct replacement for onsemi 1N4007RLG with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `1N4007G-T` | `1N4007RLG` | EQUIVALENT | 0.0000 | 107 | onsemi cross-reference tool, search "1N4007" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4007): Diodes Inc 1N4007G-T listed as Direct replacement for onsemi 1N4007RLG with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-voltage_regulator | `LM2596SX-ADJ` | `LM2596DSADJR4G` | EQUIVALENT | 0.0000 | 110 | onsemi cross-reference tool, search "LM2596" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2596): TI LM2596SX-ADJ listed as Direct replacement for onsemi LM2596DSADJR4G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM2596SX-ADJ` | `LM2596DSADJR4G` | EQUIVALENT | 0.2286 | 110 | onsemi cross-reference tool, search "LM2596" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2596): TI LM2596SX-ADJ listed as Direct replacement for onsemi LM2596DSADJR4G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-voltage_regulator | `LM2596SX-ADJ/NOPB` | `LM2596DSADJR4G` | EQUIVALENT | 0.0000 | 111 | onsemi cross-reference tool, search "LM2596" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2596): TI LM2596SX-ADJ/NOPB listed as Direct replacement for onsemi LM2596DSADJR4G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-transistor | `MMBT3904T-7-F-01` | `MMBT3904LT1G` | EQUIVALENT | 0.0000 | 113 | onsemi cross-reference tool, search "MMBT3904" (page https://www.onsemi.com/products/product-services/cross-references?search=MMBT3904): Diodes Inc MMBT3904T-7-F-01 listed as Direct replacement for onsemi MMBT3904LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-transistor | `MMBT3904-AU` | `SMMBT3904LT1G` | EQUIVALENT | 0.0000 | 114 | onsemi cross-reference tool, search "MMBT3904" (page https://www.onsemi.com/products/product-services/cross-references?search=MMBT3904): PANJIT MMBT3904-AU listed as Direct replacement for onsemi SMMBT3904LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-transistor | `MMBT3904,215` | `MMBT3904LT1G` | EQUIVALENT | 0.0000 | 115 | onsemi cross-reference tool, search "MMBT3904" (page https://www.onsemi.com/products/product-services/cross-references?search=MMBT3904): Nexperia MMBT3904,215 listed as Direct replacement for onsemi MMBT3904LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-transistor | `MMBT3904-7` | `MMBT3904LT1G` | EQUIVALENT | 0.0000 | 116 | onsemi cross-reference tool, search "MMBT3904" (page https://www.onsemi.com/products/product-services/cross-references?search=MMBT3904): Diodes Inc MMBT3904-7 listed as Direct replacement for onsemi MMBT3904LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-mosfet | `BSS138N` | `BSS138LT1G` | EQUIVALENT | 0.0000 | 117 | onsemi cross-reference tool, search "BSS138" (page https://www.onsemi.com/products/product-services/cross-references?search=BSS138): Infineon BSS138N listed as Direct replacement for onsemi BSS138LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-voltage_regulator | `LM337T` | `LM337TG` | EQUIVALENT | 0.0000 | 118 | onsemi cross-reference tool, search "LM337" (page https://www.onsemi.com/products/product-services/cross-references?search=LM337): Analog Devices LM337T listed as Direct replacement for onsemi LM337TG with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-voltage_regulator | `LM337KTTRG3` | `LM337D2TR4G` | EQUIVALENT | 0.0000 | 119 | onsemi cross-reference tool, search "LM337" (page https://www.onsemi.com/products/product-services/cross-references?search=LM337): TI LM337KTTRG3 listed as Direct replacement for onsemi LM337D2TR4G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-voltage_regulator | `LM337KCE3` | `LM337BTG` | EQUIVALENT | 0.0000 | 120 | onsemi cross-reference tool, search "LM337" (page https://www.onsemi.com/products/product-services/cross-references?search=LM337): TI LM337KCE3 listed as Direct replacement for onsemi LM337BTG with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-voltage_regulator | `LM337SP` | `LM337TG` | EQUIVALENT | 0.0000 | 121 | onsemi cross-reference tool, search "LM337" (page https://www.onsemi.com/products/product-services/cross-references?search=LM337): ST LM337SP listed as Direct replacement for onsemi LM337TG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM337T` | `LM337TG` | EQUIVALENT | 0.3429 | 118 | onsemi cross-reference tool, search "LM337" (page https://www.onsemi.com/products/product-services/cross-references?search=LM337): Analog Devices LM337T listed as Direct replacement for onsemi LM337TG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM337KTTRG3` | `LM337D2TR4G` | EQUIVALENT | 0.2545 | 119 | onsemi cross-reference tool, search "LM337" (page https://www.onsemi.com/products/product-services/cross-references?search=LM337): TI LM337KTTRG3 listed as Direct replacement for onsemi LM337D2TR4G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM337KCE3` | `LM337BTG` | EQUIVALENT | 0.2222 | 120 | onsemi cross-reference tool, search "LM337" (page https://www.onsemi.com/products/product-services/cross-references?search=LM337): TI LM337KCE3 listed as Direct replacement for onsemi LM337BTG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM337SP` | `LM337TG` | EQUIVALENT | 0.2857 | 121 | onsemi cross-reference tool, search "LM337" (page https://www.onsemi.com/products/product-services/cross-references?search=LM337): ST LM337SP listed as Direct replacement for onsemi LM337TG with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC74D,652` | `MC74HC74ADR2G` | EQUIVALENT | 0.0000 | 124 | onsemi cross-reference tool, search "74HC74" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC74): Nexperia 74HC74D,652 listed as Direct replacement for onsemi MC74HC74ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC74PW,112` | `MC74HC74ADTR2G` | EQUIVALENT | 0.0000 | 125 | onsemi cross-reference tool, search "74HC74" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC74): Nexperia 74HC74PW,112 listed as Direct replacement for onsemi MC74HC74ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `CD74HC74M96E4` | `MC74HC74ADR2G` | EQUIVALENT | 0.0000 | 126 | onsemi cross-reference tool, search "74HC74" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC74): TI CD74HC74M96E4 listed as Direct replacement for onsemi MC74HC74ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
@@ -693,10 +662,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-transistor | `BC817-40,235` | `BC817-40LT1G` | EQUIVALENT | 0.0000 | 145 | onsemi cross-reference tool, search "BC817" (page https://www.onsemi.com/products/product-services/cross-references?search=BC817): Nexperia BC817-40,235 listed as Direct replacement for onsemi BC817-40LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `SS14-M3/61T` | `SS14` | EQUIVALENT | 0.1455 | 152 | onsemi cross-reference tool, search "SS14" (page https://www.onsemi.com/products/product-services/cross-references?search=SS14): Vishay SS14-M3/61T listed as Direct replacement for onsemi SS14 with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `SS14A` | `SS14` | EQUIVALENT | 0.3200 | 153 | onsemi cross-reference tool, search "SS14" (page https://www.onsemi.com/products/product-services/cross-references?search=SS14): Yangzhou Yangjie SS14A listed as Direct replacement for onsemi SS14 with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-opamp | `LM2903DR` | `LM2903DR2G` | EQUIVALENT | 0.0000 | 155 | onsemi cross-reference tool, search "LM2903" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2903): ST LM2903DR listed as Direct replacement for onsemi LM2903DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-opamp | `LM833DR` | `LM833DR2G` | EQUIVALENT | 0.0000 | 157 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): TI LM833DR listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM2903DR` | `LM2903DR2G` | EQUIVALENT | 0.3200 | 155 | onsemi cross-reference tool, search "LM2903" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2903): ST LM2903DR listed as Direct replacement for onsemi LM2903DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM833DR` | `LM833DR2G` | EQUIVALENT | 0.3111 | 157 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): TI LM833DR listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM833MM/NOPB` | `LM833DR2G` | EQUIVALENT | 0.0000 | 158 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): TI LM833MM/NOPB listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-opamp | `LM833DT` | `LM833DR2G` | EQUIVALENT | 0.0000 | 159 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): ST LM833DT listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM833DT` | `LM833DR2G` | EQUIVALENT | 0.2667 | 159 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): ST LM833DT listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-voltage_regulator | `MC34063ABD-TR` | `MC34063ADR2G` | EQUIVALENT | 0.0000 | 162 | onsemi cross-reference tool, search "MC34063" (page https://www.onsemi.com/products/product-services/cross-references?search=MC34063): ST MC34063ABD-TR listed as Direct replacement for onsemi MC34063ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-voltage_regulator | `MC34063AD` | `MC34063ADG` | EQUIVALENT | 0.0000 | 163 | onsemi cross-reference tool, search "MC34063" (page https://www.onsemi.com/products/product-services/cross-references?search=MC34063): TI MC34063AD listed as Direct replacement for onsemi MC34063ADG with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-voltage_regulator | `MC34063ADR` | `MC34063ADR2G` | EQUIVALENT | 0.0000 | 164 | onsemi cross-reference tool, search "MC34063" (page https://www.onsemi.com/products/product-services/cross-references?search=MC34063): TI MC34063ADR listed as Direct replacement for onsemi MC34063ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
@@ -737,9 +706,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | memory | `24AA256` | `24FC256` | NOT_EQUIVALENT | 0.9562 | 194 | Device selection table: 24AA256 400 kHz (100 kHz below 2.5V) vs 24FC256 1 MHz |
 | false equivalence | memory | `24LC512` | `24FC512` | NOT_EQUIVALENT | 0.9562 | 198 | Device selection table: 24LC512 400 kHz vs 24FC512 1 MHz |
 | false equivalence | memory | `W25Q32JVSSIQ` | `W25Q32JVSSJQ` | NOT_EQUIVALENT | 1.0000 | 200 | Ordering info: I = -40..+85C, J = Industrial Plus -40..+105C |
-| false equivalence | opamp | `LM358` | `NE5532` | NOT_EQUIVALENT | 1.0000 | 206 | NE5532 unity-gain BW 12 MHz typ; LM358 datasheet GBW 0.7 MHz (non-B) |
-| missed equivalent | opamp | `TL071CP` | `TL071CPE4` | EQUIVALENT | 0.0000 | 212 | TI orderable table: both PDIP(P) 8 tube 0 to 70C; E4 suffix variant |
-| missed equivalent | opamp | `LM2904P` | `LM2904PE4` | EQUIVALENT | 0.0000 | 214 | TI orderable table: both PDIP(P) 8 tube -40 to 125C; E4 suffix variant |
 | missed equivalent | logic | `SN74HC00DR` | `SN74HC00DRG4` | EQUIVALENT | 0.0000 | 220 | TI orderable table: both SOIC(D) 14 T&R 2500, -40 to 85C; G4 suffix variant |
 | missed equivalent | logic | `SN74HC00N` | `SN74HC00NE4` | EQUIVALENT | 0.0000 | 221 | TI orderable table: both PDIP(N) 14 tube 25; E4 suffix variant |
 | missed equivalent | logic | `MC74HC00ADG` | `MC74HC00ADR2G` | EQUIVALENT | 0.0000 | 222 | onsemi ordering table: both SOIC-14 NB HC00A; rail (55) vs tape and reel (2500) |
@@ -751,7 +717,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-77/2692 pairs.
+102/2712 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -790,6 +756,13 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | `24AA1025` | `24LC1025` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
 | memory | `24AA1025T-I/SM` | `24LC1025T-I/SM` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | memory | `25AA010A` | `25LC010A` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
+| opamp | `LM358DR` | `LM2904DR` | NOT_EQUIVALENT | 0.4411 | 0.6274 |
+| opamp | `LM358DR` | `LM358BIDR` | NOT_EQUIVALENT | 0.6274 | 0.4411 |
+| opamp | `LM2904DR` | `LM2904VQDR` | NOT_EQUIVALENT | 0.7400 | 0.6274 |
+| opamp | `TL082CDR` | `TL082MJG` | NOT_EQUIVALENT | 0.5665 | 0.7400 |
+| opamp | `TL084CN` | `TL084MJ` | NOT_EQUIVALENT | 0.5665 | 0.7400 |
+| opamp | `LM741` | `LM741C` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
+| opamp | `LM741A` | `LM741C` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
 | capacitor | `GRM185R61A475KE11` | `GRM185R61C475KE11` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | capacitor | `GRM185R60J106ME15` | `GRM185R60G106ME15` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
 | transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
@@ -809,6 +782,20 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | transistor | `BC546ATA` | `BC547ATA` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC547CTA` | `BC548CTA` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC546BTA` | `BC548BTA` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| xvendor-opamp | `LM358DR` | `LM358DR2G` | EQUIVALENT | 0.7400 | 0.6274 |
+| xvendor-opamp | `LM358DGKR` | `LM358DMR2G` | EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM358APW` | `LM358ADR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM358AP` | `LM358ADR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM358PSR` | `LM358DR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM358P` | `LM358DR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM358PWR` | `LM358DMR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM358PW` | `LM358DMR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM358ADGKR` | `LM358ADR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM2904VQDR` | `LM2904VDR2G` | EQUIVALENT | 0.7400 | 0.6274 |
+| xvendor-opamp | `LM2904VQDRG4` | `LM2904VDR2G` | EQUIVALENT | 0.7400 | 0.6274 |
+| xvendor-opamp | `LM2904VQPWRG4` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
+| xvendor-opamp | `LM2904BIDR` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
+| xvendor-opamp | `LM2904BAIDR` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
 | capacitor | `C0805C104K5RACTU` | `C0805C104K3RACTU` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
 | capacitor | `GRM188B11H102KA01D` | `GRM188B11E102KA01D` | NOT_EQUIVALENT | 0.0000 | 0.9857 |
 | diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
@@ -832,6 +819,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | `24LC256` | `24FC256` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
 | memory | `24AA512` | `24LC512` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
 | memory | `24LC512` | `24FC512` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
+| opamp | `LM358` | `NE5532` | NOT_EQUIVALENT | 0.5665 | 0.7400 |
+| opamp | `LM358` | `LM2904` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
+| opamp | `LM358P` | `LM2904P` | NOT_EQUIVALENT | 0.4411 | 0.6274 |
+| opamp | `LM358P` | `NE5532P` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
 
 ## 95% intervals at t=0.75 (Wilson, per type)
 
@@ -844,18 +835,18 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | logic | 15/156 | 6-15% | 7/106 | 3-13% |
 | memory | 43/106 | 32-50% | 23/38 | 45-74% |
 | mosfet | 6/125 | 2-10% | 7/41 | 9-31% |
-| opamp | 36/140 | 19-34% | 17/73 | 15-34% |
+| opamp | 0/152 | 0-2% | 33/81 | 31-52% |
 | resistor | 14/198 | 4-12% | 30/93 | 24-42% |
 | transistor | 24/104 | 16-32% | 59/68 | 77-93% |
 | voltage_regulator | 0/219 | 0-2% | 21/78 | 18-38% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
 | xvendor-logic | 1/4 | 5-70% | 0/32 | 0-11% |
 | xvendor-mosfet | 0/0 | n/a | 0/1 | 0-79% |
-| xvendor-opamp | 17/25 | 48-83% | 27/36 | 59-86% |
+| xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 214/1942 | 10-12% | 252/750 | 30-37% |
-| **ALL excluding easy-* and xvendor-*** | 195/1451 | 12-15% | 219/634 | 31-38% |
+| **ALL** | 161/1954 | 7-10% | 241/758 | 29-35% |
+| **ALL excluding easy-* and xvendor-*** | 159/1463 | 9-13% | 235/642 | 33-40% |
 
 ## Exceptions thrown by the library
 
