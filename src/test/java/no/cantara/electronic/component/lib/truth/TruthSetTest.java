@@ -48,6 +48,34 @@ class TruthSetTest {
     }
 
     @Test
+    void heldOutSetIsSplitByDocumentAndReportedSeparately() throws IOException {
+        List<TruthSetReport.Row> dev = TruthSetReport.load();
+        List<TruthSetReport.Row> held = TruthSetReport.loadHeldout();
+        assertTrue(TruthSetReport.sharedDocuments(dev, held).isEmpty(),
+                "a source document must not feed both the development and the held-out set: "
+                        + TruthSetReport.sharedDocuments(dev, held));
+        if (held.isEmpty()) {
+            return;
+        }
+        String report = TruthSetReport.render(TruthSetReport.score(held));
+        System.out.println(report);
+        Path target = Path.of("target", "truth-heldout-report.md");
+        Files.createDirectories(target.getParent());
+        Files.writeString(target, report, StandardCharsets.UTF_8);
+        if ("1".equals(System.getenv("TRUTH_UPDATE")) || Boolean.getBoolean("truth.update")) {
+            Files.writeString(Path.of("src", "test", "resources", "truth", "baseline-heldout-report.md"), report,
+                    StandardCharsets.UTF_8);
+        }
+    }
+
+    @Test
+    void wilsonIntervalIsSane() {
+        assertEquals("n/a", TruthSetReport.wilson(0, 0));
+        assertEquals("0-9%", TruthSetReport.wilson(0, 40));
+        assertEquals("18-31%", TruthSetReport.wilson(35, 148));
+    }
+
+    @Test
     void validatorAcceptsAGoodRow() throws IOException {
         parse(OK + "\n# comment\n\n");
     }

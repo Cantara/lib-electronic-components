@@ -4,8 +4,8 @@ import no.cantara.electronic.component.lib.MPNUtils;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -20,7 +20,6 @@ import java.util.TreeMap;
  */
 public final class TruthSetReport {
 
-    public static final String RESOURCE = "/truth/truth-pairs.tsv";
     public static final double[] THRESHOLDS = {0.50, 0.70, 0.75, 0.90};
     public static final double REPORT_THRESHOLD = 0.75;
     private static final double ASYMMETRY = 1e-9;
@@ -39,14 +38,94 @@ public final class TruthSetReport {
     private TruthSetReport() {
     }
 
-    /** Parses and validates the truth file. Throws {@link IllegalStateException} listing every problem. */
+    private static final Path DIR = Path.of("src", "test", "resources", "truth");
+
+    /**
+     * The development set: {@code truth-pairs.tsv} and every {@code dev-*.tsv}. Calculator work may look at these
+     * rows and tune against them.
+     */
     public static List<Row> load() throws IOException {
-        try (InputStream in = TruthSetReport.class.getResourceAsStream(RESOURCE)) {
-            if (in == null) {
-                throw new IllegalStateException("truth file not found on the classpath: " + RESOURCE);
-            }
-            return parse(new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)));
+        return loadFiles(false);
+    }
+
+    /**
+     * The held-out set: every {@code heldout-*.tsv}. It is split from the development set by source document, so
+     * it never shares a document with a development row. It is only measured, never tuned against.
+     */
+    public static List<Row> loadHeldout() throws IOException {
+        return loadFiles(true);
+    }
+
+    /** Parses and validates the files of one set. Throws {@link IllegalStateException} listing every problem. */
+    private static List<Row> loadFiles(boolean heldout) throws IOException {
+        List<Path> files = new ArrayList<>();
+        try (var stream = Files.list(DIR)) {
+            stream.filter(f -> {
+                String n = f.getFileName().toString();
+                return n.endsWith(".tsv") && (heldout ? n.startsWith("heldout-")
+                        : n.equals("truth-pairs.tsv") || n.startsWith("dev-"));
+            }).sorted().forEach(files::add);
         }
+        if (files.isEmpty() && !heldout) {
+            throw new IllegalStateException("truth file not found: " + DIR.resolve("truth-pairs.tsv"));
+        }
+        List<Row> rows = new ArrayList<>();
+        List<String> problems = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        for (Path f : files) {
+            try (BufferedReader r = Files.newBufferedReader(f, StandardCharsets.UTF_8)) {
+                try {
+                    for (Row row : parse(r)) {
+                        String k = row.type() + "|" + pairKey(row.a(), row.b());
+                        if (!seen.add(k)) {
+                            problems.add(f.getFileName() + " line " + row.line() + ": duplicate pair across files "
+                                    + row.a() + " / " + row.b());
+                        }
+                        rows.add(row);
+                    }
+                } catch (IllegalStateException e) {
+                    problems.add(f.getFileName() + ": " + e.getMessage());
+                }
+            }
+        }
+        if (!problems.isEmpty()) {
+            throw new IllegalStateException(String.join("\n", problems));
+        }
+        return rows;
+    }
+
+    private static String pairKey(String a, String b) {
+        String x = a.toUpperCase(Locale.ROOT);
+        String y = b.toUpperCase(Locale.ROOT);
+        return x.compareTo(y) <= 0 ? x + "|" + y : y + "|" + x;
+    }
+
+    /** Source documents (URLs) that appear in both sets; the split is by document, so this must be empty. */
+    public static Set<String> sharedDocuments(List<Row> dev, List<Row> heldout) {
+        Set<String> d = new HashSet<>();
+        for (Row r : dev) {
+            d.add(r.url());
+        }
+        Set<String> shared = new HashSet<>();
+        for (Row r : heldout) {
+            if (d.contains(r.url())) {
+                shared.add(r.url());
+            }
+        }
+        return shared;
+    }
+
+    /** Wilson score interval (95%) for k of n, as a percent string; "n/a" when n is 0. */
+    static String wilson(long k, long n) {
+        if (n == 0) {
+            return "n/a";
+        }
+        double z = 1.96;
+        double p = (double) k / n;
+        double den = 1 + z * z / n;
+        double centre = (p + z * z / (2 * n)) / den;
+        double half = z * Math.sqrt(p * (1 - p) / n + z * z / (4.0 * n * n)) / den;
+        return String.format(Locale.ROOT, "%.0f-%.0f%%", 100 * Math.max(0, centre - half), 100 * Math.min(1, centre + half));
     }
 
     static List<Row> parse(BufferedReader reader) throws IOException {
@@ -197,6 +276,13 @@ public final class TruthSetReport {
                         .append(String.format(Locale.ROOT, "%.4f", s.ba())).append(" |\n");
             }
         }
+        sb.append("\n## 95% intervals at t=").append(t(REPORT_THRESHOLD)).append(" (Wilson, per type)\n\n");
+        sb.append("| type | false-equivalence | interval | recall | interval |\n|---|---|---|---|---|\n");
+        for (var e : byType.entrySet()) {
+            sb.append(intervalLine(e.getKey(), e.getValue()));
+        }
+        sb.append(intervalLine("**ALL**", scored));
+
         sb.append("\n## Exceptions thrown by the library\n\n");
         if (errs.isEmpty()) {
             sb.append("None.\n");
@@ -207,6 +293,15 @@ public final class TruthSetReport {
             }
         }
         return sb.toString();
+    }
+
+    private static String intervalLine(String name, List<Scored> list) {
+        long eq = list.stream().filter(s -> s.row().equivalent()).count();
+        long ne = list.size() - eq;
+        long fe = list.stream().filter(s -> !s.row().equivalent() && s.ab() >= REPORT_THRESHOLD).count();
+        long rc = list.stream().filter(s -> s.row().equivalent() && s.ab() >= REPORT_THRESHOLD).count();
+        return "| " + name + " | " + frac(fe, ne) + " | " + wilson(fe, ne) + " | " + frac(rc, eq) + " | "
+                + wilson(rc, eq) + " |\n";
     }
 
     private static String line(String name, List<Scored> list) {
