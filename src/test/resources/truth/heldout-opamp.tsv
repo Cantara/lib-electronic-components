@@ -9,7 +9,6 @@ opamp	LM2903AVQPWR	LM2903AVQPWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/l
 opamp	LM2903BIDR	LM2903BIDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm393.pdf	TI SLCS005 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking L2903B; only the G4 suffix differs
 opamp	LM2903BIDGKR	LM2903BIDGKRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm393.pdf	TI SLCS005 orderable addendum: both VSSOP(DGK) 8, 2500 T&R, -40 to 125C, marking 903B; only the G4 suffix differs
 opamp	LM193DR	LM193DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm393.pdf	TI SLCS005 orderable addendum: both SOIC(D) 8, 2500 T&R, -55 to 125C, marking LM193; only the G4 suffix differs
-opamp	LM2903DR	LM2903BIDR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm393.pdf	TI SLCS005 features: LM2903B is a drop-in replacement for LM2903; same SOIC(D) 8 and -40 to 125C range in the addendum
 opamp	LM393DR	LM2903DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm393.pdf	TI SLCS005 family comparison: LM393 is 0 to 70C, LM2903 is -40 to 125C (both SOIC D 8 dual comparators)
 opamp	LM393DR	LM293DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm393.pdf	TI SLCS005 family comparison: LM393 is 0 to 70C, LM293 is -25 to 85C
 opamp	LM393DR	LM193DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm393.pdf	TI SLCS005 family comparison: LM393 is 0 to 70C, LM193 is -55 to 125C

@@ -63,7 +63,6 @@ opamp	LM2901PWR	LM2901PWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.p
 opamp	LM2901DR	LM2901DRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C, marking LM2901; only the G4 suffix differs
 opamp	LM2901AVQDR	LM2901AVQDRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C; only the G4 suffix differs
 opamp	LM2901VQPWR	LM2901VQPWRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901V; only the G4 suffix differs
-opamp	LM2901DR	LM2901BIDR	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 features: LM2901B is a drop-in replacement for LM2901; both SOIC(D) 14 and -40 to 125C in the addendum
 opamp	LM339DR	LM2901DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339 is 0 to 70C, LM2901 is -40 to 125C and offset 15mV max (both SOIC D 14 quad comparators)
 opamp	LM339DR	LM239DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339 is 0 to 70C, LM239 is -25 to 85C
 opamp	LM339DR	LM139DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm339.pdf	TI SLCS006 family comparison: LM339 is 0 to 70C, LM139 is -55 to 125C
