@@ -146,6 +146,13 @@ units:
     intent: "How accurate is the similarity score against labels that do not come from the library's own code, and how much of the corpus do the detectors and decoders cover?"
     description: "Labelled part-number pairs with a source document per row, the label rule, how to add a row, how to read the accuracy and coverage reports and what they do not mean."
     audience: [developer, agent]
+  - id: truth-compat
+    name: Compatibility pairs (classes A to D)
+    type: knowledge
+    path: src/test/resources/truth/COMPAT-README.md
+    intent: "Which alternatives are drop-in, need only a rewire, need a new footprint or are only similar, according to datasheet pin tables and package drawings?"
+    description: "Compatibility classes A drop-in, B same footprint with another pinout, C other footprint with the same pin functions, D similar only; the label rules, how to add a row to compat-pairs.tsv and the limits."
+    audience: [developer, agent]
   - id: manufacturer-data
     name: Manufacturer data file
     type: knowledge
