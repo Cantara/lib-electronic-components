@@ -45,12 +45,17 @@ public class ComponentMatchingTest {
 
     @Test
     void testTransistorAlternatives() {
-        // Known equivalent pairs
-        assertHighSimilarity("2N2222", "PN2222", "Known equivalent transistors");
-        assertHighSimilarity("2N2907", "PN2907", "Known equivalent transistors");
+        // Same type with a documented ordering code (onsemi ordering tables, see TransistorPartNumberDecoder)
+        assertHighSimilarity("2N3904", "2N3904RLRAG", "Same transistor on tape and reel");
+        assertHighSimilarity("BC547B", "BC547BTA", "Same transistor in an ammo pack");
 
-        // Package variations
-        assertHighSimilarity("2N2222A", "2N2222", "Same transistor with/without suffix");
+        // A higher documented rating replaces a lower one
+        assertHighSimilarity("BC548", "BC547", "30 V replaced by 45 V");
+
+        // No datasheet was found for the bare 2N2222, PN2222 and 2N2907: nothing is known, so no match
+        assertLowSimilarity("2N2222", "PN2222", "Neither type is in a cited datasheet");
+        assertLowSimilarity("2N2907", "PN2907", "2N2907 is in no cited datasheet");
+        assertLowSimilarity("2N2222A", "2N2222", "2N2222 is in no cited datasheet");
 
         // Should not match
         assertLowSimilarity("2N2222", "2N3904", "Different transistor types");

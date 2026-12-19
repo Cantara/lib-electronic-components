@@ -81,6 +81,35 @@ could not read. `IRF3205` (55 V, 110 A) against `IRF520` (100 V, 9.2 A) scored 0
 - **Tests**: `MosfetPartNumberDecoderTest` asserts every table entry as absolute values; `MosfetHostilePairTest`
   asserts each pair on the calculator and on `MPNUtils.calculateSimilarity`. Against the old calculator 49 of its 64
   cases fail. The golden-master corpus gained 83 part numbers and 651 MOSFET pairs (`make-pairs.py`).
+### Transistor similarity reads documented ratings only (S10, behaviour change)
+
+`TransistorSimilarityCalculator` skipped every spec it could not read, filled in 40 V, 600 mA and TO-92 (or TO-18) for
+types it did not know, and raised hand-written "equivalent groups" to 0.9. Called directly it gave 1.0 for BD139 /
+BD140, TIP31C / TIP32C and 2SC945 / 2SA733, which are NPN / PNP pairs.
+
+- `TransistorPartNumberDecoder` (new): 74 types with polarity, VCEO, collector current, package and gain groups,
+  each with the URL of the datasheet it was read from (onsemi, ST, Diotec, MCC). A part number decodes only as a
+  type of the table plus a gain group and an ordering suffix of that datasheet; anything else is empty.
+  JIS numbers give polarity only (2SA / 2SB PNP, 2SC / 2SD NPN, Renesas type designation document). JEDEC and
+  Pro Electron numbers do not encode polarity.
+- The calculator uses `GatedSpecScore`: NPN against PNP is 0.0; a candidate with a lower VCEO or collector current is
+  0.0; an unreadable rating is 0.0; another or unknown package is held below 0.75. When neither part number is in the
+  table the result is `UndecodedPartScore` (at most 0.4). The same part number is 1.0. The defaults, the equivalence
+  groups and the unused legacy branch are deleted. Public API and `isApplicable` are unchanged.
+- The score is directional: the second part number is the replacement (BC548 replaced by BC547 is accepted, BC547
+  replaced by BC548 is 0.0).
+- Tests first: `TransistorHostilePairTest` asserts each pair on the calculator and on `MPNUtils.calculateSimilarity`.
+  Against the old calculator 41 of its 69 cases failed, all on the direct assertion; all 69 pass now.
+  `TransistorPartNumberDecoderTest` asserts every table entry as an absolute value.
+- `MPNUtilsTest` and `ComponentMatchingTest` asserted the 2N2222 / PN2222 group through the facade; they now assert
+  documented pairs (BC548 replaced by BC547, 2N3904 / 2N3904RLRAG) and that the undocumented pairs stay low.
+- Golden master: 144 transistor pairs appended to `corpus-pairs.txt` (4,172 to 4,316 rows). 15 existing rows of
+  `pairs.txt` changed, all in `calc.Transistor` and `sim`; the other four baseline files are unchanged.
+- Not fixed here: through `MPNUtils.calculateSimilarity` BD139 / BD140, TIP31C / TIP32C and 2SC945 / 2SA733 never
+  reach this calculator (BD139 is detected as `VOLTAGE_REGULATOR_ROHM`, the others get no type), so the facade
+  answered 0.0 before and after. The facade assertions pin 0.0 for the day detection is fixed.
+- Parts that lost a high score because no datasheet was found for one side: 2N2222 / 2N2222A, 2N2907 / 2N2907A,
+  PN2222 / PN2222A, 2N3904 / PN3904, 2N3904 / 2N3904-TP.
 
 ### Golden master no longer pins the identity hash
 
