@@ -102,6 +102,22 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | `24AA512` | `24LC512` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
 | memory | `24LC512` | `24FC512` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
 
+## 95% intervals at t=0.75 (Wilson, per type)
+
+| type | false-equivalence | interval | recall | interval |
+|---|---|---|---|---|
+| capacitor | 2/14 | 4-40% | 8/8 | 68-100% |
+| diode | 7/22 | 16-53% | 8/8 | 68-100% |
+| led | 0/7 | 0-35% | 0/0 | n/a |
+| logic | 0/5 | 0-43% | 0/3 | 0-56% |
+| memory | 5/10 | 24-76% | 0/0 | n/a |
+| mosfet | 5/13 | 18-64% | 7/10 | 40-89% |
+| opamp | 1/8 | 2-47% | 3/5 | 23-88% |
+| resistor | 7/17 | 22-64% | 15/15 | 80-100% |
+| transistor | 4/28 | 6-31% | 15/15 | 80-100% |
+| voltage_regulator | 4/24 | 7-36% | 9/9 | 70-100% |
+| **ALL** | 35/148 | 18-31% | 65/73 | 80-94% |
+
 ## Exceptions thrown by the library
 
 None.

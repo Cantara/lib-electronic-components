@@ -72,3 +72,14 @@ make a row pass: read the table first.
 - No threshold is asserted and the report is not a gate. A number moving is information for a reviewer, not a
   failure. Only a malformed truth file fails the test.
 - A label is only as good as its document. If you find a wrong label, fix the row and name the document.
+
+## Development set and held-out set
+
+- Development set: `truth-pairs.tsv` and every `dev-*.tsv`. Calculator work may read these rows and tune against them.
+- Held-out set: every `heldout-*.tsv`. Calculator work must not read these files or tune against them; they are only
+  measured (`baseline-heldout-report.md`). The point is to see whether a gain on the development set holds for parts
+  nobody studied.
+- The split is by source document, not by pair: pairs from one ordering table are correlated, so a document feeds one
+  set only. `TruthSetTest` fails if a source URL appears in both sets.
+- The report adds a 95% Wilson interval per type at t=0.75. With few rows the interval is wide; read it before reading
+  the fraction.
