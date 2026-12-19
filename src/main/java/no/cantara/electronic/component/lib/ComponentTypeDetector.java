@@ -39,6 +39,12 @@ public class ComponentTypeDetector {
             return ComponentType.VOLTAGE_REGULATOR_LINEAR_TI;
         }
 
+        // Families from the manufacturers' published numbering schemes (see PartFamilyTypes)
+        ComponentType familyType = PartFamilyTypes.detectorTypeOf(mpn);
+        if (familyType != null) {
+            return familyType;
+        }
+
         // Special case for 74-series logic ICs - always identify as generic IC
         if (mpn.matches("^74.*")) {
             return ComponentType.IC;

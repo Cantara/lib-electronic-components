@@ -55,6 +55,13 @@ units:
     intent: "When a part number matches several component types, which type is returned, by which rule, and why is the answer the same in every JVM run?"
     description: "The one rule every type lookup uses for tied candidates: descendant in the base-type chain, longer name over the name it extends, a table with one line and reason per measured tie family, then declaration order. Lists the lookups that use it."
     audience: [developer, agent]
+  - id: part-family-types
+    name: Part families typed from published numbering schemes
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/PartFamilyTypes.java
+    intent: "Which part families (LM340, LM1117, AMS1117, LD1117, LM2596, LM2940, LM2937, LM337, LMV321/324/358, MCP6001/2/4, SN74/SN54, MC74, CD74HC/HCT/AC, M74HC) get their component type from a numbering-scheme document, and where is each document?"
+    description: "One rule per family with the URL of the datasheet or numbering document beside it; consulted by ComponentTypeDetector.determineComponentType, MPNUtils.getComponentType and TIHandler before the manufacturer guess, so a part the handlers did not claim is no longer typed null (similarity 0.0)."
+    audience: [developer, agent]
   - id: resistor-value-decoding
     name: Resistor value decoding
     type: knowledge

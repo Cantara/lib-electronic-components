@@ -185,18 +185,19 @@ class VoltageRegulatorHostilePairTest {
     }
 
     @ParameterizedTest(name = "{0} == {1}")
-    @DisplayName("Routing gap: the calculator scores these pairs high, but MPNUtils answers 0.0 because the type detector does not know the part")
+    @DisplayName("Routed: the type detector knows LM340, LM1117, AMS1117 and LD1117 (PartFamilyTypes), so MPNUtils gives the calculator's answer")
     @CsvSource(delimiter = '|', value = {
-            "LM7805CT/NOPB      | LM340T-5.0/NOPB    | LM340T-5.0 has no detected type",
-            "LM1117MP-3.3/NOPB  | LM1117MPX-3.3/NOPB | LM1117 has no detected type",
-            "LM1117MP-3.3/NOPB  | AMS1117-3.3        | LM1117 and AMS1117 have no detected type",
-            "AMS1117-3.3        | LD1117S33TR        | AMS1117 and LD1117 have no detected type",
-            "LD1117DT33TR       | AMS1117CD-3.3      | LD1117 and AMS1117 have no detected type",
+            "LM7805CT/NOPB      | LM340T-5.0/NOPB    | LM340 is typed from the TI LM340 datasheet",
+            "LM1117MP-3.3/NOPB  | LM1117MPX-3.3/NOPB | LM1117 is typed from the TI LM1117 datasheet",
+            "LM1117MP-3.3/NOPB  | AMS1117-3.3        | LM1117 and AMS1117 are typed",
+            "AMS1117-3.3        | LD1117S33TR        | AMS1117 and LD1117 are typed",
+            "LD1117DT33TR       | AMS1117CD-3.3      | LD1117 and AMS1117 are typed",
     })
-    void typeDetectorDoesNotRouteThesePairs(String original, String candidate, String why) {
+    void typeDetectorRoutesThesePairs(String original, String candidate, String why) {
         assertTrue(direct(original, candidate) >= MINIMUM, "direct: " + why);
-        // Outside this calculator: ComponentTypeDetector.determineComponentType gives null for these part numbers.
-        assertEquals(0.0, MPNUtils.calculateSimilarity(original, candidate), 1e-9, "MPNUtils: " + why);
+        // Before PartFamilyTypes, ComponentTypeDetector.determineComponentType gave null for these part numbers
+        // and MPNUtils answered 0.0 whatever the calculator said.
+        assertTrue(MPNUtils.calculateSimilarity(original, candidate) >= MINIMUM, "MPNUtils: " + why);
     }
 
     @Test

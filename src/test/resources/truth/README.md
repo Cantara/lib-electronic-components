@@ -113,6 +113,13 @@ Nexperia, TDK, Samsung, Yageo and Wuerth could not be fetched); very few easy ne
 false-equivalence rates are higher than a real BOM would show; almost no cross-vendor equivalent pairs (no
 manufacturer states one with matching ratings); equivalent rows are mostly packaging-only differences.
 
+## Typing of the families (December 2026)
+
+Rows of LM340, LM1117, AMS1117, LD1117, LM2596, LM2940, LM2937, LM337, LMV3xx, MCP600x and the vendor-prefixed logic
+(SN74, MC74, CD74, M74HC) used to score 0.0 because the detector returned no type (`PartFamilyTypes` now types them). Read a
+change in these rows as "the calculator now runs": the logic calculator does not yet read package or family letters of
+vendor-prefixed parts, so logic false equivalence rose with logic recall (see HISTORY.md).
+
 ## Strata: hard, easy and cross-vendor rows
 
 - Rows with an ordinary type (`diode`, `resistor` ...) are the main set: same-family pairs documented by one source.

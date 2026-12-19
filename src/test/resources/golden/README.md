@@ -90,6 +90,14 @@ value) and `mpnTypeAfter`, `matchingAfter`, `findInTextAfter` equal `mpnType`, `
 `columns-pure.txt`. A diff that breaks either says the dependence is back. The file can be dropped when the cursor is
 removed.
 
+## Part families typed from numbering schemes
+
+`PartFamilyTypes` (one rule per family, document URL beside each) is read before the manufacturer handlers by
+`ComponentTypeDetector.determineComponentType` and `MPNUtils.getComponentType`, and by `TIHandler.matches`. The capture
+mirrors it in `mpnUtilsCandidates`, `detectorExpected` and `computeDetectorPossible` (it calls the production table, whose
+rules have their own test, `PartFamilyTypesTest`). Parts of those families used to be typed null (similarity 0.0 before any
+calculator ran) or, for LM337, as an op-amp.
+
 ## Shared scoring rules (consolidation)
 
 One home for the rules that every calculator used to repeat: `GatedSpecScore.sameText` / `SAME_PART` (same text is 1.0),
