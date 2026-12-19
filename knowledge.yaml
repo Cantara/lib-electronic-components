@@ -97,6 +97,13 @@ units:
     intent: "How do I know a change did not alter what the library answers, and how do I update the baseline?"
     description: "What the golden-master test records, the zero-diff rule for refactors, how to explain a diff and regenerate the baseline."
     audience: [developer, agent]
+  - id: truth-set
+    name: Truth set and coverage report
+    type: knowledge
+    path: src/test/resources/truth/README.md
+    intent: "How accurate is the similarity score against labels that do not come from the library's own code, and how much of the corpus do the detectors and decoders cover?"
+    description: "Labelled part-number pairs with a source document per row, the label rule, how to add a row, how to read the accuracy and coverage reports and what they do not mean."
+    audience: [developer, agent]
   - id: manufacturer-data
     name: Manufacturer data file
     type: knowledge
