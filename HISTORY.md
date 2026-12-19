@@ -11,6 +11,28 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Part families typed from published numbering schemes (behaviour change, step/detect)
+
+The detector answered no type for LM340, LM1117, AMS1117, LD1117, LM2596, LM2940, LM2937, LMV321/324/358, MCP6001/2/4
+and the vendor-prefixed logic SN74/SN54, MC74, CD74HC/HCT/AC and M74HC, so `MPNUtils.calculateSimilarity` answered 0.0
+before any calculator ran; LM337 (a negative adjustable regulator) and LM1117 without a dot were typed as op-amps by the
+broad TI fallback pattern (`LM` + three digits). New `PartFamilyTypes`: one rule per family, the document URL beside each
+(TI datasheets and the TI logic part-number guide SLYB236, Advanced Monolithic ds1117, ST LD1117 and M74HC08, Microchip
+DS20001733, onsemi MC74 datasheets). It is read by `determineComponentType`, `MPNUtils.getComponentType` (both before the
+handlers) and `TIHandler.matches` (which no longer lets the fallback op-amp pattern claim a claimed family). Logic
+families answer IC from `determineComponentType` (its 74-series policy) and LOGIC_IC from `getComponentType`.
+Guards: LM339, LM393, LM358, LM317, TL431, LMV331 (comparator), MCP6003, BD139/BD140 (still ROHM regulators, unchanged),
+2N/BC transistors and the 74xx IC answer are unchanged.
+
+- **Golden**: `columns-pure.txt` and `columns-cursor.txt` 1 row each (LM337: OPAMP_TI -> VOLTAGE_REGULATOR_LINEAR_TI);
+  `pairs.txt` 240 rows, all of them pairs with a part of these families (null type -> typed, a calculator now runs).
+- **Truth (development set, t=0.75, ALL excluding easy-* and xvendor-*)**: false equivalence 144/1481 -> 230/1481,
+  recall 235/642 -> 295/642. voltage_regulator recall 21/78 -> 36/78, opamp 33/81 -> 39/81, logic recall 7/106 -> 46/106.
+  Logic false equivalence 15/156 -> 101/156: the logic calculator does not read package or family letters of
+  SN74/MC74 parts and scores them 0.9 to 1.0 (SN74HC04DR vs SN74HC04N, MC74HC04ADG vs MC74HCT04ADG); two easy-cross-type
+  rows (MC74HC14ADR2G vs MPSA42ZL1G, M74HC245M1R vs 2N5550TFR) now score 1.0 through the same calculator. These are
+  calculator gaps the detector change exposed, not detector answers.
+
 ### Voltage regulator decoder and calculator on GatedSpecScore (behaviour change, S14)
 
 New `VoltageRegulatorPartNumberDecoder`, read from the manufacturers' ordering documents (URL beside each grammar):

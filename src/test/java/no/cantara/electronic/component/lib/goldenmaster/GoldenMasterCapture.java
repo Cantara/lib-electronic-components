@@ -6,6 +6,7 @@ import no.cantara.electronic.component.BOMType;
 import no.cantara.electronic.component.PCBABOM;
 import no.cantara.electronic.component.TechnicalAsset;
 import no.cantara.electronic.component.lib.ComponentManufacturer;
+import no.cantara.electronic.component.lib.PartFamilyTypes;
 import no.cantara.electronic.component.lib.ComponentType;
 import no.cantara.electronic.component.lib.ComponentTypeDetector;
 import no.cantara.electronic.component.lib.MPNUtils;
@@ -320,6 +321,10 @@ public final class GoldenMasterCapture {
          * one-element set.
          */
         Set<ComponentType> mpnUtilsCandidates(String x) throws Exception {
+            ComponentType family = PartFamilyTypes.lookupTypeOf(x);
+            if (family != null) {
+                return new TreeSet<>(Set.of(family));
+            }
             int best = -1;
             ManufacturerHandler bh = null;
             Set<ComponentType> bt = new TreeSet<>();
@@ -400,6 +405,9 @@ public final class GoldenMasterCapture {
             if (x.matches("^(?:LM|MC)?(?:78|79)\\d{2}.*") || x.matches("^LM317.*")) {
                 return ComponentType.VOLTAGE_REGULATOR_LINEAR_TI;
             }
+            if (PartFamilyTypes.detectorTypeOf(x) != null) {
+                return PartFamilyTypes.detectorTypeOf(x);
+            }
             if (x.matches("^74.*")) {
                 return ComponentType.IC;
             }
@@ -442,6 +450,10 @@ public final class GoldenMasterCapture {
             ComponentManufacturer mf = ComponentManufacturer.fromMPN(x);
             if (x.matches("^(?:LM|MC)?(?:78|79)\\d{2}.*") || x.matches("^LM317.*")) {
                 res.add(ComponentType.VOLTAGE_REGULATOR_LINEAR_TI);
+                return res;
+            }
+            if (PartFamilyTypes.detectorTypeOf(x) != null) {
+                res.add(PartFamilyTypes.detectorTypeOf(x));
                 return res;
             }
             if (x.matches("^74.*")) {

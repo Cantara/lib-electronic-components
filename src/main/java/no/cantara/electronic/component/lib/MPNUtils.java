@@ -438,6 +438,12 @@ public class MPNUtils {
 
         logger.debug("Determining component type for MPN: {}", mpn);
 
+        // Families from the manufacturers' published numbering schemes (see PartFamilyTypes)
+        ComponentType familyType = PartFamilyTypes.lookupTypeOf(mpn);
+        if (familyType != null) {
+            return familyType;
+        }
+
         // Collect the types with the top specificity score. The first handler (class-name order) that reaches
         // the top score owns the answer; several of its types can share that score, and TypeTieBreak picks one
         // of them by rule, so the answer does not depend on the iteration order of getSupportedTypes().
