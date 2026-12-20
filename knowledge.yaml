@@ -66,8 +66,8 @@ units:
     name: Part families typed from published numbering schemes
     type: knowledge
     path: src/main/java/no/cantara/electronic/component/lib/PartFamilyTypes.java
-    intent: "Which part families (LM340, LM1117, AMS1117, LD1117, LM2596, LM2940, LM2937, LM337, LMV321/324/358, MCP6001/2/4, SN74/SN54, MC74, CD74HC/HCT/AC, M74HC) get their component type from a numbering-scheme document, and where is each document?"
-    description: "One rule per family with the URL of the datasheet or numbering document beside it; consulted by ComponentTypeDetector.determineComponentType, MPNUtils.getComponentType and TIHandler before the manufacturer guess, so a part the handlers did not claim is no longer typed null (similarity 0.0)."
+    intent: "Which part families (LM340, LM1117, AMS1117, LD1117, LM2596, LM2940, LM2937, LM337, LMV321/324/358, MCP6001/2/4, SN74/SN54, MC74, CD74HC/HCT/AC, M74HC, LM2576, BD135/136/139/140, KOA RK73/RN73, ROHM MCR, Stackpole RMCF/RMCP, Walsin WR, Kamaya RMC, Vishay TNPW/PTN/MRS/293D/592D, Susumu RG, TDK C, AVX MLCC, Nichicon UWT/UHE, Chemi-con EMVE, Rubycon ZLH, LED families WP7113, APT, HLMP, HSMx, VLMx, TLC/TLH, LG/LP M676, LTST, 19-217, SML-D12, C503B) get their component type from a numbering-scheme document, which TI parts (LM2903, LM386, LM3914) are claimed with no type, and where is each document?"
+    description: "One rule per family with the URL of the datasheet or numbering document beside it; consulted by ComponentTypeDetector.determineComponentType, MPNUtils.getComponentType and TIHandler before the manufacturer guess, so a part the handlers did not claim is no longer typed null (similarity 0.0). A rule with a null type claims a part for which no suitable ComponentType exists (comparator, audio amplifier, display driver) so the broad TI op-amp pattern cannot type it."
     audience: [developer, agent]
   - id: resistor-value-decoding
     name: Resistor value decoding

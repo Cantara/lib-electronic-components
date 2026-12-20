@@ -10,7 +10,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| capacitor | 215 | 70 | 145 | 45/145 | 54/70 | 45/145 | 54/70 | 13/145 | 54/70 | 13/145 | 54/70 |
+| capacitor | 215 | 70 | 145 | 53/145 | 54/70 | 53/145 | 54/70 | 16/145 | 54/70 | 16/145 | 54/70 |
 | diode | 211 | 49 | 162 | 51/162 | 43/49 | 51/162 | 43/49 | 45/162 | 43/49 | 36/162 | 43/49 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
 | led | 194 | 26 | 168 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 |
@@ -18,21 +18,21 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | 198 | 47 | 151 | 57/151 | 38/47 | 57/151 | 38/47 | 43/151 | 38/47 | 43/151 | 38/47 |
 | mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
 | opamp | 354 | 148 | 206 | 54/206 | 72/148 | 43/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
-| resistor | 299 | 93 | 206 | 16/206 | 50/93 | 16/206 | 50/93 | 6/206 | 50/93 | 6/206 | 50/93 |
-| transistor | 299 | 82 | 217 | 36/217 | 67/82 | 36/217 | 67/82 | 34/217 | 67/82 | 34/217 | 67/82 |
-| voltage_regulator | 325 | 87 | 238 | 40/238 | 71/87 | 40/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
+| resistor | 299 | 93 | 206 | 42/206 | 56/93 | 42/206 | 56/93 | 17/206 | 56/93 | 17/206 | 56/93 |
+| transistor | 299 | 82 | 217 | 42/217 | 67/82 | 42/217 | 67/82 | 40/217 | 67/82 | 40/217 | 67/82 |
+| voltage_regulator | 325 | 87 | 238 | 47/238 | 71/87 | 47/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
 | xvendor-logic | 36 | 32 | 4 | 3/4 | 29/32 | 3/4 | 29/32 | 0/4 | 11/32 | 0/4 | 11/32 |
 | xvendor-mosfet | 1 | 1 | 0 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 |
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3191 | 872 | 2319 | 443/2319 | 574/872 | 430/2319 | 574/872 | 147/2319 | 546/872 | 138/2319 | 546/872 |
-| **ALL excluding easy-* and xvendor-*** | 2584 | 756 | 1828 | 429/1828 | 535/756 | 418/1828 | 535/756 | 146/1828 | 529/756 | 137/1828 | 529/756 |
+| **ALL** | 3191 | 872 | 2319 | 490/2319 | 580/872 | 477/2319 | 580/872 | 167/2319 | 552/872 | 158/2319 | 552/872 |
+| **ALL excluding easy-* and xvendor-*** | 2584 | 756 | 1828 | 476/1828 | 541/756 | 465/1828 | 541/756 | 166/1828 | 535/756 | 157/1828 | 535/756 |
 
 ## Misclassified at t=0.75
 
-473 of 3191 pairs.
+487 of 3191 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -64,6 +64,9 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | capacitor | `TLJP476M004R3000` | `TLJP476M004S3000` | EQUIVALENT | 0.0000 | 131 | AVX TLJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
 | missed equivalent | capacitor | `TLJA107M004R0500` | `TLJA107M004S0500` | EQUIVALENT | 0.0000 | 132 | AVX TLJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
 | missed equivalent | capacitor | `TLJR686M004R2900` | `TLJR686M004S2900` | EQUIVALENT | 0.0000 | 133 | AVX TLJ ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
+| false equivalence | capacitor | `UHE1C102MHD6` | `UHE1E102MHD6` | NOT_EQUIVALENT | 0.9874 | 144 | Nichicon UHE: rated voltage code 1C=16V vs 1E=25V |
+| false equivalence | capacitor | `UHE0J102MPD` | `UHE1A102MPD` | NOT_EQUIVALENT | 0.9874 | 148 | Nichicon UHE: rated voltage code 0J=6.3V vs 1A=10V |
+| false equivalence | capacitor | `UHE1C471MPD6` | `UHE1E471MPD6` | NOT_EQUIVALENT | 0.9874 | 151 | Nichicon UHE: rated voltage code 1C=16V vs 1E=25V |
 | false equivalence | diode | `1N4001` | `1N4002` | NOT_EQUIVALENT | 0.9857 | 3 | VRRM 50 V vs 100 V (Vishay 1N4001 maximum ratings) |
 | false equivalence | diode | `1N4003` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 4 | VRRM 200 V vs 400 V (Vishay 1N4001 maximum ratings) |
 | false equivalence | diode | `1N4004` | `1N4005` | NOT_EQUIVALENT | 0.9857 | 5 | VRRM 400 V vs 600 V (Vishay 1N4001 maximum ratings) |
@@ -195,6 +198,11 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | resistor | `AC0805FR-0710KL` | `AC0805FK-0710KL` | EQUIVALENT | 0.0000 | 13 | Yageo AC V.11 ordering code: only packaging type differs (R paper taping reel vs K embossed taping reel); 7 inch reel, F=1%, 10K same |
 | missed equivalent | resistor | `AC1206FR-0710KL` | `AC1206FK-0710KL` | EQUIVALENT | 0.0000 | 14 | Yageo AC V.11 ordering code: only packaging type differs (R paper taping reel vs K embossed taping reel); 7 inch reel, F=1%, 10K same |
 | missed equivalent | resistor | `AC1210FR-0710KL` | `AC1210FK-0710KL` | EQUIVALENT | 0.0000 | 15 | Yageo AC V.11 ordering code: only packaging type differs (R paper taping reel vs K embossed taping reel); 7 inch reel, F=1%, 10K same |
+| false equivalence | resistor | `MCR01MZPF1002` | `MCR01MZPD1002` | NOT_EQUIVALENT | 0.9920 | 55 | Rohm MCR01 MZP product model: tolerance code differs (F = +/-1% vs D = +/-0.5%), resistance code identical |
+| false equivalence | resistor | `MCR01MZPF1001` | `MCR01MZPD1001` | NOT_EQUIVALENT | 0.9920 | 56 | Rohm MCR01 MZP product model: tolerance code differs (F = +/-1% vs D = +/-0.5%), resistance code identical |
+| false equivalence | resistor | `MCR01MZPF1003` | `MCR01MZPD1003` | NOT_EQUIVALENT | 0.9920 | 57 | Rohm MCR01 MZP product model: tolerance code differs (F = +/-1% vs D = +/-0.5%), resistance code identical |
+| false equivalence | resistor | `MCR01MZPF4701` | `MCR01MZPD4701` | NOT_EQUIVALENT | 0.9920 | 58 | Rohm MCR01 MZP product model: tolerance code differs (F = +/-1% vs D = +/-0.5%), resistance code identical |
+| false equivalence | resistor | `MCR01MZPF1000` | `MCR01MZPD1000` | NOT_EQUIVALENT | 0.9920 | 59 | Rohm MCR01 MZP product model: tolerance code differs (F = +/-1% vs D = +/-0.5%), resistance code identical |
 | missed equivalent | resistor | `RMC1/10K103FTP` | `RMC1/10K103FB` | EQUIVALENT | 0.0000 | 69 | Kamaya RMC part number description (mirror copy at tvsat.com.pl): only packaging code differs (TP paper tape vs B bulk loose package); style, K=100ppm, 103, F=1% same |
 | missed equivalent | resistor | `RMC1/10K103FTP` | `RMC1/10K103FBA` | EQUIVALENT | 0.0000 | 70 | Kamaya RMC part number description (mirror copy at tvsat.com.pl): only packaging code differs (TP paper tape vs BA bulk case); style, K=100ppm, 103, F=1% same |
 | missed equivalent | resistor | `RMC1/16K103FTP` | `RMC1/16K103FB` | EQUIVALENT | 0.0000 | 71 | Kamaya RMC part number description (mirror copy at tvsat.com.pl): only packaging code differs (TP paper tape vs B bulk loose package); style, K=100ppm, 103, F=1% same |
@@ -221,12 +229,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | resistor | `RL1206FR-070R1L` | `RL1206FR-100R1L` | EQUIVALENT | 0.3467 | 42 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
 | missed equivalent | resistor | `RL0603JR-070R1L` | `RL0603JR-130R1L` | EQUIVALENT | 0.3467 | 43 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
 | missed equivalent | resistor | `RL1210FR-070R12L` | `RL1210FR-130R12L` | EQUIVALENT | 0.3500 | 44 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
-| missed equivalent | resistor | `MRS16000C5119FCT00` | `MRS16000C5119FRP00` | EQUIVALENT | 0.3556 | 51 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
-| missed equivalent | resistor | `MRS16000C5119FCT00` | `MRS16000C5119FC100` | EQUIVALENT | 0.3778 | 52 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
-| missed equivalent | resistor | `MRS16000C1001FCT00` | `MRS16000C1001FRP00` | EQUIVALENT | 0.3556 | 53 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
-| missed equivalent | resistor | `MRS25000C5119FCT00` | `MRS25000C5119FRP00` | EQUIVALENT | 0.3556 | 54 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
-| missed equivalent | resistor | `MRS25000C5119FRP00` | `MRS25000C5119FC100` | EQUIVALENT | 0.3556 | 55 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
-| missed equivalent | resistor | `MRS25000C1001FCT00` | `MRS25000C1001FC100` | EQUIVALENT | 0.3778 | 56 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
+| false equivalence | resistor | `MRS16000C5119FCT00` | `MRS16000C5129FCT00` | NOT_EQUIVALENT | 1.0000 | 59 | Vishay MRS16/MRS25 part-number key: value 51.1 vs 51.2 ohm (3 digits + multiplier 9=1e-1) |
+| false equivalence | resistor | `PTN1206E1002BBT1` | `PTN1206E1002BST1` | NOT_EQUIVALENT | 1.0000 | 74 | Vishay PTN Global Part Number key: termination B=Sn63 solder wraparound vs S=pure matte tin |
+| false equivalence | resistor | `PTN1206E1002BBT1` | `PTN1206E1002BGT1` | NOT_EQUIVALENT | 1.0000 | 75 | Vishay PTN Global Part Number key: termination B=Sn/Pb solder vs G=gold over Ni |
+| false equivalence | resistor | `RK73H2BTTD1003F` | `RK73H2BTTD1003D` | NOT_EQUIVALENT | 0.9920 | 80 | KOA RK73H ordering information: tolerance F=1% vs D=0.5% |
+| false equivalence | resistor | `RK73H1JTTD1002F` | `RK73H1JTTD1002D` | NOT_EQUIVALENT | 0.9920 | 86 | KOA RK73H ordering information: tolerance F=1% vs D=0.5% |
+| false equivalence | resistor | `MCR03EZPFX1002` | `MCR03EZPD1002` | NOT_EQUIVALENT | 0.9920 | 90 | ROHM MCR03 EZP product model: tolerance F=1% vs D=0.5% (and special code X TCR +-100 vs D class +-50 ppm for 100R-1M) |
 | missed equivalent | diode | `STPS3150` | `STPS3150RL` | EQUIVALENT | 0.3200 | 20 | STMicroelectronics STPS3150 ordering information (150 V 3 A Schottky): both DO-201AD, only delivery mode differs (ammopack vs tape and reel) |
 | false equivalence | diode | `1N5820` | `1N5821` | NOT_EQUIVALENT | 0.9857 | 33 | STMicroelectronics 1N5820/1N5821/1N5822 (3 A DO-201AD): VRRM 20 V vs 30 V |
 | false equivalence | diode | `1N5821` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 34 | STMicroelectronics 1N5820/1N5821/1N5822 (3 A DO-201AD): VRRM 30 V vs 40 V |
@@ -353,6 +361,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | voltage_regulator | `LM317S` | `LM317SX` | EQUIVALENT | 0.3429 | 453 | National Semiconductor LM117/LM317 ordering information: TO-263: 45 units/rail vs 500 units tape and reel, same part |
 | missed equivalent | voltage_regulator | `LM317EMP` | `LM317EMPX` | EQUIVALENT | 0.3556 | 454 | National Semiconductor LM117/LM317 ordering information: SOT-223: 1k vs 2k units tape and reel, same part |
 | missed equivalent | voltage_regulator | `LM317AEMP` | `LM317AEMPX` | EQUIVALENT | 0.3600 | 455 | National Semiconductor LM117/LM317 ordering information: SOT-223 A grade: 1k vs 2k units reel |
+| false equivalence | transistor | `BD135` | `BD139` | NOT_EQUIVALENT | 0.9863 | 27 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
+| false equivalence | transistor | `BD135` | `BD135-16` | NOT_EQUIVALENT | 0.9562 | 28 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
+| false equivalence | transistor | `BD139` | `BD139-10` | NOT_EQUIVALENT | 0.9562 | 29 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
+| false equivalence | transistor | `BD139-10` | `BD139-16` | NOT_EQUIVALENT | 0.9562 | 30 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
+| false equivalence | transistor | `BD136` | `BD136-16` | NOT_EQUIVALENT | 0.9562 | 31 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
+| false equivalence | transistor | `BD136` | `BD140` | NOT_EQUIVALENT | 0.9863 | 34 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
 | false equivalence | transistor | `BC817-16LT1G` | `BC817-25LT1G` | NOT_EQUIVALENT | 0.9562 | 49 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
 | false equivalence | transistor | `BC817-25LT1G` | `BC817-40LT1G` | NOT_EQUIVALENT | 0.9562 | 50 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
 | false equivalence | transistor | `BC817-16LT1G` | `BC817-40LT1G` | NOT_EQUIVALENT | 0.9562 | 51 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
@@ -471,7 +485,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-transistor | `BC817-40,235` | `BC817-40LT1G` | EQUIVALENT | 0.0000 | 145 | onsemi cross-reference tool, search "BC817" (page https://www.onsemi.com/products/product-services/cross-references?search=BC817): Nexperia BC817-40,235 listed as Direct replacement for onsemi BC817-40LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `SS14-M3/61T` | `SS14` | EQUIVALENT | 0.1455 | 152 | onsemi cross-reference tool, search "SS14" (page https://www.onsemi.com/products/product-services/cross-references?search=SS14): Vishay SS14-M3/61T listed as Direct replacement for onsemi SS14 with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `SS14A` | `SS14` | EQUIVALENT | 0.3200 | 153 | onsemi cross-reference tool, search "SS14" (page https://www.onsemi.com/products/product-services/cross-references?search=SS14): Yangzhou Yangjie SS14A listed as Direct replacement for onsemi SS14 with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-opamp | `LM2903DR` | `LM2903DR2G` | EQUIVALENT | 0.3500 | 155 | onsemi cross-reference tool, search "LM2903" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2903): ST LM2903DR listed as Direct replacement for onsemi LM2903DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM2903DR` | `LM2903DR2G` | EQUIVALENT | 0.0000 | 155 | onsemi cross-reference tool, search "LM2903" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2903): ST LM2903DR listed as Direct replacement for onsemi LM2903DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM833DR` | `LM833DR2G` | EQUIVALENT | 0.3111 | 157 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): TI LM833DR listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM833MM/NOPB` | `LM833DR2G` | EQUIVALENT | 0.0000 | 158 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): TI LM833MM/NOPB listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM833DT` | `LM833DR2G` | EQUIVALENT | 0.2667 | 159 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): ST LM833DT listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
@@ -512,7 +526,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-156/3191 pairs.
+179/3191 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -536,6 +550,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | capacitor | `T491D106K020AT` | `T491D106K025AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | capacitor | `T491C475K050AT` | `T491C475K025AT` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
 | capacitor | `T491A226K006AT` | `T491A226K010AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `UHE1C102MHD6` | `UHE1E102MHD6` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `UHE0J102MPD` | `UHE1A102MPD` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `UHE1J471MHD6` | `UHE1H471MHD6` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `UHE1C471MPD6` | `UHE1E471MPD6` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | diode | `1N4001` | `1N4002` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4003` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4004` | `1N4005` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
@@ -568,6 +586,14 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | opamp | `TL084CN` | `TL084MJ` | NOT_EQUIVALENT | 0.5665 | 0.7400 |
 | opamp | `LM741` | `LM741C` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
 | opamp | `LM741A` | `LM741C` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
+| resistor | `MCR01MZPF1002` | `MCR01MZPD1002` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `MCR01MZPF1001` | `MCR01MZPD1001` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `MCR01MZPF1003` | `MCR01MZPD1003` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `MCR01MZPF4701` | `MCR01MZPD4701` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `MCR01MZPF1000` | `MCR01MZPD1000` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `MCR01MZPF1002` | `MCR01MZPJ103` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `MCR01MZPD1002` | `MCR01MZPJ103` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `MCR01MZPF1001` | `MCR01MZPJ102` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | capacitor | `GRM188R71H154KAC4` | `GRM188R71H154MAC4` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
 | capacitor | `GRM185R61C475KE11` | `GRM185R61C475ME11` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
 | capacitor | `GRM185R61A475KE11` | `GRM185R61C475KE11` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
@@ -575,6 +601,15 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | resistor | `RC0402FR-0710KL` | `RC0402JR-0710KL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | resistor | `RC1210JR-07100RL` | `RC1210FR-07100RL` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
 | resistor | `RC0603FR-0710KP` | `RC0603JR-0710KP` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `PTN1206E1002BBT1` | `PTN1206H1002BBT1` | NOT_EQUIVALENT | 0.7400 | 0.9842 |
+| resistor | `PTN1206E1002BBT1` | `PTN1206K1002BBT1` | NOT_EQUIVALENT | 0.7400 | 0.9842 |
+| resistor | `PTN1206E1002BBT1` | `PTN1206E1002DBT1` | NOT_EQUIVALENT | 0.0000 | 0.9921 |
+| resistor | `PTN1206E1002BBT1` | `PTN1206E1002FBT1` | NOT_EQUIVALENT | 0.0000 | 0.9921 |
+| resistor | `PTN0603E1001BBT1` | `PTN0603E1001GBT1` | NOT_EQUIVALENT | 0.0000 | 0.9921 |
+| resistor | `RK73H2BTTD1003F` | `RK73H2BTTD1003D` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `RK73H1JTTD1002F` | `RK73H1JTTD1002D` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `MCR03EZPFX1002` | `MCR03EZPD1002` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `MCR03EZPFX1002` | `MCR03EZPJ103` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | resistor | `CR0603-FX-1004ELF` | `CR0603-FW-1004ELF` | NOT_EQUIVALENT | 0.7400 | 0.9842 |
 | resistor | `CR0603-FX-1002ELF` | `CR0603-JW-103ELF` | NOT_EQUIVALENT | 0.0000 | 0.9763 |
 | resistor | `CRM2512-FX-R100ELF` | `CRM2512-JX-R100ELF` | NOT_EQUIVALENT | 0.0000 | 0.9921 |
@@ -590,6 +625,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | transistor | `BC856B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC857C` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
 | transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
+| transistor | `BD135` | `BD139` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `BD136` | `BD140` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | transistor | `BC846ALT1G` | `BC847ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC847ALT1G` | `BC848ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC846ALT1G` | `BC848ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
@@ -677,7 +714,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | false-equivalence | interval | recall | interval |
 |---|---|---|---|---|
-| capacitor | 13/145 | 5-15% | 54/70 | 66-85% |
+| capacitor | 16/145 | 7-17% | 54/70 | 66-85% |
 | diode | 45/162 | 21-35% | 43/49 | 76-94% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
 | led | 0/168 | 0-2% | 0/26 | 0-13% |
@@ -685,8 +722,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | 43/151 | 22-36% | 38/47 | 67-90% |
 | mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
 | opamp | 0/206 | 0-2% | 72/148 | 41-57% |
-| resistor | 6/206 | 1-6% | 50/93 | 44-64% |
-| transistor | 34/217 | 11-21% | 67/82 | 72-89% |
+| resistor | 17/206 | 5-13% | 56/93 | 50-70% |
+| transistor | 40/217 | 14-24% | 67/82 | 72-89% |
 | voltage_regulator | 0/238 | 0-2% | 71/87 | 72-88% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
 | xvendor-logic | 0/4 | 0-49% | 11/32 | 20-52% |
@@ -694,8 +731,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 147/2319 | 5-7% | 546/872 | 59-66% |
-| **ALL excluding easy-* and xvendor-*** | 146/1828 | 7-9% | 529/756 | 67-73% |
+| **ALL** | 167/2319 | 6-8% | 552/872 | 60-66% |
+| **ALL excluding easy-* and xvendor-*** | 166/1828 | 8-10% | 535/756 | 67-74% |
 
 ## Exceptions thrown by the library
 

@@ -6,12 +6,12 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 
 | type | MPNs | share |
 |---|---|---|
-| (none) | 691 | 10.3% |
+| (none) | 676 | 10.0% |
 | IC | 635 | 9.4% |
 | VOLTAGE_REGULATOR | 341 | 5.1% |
 | CAPACITOR_CERAMIC_MURATA | 266 | 4.0% |
 | CAPACITOR_ALUMINUM_KEMET | 237 | 3.5% |
-| CAPACITOR | 215 | 3.2% |
+| CAPACITOR | 211 | 3.1% |
 | CAPACITOR_CERAMIC_KEMET | 203 | 3.0% |
 | DIODE_VISHAY | 186 | 2.8% |
 | RESISTOR_CHIP_PANASONIC | 179 | 2.7% |
@@ -22,9 +22,9 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | RESISTOR_CHIP_YAGEO | 143 | 2.1% |
 | MEMORY_MICROCHIP | 119 | 1.8% |
 | MICROCONTROLLER | 116 | 1.7% |
-| RESISTOR_CHIP_VISHAY | 105 | 1.6% |
+| RESISTOR_CHIP_VISHAY | 106 | 1.6% |
 | DIODE | 95 | 1.4% |
-| LED | 89 | 1.3% |
+| LED | 93 | 1.4% |
 | MICROCONTROLLER_MICROCHIP | 88 | 1.3% |
 | LED_DRIVER | 83 | 1.2% |
 | MOSFET_INFINEON | 82 | 1.2% |
@@ -59,6 +59,7 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | ESD_PROTECTION_NEXPERIA | 27 | 0.4% |
 | OSCILLATOR | 27 | 0.4% |
 | POWER_SUPPLY_AC_DC_MEANWELL | 26 | 0.4% |
+| RESISTOR | 26 | 0.4% |
 | PRESSURE_SENSOR | 23 | 0.3% |
 | RESISTOR_CHIP_BOURNS | 23 | 0.3% |
 | LED_SMD_KINGBRIGHT | 21 | 0.3% |
@@ -74,7 +75,6 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | LED_SMD_OSRAM | 16 | 0.2% |
 | CAPACITOR_CERAMIC_TDK | 15 | 0.2% |
 | MICROCONTROLLER_ESPRESSIF | 15 | 0.2% |
-| RESISTOR | 15 | 0.2% |
 | INTERFACE_IC_MAXIM | 14 | 0.2% |
 | MEMORY_ATMEL | 14 | 0.2% |
 | AUDIO_JACK | 13 | 0.2% |
@@ -120,6 +120,7 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | RELAY_SIGNAL | 6 | 0.1% |
 | SENSOR_PROXIMITY_OMRON | 6 | 0.1% |
 | TEMPERATURE_SENSOR_AD | 6 | 0.1% |
+| CAPACITOR_CERAMIC_AVX | 5 | 0.1% |
 | CAPACITOR_TANTALUM_AVX | 5 | 0.1% |
 | DIODE_ROHM | 5 | 0.1% |
 | ESP32_WROOM_MODULE | 5 | 0.1% |
@@ -132,7 +133,6 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | CONNECTOR_AMPHENOL | 4 | 0.1% |
 | CRYPTO_ATMEL | 4 | 0.1% |
 | IGBT_TOSHIBA | 4 | 0.1% |
-| LED_TI | 4 | 0.1% |
 | MICROCONTROLLER_TOSHIBA | 4 | 0.1% |
 | MOSFET_NEXPERIA | 4 | 0.1% |
 | OSCILLATOR_EPSON | 4 | 0.1% |
@@ -163,6 +163,7 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | INDUCTOR_POWER_TDK | 2 | 0.0% |
 | INDUCTOR_THT_BOURNS | 2 | 0.0% |
 | LED_DRIVER_INFINEON | 2 | 0.0% |
+| LED_SMD_LITEON | 2 | 0.0% |
 | LED_STANDARD_OSRAM | 2 | 0.0% |
 | MEMORY_MAXIM | 2 | 0.0% |
 | OSCILLATOR_OCXO_EPSON | 2 | 0.0% |
@@ -181,10 +182,10 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 
 | base type | MPNs | share |
 |---|---|---|
-| CAPACITOR | 812 | 12.1% |
-| (none) | 691 | 10.3% |
+| CAPACITOR | 808 | 12.0% |
+| (none) | 676 | 10.0% |
 | IC | 635 | 9.4% |
-| RESISTOR | 465 | 6.9% |
+| RESISTOR | 477 | 7.1% |
 | MICROCONTROLLER | 365 | 5.4% |
 | VOLTAGE_REGULATOR | 363 | 5.4% |
 | CONNECTOR | 318 | 4.7% |
@@ -194,7 +195,7 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | MEMORY | 211 | 3.1% |
 | DIODE_VISHAY | 186 | 2.8% |
 | MEMORY_FLASH | 176 | 2.6% |
-| LED | 159 | 2.4% |
+| LED | 165 | 2.5% |
 | DIODE_ON | 157 | 2.3% |
 | CRYSTAL | 98 | 1.5% |
 | DIODE | 95 | 1.4% |
@@ -247,6 +248,7 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | SENSOR_FLOW | 6 | 0.1% |
 | SENSOR_OPTICAL | 6 | 0.1% |
 | TEMPERATURE_SENSOR_AD | 6 | 0.1% |
+| CAPACITOR_CERAMIC_AVX | 5 | 0.1% |
 | DIODE_ROHM | 5 | 0.1% |
 | ESP32_WROOM_MODULE | 5 | 0.1% |
 | MAGNETOMETER | 5 | 0.1% |
@@ -255,7 +257,6 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | TOUCH_ATMEL | 5 | 0.1% |
 | CRYPTO_ATMEL | 4 | 0.1% |
 | IGBT_TOSHIBA | 4 | 0.1% |
-| LED_TI | 4 | 0.1% |
 | MICROCONTROLLER_TOSHIBA | 4 | 0.1% |
 | OSCILLATOR_OCXO_IQD | 4 | 0.1% |
 | OSCILLATOR_OCXO_NDK | 4 | 0.1% |
@@ -285,11 +286,11 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 
 ## Detected type: `ComponentTypeDetector.determineComponentType`
 
-No type: 1583/6733 (23.5%).
+No type: 1558/6733 (23.1%).
 
 | type | MPNs | share |
 |---|---|---|
-| (none) | 1583 | 23.5% |
+| (none) | 1558 | 23.1% |
 | IC | 621 | 9.2% |
 | CAPACITOR_CERAMIC_MURATA | 266 | 4.0% |
 | VOLTAGE_REGULATOR | 250 | 3.7% |
@@ -299,9 +300,9 @@ No type: 1583/6733 (23.5%).
 | DIODE | 166 | 2.5% |
 | DIODE_VISHAY | 165 | 2.5% |
 | RESISTOR_CHIP_YAGEO | 143 | 2.1% |
-| CAPACITOR | 134 | 2.0% |
+| CAPACITOR | 130 | 1.9% |
 | INDUCTOR | 105 | 1.6% |
-| RESISTOR_CHIP_VISHAY | 104 | 1.5% |
+| RESISTOR_CHIP_VISHAY | 105 | 1.6% |
 | MICROCONTROLLER | 101 | 1.5% |
 | MOSFET | 97 | 1.4% |
 | DIODE_ON | 92 | 1.4% |
@@ -313,8 +314,8 @@ No type: 1583/6733 (23.5%).
 | RF_IC_SKYWORKS | 76 | 1.1% |
 | LED_DRIVER | 74 | 1.1% |
 | MEMORY_FLASH | 71 | 1.1% |
+| LED | 65 | 1.0% |
 | MOTOR_DRIVER | 62 | 0.9% |
-| LED | 61 | 0.9% |
 | INDUCTOR_CHIP_COILCRAFT | 51 | 0.8% |
 | OSCILLATOR_TCXO_NDK | 50 | 0.7% |
 | MICROCONTROLLER_NXP | 44 | 0.7% |
@@ -345,9 +346,10 @@ No type: 1583/6733 (23.5%).
 | MICROCONTROLLER_SILICON_LABS | 19 | 0.3% |
 | MOSFET_ST | 19 | 0.3% |
 | OPAMP | 19 | 0.3% |
+| RESISTOR | 19 | 0.3% |
+| LED_SMD_KINGBRIGHT | 17 | 0.3% |
 | PRESSURE_SENSOR | 17 | 0.3% |
 | HUMIDITY_SENSOR | 16 | 0.2% |
-| LED_SMD_KINGBRIGHT | 15 | 0.2% |
 | MICROCONTROLLER_ESPRESSIF | 15 | 0.2% |
 | ESD_PROTECTION_NEXPERIA | 14 | 0.2% |
 | INTERFACE_IC_MAXIM | 14 | 0.2% |
@@ -362,6 +364,7 @@ No type: 1583/6733 (23.5%).
 | MEMORY_EEPROM | 12 | 0.2% |
 | MEMORY_MICRON | 12 | 0.2% |
 | TEMPERATURE_SENSOR_MAXIM | 12 | 0.2% |
+| CAPACITOR_CERAMIC_TDK | 11 | 0.2% |
 | CRYSTAL_ABRACON | 11 | 0.2% |
 | LED_DRIVER_MEANWELL | 11 | 0.2% |
 | OSCILLATOR_IQD | 11 | 0.2% |
@@ -377,7 +380,6 @@ No type: 1583/6733 (23.5%).
 | MOSFET_NXP | 9 | 0.1% |
 | ENCODER | 8 | 0.1% |
 | FUSE_LITTELFUSE | 8 | 0.1% |
-| RESISTOR | 8 | 0.1% |
 | SWITCH_TACT | 8 | 0.1% |
 | VARISTOR_LITTELFUSE | 8 | 0.1% |
 | CAPACITOR_CERAMIC_SAMSUNG | 7 | 0.1% |
@@ -394,13 +396,12 @@ No type: 1583/6733 (23.5%).
 | TEMPERATURE_SENSOR_AD | 6 | 0.1% |
 | VOLTAGE_REGULATOR_LINEAR_ST | 6 | 0.1% |
 | BIPOLAR_TRANSISTOR_NEXPERIA | 5 | 0.1% |
+| CAPACITOR_CERAMIC_AVX | 5 | 0.1% |
 | ESP32_WROOM_MODULE | 5 | 0.1% |
 | OSCILLATOR_NDK | 5 | 0.1% |
 | RTC_MAXIM | 5 | 0.1% |
 | SWITCH_MICRO | 5 | 0.1% |
-| CAPACITOR_CERAMIC_TDK | 4 | 0.1% |
 | CONNECTOR_AMPHENOL | 4 | 0.1% |
-| LED_TI | 4 | 0.1% |
 | MICROCONTROLLER_TOSHIBA | 4 | 0.1% |
 | MOSFET_ONSEMI | 4 | 0.1% |
 | MOTOR_DRIVER_TOSHIBA | 4 | 0.1% |
@@ -436,6 +437,7 @@ No type: 1583/6733 (23.5%).
 | INDUCTOR_CHIP_TDK | 2 | 0.0% |
 | INDUCTOR_THT_BOURNS | 2 | 0.0% |
 | LED_DRIVER_INFINEON | 2 | 0.0% |
+| LED_SMD_LITEON | 2 | 0.0% |
 | LED_STANDARD_OSRAM | 2 | 0.0% |
 | MEMORY_MAXIM | 2 | 0.0% |
 | MOSFET_NEXPERIA | 2 | 0.0% |
@@ -447,6 +449,7 @@ No type: 1583/6733 (23.5%).
 | SWITCH_SLIDE | 2 | 0.0% |
 | VOLTAGE_REGULATOR_LINEAR_INFINEON | 2 | 0.0% |
 | VOLTAGE_REGULATOR_TOSHIBA | 2 | 0.0% |
+| CAPACITOR_ELECTROLYTIC_NICHICON | 1 | 0.0% |
 | GYROSCOPE_BOSCH | 1 | 0.0% |
 | INDUCTOR_POWER_MURATA | 1 | 0.0% |
 | MICROCONTROLLER_INFINEON | 1 | 0.0% |
@@ -586,12 +589,12 @@ Scope = corpus MPNs whose `MPNUtils.getComponentType` has the stated base type. 
 
 | decoder | scope | MPNs in scope | decoded | empty |
 |---|---|---|---|---|
-| ResistorValueExtractor.ohms | base type RESISTOR | 465 | 402/465 (86.5%) | 63 |
-| ResistorValueExtractor.caseSize | base type RESISTOR | 465 | 356/465 (76.6%) | 109 |
-| CapacitorPartNumberDecoder.decode | base type CAPACITOR | 812 | 448/812 (55.2%) | 364 |
+| ResistorValueExtractor.ohms | base type RESISTOR | 477 | 424/477 (88.9%) | 53 |
+| ResistorValueExtractor.caseSize | base type RESISTOR | 477 | 378/477 (79.2%) | 99 |
+| CapacitorPartNumberDecoder.decode | base type CAPACITOR | 808 | 468/808 (57.9%) | 340 |
 | MosfetPartNumberDecoder.decode | base type MOSFET | 215 | 76/215 (35.3%) | 139 |
-| ResistorValueExtractor.ohms | all corpus MPNs (false-positive view) | 6733 | 438/6733 (6.5%) | 6295 |
-| CapacitorPartNumberDecoder.decode | all corpus MPNs (false-positive view) | 6733 | 449/6733 (6.7%) | 6284 |
+| ResistorValueExtractor.ohms | all corpus MPNs (false-positive view) | 6733 | 460/6733 (6.8%) | 6273 |
+| CapacitorPartNumberDecoder.decode | all corpus MPNs (false-positive view) | 6733 | 474/6733 (7.0%) | 6259 |
 | MosfetPartNumberDecoder.decode | all corpus MPNs (false-positive view) | 6733 | 76/6733 (1.1%) | 6657 |
 
 Other calculators in `componentsimilaritycalculators` (Op-amp, Memory, Transistor, Diode, LED, Logic, Regulator, MCU, Sensor, Connector) have no separate decoder class that exposes an empty/non-empty result; they are covered by the truth set and the golden master only.

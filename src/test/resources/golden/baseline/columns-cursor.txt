@@ -24,15 +24,15 @@
 0452010.MRL	handler=LittelfuseHandler	curHandler=YangjieHandler	pkgCode=NANO2	curPkg=YangjieHandler	series=0452	mpnTypeAfter=FUSE_LITTELFUSE	matchingAfter=[FUSE_LITTELFUSE]	findInTextAfter=0452010.MRL
 0603	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 060310K	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-06035C104KAT2A	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
+06035C104KAT2A	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=CAPACITOR_CERAMIC_AVX	matchingAfter=[]	findInTextAfter=null
 0603HP	handler=CoilcraftHandler	curHandler=YangjieHandler	pkgCode=0603 High Performance	curPkg=YangjieHandler	series=	mpnTypeAfter=INDUCTOR_CHIP_COILCRAFT	matchingAfter=[INDUCTOR,INDUCTOR_CHIP_COILCRAFT]	findInTextAfter=0603HP
 0603HP-103ME	handler=CoilcraftHandler	curHandler=YangjieHandler	pkgCode=0603 High Performance	curPkg=YangjieHandler	series=0603HP	mpnTypeAfter=INDUCTOR_CHIP_COILCRAFT	matchingAfter=[INDUCTOR,INDUCTOR_CHIP_COILCRAFT]	findInTextAfter=0603HP-103ME
 0603HP-222ME	handler=CoilcraftHandler	curHandler=YangjieHandler	pkgCode=0603 High Performance	curPkg=YangjieHandler	series=0603HP	mpnTypeAfter=INDUCTOR_CHIP_COILCRAFT	matchingAfter=[INDUCTOR,INDUCTOR_CHIP_COILCRAFT]	findInTextAfter=0603HP-222ME
-0603YC104KAT2A	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
+0603YC104KAT2A	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=CAPACITOR_CERAMIC_AVX	matchingAfter=[]	findInTextAfter=null
 07mm	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 080510K	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0402/1005M	curPkg=YangjieHandler	series=Standard MLCC	mpnTypeAfter=CAPACITOR	matchingAfter=[CAPACITOR]	findInTextAfter=080510K
-08055C104KAT2A	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0402/1005M	curPkg=YangjieHandler	series=Standard MLCC	mpnTypeAfter=CAPACITOR	matchingAfter=[CAPACITOR]	findInTextAfter=08055C104KAT2A
-0805YC104KAT2A	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0402/1005M	curPkg=YangjieHandler	series=Standard MLCC	mpnTypeAfter=CAPACITOR	matchingAfter=[CAPACITOR]	findInTextAfter=0805YC104KAT2A
+08055C104KAT2A	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0402/1005M	curPkg=YangjieHandler	series=Standard MLCC	mpnTypeAfter=CAPACITOR_CERAMIC_AVX	matchingAfter=[CAPACITOR]	findInTextAfter=08055C104KAT2A
+0805YC104KAT2A	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0402/1005M	curPkg=YangjieHandler	series=Standard MLCC	mpnTypeAfter=CAPACITOR_CERAMIC_AVX	matchingAfter=[CAPACITOR]	findInTextAfter=0805YC104KAT2A
 0R	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 0R0	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 1-600MHz	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
@@ -94,7 +94,7 @@
 1185-3CN-312	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 12-bit	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 1200MHz	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=00	curPkg=YangjieHandler	series=High Voltage MLCC	mpnTypeAfter=CAPACITOR	matchingAfter=[CAPACITOR]	findInTextAfter=1200MHZ
-12061C104KAT2A	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0603/1608M	curPkg=YangjieHandler	series=High Voltage MLCC	mpnTypeAfter=CAPACITOR	matchingAfter=[CAPACITOR]	findInTextAfter=12061C104KAT2A
+12061C104KAT2A	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0603/1608M	curPkg=YangjieHandler	series=High Voltage MLCC	mpnTypeAfter=CAPACITOR_CERAMIC_AVX	matchingAfter=[CAPACITOR]	findInTextAfter=12061C104KAT2A
 120dB	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0D	curPkg=YangjieHandler	series=High Voltage MLCC	mpnTypeAfter=CAPACITOR	matchingAfter=[CAPACITOR]	findInTextAfter=120DB
 120mm	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=0M	curPkg=YangjieHandler	series=High Voltage MLCC	mpnTypeAfter=CAPACITOR	matchingAfter=[CAPACITOR]	findInTextAfter=120MM
 12251140CNG0S115001	handler=AVXHandler	curHandler=YangjieHandler	pkgCode=25	curPkg=YangjieHandler	series=High Voltage MLCC	mpnTypeAfter=CONNECTOR_JINLING	matchingAfter=[CAPACITOR,CONNECTOR,CONNECTOR_JINLING]	findInTextAfter=12251140CNG0S115001
@@ -3926,10 +3926,10 @@ MCPA0605-4R7MN	handler=CyntecHandler	curHandler=YangjieHandler	pkgCode=Automotiv
 MCPA0807	handler=CyntecHandler	curHandler=YangjieHandler	pkgCode=Automotive Power Inductor	curPkg=YangjieHandler	series=	mpnTypeAfter=INDUCTOR	matchingAfter=[IC,INDUCTOR]	findInTextAfter=MCPA0807
 MCPA0807-100MN	handler=CyntecHandler	curHandler=YangjieHandler	pkgCode=Automotive Power Inductor	curPkg=YangjieHandler	series=MCPA0807	mpnTypeAfter=INDUCTOR	matchingAfter=[IC,INDUCTOR]	findInTextAfter=MCPA0807-100MN
 MCPA1008-101MN	handler=CyntecHandler	curHandler=YangjieHandler	pkgCode=Automotive Power Inductor	curPkg=YangjieHandler	series=MCPA1008	mpnTypeAfter=INDUCTOR	matchingAfter=[IC,INDUCTOR]	findInTextAfter=MCPA1008-101MN
-MCR03EZPFX1000	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-MCR03EZPFX1002	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-MCR10EZPF1001	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-MCR10EZPF1002	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
+MCR03EZPFX1000	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
+MCR03EZPFX1002	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
+MCR10EZPF1001	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
+MCR10EZPF1002	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
 MCS-800-CBL-DAT	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 MCS-800-CBL-SAF	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 MCS-800-CON-M	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
@@ -4179,7 +4179,7 @@ MPXA6115	handler=NXPHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHan
 MPXV5004	handler=NXPHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=MPXV Pressure Sensor	mpnTypeAfter=SENSOR	matchingAfter=[SENSOR]	findInTextAfter=MPXV5004
 MPXV5010	handler=NXPHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=MPXV Pressure Sensor	mpnTypeAfter=SENSOR	matchingAfter=[SENSOR]	findInTextAfter=MPXV5010
 MPXV7002	handler=NXPHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=MPXV Pressure Sensor	mpnTypeAfter=SENSOR	matchingAfter=[SENSOR]	findInTextAfter=MPXV7002
-MRS25000C1002FCT00	handler=NipponChemiConHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=	mpnTypeAfter=CAPACITOR	matchingAfter=[CAPACITOR]	findInTextAfter=MRS25000C1002FCT00
+MRS25000C1002FCT00	handler=NipponChemiConHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=	mpnTypeAfter=RESISTOR	matchingAfter=[CAPACITOR]	findInTextAfter=MRS25000C1002FCT00
 MS51BA9AE	handler=NuvotonHandler	curHandler=YangjieHandler	pkgCode=LQFP-48	curPkg=YangjieHandler	series=MS51	mpnTypeAfter=MICROCONTROLLER	matchingAfter=[MICROCONTROLLER]	findInTextAfter=MS51BA9AE
 MS51DA9AE	handler=NuvotonHandler	curHandler=YangjieHandler	pkgCode=LQFP-48	curPkg=YangjieHandler	series=MS51	mpnTypeAfter=MICROCONTROLLER	matchingAfter=[MICROCONTROLLER]	findInTextAfter=MS51DA9AE
 MS51EC0AE	handler=NuvotonHandler	curHandler=YangjieHandler	pkgCode=LQFP-48	curPkg=YangjieHandler	series=MS51	mpnTypeAfter=MICROCONTROLLER	matchingAfter=[MICROCONTROLLER]	findInTextAfter=MS51EC0AE
@@ -5095,7 +5095,7 @@ RFS-63V100MH7#P	handler=ElnaHandler	curHandler=YangjieHandler	pkgCode=8x11.5mm	c
 RFSW5678-GM	handler=QorvoHandler	curHandler=YangjieHandler	pkgCode=MCM	curPkg=YangjieHandler	series=RFSW5678	mpnTypeAfter=IC	matchingAfter=[IC]	findInTextAfter=RFSW5678-GM
 RFSW9999	handler=QorvoHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=RFSW9999	mpnTypeAfter=IC	matchingAfter=[IC]	findInTextAfter=RFSW9999
 RG-316	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-RG1608P-103-B-T5	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
+RG1608P-103-B-T5	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
 RHRP1560	handler=OnSemiHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=	mpnTypeAfter=DIODE_ON	matchingAfter=[DIODE,DIODE_ON]	findInTextAfter=RHRP1560
 RHRP30120	handler=OnSemiHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=	mpnTypeAfter=DIODE_ON	matchingAfter=[DIODE,DIODE_ON]	findInTextAfter=RHRP30120
 RHRP860	handler=OnSemiHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=	mpnTypeAfter=DIODE_ON	matchingAfter=[DIODE,DIODE_ON]	findInTextAfter=RHRP860
@@ -5105,8 +5105,8 @@ RJH-35V470M	handler=ElnaHandler	curHandler=YangjieHandler	pkgCode=	curPkg=Yangji
 RJHSE-5381-01	handler=AmphenolHandler	curHandler=YangjieHandler	pkgCode=01	curPkg=YangjieHandler	series=RJHSE	mpnTypeAfter=CONNECTOR_AMPHENOL	matchingAfter=[CONNECTOR,CONNECTOR_AMPHENOL]	findInTextAfter=RJHSE-5381-01
 RJHSE-5382-02	handler=AmphenolHandler	curHandler=YangjieHandler	pkgCode=02	curPkg=YangjieHandler	series=RJHSE	mpnTypeAfter=CONNECTOR_AMPHENOL	matchingAfter=[CONNECTOR,CONNECTOR_AMPHENOL]	findInTextAfter=RJHSE-5382-02
 RJHSE-5384-04	handler=AmphenolHandler	curHandler=YangjieHandler	pkgCode=04	curPkg=YangjieHandler	series=RJHSE	mpnTypeAfter=CONNECTOR_AMPHENOL	matchingAfter=[CONNECTOR,CONNECTOR_AMPHENOL]	findInTextAfter=RJHSE-5384-04
-RK73H1JTTD1002F	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-RK73H2ATTD1002F	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
+RK73H1JTTD1002F	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
+RK73H2ATTD1002F	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
 RKT-2024-001	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 RKT-2024-002	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 RKT-2024-003	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
@@ -5154,8 +5154,8 @@ RM69080-COG	handler=RaydiumHandler	curHandler=YangjieHandler	pkgCode=COG	curPkg=
 RM69091-COF	handler=RaydiumHandler	curHandler=YangjieHandler	pkgCode=COF	curPkg=YangjieHandler	series=RM69	mpnTypeAfter=IC	matchingAfter=[IC]	findInTextAfter=RM69091-COF
 RM69091-COG	handler=RaydiumHandler	curHandler=YangjieHandler	pkgCode=COG	curPkg=YangjieHandler	series=RM69	mpnTypeAfter=IC	matchingAfter=[IC]	findInTextAfter=RM69091-COG
 RM69100	handler=RaydiumHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=RM69	mpnTypeAfter=IC	matchingAfter=[IC]	findInTextAfter=RM69100
-RMCF0603FT10K0	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-RMCF0805JT4K70	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
+RMCF0603FT10K0	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
+RMCF0805JT4K70	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
 RN1002	handler=ToshibaHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=RN Series	mpnTypeAfter=TRANSISTOR	matchingAfter=[TRANSISTOR]	findInTextAfter=RN1002
 RN1428	handler=ToshibaHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=RN Series	mpnTypeAfter=TRANSISTOR	matchingAfter=[TRANSISTOR]	findInTextAfter=RN1428
 RNCP0603FTD10K0	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
@@ -5973,7 +5973,7 @@ TMPV7502XBG	handler=STHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieH
 TMS320C5535AZCHA	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 TMS320C6748AGZK	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
 TMS570	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-TNPW060310K0BEEA	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
+TNPW060310K0BEEA	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR_CHIP_VISHAY	matchingAfter=[]	findInTextAfter=null
 TNY263	handler=PowerIntegrationsHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=TNY	mpnTypeAfter=VOLTAGE_REGULATOR	matchingAfter=[IC,VOLTAGE_REGULATOR]	findInTextAfter=TNY263
 TNY263GN	handler=PowerIntegrationsHandler	curHandler=YangjieHandler	pkgCode=SMD-8	curPkg=YangjieHandler	series=TNY	mpnTypeAfter=VOLTAGE_REGULATOR	matchingAfter=[IC,VOLTAGE_REGULATOR]	findInTextAfter=TNY263GN
 TNY264	handler=PowerIntegrationsHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=TNY	mpnTypeAfter=VOLTAGE_REGULATOR	matchingAfter=[IC,VOLTAGE_REGULATOR]	findInTextAfter=TNY264
@@ -6381,7 +6381,7 @@ WP7113SEC	handler=KingbrightHandler	curHandler=YangjieHandler	pkgCode=T-1-3/4	cu
 WP7113SGC	handler=KingbrightHandler	curHandler=YangjieHandler	pkgCode=T-1-3/4	curPkg=YangjieHandler	series=WP7113	mpnTypeAfter=LED_STANDARD_KINGBRIGHT	matchingAfter=[LED,LED_STANDARD_KINGBRIGHT]	findInTextAfter=WP7113SGC
 WP7113SWC	handler=KingbrightHandler	curHandler=YangjieHandler	pkgCode=T-1-3/4	curPkg=YangjieHandler	series=WP7113	mpnTypeAfter=LED_STANDARD_KINGBRIGHT	matchingAfter=[LED,LED_STANDARD_KINGBRIGHT]	findInTextAfter=WP7113SWC
 WQ-COMBO-01	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
-WR06X1002FTL	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=null	matchingAfter=[]	findInTextAfter=null
+WR06X1002FTL	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
 WSA8810	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=IC	matchingAfter=[IC]	findInTextAfter=WSA8810
 WSA8815	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=IC	matchingAfter=[IC]	findInTextAfter=WSA8815
 WSA8835	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=IC	matchingAfter=[IC]	findInTextAfter=WSA8835
