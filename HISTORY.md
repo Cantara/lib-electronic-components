@@ -11,6 +11,17 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Compatibility pairs, data first (step 1 of the compatibility-class plan, no behaviour change)
+
+New `src/test/resources/truth/compat-pairs.tsv`: 166 part-number pairs classified from datasheet pin tables, pin figures and
+package drawings (61 vendor documents: Diodes, TI, ST, Microchip, Vishay, Infineon, onsemi, Alpha and Omega, Diotec). Class A
+drop-in (22 rows), B same footprint with another pinout (33), C other footprint with the same pin functions (67), D similar
+only (44). Each row names the differing pins or footprints and the URL of the document read; `COMPAT-README.md` gives the
+class definitions, the label rules, how to add a row and the limits (class A is judged on the ratings named in the row only;
+diode topology and SOT23 pad positions come from figures). `TruthCompatTest` validates the file (seven fields, class letter,
+https URLs, no duplicate pair also when swapped, differing-pins field present) and prints the count per class. Nothing in
+`src/main` changed and no existing truth file or report changed: `TruthSetReport` does not load the new file, so the
+accuracy numbers are the same. Not covered because the documents could not be fetched: BC547, XC6206, AMS1117 over https.
 ### Part families typed from published numbering schemes (behaviour change, step/detect)
 
 The detector answered no type for LM340, LM1117, AMS1117, LD1117, LM2596, LM2940, LM2937, LMV321/324/358, MCP6001/2/4
