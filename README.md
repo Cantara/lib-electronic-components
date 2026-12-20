@@ -4,28 +4,83 @@
 
 # lib-electronic-components
 
-A start of a library to make it a bit more meaningful to work digitally with electronic components.
+Java library for working with electronic component part numbers (MPNs): normalisation, manufacturer and type detection,
+similarity scoring between two part numbers, pin-compatibility classification, a pure netlist check, and a small BOM model.
+
+Current release: **26.12.20** (calendar versioning, published to the Cantara Maven repository). Changes are in
+[CHANGELOG.md](CHANGELOG.md) and [RELEASE-NOTES-26.12.20.md](RELEASE-NOTES-26.12.20.md).
 
 ## Features
 
-- **Component Validation**: Verify specifications and requirements
-- **Standardization**: Normalize component data across manufacturers
-- **Similarity Analysis**: Find similar components based on specifications
-- **Categorization**: Organize components by type and characteristics
-- **Type Detection**: Automatic component classification
-- **Manufacturer Data**: Standard component data structures
+- **Type detection**: `ComponentTypeDetector` and `MPNUtils.getComponentType` classify a part number; for the families in
+  `PartFamilyTypes` the rule cites its numbering document and is read before the manufacturer handlers.
+- **Similarity scoring**: `MPNUtils.calculateSimilarity(a, b)` returns 0.0 to 1.0, from document-sourced decoders for
+  several families (see "Documented-spec scoring" below).
+- **Normalisation and manufacturer detection**: `MPNUtils.normalize`, `getManufacturer`, `isEquivalentMPN`; 137 handler
+  classes are loaded by `ManufacturerHandlerFactory`.
+- **Pin compatibility**: `PinCompatibility.classify` (class A to D or UNKNOWN) from document-backed pin signatures
+  ([PIN-COMPAT.md](PIN-COMPAT.md)).
+- **Netlist check**: package `netcheck` (`NetlistCheck`), a pure check of a substitute against the pads and nets of one
+  designator.
+- **BOM model**: `BOMEntry`, `PCBABOM`, `MechanicalBOM`, `PlannedProductionBatch`.
 
 ### Installation
 
-Add the following dependency to your `pom.xml`:
+Add the following dependency to your `pom.xml` (Java library, Maven coordinates as in this repository's `pom.xml`):
 
 ```xml
 <dependency>
-    <groupId>no.cantara.electronic</groupId>
-    <artifactId>lib-electronic-components</artifactId>
-    <version>[latest version]</version>
+    <groupId>no.cantara.electronics</groupId>
+    <artifactId>lib-electronics-components</artifactId>
+    <version>26.12.20</version>
 </dependency>
 ```
+
+The artifacts are published to the Cantara repository, which the pom lists for both releases and snapshots. Add it to
+your build if it is not already configured:
+
+```xml
+<repositories>
+    <repository>
+        <id>cantara-releases</id>
+        <url>https://mvnrepo.cantara.no/content/repositories/releases/</url>
+    </repository>
+</repositories>
+```
+
+### Documented-spec scoring (what it does, and how far to trust it)
+
+For voltage regulators, op-amps, logic ICs, LEDs, sensors and connectors, and for the resistor and capacitor vendor
+families with a numbering document, the part number is read by a decoder whose Javadoc cites the manufacturer document
+(ordering table, numbering scheme or datasheet) for each rule. The calculators then use the gated scoring of
+`GatedSpecScore`:
+
+- A spec that cannot be read from a document is a mismatch, not a guess. A part from a vendor no decoder reads scores 0.0
+  against any other part, even a sensible alternative.
+- Some rules are directional: a replacement must be equal or tighter (tolerance), have an equal or higher voltage rating,
+  or guarantee at least the original's intensity bin or CRI. `1N4001` to `1N4007` scores 0.986; the reverse scores 0.0.
+- Packaging-only suffixes (tape and reel, lead finish) are dropped per vendor where a cited ordering document says so
+  (`PackagingRules`), so `TL072CPS` and `TL072CPSR` score 1.0.
+- Type detection has one rule per family with its document URL (`PartFamilyTypes`).
+- `PinCompatibility` and `netcheck` answer UNKNOWN, never "compatible", when a signature is missing.
+
+**How the scores are evaluated.** The repository carries its own truth set (`src/test/resources/truth/`): part pairs
+labelled equivalent or not equivalent, each row with a source document, split into a development part and a held-out part
+by source document, plus a golden-master test that pins what the library answers. Numbers quoted for the 26.12.20 release
+are in [CHANGELOG.md](CHANGELOG.md), measured at threshold 0.75 on the hard rows of that set: false equivalences 151/1,988
+(development) and 48/865 (held-out), recall 594/794 and 173/338 (held-out recall about 51%). These are measurements on
+the repository's own set, not on real BOMs. The rows were mostly written by the same agents that built the decoders, and
+for sensors and connectors the held-out documents also fed the decoder tables, so those held-out figures say less about
+generalisation.
+
+**Known limits.**
+- Held-out recall is about half. Pairs that are valid alternatives but are not decoded score 0.0.
+- Most vendors are not decoded. Molex and Amphenol connectors decode nothing; held-out LED recall is 0/29.
+- Several source datasheets were read from third-party mirrors; treat the cited URLs as evidence to re-check.
+- Ratings are mostly not modelled: a pin-compatibility class A means the pins match, not that the parts are electrically
+  equivalent.
+- Scores and detected types changed for several families in 26.12.20 and three public signatures were removed (see the
+  CHANGELOG, "API check" and "Migration"); re-run tests that pin an old score or type.
 
 ## Using the Electronics BOM System
 
@@ -174,7 +229,7 @@ boolean isDigital2 = MPNUtils.isDigitalIC("LM317");   // false
 
 #### Metadata-Driven Architecture (January 2026)
 
-The similarity system uses a **metadata-driven architecture** with configurable, type-specific rules. **14 of 17 calculator classes** use this approach:
+The similarity system uses a **metadata-driven architecture** with configurable, type-specific rules. Several calculator classes use this approach (the list below is historical and incomplete: it predates the documented-spec scoring, and the voltage regulator, op-amp, logic IC, LED, sensor and connector calculators now use `GatedSpecScore`, see above; CLAUDE.md has the current calculator table):
 
 **Converted Calculators:**
 - ✅ **ResistorSimilarityCalculator** (pre-existing) - Resistance value, package, tolerance comparison
@@ -255,7 +310,7 @@ LOW_SIMILARITY = 0.3;     // Same type, different specs
 
 ```java
 // Cross-manufacturer transistor equivalents
-double sim = MPNUtils.calculateSimilarity("2N2222A", "PN2222A");  // 0.9
+double sim = MPNUtils.calculateSimilarity("2N2222A", "PN2222A");  // 0.74 (different or missing gain groups are held at 0.74)
 
 // Op-amp, same device, E4 lead-finish variant listed in the TI orderable table
 sim = MPNUtils.calculateSimilarity("TL071CP", "TL071CPE4");  // 1.0
@@ -263,11 +318,11 @@ sim = MPNUtils.calculateSimilarity("TL071CP", "TL071CPE4");  // 1.0
 // Rectifier diode, higher voltage rating in the same series and package
 sim = MPNUtils.calculateSimilarity("1N4001", "1N4007");  // 0.986 (50 V replaced by 1000 V; the reverse is 0.0)
 
-// Logic IC - same function, different technology
-sim = MPNUtils.calculateSimilarity("74LS00", "74HC00"); // 0.9
+// Logic IC - same function, different technology (technology is held)
+sim = MPNUtils.calculateSimilarity("74LS00", "74HC00"); // 0.74
 
 // MCU - same family, different series
-sim = MPNUtils.calculateSimilarity("STM32F103C8T6", "STM32F407VGT6"); // ~0.7
+sim = MPNUtils.calculateSimilarity("STM32F103C8T6", "STM32F407VGT6"); // 0.77
 ```
 
 ### ComponentType
@@ -294,7 +349,7 @@ signature, and answers `UNKNOWN` for the rest. See [PIN-COMPAT.md](PIN-COMPAT.md
 
 ## Manufacturer Coverage
 
-The library supports **133 manufacturers** with dedicated handlers for MPN parsing, type detection, and component matching:
+The library has **137 handler classes** (as loaded by `ManufacturerHandlerFactory`); the table below lists the manufacturers they cover, and a handler recognising a part number is not the same as a decoder that reads its specs (see the limits above) for MPN parsing, type detection, and component matching:
 
 | Category | Manufacturers |
 |----------|---------------|

@@ -11,6 +11,18 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Release 26.12.20 prepared: CHANGELOG, release notes, README and manifest brought up to date (docs only)
+
+- The changes since 26.12.0 (PRs #191 to #209) are written up in `CHANGELOG.md` under 26.12.20, with the API check and migration
+  steps; `RELEASE-NOTES-26.12.20.md` has the owner checklist. This entry does not repeat them.
+- `README.md`: installation snippet now uses the coordinates in `pom.xml` (`no.cantara.electronics:lib-electronics-components`)
+  and the Cantara repository, the feature list names what the code does today, and a new section says how the scores are
+  evaluated (own document-sourced truth set, development and held-out split) and what the limits are. Examples that had gone
+  stale were re-run: `2N2222A`/`PN2222A` is 0.74 (was documented 0.9), `74LS00`/`74HC00` 0.74 (was 0.9), `STM32F103C8T6`/`STM32F407VGT6`
+  0.77 (was ~0.7).
+- `knowledge.yaml`: units added for `netcheck`, the changelog and the release notes; sensor, connector and part-family
+  descriptions updated; `updated` set to 2026-12-20.
+
 ### Sensors TMP36, MPU-6050/6000 and BD137/BD138 typing (step/decoders-4)
 
 - **TMP36 is an Analog Devices part, not TI.** Decoded from the Ordering Guide of TMP35/TMP36/TMP37 Rev. F (read from a

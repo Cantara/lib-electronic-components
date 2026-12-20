@@ -1,15 +1,21 @@
 # lib-electronic-components
 
-> lib-electronic-components — Cantara open source library
+> lib-electronic-components — Cantara open source Java library for electronic component part numbers: type detection, document-sourced similarity scoring, pin compatibility and a netlist check. Release 26.12.20 (calendar versioning); Maven coordinates no.cantara.electronics:lib-electronics-components.
 
 Part of the [Cantara](https://wiki.cantara.no) open source ecosystem.
 Apache-2.0. Java.
 
 ## Structured Navigation (for AI agents)
 
-KCP manifest for this repository: knowledge.yaml (kcp_version 0.26)
+KCP manifest for this repository: knowledge.yaml (kcp_version 0.26, 31 units)
 
 Signing key (delegated to Cantara org): https://wiki.cantara.no/.well-known/kcp-signing-key.pub
+
+## Where to read
+
+- README.md: usage, how scores are evaluated, known limits
+- CHANGELOG.md and RELEASE-NOTES-26.12.20.md: what changed in 26.12.20
+- PIN-COMPAT.md: pin signatures and the netcheck package
 
 ## Related
 
