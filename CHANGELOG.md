@@ -6,6 +6,31 @@ For detailed technical notes, implementation patterns, bug analyses, and learnin
 - **[HISTORY.md](HISTORY.md)** - Chronological timeline with technical details
 - **[.docs/history/](.docs/history/)** - Deep dives into bugs, handler patterns, and architectural decisions
 
+## [Unreleased]
+
+### Corrections (2026-12-20)
+
+Corrections to what the 26.12.20 entry and release notes say about the evaluation, from an independent review of the 26.12.20 tag. The 26.12.20 entry below is left as published; where it conflicts with this section, this section applies. The "about 51% held out" headline in the 26.12.20 entry is withdrawn as a generalisation figure: see the first two bullets. Counts were re-run on the 26.12.20 tree (hard rows, threshold 0.75, development / held-out) unless marked.
+
+- **Held-out contamination.** 332 of the 1,203 hard held-out rows cite a document that `src/main` also cites (44 of 189 distinct held-out URLs, matched after normalising scheme, host case, `www.`, query and fragment). The 26.12.20 text disclosed this only for sensors and connectors. Held-out recall is 94/114 on those rows and 79/224 on the rest; the pooled 173/338 is not a generalisation figure, 79/224 (35%) is closer to one. The packaging-suffix gain claimed for #199 on held-out (124/335 to 168/335) is partly a lookup of tables extracted from held-out documents (`ti-orderable-packaging.tsv`).
+- **What recall measures.** About 93% of hard EQUIVALENT rows are packaging-only (keyword count over the reason column: 752/794 development, 327/338 held-out; a heuristic). Recall is mainly recognition of packaging and finish suffixes. Cross-vendor rows are excluded from the headline; recall there is 17/116 development and 9/64 held-out.
+- **False equivalence exists only at 0.75.** Scores are held at 0.74 by construction (`GatedSpecScore`, one hundredth under the report threshold), so 0.74 means "same family, not a drop-in". At a cut of 0.70 the counts are 528/1,988 (development) and 170/865 (held-out), against 151/1,988 and 48/865 at 0.75. At 0.50 they are 540/1,988 and 173/865. A consumer cutting at 0.70 gets the first figures.
+- **False-equivalence counts depend on row order.** Labels are symmetric, scoring is one-way and only `(A, B)` is scored. 219 of 3,389 development and 52 of 1,481 held-out pairs score differently in the two orders. The truth-set README no longer tells authors to put the looser part second.
+- **Held-out is not outside the development loop.** 63 hard held-out pairs have committed golden-master scores (`golden/corpus-pairs.txt`, `golden/baseline/pairs.txt`), and HISTORY.md records per-PR held-out fractions.
+- **Third-party mirrors.** Distributor, university and hobby-shop hosts supply 472 of the 1,203 hard held-out rows (39%) and about 30% of the hard development rows (hosts classified by hand).
+- **Pin compatibility 141 of 164 is an in-sample fit.** `PinSignatures` was written from the same documents the `compat-pairs.tsv` labels were read from, and `PinCompatibilityTest` pins the figure by assertion. It is not an accuracy estimate for other parts; there is no held-out compat set.
+- **Provenance statements in `truth/README.md` covered about half of the set** (457 URLs and 2,499 rows at the time of the check; the set now has 679 distinct URLs and 4,870 rows). Which later rows were content-hashed or independently relabelled is not recorded. The README now says so.
+- **Validators.** The dev/held-out split was checked by exact URL string. It is now also checked on a normalised URL and for pairs present in both sets; see the test notes in `truth/README.md`. A test named `everyTypeHasBothLabelsOrIsExplained` did not check labels and has been renamed.
+
+### Migration (additions for 26.12.20)
+
+- `ComponentType.fromMPN` changed in 26.12.20 and the entry above does not list it. It does not consult `PartFamilyTypes`, so it now disagrees with `MPNUtils.getComponentType` for re-typed parts: LM337 and LM1117 (`fromMPN` IC, `getComponentType` VOLTAGE_REGULATOR_LINEAR_TI), LM2903, LM386, LM3914 (IC against null), MRS16000C5119FCT00 and MRS25000C1003FCT00 (GENERIC against RESISTOR), AMS1117-3.3 (IC against VOLTAGE_REGULATOR). Not yet fixed. Use `MPNUtils.getComponentType` with a null check where you need the corrected type.
+- `MPNUtils.getManufacturer` disagrees with the new type for parts this release re-typed (LTST-C190KRKT: LED_SMD_LITEON with manufacturer ANALOG_DEVICES; TMP36GT9Z: TEMPERATURE_SENSOR_AD with TI; RN73H2ATTD1002B25: RESISTOR with TOSHIBA; BD139: TRANSISTOR with ROHM). The manufacturer values are the same as in 26.12.0; the type side changed. Not yet fixed.
+- The deprecated `OpAmpCharacteristics.calculateSimilarity` and `areEquivalent` no longer check that the inputs are op-amps: identical non-op-amp strings (`LM7805`/`LM7805`, `10K`/`10K`) now give 1.0 (0.0 in 26.12.0); `areEquivalent(null, null)` and `areEquivalent("LM3914", "LM3914N")` went from true to false.
+- Six consumer-pinned pairs changed between 10.7.3 and 26.12.0, not between 26.12.0 and 26.12.20, so the 26.12.20 entry does not cover them (score 10.7.3 / 26.12.0 / 26.12.20): IRF530 vs STF530 1.000 / 0.000 / 0.000; 2N2222 vs PN2222 0.900 / 0.333 / 0.333; 1N4733A vs 1N4733 1.000 / 0.000 / 0.000; W25Q32 vs W25Q64 0.934 / 0.267 / 0.267; GRM188R71H104KA93D vs C0603C104K5RACTU 0.598 / 1.000 / 1.000; CRCW060310K0FKEA vs CRCW06031K00FKEA 0.329 / 0.000 / 0.000. MOSFET, small-signal BJT, diode, memory and capacitor-cross-vendor scores changed with them.
+- Consumer tests that pin old equivalences will fail. Measured on 26.12.0 / 26.12.20: LM358N vs LM358 0.977 / 0.000 and LM358 vs MC1458 0.977 / 0.000 (both 0.977 in 10.7.3). Decide per pinned pair whether the consumer (for example elprint-commons) still wants it treated as an alternative before bumping.
+- The `netcheck` package is not exported in `module-info.java`, so modular consumers cannot compile against `NetlistCheck`, `NetlistResult`, `PadRecord` or `PinVerdict`; classpath consumers are not affected. Not yet fixed (no fix on origin/main as of 2026-12-20).
+
 ## [26.12.20] - 2026-12-20
 
 Covers everything merged after the 26.12.0 release tag (`lib-electronics-components-26.12.0`, 2026-12-19): PRs #191 to #209. CHANGELOG was not maintained between 1.0.0 and this entry; earlier history is in git and HISTORY.md.

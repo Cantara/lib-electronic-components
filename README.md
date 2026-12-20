@@ -66,17 +66,33 @@ families with a numbering document, the part number is read by a decoder whose J
 
 **How the scores are evaluated.** The repository carries its own truth set (`src/test/resources/truth/`): part pairs
 labelled equivalent or not equivalent, each row with a source document, split into a development part and a held-out part
-by source document, plus a golden-master test that pins what the library answers. Numbers quoted for the 26.12.20 release
-are in [CHANGELOG.md](CHANGELOG.md), measured at threshold 0.75 on the hard rows of that set: false equivalences 151/1,988
-(development) and 48/865 (held-out), recall 594/794 and 173/338 (held-out recall about 51%). These are measurements on
-the repository's own set, not on real BOMs. The rows were mostly written by the same agents that built the decoders, and
-for sensors and connectors the held-out documents also fed the decoder tables, so those held-out figures say less about
-generalisation.
+by source document, plus a golden-master test that pins what the library answers. Numbers for the 26.12.20 release are in
+[CHANGELOG.md](CHANGELOG.md), measured at threshold 0.75 on the hard rows of that set (development / held-out): false
+equivalences 151/1,988 and 48/865, recall 594/794 and 173/338. They are measurements on the repository's own set, not on
+real BOMs, and the held-out part is not an independent test. Confirmed limits (counts re-run on the 26.12.20 tree; details
+in the CHANGELOG, "Corrections"):
+- Held-out contamination: 332 of the 1,203 hard held-out rows cite a document that `src/main` also cites. Recall on those
+  rows is 94/114; on the other 224 held-out equivalents it is 79/224 (35%). Read the 35%, not the pooled 173/338, as the
+  generalisation figure.
+- Recall measures recognition of packaging and finish suffixes. About 93% of the hard EQUIVALENT rows are packaging-only
+  (keyword count over the reason column: 752/794 development, 327/338 held-out). Cross-vendor recall is 17/116 development
+  and 9/64 held-out.
+- False equivalences exist only at a cut of 0.75 or above: scores are held at 0.74 by construction. At 0.70 the counts are
+  528/1,988 (development) and 170/865 (held-out), against 151/1,988 and 48/865 at 0.75.
+- Labels are symmetric but scoring is one-way: 219 of 3,389 development and 52 of 1,481 held-out pairs score differently
+  in the two orders, so a false-equivalence count depends on the order a row was written in.
+- Held-out is not outside the development loop: 63 hard held-out pairs have committed golden-master scores.
+- Third-party mirrors (distributor, university and hobby-shop hosts) supply 472 of the 1,203 hard held-out rows (39%) and
+  about 30% of the hard development rows (hand-classified hosts).
+- The pin-compatibility agreement figure (141 of 164 rows) is an in-sample fit: the signatures were built from the same
+  documents the labels come from. It is not an accuracy estimate for other parts.
+- For sensors and connectors the held-out documents also fed the decoder tables.
 
 **Known limits.**
-- Held-out recall is about half. Pairs that are valid alternatives but are not decoded score 0.0.
+- Held-out recall is 173/338 pooled and 79/224 on documents `src/main` does not cite. Pairs that are valid alternatives but are
+  not decoded score 0.0.
 - Most vendors are not decoded. Molex and Amphenol connectors decode nothing; held-out LED recall is 0/29.
-- Several source datasheets were read from third-party mirrors; treat the cited URLs as evidence to re-check.
+- Many source datasheets were read from third-party mirrors (see above); treat the cited URLs as evidence to re-check.
 - Ratings are mostly not modelled: a pin-compatibility class A means the pins match, not that the parts are electrically
   equivalent.
 - Scores and detected types changed for several families in 26.12.20 and three public signatures were removed (see the
@@ -300,11 +316,14 @@ The library includes 17 similarity calculator classes. MPNUtils.calculateSimilar
 #### Similarity Thresholds
 
 ```java
-// Common thresholds used by calculators
+// Illustrative bands only: these constants are private to MCUSimilarityCalculator, not a library-wide API.
 HIGH_SIMILARITY = 0.9;    // Equivalent/interchangeable parts
-MEDIUM_SIMILARITY = 0.7;  // Compatible, same family
+MEDIUM_SIMILARITY = 0.7;  // Same family
 LOW_SIMILARITY = 0.3;     // Same type, different specs
 ```
+
+Do not read 0.7 as "compatible": the gated calculators hold a same-family, not-drop-in pair at 0.74 (just under 0.75), so a cut
+at 0.70 accepts those pairs (see the evaluation limits above).
 
 #### Usage Examples
 

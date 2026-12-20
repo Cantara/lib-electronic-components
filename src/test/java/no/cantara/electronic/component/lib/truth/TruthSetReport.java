@@ -100,7 +100,7 @@ public final class TruthSetReport {
         return x.compareTo(y) <= 0 ? x + "|" + y : y + "|" + x;
     }
 
-    /** Source documents (URLs) that appear in both sets; the split is by document, so this must be empty. */
+    /** Source documents (URLs) that appear in both sets by exact string; the split is by document, so this must be empty. */
     public static Set<String> sharedDocuments(List<Row> dev, List<Row> heldout) {
         Set<String> d = new HashSet<>();
         for (Row r : dev) {
@@ -110,6 +110,81 @@ public final class TruthSetReport {
         for (Row r : heldout) {
             if (d.contains(r.url())) {
                 shared.add(r.url());
+            }
+        }
+        return shared;
+    }
+
+    /**
+     * Normal form of a source URL for comparing documents: scheme dropped, host lower-cased without a leading
+     * {@code www.} and without a default port, path without a trailing slash, fragment and query dropped.
+     */
+    public static String normalizeUrl(String url) {
+        String u = url.trim();
+        int hash = u.indexOf('#');
+        if (hash >= 0) {
+            u = u.substring(0, hash);
+        }
+        int q = u.indexOf('?');
+        if (q >= 0) {
+            u = u.substring(0, q);
+        }
+        int scheme = u.indexOf("://");
+        if (scheme >= 0) {
+            u = u.substring(scheme + 3);
+        }
+        int slash = u.indexOf('/');
+        String host = slash >= 0 ? u.substring(0, slash) : u;
+        String path = slash >= 0 ? u.substring(slash) : "";
+        host = host.toLowerCase(Locale.ROOT);
+        if (host.startsWith("www.")) {
+            host = host.substring(4);
+        }
+        if (host.endsWith(":443") || host.endsWith(":80")) {
+            host = host.substring(0, host.lastIndexOf(':'));
+        }
+        while (path.endsWith("/")) {
+            path = path.substring(0, path.length() - 1);
+        }
+        return host + path;
+    }
+
+    /** Normalised source documents that appear in both sets (see {@link #normalizeUrl}). */
+    public static Set<String> sharedDocumentsNormalized(List<Row> dev, List<Row> heldout) {
+        Set<String> d = new HashSet<>();
+        for (Row r : dev) {
+            d.add(normalizeUrl(r.url()));
+        }
+        Set<String> shared = new HashSet<>();
+        for (Row r : heldout) {
+            String n = normalizeUrl(r.url());
+            if (d.contains(n)) {
+                shared.add(n);
+            }
+        }
+        return shared;
+    }
+
+    /** Number of held-out rows whose normalised document is also a development document. */
+    public static long rowsOnSharedDocuments(List<Row> dev, List<Row> heldout) {
+        Set<String> shared = sharedDocumentsNormalized(dev, heldout);
+        return heldout.stream().filter(r -> shared.contains(normalizeUrl(r.url()))).count();
+    }
+
+    /**
+     * Pairs present in both sets, in either order and whatever the type word (an xvendor row and a plain row of the
+     * same two parts count). The pair itself is returned upper-cased as {@code A|B} in sorted order.
+     */
+    public static Set<String> sharedPairs(List<Row> dev, List<Row> heldout) {
+        Set<String> d = new HashSet<>();
+        for (Row r : dev) {
+            d.add(pairKey(r.a(), r.b()));
+        }
+        Set<String> shared = new HashSet<>();
+        for (Row r : heldout) {
+            String k = pairKey(r.a(), r.b());
+            if (d.contains(k)) {
+                shared.add(k);
             }
         }
         return shared;

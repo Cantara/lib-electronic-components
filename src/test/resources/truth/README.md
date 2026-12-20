@@ -8,7 +8,9 @@ come from the code.
 
 | File | What |
 |------|------|
-| `truth-pairs.tsv` | The labelled pairs. Tab separated, no header. Lines starting with `#` and blank lines are ignored |
+| `truth-pairs.tsv`, `dev-*.tsv` | The development rows. Tab separated, no header. Lines starting with `#` and blank lines are ignored |
+| `heldout-*.tsv` | The held-out rows, same format. See "Development set and held-out set" |
+| `compat-pairs.tsv` | Pin-compatibility classes; see `COMPAT-README.md` |
 | `baseline-report.md` | The committed output of `TruthSetTest`, so a change in the numbers shows in review |
 | `baseline-coverage.md` | The committed output of `CoverageReportTest`: detected types, manufacturers and decoder coverage over `golden/corpus-mpns.txt` |
 
@@ -17,7 +19,7 @@ come from the code.
 `type`, `mpnA`, `mpnB`, `label`, `source-URL`, `reason`
 
 - `type` is a lower-case word for the component class (resistor, capacitor, diode, led, voltage_regulator,
-  transistor, mosfet, memory, opamp, logic). It only groups the report; it is not fed to the library.
+  transistor, mosfet, memory, opamp, logic, sensor, connector; `easy-cross-type` and `xvendor-<type>` are strata, see below). It only groups the report; it is not fed to the library.
 - `label` is `EQUIVALENT` or `NOT_EQUIVALENT`.
 - `source-URL` starts with `https://` and is the page or PDF the label comes from.
 - `reason` is one line: which field in the document makes the pair equivalent or not.
@@ -69,8 +71,11 @@ make a row pass: read the table first.
 A row such as `CRCW0603562RFKEA` / `CRCW0603562RJNEA` (1 % against 5 %) is `NOT_EQUIVALENT` as a pair. The library scores
 tolerance in one direction: the second part is the replacement, so a tighter or equal replacement is accepted and a looser one
 is not. The truth test scores `(A, B)`, so a row whose first part is the looser one (`...RJNEA` then `...RFKEA`) is a false
-equivalence in the report by design, not by error; the reverse order is the missed-looser case the test is for. Put the part
-that is looser second when you add a tolerance row.
+equivalence in the report by design, not by error; the reverse order is the missed-looser case the test is for.
+
+This makes the false-equivalence count depend on the order a row was written in: 219 of 3,389 development and 52 of 1,481
+held-out pairs score differently in the two orders, and only `(A, B)` is counted. Do not choose the order of a row to move
+a count; the report also lists the asymmetric pairs.
 
 ## What the numbers do NOT mean
 
@@ -85,20 +90,41 @@ that is looser second when you add a tolerance row.
 
 - Development set: `truth-pairs.tsv` and every `dev-*.tsv`. Calculator work may read these rows and tune against them.
 - Held-out set: every `heldout-*.tsv`. Calculator work must not read these files or tune against them; they are only
-  measured (`baseline-heldout-report.md`). The point is to see whether a gain on the development set holds for parts
+  measured (`target/truth-heldout-report.md`, not committed). The point is to see whether a gain on the development set holds for parts
   nobody studied.
 - The split is by source document, not by pair: pairs from one ordering table are correlated, so a document feeds one
-  set only. `TruthSetTest` fails if a source URL appears in both sets.
+  set only. `TruthSetTest` fails if an exact source URL appears in both sets. It also compares normalised URLs (scheme, host
+  case, `www.`, trailing slash, fragment and query ignored) and pairs in either order, and prints a warning instead of
+  failing, because the current data does not pass: 94 held-out rows share a normalised document with development (the onsemi
+  cross-reference tool, where one search page is treated as one document, and one JST detail page) and one pair is in both
+  sets. Run with `-Dtruth.strict=true` (or `TRUTH_STRICT=1`) to make both checks fail; the owner decides whether to move rows.
 - The report adds a 95% Wilson interval per type at t=0.75. With few rows the interval is wide; read it before reading
-  the fraction.
+  the fraction. The intervals treat rows as independent, but rows cluster by document, so they are narrower than they
+  should be.
+- Scores are held at 0.74 by construction for pairs that are same family but not a drop-in, one hundredth under the report
+  threshold, so false equivalences exist only at a cut of 0.75 or above. At 0.70 they are 528/1,988 (development) and
+  170/865 (held-out), against 151/1,988 and 48/865 at 0.75.
 
-## How the held-out numbers are kept
+## How the held-out numbers are kept, and where they are not
 
 The held-out report is written to `target/truth-heldout-report.md` only. It is not printed by the test and there is
-no committed baseline for it, so a calculator change cannot be tuned against it by accident. The owner measures it
-at release points and records the fractions in the PR text.
+no committed baseline for it. That does not keep held-out outside the development loop:
+
+- 63 hard held-out pairs also occur (in either order) in `golden/corpus-pairs.txt`, and `golden/baseline/pairs.txt`
+  commits their scores, so every calculator PR sees them.
+- HISTORY.md records held-out fractions per PR and per type.
+- 332 of the 1,203 hard held-out rows cite a document that `src/main` also cites (decoder Javadoc, `PartFamilyTypes`,
+  `PackagingSuffix`, `OpAmpOrderables`, `ti-orderable-packaging.tsv`). Recall on those rows is 94/114; on the other
+  held-out equivalents it is 79/224 (35%). Quote the second figure as the generalisation figure.
+
+Held-out figures are therefore not an independent test.
 
 ## Provenance of the rows, as checked on 2026-12-19
+
+Scope: this check and the relabelling below cover the 457 distinct URLs and 2,499 rows that existed on 2026-12-19. The set
+now has 679 distinct URLs (475 development, 204 held-out) and 4,870 rows (3,389 development, 1,481 held-out). Rows added
+later (#190, #195, #205, #206, #209) are not recorded as content-hashed or independently relabelled, so these statements
+cover about half of the set.
 
 Every row cites one source URL. All 457 distinct URLs were fetched again; 455 answered HTTP 200, one 403 and one
 no answer. No two documents with identical content appear on both sides of the split (content hash). In 1,650 of
@@ -111,7 +137,11 @@ between the library and one of these rows as "check the row first".
 Known limits of the set: skewed to onsemi, TI, Vishay, ST, Diodes Inc, Microchip, KEMET and AVX (documents of
 Nexperia, TDK, Samsung, Yageo and Wuerth could not be fetched); very few easy negatives (different function), so
 false-equivalence rates are higher than a real BOM would show; almost no cross-vendor equivalent pairs (no
-manufacturer states one with matching ratings); equivalent rows are mostly packaging-only differences.
+manufacturer states one with matching ratings); equivalent rows are mostly packaging-only differences (about 93% of the
+hard EQUIVALENT rows by a keyword count over the reason column, 752/794 development and 327/338 held-out), so recall
+measures recognition of packaging and finish suffixes. Cross-vendor recall is 17/116 development and 9/64 held-out.
+Third-party mirrors (distributor, university and hobby-shop hosts) supply 472 of 1,203 hard held-out rows (39%) and about
+30% of the hard development rows.
 
 ## Typing of the families (December 2026)
 
@@ -126,7 +156,8 @@ vendor-prefixed parts, so logic false equivalence rose with logic recall (see HI
 - `easy-cross-type` (`dev-easy.tsv`, `heldout-easy.tsv`): pairs of two parts of different component types, generated
   with a fixed seed from part numbers that appear literally in their own cited documents (the reason names the second
   document). They are trivially NOT_EQUIVALENT and exist so the false-equivalence rate is not measured on look-alike
-  negatives only. About one easy negative per three hard ones.
+  negatives only. There are 440 easy rows against 1,988 hard negatives in development and 190 against 865 in held-out
+  (about one to four and a half). The generator is not in the repository, so the easy rows cannot be regenerated.
 - `xvendor-<type>` (`dev-xvendor.tsv`, `heldout-xvendor.tsv`): cross-vendor pairs taken from onsemi's competitor
   cross-reference tool (one search page = one document). Weaker evidence: the tool states "Direct replacement" or
   "Similar" with flags (pinout, package, electrical), not numeric ratings, and onsemi calls its list a best estimate.

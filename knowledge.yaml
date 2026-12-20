@@ -227,7 +227,7 @@ units:
     name: Release notes 26.12.20
     type: knowledge
     path: RELEASE-NOTES-26.12.20.md
-    intent: "What must be checked before running the 26.12.20 release, and which caveats (held-out recall about half, undecoded vendors, third-party datasheet mirrors) apply to it?"
+    intent: "What must be checked before running the 26.12.20 release, and which caveats (held-out recall 173/338 pooled and 79/224 on documents src/main does not cite, undecoded vendors, third-party datasheet mirrors) apply to it?"
     description: "Owner-facing note: API compatibility summary, release checklist, version caveat and open caveats. Not part of the library API."
     audience: [human, developer]
   - id: change-history
