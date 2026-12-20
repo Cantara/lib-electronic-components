@@ -1,5 +1,5 @@
 kcp_version: "0.26"
-updated: "2026-12-18"
+updated: "2026-12-20"
 language: en
 license: "Apache-2.0"
 indexing: private
@@ -39,7 +39,7 @@ units:
     type: knowledge
     path: README.md
     intent: "How do I use the library from Java to normalise part numbers, detect types, score similarity and build a BOM?"
-    description: "Installation, BOM classes, MPNUtils usage examples, similarity thresholds, component types."
+    description: "Maven coordinates (no.cantara.electronics:lib-electronics-components) and repository, the documented-spec scoring section with how it is evaluated and its limits, BOM classes, MPNUtils usage examples, similarity thresholds, component types."
     audience: [human, developer]
   - id: mpn-normalisation
     name: Part number normalisation and matching
@@ -66,7 +66,7 @@ units:
     name: Part families typed from published numbering schemes
     type: knowledge
     path: src/main/java/no/cantara/electronic/component/lib/PartFamilyTypes.java
-    intent: "Which part families (LM340, LM1117, AMS1117, LD1117, LM2596, LM2940, LM2937, LM337, LMV321/324/358, MCP6001/2/4, SN74/SN54, MC74, CD74HC/HCT/AC, M74HC, LM2576, BD135/136/139/140, KOA RK73/RN73, ROHM MCR, Stackpole RMCF/RMCP, Walsin WR, Kamaya RMC, Vishay TNPW/PTN/MRS/293D/592D, Susumu RG, TDK C, AVX MLCC, Nichicon UWT/UHE, Chemi-con EMVE, Rubycon ZLH, LED families WP7113, APT, HLMP, HSMx, VLMx, TLC/TLH, LG/LP M676, LTST, 19-217, SML-D12, C503B) get their component type from a numbering-scheme document, which TI parts (LM2903, LM386, LM3914) are claimed with no type, and where is each document?"
+    intent: "Which part families (LM340, LM1117, AMS1117, LD1117, LM2596, LM2940, LM2937, LM337, LMV321/324/358, MCP6001/2/4, SN74/SN54, MC74, CD74HC/HCT/AC, M74HC, LM2576, BD135 to BD140, KOA RK73/RN73, ROHM MCR, Stackpole RMCF/RMCP, Walsin WR, Kamaya RMC, Vishay TNPW/PTN/MRS/293D/592D, Susumu RG, TDK C, AVX MLCC, Nichicon UWT/UHE, Chemi-con EMVE, Rubycon ZLH, LED families WP7113, APT, HLMP, HSMx, VLMx, TLC/TLH, LG/LP M676, LTST, 19-217, SML-D12, C503B, TMP35/36/37, MPU-6000/6050, JST connector forms) get their component type from a numbering-scheme document, which TI parts (LM2903, LM386, LM3914) are claimed with no type, and where is each document?"
     description: "One rule per family with the URL of the datasheet or numbering document beside it; consulted by ComponentTypeDetector.determineComponentType, MPNUtils.getComponentType and TIHandler before the manufacturer guess, so a part the handlers did not claim is no longer typed null (similarity 0.0). A rule with a null type claims a part for which no suitable ComponentType exists (comparator, audio amplifier, display driver) so the broad TI op-amp pattern cannot type it."
     audience: [developer, agent]
   - id: resistor-value-decoding
@@ -137,14 +137,14 @@ units:
     type: knowledge
     path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/SensorPartNumberDecoder.java
     intent: "How are measured quantity, interface, package, accuracy grade, supply range and full-scale range read from a sensor part number, which families are decoded from which datasheet, and what comes back for anything else?"
-    description: "Regular expressions per ordering table with the cited document URLs (TI LM35, TMP117, LM75B, Maxim DS18B20, Bosch BME280/BMP280/BMP180, Sensirion SHT3x-DIS, ADI ADXL345, ST LIS3DH, Allegro ACS712); the Javadoc lists what is not decoded."
+    description: "Regular expressions per ordering table with the cited document URLs (TI LM35, TMP117, LM75B, Analog Devices TMP36 from the TMP35/36/37 ordering guide, InvenSense MPU-6050/6000 device names, Maxim DS18B20, Bosch BME280/BMP280/BMP180, Sensirion SHT3x-DIS, ADI ADXL345, ST LIS3DH, Allegro ACS712); the Javadoc lists what is not decoded."
     audience: [developer, agent]
   - id: connector-part-number-decoding
     name: Connector part number decoding
     type: knowledge
     path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/ConnectorPartNumberDecoder.java
     intent: "How are pitch, pin count, rows, mounting type, gender, orientation and plating read from a connector part number, which series are decoded from which document, and what comes back for anything else?"
-    description: "TE Buchanan and AMP CT (position rule from the TE product pages), Samtec TSW/SSW key, JST XH/PH/SH/GH/ZH series tables, Harwin M20-999, with the cited document URLs; the Javadoc lists what is not decoded (Molex, Amphenol, Wuerth)."
+    description: "TE Buchanan and AMP CT (position rule from the TE product pages), Samtec TSW/SSW key, JST XH/PH/SH/GH/ZH series tables, Harwin M20-999, with the cited document URLs; the Javadoc lists what is not decoded (Molex and Amphenol decode nothing; Wuerth)."
     audience: [developer, agent]
   - id: led-decoder-broadcom-plcc2-cree-xlamp
     name: LED decoder keys (Broadcom PLCC-2, Cree XLamp)
@@ -186,7 +186,7 @@ units:
     type: knowledge
     path: src/test/resources/truth/README.md
     intent: "How accurate is the similarity score against labels that do not come from the library's own code, and how much of the corpus do the detectors and decoders cover?"
-    description: "Labelled part-number pairs with a source document per row, the label rule, how to add a row, how to read the accuracy and coverage reports and what they do not mean."
+    description: "Labelled part-number pairs with a source document per row, split into development and held-out files by source document, the label rule, how to add a row, how to read the accuracy and coverage reports and what they do not mean."
     audience: [developer, agent]
   - id: truth-compat
     name: Compatibility pairs (classes A to D)
@@ -202,6 +202,13 @@ units:
     intent: "How does an alternative part differ at the PCB (same pinout, other pinout, other footprint, only similar), and for which families is that known?"
     description: "PinCompatibility.classify returns class A, B, C, D or UNKNOWN with the list of differences and the pad count and package of both parts, from document-backed pin signatures; the class rules, the covered families and the limits."
     audience: [developer, agent]
+  - id: netlist-check
+    name: Netlist check of a substitute part
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/netcheck/NetlistCheck.java
+    intent: "Given the pads and nets of one placed component, is a substitute part pin-compatible, and why is the answer UNKNOWN when data is missing?"
+    description: "NetlistCheck.check(original, substitute, pads) returns a NetlistResult with a PinVerdict per pad (COMPATIBLE, INCOMPATIBLE, UNKNOWN, NOT_APPLICABLE) and an overall PIN_COMPATIBLE, NOT_PIN_COMPATIBLE or UNKNOWN. Pure: no board format. Positional-only signatures (SOT-23 diodes, transistors, MOSFETs) and missing signatures are UNKNOWN, never COMPATIBLE."
+    audience: [developer, agent]
   - id: manufacturer-data
     name: Manufacturer data file
     type: knowledge
@@ -209,6 +216,20 @@ units:
     intent: "What is the schema of the manufacturer data file and how does an entry describe a manufacturer and its part number patterns?"
     description: "Documented schema at the top of the file, followed by the entries."
     audience: [developer, agent]
+  - id: changelog
+    name: Changelog
+    type: knowledge
+    path: CHANGELOG.md
+    intent: "What changed in release 26.12.20 (PRs 191 to 209), which public signatures were removed, which scores and detected types changed, how do I migrate, and what do the accuracy numbers mean?"
+    description: "Added, Changed and Fixed lists with PR numbers, the API check against 26.12.0 (three compile-time breaks), behaviour changes the API check cannot see, migration steps, and the evidence base: figures are measured on the repository's own truth set, not on real BOMs."
+    audience: [human, developer, agent]
+  - id: release-notes-26-12-20
+    name: Release notes 26.12.20
+    type: knowledge
+    path: RELEASE-NOTES-26.12.20.md
+    intent: "What must be checked before running the 26.12.20 release, and which caveats (held-out recall about half, undecoded vendors, third-party datasheet mirrors) apply to it?"
+    description: "Owner-facing note: API compatibility summary, release checklist, version caveat and open caveats. Not part of the library API."
+    audience: [human, developer]
   - id: change-history
     name: Change history
     type: knowledge
