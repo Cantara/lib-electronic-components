@@ -202,6 +202,35 @@ public final class PartFamilyTypes {
                     "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113SRD-D.pdf"),
             part("^WP710A10[A-Z]", ComponentType.LED_STANDARD_KINGBRIGHT,
                     "https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10SRD-D.pdf"),
+            // Kingbright APT chip LEDs (size, colour code): APT2012SURCK, APT1608SYCK
+            part("^APT(?:1608|2012|3216)[A-Z]", ComponentType.LED_SMD_KINGBRIGHT,
+                    "https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf"),
+            // Broadcom/Avago HLMP lamps: HLMP-1700, HLMP-4700, HLMP-K150
+            part("^HLMP-[A-Z0-9]{4}", ComponentType.LED,
+                    "https://www.broadcom.com/pages/en/leds/standard_brightness_through_hole_lamps/3mm_yellow/hlmp-1719/"),
+            // Broadcom HSMx-C170 chip LEDs (AV02-0551EN; HSMS-2820 style Schottky diodes have a digit after the dash)
+            part("^HSM[ACDEGHMNSY]-[A-Z][0-9]{3}", ComponentType.LED,
+                    "https://docs.broadcom.com/doc/AV02-0551EN"),
+            // Vishay VLMx SMD LEDs (colour letter, 4 digits): VLMS3100, VLMB1300
+            part("^VLM[A-Z][0-9]{4}", ComponentType.LED, "https://www.vishay.com/docs/81709/vlma3100.pdf"),
+            // Vishay TLC 5 mm and TLH 3 mm lamps (colour letter, 4 digits): TLCR5800, TLHR5400
+            part("^TLC[A-Z][0-9]{4}", ComponentType.LED, "https://www.vishay.com/en/product/83178/"),
+            part("^TLH[A-Z][0-9]{4}", ComponentType.LED, "https://www.farnell.com/datasheets/2049542.pdf"),
+            // Osram Mini TOPLED LG M676 / LP M676: LG M676-N2Q1-24, LP M676-K2M1-25
+            part("^L[GP] ?M676", ComponentType.LED_SMD_OSRAM,
+                    "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/694/LP_M676_v1.5_7-15-19.pdf"),
+            // Lite-On LTST SMD LEDs: LTST-C150KGKT, LTST-S270KGKT
+            part("^LTST-[A-Z]?[0-9]{3}", ComponentType.LED_SMD_LITEON,
+                    "https://optoelectronics.liteon.com/upload/download/DS22-2000-223/LTST-C150KGKT.pdf"),
+            // Everlight 19-217 SMD chip LEDs: 19-217/GHC-YR1S2/3T
+            part("^19-217/", ComponentType.LED,
+                    "https://www.mouser.com/datasheet/2/143/19-217-GHC-YR1S2-3T-1663276.pdf"),
+            // ROHM SML-D12 mini-mold chip LEDs: SML-D12U1WT86, SML-D12Y1WT86
+            part("^SML-D12[A-Z0-9]", ComponentType.LED_ROHM,
+                    "https://fscdn.rohm.com/en/products/databook/datasheet/opto/led/chip_mono/sml-d12y1wt86-e.pdf"),
+            // Cree C503B 5 mm round LEDs: C503B-RAN-CZ0Z0AA1, C503B-WAN-...
+            part("^C503[BC]-[A-Z]{3}", ComponentType.LED,
+                    "https://www.alldatasheet.com/datasheet-pdf/pdf/330266/CREE/C503B-RAN.html"),
             // --- logic with a vendor prefix ---
             // TI: SN74/SN54 + optional family + function digits (SN7404N, SN74LS04N, SN74HC00DR, SN74LVC1G08DBVR)
             logic("^SN(?:74|54)(?:" + TI_LOGIC_FAMILIES + ")?[0-9]",

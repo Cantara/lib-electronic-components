@@ -125,6 +125,13 @@ units:
     intent: "How are channel count, input stage, supply range, gain-bandwidth product, temperature range and package read from an op-amp part number, which families are decoded from which datasheet, and what comes back for anything else?"
     description: "Per-device tables and the TI orderable tables with the cited datasheet URLs (LM358, LM324, TL07x, TL08x, NE5532, NE5534, LMV3xx, OP07, onsemi LM358, Microchip MCP600x); the Javadoc lists what is not decoded."
     audience: [developer, agent]
+  - id: led-part-number-decoding
+    name: LED part number decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/LEDPartNumberDecoder.java
+    intent: "How are colour family, package, viewing angle, minimum luminous intensity and forward-voltage group read from an LED part number, which families are decoded from which datasheet, which packaging codes are dropped, and what comes back for anything else?"
+    description: "Per-part tables (Kingbright, Broadcom HSMx, Vishay VLM and TLC, Rohm SML-D12, Everlight 19-217) and documented keys (Broadcom HLMP, Cree C503B, Osram M676) with the cited document URLs; the Javadoc lists what is not decoded."
+    audience: [developer, agent]
   - id: similarity-scoring
     name: Gated similarity scoring
     type: knowledge

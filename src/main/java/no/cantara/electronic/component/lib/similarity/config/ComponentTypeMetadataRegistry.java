@@ -217,11 +217,15 @@ public class ComponentTypeMetadataRegistry {
 
     private void registerLedMetadata() {
         ComponentTypeMetadata metadata = ComponentTypeMetadata.builder(ComponentType.LED)
+                // colour family (colour word + dominant wavelength window) and package/size are mandatory
                 .addSpec("color", SpecImportance.CRITICAL, ToleranceRule.exactMatch())
-                .addSpec("package", SpecImportance.HIGH, ToleranceRule.exactMatch())
-                .addSpec("brightness", SpecImportance.MEDIUM, ToleranceRule.minimumRequired())
-                .addSpec("forwardVoltage", SpecImportance.MEDIUM, ToleranceRule.rangeTolerance(0.9, 1.1))
-                .addSpec("viewingAngle", SpecImportance.LOW, ToleranceRule.minimumRequired())
+                .addSpec("package", SpecImportance.CRITICAL, ToleranceRule.exactMatch())
+                // minimum luminous intensity: a brighter replacement is accepted (directional, see LEDSimilarityCalculator)
+                .addSpec("brightness", SpecImportance.HIGH, ToleranceRule.minimumRequired())
+                // forward-voltage group as the document names it
+                .addSpec("forwardVoltage", SpecImportance.MEDIUM, ToleranceRule.exactMatch())
+                // full viewing angle 2 theta 1/2
+                .addSpec("viewingAngle", SpecImportance.HIGH, ToleranceRule.exactMatch())
                 .addSpec("wavelength", SpecImportance.LOW, ToleranceRule.percentageTolerance(5.0))
                 .defaultProfile(SimilarityProfile.REPLACEMENT)
                 .build();

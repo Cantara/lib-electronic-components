@@ -212,9 +212,10 @@ class PartFamilyTypesTest {
     }
 
     @Test
-    void cree503IsNotATdkCapacitor() {
-        // C503B-... was typed CAPACITOR_CERAMIC_TDK; the TDK rule needs a metric size and a dielectric.
-        // It is not claimed as an LED here: the LED families wait for the LED decoder (see HISTORY).
+    void cree503IsAnLedNotATdkCapacitor() {
+        // C503B-... was typed CAPACITOR_CERAMIC_TDK; the TDK rule needs a metric size and a dielectric
+        detector(ComponentType.LED, "C503B-RAN-CZ0Z0AA1", "C503B-WAN-CZ0Z0AA1", "C503C-WAN-CBBBB");
+        lookup(ComponentType.LED, "C503B-RAN-CZ0Z0AA1");
         assertNull(PartFamilyTypes.ruleFor("C503B"));
         assertNull(PartFamilyTypes.ruleFor("C503"));
         assertNotNull(PartFamilyTypes.ruleFor("C1608X7R1H104K080AA"));
@@ -224,7 +225,18 @@ class PartFamilyTypesTest {
     @Test
     void ledFamilies() {
         detector(ComponentType.LED_STANDARD_KINGBRIGHT, "WP7113SRD/D", "WP7113ID", "WP710A10SRD/D");
+        detector(ComponentType.LED_SMD_KINGBRIGHT, "APT2012SURCK", "APT1608SYCK", "APT3216SECK");
+        detector(ComponentType.LED, "HLMP-1700", "HLMP-4700", "HLMP-K150", "HSMH-C170", "HSMS-C170", "HSMG-C170",
+                "VLMS3100", "VLMB1300", "VLMW1300", "TLCR5800", "TLHR5400", "TLHG5400", "19-217/GHC-YR1S2/3T");
+        detector(ComponentType.LED_SMD_OSRAM, "LG M676-N2Q1-24", "LP M676-K2M1-25", "LGM676");
+        detector(ComponentType.LED_SMD_LITEON, "LTST-C150KGKT", "LTST-S270KGKT", "LTST-C190KRKT");
+        detector(ComponentType.LED_ROHM, "SML-D12U1WT86", "SML-D12Y1WT86", "SML-D12M8WT86");
         lookup(ComponentType.LED_STANDARD_KINGBRIGHT, "WP7113SRD/D");
+        lookup(ComponentType.LED_SMD_KINGBRIGHT, "APT2012SURCK");
+        lookup(ComponentType.LED, "HLMP-1700", "VLMS3100", "TLHR5400", "19-217/GHC-YR1S2/3T");
+        lookup(ComponentType.LED_ROHM, "SML-D12U1WT86");
+        // TLHR5400 was LED_TI
+        assertNotEquals(ComponentType.LED_TI, ComponentTypeDetector.determineComponentType("TLHR5400"));
     }
 
     @Test
@@ -252,7 +264,8 @@ class PartFamilyTypesTest {
                 "MCR03EZPFX1002", "RMCF0603FT10K0", "WR06X1002FTL", "RMC10-103JT", "TNPW060310K0BEEA", "PTN1206E1002BBT1",
                 "MRS25000C1002FCT00", "RG1608P-1002-B-T5", "293D106X9016B2TE3", "592D107X0010R2T", "C1608X7R1H104K080AA",
                 "0603YC104KAT2A", "UWT1V101MCL1GS", "UHE1V101MPD", "EMVE160ARA101MF55G", "16ZLH100MEFC5X11",
-                "WP7113SRD/D", "LMV321IDBVR", "MCP6001-I/OT", "SN74HC00N", "CD74HC00E", "MC74HC00AN", "M74HC08TTR", "SN7404N"};
+                "WP7113SRD/D", "APT2012SURCK", "HLMP-1700", "HSMH-C170", "VLMS3100", "TLCR5800", "TLHR5400",
+                "LG M676-N2Q1-24", "LTST-C150KGKT", "19-217/GHC-YR1S2/3T", "SML-D12U1WT86", "C503B-RAN-CZ0Z0AA1", "LMV321IDBVR", "MCP6001-I/OT", "SN74HC00N", "CD74HC00E", "MC74HC00AN", "M74HC08TTR", "SN7404N"};
         for (String part : parts) {
             int claims = 0;
             for (PartFamilyTypes.Rule rule : PartFamilyTypes.rules()) {

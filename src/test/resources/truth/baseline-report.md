@@ -13,7 +13,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | capacitor | 215 | 70 | 145 | 53/145 | 54/70 | 53/145 | 54/70 | 16/145 | 54/70 | 16/145 | 54/70 |
 | diode | 211 | 49 | 162 | 51/162 | 43/49 | 51/162 | 43/49 | 45/162 | 43/49 | 36/162 | 43/49 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
-| led | 194 | 26 | 168 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 |
+| led | 215 | 38 | 177 | 26/177 | 33/38 | 25/177 | 33/38 | 18/177 | 33/38 | 18/177 | 33/38 |
 | logic | 276 | 112 | 164 | 125/164 | 102/112 | 125/164 | 102/112 | 0/164 | 96/112 | 0/164 | 96/112 |
 | memory | 198 | 47 | 151 | 57/151 | 38/47 | 57/151 | 38/47 | 43/151 | 38/47 | 43/151 | 38/47 |
 | mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
@@ -27,12 +27,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3191 | 872 | 2319 | 490/2319 | 580/872 | 477/2319 | 580/872 | 167/2319 | 552/872 | 158/2319 | 552/872 |
-| **ALL excluding easy-* and xvendor-*** | 2584 | 756 | 1828 | 476/1828 | 541/756 | 465/1828 | 541/756 | 166/1828 | 535/756 | 157/1828 | 535/756 |
+| **ALL** | 3212 | 884 | 2328 | 516/2328 | 613/884 | 502/2328 | 613/884 | 185/2328 | 585/884 | 176/2328 | 585/884 |
+| **ALL excluding easy-* and xvendor-*** | 2605 | 768 | 1837 | 502/1837 | 574/768 | 490/1837 | 574/768 | 184/1837 | 568/768 | 175/1837 | 568/768 |
 
 ## Misclassified at t=0.75
 
-487 of 3191 pairs.
+484 of 3212 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -102,31 +102,28 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | diode | `B150-13-F` | `B160-13-F` | NOT_EQUIVALENT | 1.0000 | 127 | VRRM 50 V vs 60 V (Diodes Inc product summary) |
 | false equivalence | diode | `B120B-13-F` | `B140B-13-F` | NOT_EQUIVALENT | 1.0000 | 128 | VRRM 20 V vs 40 V (Diodes Inc product summary) |
 | missed equivalent | led | `HLMP-4700-C0000` | `HLMP-4700-C0001` | EQUIVALENT | 0.0000 | 79 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (00 bulk vs 01 tape-and-reel crimped leads); same Iv bins, color bin, die and T-1 package outline |
-| missed equivalent | led | `HLMP-4700-C0000` | `HLMP-4700-C0002` | EQUIVALENT | 0.0000 | 80 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (00 bulk vs 02 tape-and-reel straight leads); same Iv bins, color bin, die and T-1 package outline |
 | missed equivalent | led | `HLMP-4700-C0001` | `HLMP-4700-C0002` | EQUIVALENT | 0.0000 | 81 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (01 crimped vs 02 straight leads tape-and-reel); same Iv bins, color bin, die and T-1 package outline |
-| missed equivalent | led | `HLMP-4719-A0000` | `HLMP-4719-A0002` | EQUIVALENT | 0.0000 | 82 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (00 bulk vs 02 tape-and-reel straight leads); same Iv bins, color bin, die and T-1 package outline |
 | missed equivalent | led | `HLMP-4740-A0001` | `HLMP-4740-A0002` | EQUIVALENT | 0.0000 | 83 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (01 crimped vs 02 straight leads tape-and-reel); same Iv bins, color bin, die and T-1 package outline |
-| missed equivalent | led | `HLMP-1700-B0000` | `HLMP-1700-B00BH` | EQUIVALENT | 0.0000 | 84 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (00 bulk vs BH tape-and-reel straight leads (T-1)); same Iv bins, color bin, die and T-1 package outline |
 | missed equivalent | led | `HLMP-1700-B0001` | `HLMP-1700-B0002` | EQUIVALENT | 0.0000 | 85 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (01 crimped vs 02 straight leads tape-and-reel); same Iv bins, color bin, die and T-1 package outline |
 | missed equivalent | led | `HLMP-1719-A0000` | `HLMP-1719-A0001` | EQUIVALENT | 0.0000 | 86 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (00 bulk vs 01 tape-and-reel crimped leads); same Iv bins, color bin, die and T-1 package outline |
-| missed equivalent | led | `HLMP-1790-A0000` | `HLMP-1790-A0002` | EQUIVALENT | 0.0000 | 87 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (00 bulk vs 02 tape-and-reel straight leads); same Iv bins, color bin, die and T-1 package outline |
-| missed equivalent | led | `TLCR5800` | `TLCR5800-AS21` | EQUIVALENT | 0.0000 | 103 | Vishay TLC.58 parts table: identical row (Iv min 7500 mcd, 611-622 nm); only AS21 ammopack option differs |
-| missed equivalent | led | `C503B-ABS-CW0X0341` | `C503B-ABS-CW0X0342` | EQUIVALENT | 0.3778 | 123 | Cree C503B order code table: identical color, Iv 3000-5860 mcd, angle 23, wavelength bins, standoff Yes; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-RAS-CZ0A0AA1` | `C503B-RAS-CZ0A0AA2` | EQUIVALENT | 0.3778 | 124 | Cree C503B order code table: identical color, Iv 8200-16800 mcd, angle 15, wavelength bins, standoff Yes; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-RBN-CX0Y0AA1` | `C503B-RBN-CX0Y0AA2` | EQUIVALENT | 0.3778 | 125 | Cree C503B order code table: identical color, Iv 4180-8200 mcd, angle 23, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-RAS-CY0Z0AA1` | `C503B-RAS-CY0Z0AA2` | EQUIVALENT | 0.3778 | 126 | Cree C503B order code table: identical color, Iv 5860-12000 mcd, angle 15, wavelength bins, standoff Yes; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-ACN-CX0Y0341` | `C503B-ACN-CX0Y0342` | EQUIVALENT | 0.3778 | 127 | Cree C503B order code table: identical color, Iv 4180-8200 mcd, angle 30, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-ACS-CY0Z0251` | `C503B-ACS-CY0Z0252` | EQUIVALENT | 0.3778 | 128 | Cree C503B order code table: identical color, Iv 5860-12000 mcd, angle 30, wavelength bins, standoff Yes; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-RAN-CZ0A0AA1` | `C503B-RAN-CZ0A0AA2` | EQUIVALENT | 0.3778 | 129 | Cree C503B order code table: identical color, Iv 8200-16800 mcd, angle 15, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-RBN-CW0Z0AA1` | `C503B-RBN-CW0Z0AA2` | EQUIVALENT | 0.3778 | 130 | Cree C503B order code table: identical color, Iv 3000-12000 mcd, angle 23, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-RCN-CX0Y0AA1` | `C503B-RCN-CX0Y0AA2` | EQUIVALENT | 0.3778 | 131 | Cree C503B order code table: identical color, Iv 4180-8200 mcd, angle 30, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-ACS-CX0Z0341` | `C503B-ACS-CX0Z0342` | EQUIVALENT | 0.3778 | 132 | Cree C503B order code table: identical color, Iv 4180-12000 mcd, angle 30, wavelength bins, standoff Yes; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-ACN-CX0Z0251` | `C503B-ACN-CX0Z0252` | EQUIVALENT | 0.3778 | 133 | Cree C503B order code table: identical color, Iv 4180-12000 mcd, angle 30, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-AAN-CY0B0251` | `C503B-AAN-CY0B0252` | EQUIVALENT | 0.3778 | 134 | Cree C503B order code table: identical color, Iv 5860-23500 mcd, angle 15, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-ACN-CY0Z0251` | `C503B-ACN-CY0Z0252` | EQUIVALENT | 0.3778 | 135 | Cree C503B order code table: identical color, Iv 5860-12000 mcd, angle 30, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-AAN-CZ0A0341` | `C503B-AAN-CZ0A0342` | EQUIVALENT | 0.3778 | 136 | Cree C503B order code table: identical color, Iv 8200-16800 mcd, angle 15, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-ABN-CX0Y0341` | `C503B-ABN-CX0Y0342` | EQUIVALENT | 0.3778 | 137 | Cree C503B order code table: identical color, Iv 4180-8200 mcd, angle 23, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | led | `C503B-ABS-CW0Z0251` | `C503B-ABS-CW0Z0252` | EQUIVALENT | 0.3778 | 138 | Cree C503B order code table: identical color, Iv 3000-12000 mcd, angle 23, wavelength bins, standoff Yes; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
+| false equivalence | led | `HLMP-4700-C0000` | `HLMP-4700-D0000` | NOT_EQUIVALENT | 0.9918 | 97 | Broadcom HLMP datasheet: minimum Iv bin C (1.5-2.4 mcd) vs D (2.4-3.8 mcd) per Intensity Bin Limits |
+| false equivalence | led | `HLMP-4740-A0000` | `HLMP-4740-AB000` | NOT_EQUIVALENT | 1.0000 | 102 | Broadcom HLMP datasheet: max Iv bin B (Iv max 3.2 mcd) vs no maximum limit |
+| false equivalence | led | `VLMY1300-GS08` | `VLMY1301-GS08` | NOT_EQUIVALENT | 0.9918 | 108 | Vishay VLM1300 parts table: yellow 584.5-597 nm, Iv min 28 mcd, AlInGaP vs yellow 584.5-597 nm, Iv min 71 mcd, AlInGaP |
+| false equivalence | led | `C503B-RAS-CY0B0AA2` | `C503B-RAS-CY0Z0AA2` | NOT_EQUIVALENT | 1.0000 | 149 | Cree C503B order code table: same color/angle/package but Iv range 5860-23500 mcd vs 5860-12000 mcd |
+| false equivalence | led | `C503B-ACN-CX0Z0252` | `C503B-ACN-CX0Y0342` | NOT_EQUIVALENT | 1.0000 | 150 | Cree C503B order code table: same color/angle/package but Iv range 4180-12000 mcd vs 4180-8200 mcd |
+| false equivalence | led | `C503B-ABN-CW0Z0252` | `C503B-ABN-CW0X0342` | NOT_EQUIVALENT | 1.0000 | 151 | Cree C503B order code table: same color/angle/package but Iv range 3000-12000 mcd vs 3000-5860 mcd |
+| false equivalence | led | `C503B-ACS-CX0Z0342` | `C503B-ACS-CX0Y0252` | NOT_EQUIVALENT | 1.0000 | 152 | Cree C503B order code table: same color/angle/package but Iv range 4180-12000 mcd vs 4180-8200 mcd |
+| false equivalence | led | `C503B-RBS-CW0Z0AA2` | `C503B-RBS-CW0X0AA2` | NOT_EQUIVALENT | 1.0000 | 153 | Cree C503B order code table: same color/angle/package but Iv range 3000-12000 mcd vs 3000-5860 mcd |
+| false equivalence | led | `C503B-RBN-CW0Z0AA1` | `C503B-RBN-CW0X0AA1` | NOT_EQUIVALENT | 1.0000 | 154 | Cree C503B order code table: same color/angle/package but Iv range 3000-12000 mcd vs 3000-5860 mcd |
+| false equivalence | led | `C503B-ACN-CX0Z0252` | `C503B-ACN-CX0Z0342` | NOT_EQUIVALENT | 1.0000 | 157 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
+| false equivalence | led | `C503B-ACS-CX0Y0252` | `C503B-ACS-CX0Y0342` | NOT_EQUIVALENT | 1.0000 | 158 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
+| false equivalence | led | `C503B-ACN-CY0Z0252` | `C503B-ACN-CY0Z0342` | NOT_EQUIVALENT | 1.0000 | 159 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
+| false equivalence | led | `C503B-ACS-CX0Y0251` | `C503B-ACS-CX0Y0341` | NOT_EQUIVALENT | 1.0000 | 160 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
+| false equivalence | led | `C503B-ACS-CY0Z0252` | `C503B-ACS-CY0Z0342` | NOT_EQUIVALENT | 1.0000 | 161 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
+| false equivalence | led | `C503B-ACS-CX0Z0251` | `C503B-ACS-CX0Z0341` | NOT_EQUIVALENT | 1.0000 | 162 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
+| false equivalence | led | `C503B-ACS-CY0Z0251` | `C503B-ACS-CY0Z0341` | NOT_EQUIVALENT | 1.0000 | 163 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
+| false equivalence | led | `C503B-ACN-CX0Z0251` | `C503B-ACN-CX0Z0341` | NOT_EQUIVALENT | 1.0000 | 164 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
+| false equivalence | led | `C503B-RBS-CW0Z0AA1` | `C503B-RBS-CX0Y0AA1` | NOT_EQUIVALENT | 0.9918 | 166 | Cree C503B red order code table: 15 degree vs 23/30 degree viewing angle series |
 | missed equivalent | logic | `MC14017B` | `CD4017B` | EQUIVALENT | 0.0000 | 205 | onsemi MC14017B feature list states "Pin-for-Pin Replacement for CD4017B" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14040B` | `CD4040B` | EQUIVALENT | 0.0000 | 208 | onsemi MC14040B feature list states "Pin-for-Pin Replacement for CD4040B" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14051B` | `CD4051B` | EQUIVALENT | 0.0000 | 212 | onsemi MC14051B feature list states "Pin-for-Pin Replacement for CD4051, CD4052, and CD4053" (cross-vendor, same function and pinout) |
@@ -526,7 +523,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-179/3191 pairs.
+190/3212 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -569,6 +566,16 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | diode | `1N5817` | `1N5818` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N5817-E3/54` | `1N5819-E3/54` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N5818-E3/73` | `1N5819-E3/73` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| led | `HLMP-4700-C0000` | `HLMP-4700-D0000` | NOT_EQUIVALENT | 0.9918 | 0.7400 |
+| led | `HLMP-4740-A0000` | `HLMP-4740-AB000` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| led | `VLMY1300-GS08` | `VLMY1301-GS08` | NOT_EQUIVALENT | 0.9918 | 0.7400 |
+| led | `C503B-RAS-CY0B0AA2` | `C503B-RAS-CY0Z0AA2` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| led | `C503B-ACN-CX0Z0252` | `C503B-ACN-CX0Y0342` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| led | `C503B-ABN-CW0Z0252` | `C503B-ABN-CW0X0342` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| led | `C503B-ACS-CX0Z0342` | `C503B-ACS-CX0Y0252` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| led | `C503B-RBS-CW0Z0AA2` | `C503B-RBS-CW0X0AA2` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| led | `C503B-RBN-CW0Z0AA1` | `C503B-RBN-CW0X0AA1` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| led | `C503B-RBS-CW0Z0AA1` | `C503B-RBS-CX0Y0AA1` | NOT_EQUIVALENT | 0.9918 | 0.7400 |
 | memory | `24AA02` | `24LC02B` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
 | memory | `24AA02T` | `24LC02BT` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
 | memory | `24AA02-I/SN` | `24LC02B-I/SN` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
@@ -709,6 +716,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | capacitor | `GRM1885C1H101GA01D` | `GRM1885C1H101JA01D` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
 | capacitor | `GRM1885C1H101FA01D` | `GRM1885C1H101JA01D` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
 | capacitor | `GRM1555C1H1R0BA01D` | `GRM1555C1H1R0CA01D` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| led | `C503B-RAS-CY0B0AA1` | `C503B-RBS-CW0Z0AA1` | NOT_EQUIVALENT | 0.6711 | 0.7400 |
 
 ## 95% intervals at t=0.75 (Wilson, per type)
 
@@ -717,7 +725,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | capacitor | 16/145 | 7-17% | 54/70 | 66-85% |
 | diode | 45/162 | 21-35% | 43/49 | 76-94% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
-| led | 0/168 | 0-2% | 0/26 | 0-13% |
+| led | 18/177 | 7-16% | 33/38 | 73-94% |
 | logic | 0/164 | 0-2% | 96/112 | 78-91% |
 | memory | 43/151 | 22-36% | 38/47 | 67-90% |
 | mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
@@ -731,8 +739,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 167/2319 | 6-8% | 552/872 | 60-66% |
-| **ALL excluding easy-* and xvendor-*** | 166/1828 | 8-10% | 535/756 | 67-74% |
+| **ALL** | 185/2328 | 7-9% | 585/884 | 63-69% |
+| **ALL excluding easy-* and xvendor-*** | 184/1837 | 9-11% | 568/768 | 71-77% |
 
 ## Exceptions thrown by the library
 
