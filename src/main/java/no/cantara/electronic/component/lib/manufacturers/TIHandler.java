@@ -4,6 +4,7 @@ import no.cantara.electronic.component.lib.ComponentType;
 import no.cantara.electronic.component.lib.ManufacturerHandler;
 import no.cantara.electronic.component.lib.ManufacturerComponentType;
 import no.cantara.electronic.component.lib.PackageCodeRegistry;
+import no.cantara.electronic.component.lib.PartFamilyTypes;
 import no.cantara.electronic.component.lib.PatternRegistry;
 
 import java.util.*;
@@ -386,6 +387,14 @@ public class TIHandler implements ManufacturerHandler {
         if (mpn == null || type == null) return false;
 
         String upperMpn = mpn.toUpperCase();
+
+        // A family from a published numbering scheme (PartFamilyTypes) is that type and no other; the broad
+        // fallback patterns below (LM + three digits = op-amp) must not claim a regulator such as LM337 or LM1117.
+        PartFamilyTypes.Rule family = PartFamilyTypes.ruleFor(upperMpn);
+        if (family != null && family.analog()) {
+            return type == family.detectorType() || type == family.detectorType().getBaseType()
+                    || type == ComponentType.ANALOG_IC || type == ComponentType.IC;
+        }
 
         // Direct check for voltage regulators first
         if (upperMpn.matches("^(?:LM|UA)7[89][0-9]{2}.*")) {
