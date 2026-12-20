@@ -83,7 +83,7 @@ public class BournsHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Resistor packages
         if (upperMpn.startsWith("CR")) {
@@ -160,7 +160,7 @@ public class BournsHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Resistors
         if (upperMpn.startsWith("CR")) {

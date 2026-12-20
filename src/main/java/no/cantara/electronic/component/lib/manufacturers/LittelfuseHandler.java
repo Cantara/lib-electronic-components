@@ -184,7 +184,7 @@ public class LittelfuseHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // TVS Diodes - SM series (VR-based naming)
         if (type == ComponentType.DIODE || type == ComponentType.TVS_DIODE_LITTELFUSE) {
@@ -277,7 +277,7 @@ public class LittelfuseHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // TVS Diodes - SM series packages
         if (upperMpn.startsWith("SMAJ")) {
@@ -357,7 +357,7 @@ public class LittelfuseHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // TVS Diodes - SM series
         if (upperMpn.startsWith("SMAJ")) return "SMAJ";
@@ -431,8 +431,8 @@ public class LittelfuseHandler implements ManufacturerHandler {
         }
 
         // Check directionality (A = unidirectional, CA = bidirectional)
-        boolean bidir1 = mpn1.toUpperCase().contains("CA");
-        boolean bidir2 = mpn2.toUpperCase().contains("CA");
+        boolean bidir1 = mpn1.toUpperCase(java.util.Locale.ROOT).contains("CA");
+        boolean bidir2 = mpn2.toUpperCase(java.util.Locale.ROOT).contains("CA");
 
         // Same directionality required
         return bidir1 == bidir2;
@@ -449,7 +449,7 @@ public class LittelfuseHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // TVS Diodes - extract voltage from SM series
         // Format: SMAJ[voltage]A or SMAJ[voltage]CA
@@ -499,7 +499,7 @@ public class LittelfuseHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // 045x series: 0452005.MRL -> 005 -> 5A
         java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(
@@ -529,7 +529,7 @@ public class LittelfuseHandler implements ManufacturerHandler {
         if (mpn == null || mpn.isEmpty()) {
             return false;
         }
-        return mpn.toUpperCase().contains("CA");
+        return mpn.toUpperCase(java.util.Locale.ROOT).contains("CA");
     }
 
     /**

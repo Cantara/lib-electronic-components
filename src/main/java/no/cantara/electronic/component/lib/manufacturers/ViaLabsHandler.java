@@ -55,7 +55,7 @@ public class ViaLabsHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only support IC type for VIA Labs parts
         if (type != ComponentType.IC) {
@@ -90,7 +90,7 @@ public class ViaLabsHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove -REEL, -TR, -TUBE, -TRAY suffixes
         String cleanMpn = upperMpn.replaceAll("-?(REEL|TR|TUBE|TRAY)$", "");
@@ -143,7 +143,7 @@ public class ViaLabsHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // VL7xx series - USB 2.0 (VL750, VL751, VL752)
         if (upperMpn.matches("^VL750.*")) {

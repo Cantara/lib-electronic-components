@@ -77,7 +77,7 @@ public class SitronixHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle Sitronix MPNs (start with ST followed by digits)
         if (!isSitronixPart(upperMpn)) {
@@ -125,7 +125,7 @@ public class SitronixHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove hyphenated suffixes first
         int hyphenIdx = upperMpn.indexOf('-');
@@ -164,7 +164,7 @@ public class SitronixHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ST75xx series
         if (upperMpn.matches("^ST75[0-9]{2}.*")) {
@@ -215,7 +215,7 @@ public class SitronixHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match ST[0-9]{4} - the core part number
         Pattern basePattern = Pattern.compile("^(ST[0-9]{4}).*$");
@@ -251,7 +251,7 @@ public class SitronixHandler implements ManufacturerHandler {
      */
     public boolean isTFTLCDController(String mpn) {
         if (mpn == null) return false;
-        return mpn.toUpperCase().matches("^ST75[0-9]{2}[A-Z0-9-]*$");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^ST75[0-9]{2}[A-Z0-9-]*$");
     }
 
     /**
@@ -262,7 +262,7 @@ public class SitronixHandler implements ManufacturerHandler {
      */
     public boolean isTFTDisplayDriver(String mpn) {
         if (mpn == null) return false;
-        return mpn.toUpperCase().matches("^ST77[0-9]{2}[A-Z0-9-]*$");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^ST77[0-9]{2}[A-Z0-9-]*$");
     }
 
     /**
@@ -273,6 +273,6 @@ public class SitronixHandler implements ManufacturerHandler {
      */
     public boolean isGraphicLCDController(String mpn) {
         if (mpn == null) return false;
-        return mpn.toUpperCase().matches("^ST79[0-9]{2}[A-Z0-9-]*$");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^ST79[0-9]{2}[A-Z0-9-]*$");
     }
 }

@@ -62,7 +62,7 @@ public class GenesysLogicHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only support IC type for Genesys Logic parts
         if (type != ComponentType.IC) {
@@ -107,7 +107,7 @@ public class GenesysLogicHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Must start with GL to be a valid Genesys Logic part
         if (!upperMpn.startsWith("GL")) {
@@ -170,7 +170,7 @@ public class GenesysLogicHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // GL850 series - USB 2.0 4-port hub (e.g., GL850G)
         if (upperMpn.matches("^GL850[A-Z].*")) {

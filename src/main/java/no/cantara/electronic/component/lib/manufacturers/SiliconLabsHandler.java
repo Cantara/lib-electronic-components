@@ -76,7 +76,7 @@ public class SiliconLabsHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // EFM32/EFR32 package codes
         if (upperMpn.startsWith("EFM32") || upperMpn.startsWith("EFR32")) {
@@ -131,7 +131,7 @@ public class SiliconLabsHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MCU series
         if (upperMpn.startsWith("C8051F")) return "C8051";

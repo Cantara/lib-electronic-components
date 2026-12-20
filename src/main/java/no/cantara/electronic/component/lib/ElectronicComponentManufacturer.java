@@ -64,7 +64,7 @@ public final class ElectronicComponentManufacturer {
         if (mpn == null || mpn.isEmpty() || type == null) {
             return false;
         }
-        return patterns.matches(mpn.toUpperCase(), type);
+        return patterns.matches(mpn.toUpperCase(java.util.Locale.ROOT), type);
     }
 
     public String extractPackageCode(String mpn) {
@@ -203,7 +203,7 @@ public final class ElectronicComponentManufacturer {
                 return unknown;
             }
 
-            String upperMpn = mpn.toUpperCase();
+            String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
             // Insertion (= registration) order: on equal scores the manufacturer registered first wins
             Map<ElectronicComponentManufacturer, Integer> matchScores = new LinkedHashMap<>();
 

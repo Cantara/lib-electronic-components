@@ -183,7 +183,7 @@ public class PhoenixContactHandler implements ManufacturerHandler {
         if (mpn == null || type == null) return false;
 
         if (type == ComponentType.CONNECTOR || type == ComponentType.IC) {
-            String upperMpn = mpn.toUpperCase();
+            String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
             // Check each series pattern directly for explicit matching
             if (MC_MCV_PATTERN.matcher(upperMpn).matches()) return true;
@@ -205,7 +205,7 @@ public class PhoenixContactHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For COMBICON-style MPNs, extract pitch and pin count
         // Format: SERIES CURRENT/PINS-TYPE-PITCH
@@ -286,7 +286,7 @@ public class PhoenixContactHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check patterns in order of specificity (longer prefixes first)
         if (upperMpn.startsWith("FRONT-MC") || upperMpn.startsWith("FRONT MC")) {
@@ -376,7 +376,7 @@ public class PhoenixContactHandler implements ManufacturerHandler {
     public int extractPinCount(String mpn) {
         if (mpn == null || mpn.isEmpty()) return 0;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try each pattern that includes pin count
         Matcher mcMatcher = MC_MCV_PATTERN.matcher(upperMpn);
@@ -428,7 +428,7 @@ public class PhoenixContactHandler implements ManufacturerHandler {
     public String extractPitch(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try patterns that include pitch
         Matcher mcMatcher = MC_MCV_PATTERN.matcher(upperMpn);
@@ -497,7 +497,7 @@ public class PhoenixContactHandler implements ManufacturerHandler {
      */
     public boolean isSMD(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.contains("-SMD") || upperMpn.startsWith("PTSM");
     }
 
@@ -514,7 +514,7 @@ public class PhoenixContactHandler implements ManufacturerHandler {
     public String getConnectorType(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract the type code between the two dashes
         Matcher mcMatcher = MC_MCV_PATTERN.matcher(upperMpn);
@@ -569,7 +569,7 @@ public class PhoenixContactHandler implements ManufacturerHandler {
     public String getWireGauge(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract the gauge from the MPN (first number after series prefix)
         Matcher mcMatcher = MC_MCV_PATTERN.matcher(upperMpn);

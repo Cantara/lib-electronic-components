@@ -110,7 +110,7 @@ public class AMSHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // AS72xx - Spectral Sensors
         if (AS72XX_PATTERN.matcher(upperMpn).matches()) {
@@ -175,7 +175,7 @@ public class AMSHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle hyphenated suffixes (e.g., AS7262-BLGT, APDS-9960-ASIL)
         int lastHyphen = upperMpn.lastIndexOf('-');
@@ -225,7 +225,7 @@ public class AMSHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle APDS series (with hyphen in family name)
         if (upperMpn.startsWith("APDS")) {
@@ -313,7 +313,7 @@ public class AMSHandler implements ManufacturerHandler {
     private String extractBaseModel(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle hyphenated MPNs
         int hyphen = upperMpn.indexOf('-');
@@ -353,7 +353,7 @@ public class AMSHandler implements ManufacturerHandler {
      * Extract interface type from MPN.
      */
     private String extractInterface(String mpn) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.contains("-I2C") || upperMpn.endsWith("I")) return "I2C";
         if (upperMpn.contains("-SPI") || upperMpn.endsWith("S")) return "SPI";

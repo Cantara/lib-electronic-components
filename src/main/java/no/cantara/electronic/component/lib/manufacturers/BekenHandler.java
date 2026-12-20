@@ -52,7 +52,7 @@ public class BekenHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for QFN-xx pattern anywhere in the string (handles BK7231-QFN-32)
         int qfnIndex = upperMpn.indexOf("QFN");
@@ -93,7 +93,7 @@ public class BekenHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // BK7xxx series - WiFi/WiFi+BLE combo
         if (upperMpn.matches("^BK7[0-9]{3}.*")) {
@@ -155,7 +155,7 @@ public class BekenHandler implements ManufacturerHandler {
     @Override
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct pattern matching for Beken parts
         if (type == ComponentType.IC) {
@@ -198,7 +198,7 @@ public class BekenHandler implements ManufacturerHandler {
      */
     public String getWirelessType(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.matches("^BK7[0-9]{3}.*")) {
             // BK7xxx series includes WiFi
@@ -220,7 +220,7 @@ public class BekenHandler implements ManufacturerHandler {
      */
     public boolean isWifiCapable(String mpn) {
         if (mpn == null || mpn.isEmpty()) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.matches("^BK7[0-9]{3}.*");
     }
 
@@ -229,7 +229,7 @@ public class BekenHandler implements ManufacturerHandler {
      */
     public boolean isBleCapable(String mpn) {
         if (mpn == null || mpn.isEmpty()) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         // All Beken chips (BK7xxx and BK3xxx) support BLE
         return upperMpn.matches("^BK7[0-9]{3}.*") || upperMpn.matches("^BK3[0-9]{3}.*");
     }

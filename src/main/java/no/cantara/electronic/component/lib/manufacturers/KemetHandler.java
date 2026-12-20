@@ -82,7 +82,7 @@ public class KemetHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct matching for ceramic capacitors
         if ((type == ComponentType.CAPACITOR || type == ComponentType.CAPACITOR_CERAMIC_KEMET)

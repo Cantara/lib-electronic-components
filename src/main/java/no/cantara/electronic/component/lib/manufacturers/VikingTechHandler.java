@@ -52,7 +52,7 @@ public class VikingTechHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (type == ComponentType.RESISTOR) {
             // CR series - Standard chip resistors
@@ -81,7 +81,7 @@ public class VikingTechHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CR, AR series: CR0603-FX-1001ELF -> 0603
         if (upperMpn.matches("^(CR|AR)[0-9]{4}.*")) {
@@ -134,7 +134,7 @@ public class VikingTechHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CR series
         if (upperMpn.startsWith("CR") && upperMpn.matches("^CR[0-9]{4}.*")) {
@@ -190,7 +190,7 @@ public class VikingTechHandler implements ManufacturerHandler {
     private String extractTolerance(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CR/AR format: CR0603-FX-1001ELF - tolerance is after first hyphen
         if (upperMpn.matches("^(CR|AR)[0-9]{4}-[FGJ].*")) {
@@ -224,7 +224,7 @@ public class VikingTechHandler implements ManufacturerHandler {
     public String extractValue(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CR/AR format: CR0603-FX-1001ELF - value is in third segment
         if (upperMpn.matches("^(CR|AR)[0-9]{4}-[A-Z]+-[0-9]+.*")) {

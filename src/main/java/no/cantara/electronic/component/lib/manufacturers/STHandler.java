@@ -70,7 +70,7 @@ public class STHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Quick prefix checks for common types
         boolean isMOSFET = upperMpn.startsWith("STF") || upperMpn.startsWith("STP") ||
@@ -112,7 +112,7 @@ public class STHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // STM32/STM8: Package is second-to-last character, temp is last
         // e.g., STM32F103C8T6 → T = LQFP, 6 = temperature range

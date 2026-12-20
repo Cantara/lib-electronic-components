@@ -17,6 +17,22 @@ public class MPNUtils {
     private static final Pattern SPECIAL_CHARS = Pattern.compile("[^a-zA-Z0-9]");
     private static final PatternRegistry registry;
 
+    /**
+     * Longest part number (in characters) that the decoding entry points accept. Longer input is answered with
+     * the "unknown" value of the method (empty, null, UNKNOWN or 0.0), never guessed and never scanned.
+     *
+     * <p>Why 128: the longest part number in the golden corpus ({@code golden/corpus-mpns.txt}, 6,733 real part
+     * numbers) is 39 characters, so 128 is more than three times the longest real one, while still far below the
+     * length (about 2,000 characters) at which java.util.regex recursion throws StackOverflowError in some
+     * handler patterns, and below the sizes at which the edit distance in the undecoded-part score becomes slow.
+     */
+    public static final int MAX_MPN_LENGTH = 128;
+
+    /** True when the part number is longer than {@link #MAX_MPN_LENGTH} and so is not decoded. */
+    public static boolean isTooLong(String mpn) {
+        return mpn != null && mpn.length() > MAX_MPN_LENGTH;
+    }
+
     static {
         // Initialize registry with handlers in a deterministic order
         registry = new PatternRegistry();
@@ -57,7 +73,7 @@ public class MPNUtils {
         if (mpn == null || mpn.trim().isEmpty()) {
             return "";
         }
-        return SPECIAL_CHARS.matcher(mpn.trim().toUpperCase()).replaceAll("");
+        return SPECIAL_CHARS.matcher(mpn.trim().toUpperCase(java.util.Locale.ROOT)).replaceAll("");
     }
 
     /**
@@ -101,12 +117,17 @@ public class MPNUtils {
             return 0.0;
         }
 
-        logger.debug("Calculating similarity between {} and {}", mpn1, mpn2);
-
         // Exactly the same MPN
         if (mpn1.equals(mpn2)) {
             return 1.0;
         }
+
+        // Input beyond any real part number length is not decoded (see MAX_MPN_LENGTH)
+        if (isTooLong(mpn1) || isTooLong(mpn2)) {
+            return 0.0;
+        }
+
+        logger.debug("Calculating similarity between {} and {}", mpn1, mpn2);
 
         // Two part numbers that differ only in a packaging suffix a manufacturer ordering document lists (see
         // PackagingSuffix) are one device, whether or not the library can detect the type of the family.
@@ -251,7 +272,7 @@ public class MPNUtils {
      * Gets the manufacturer handler that matches this MPN.
      */
     public static ManufacturerHandler getManufacturerHandler(String mpn) {
-        if (mpn == null || mpn.trim().isEmpty()) {
+        if (mpn == null || mpn.trim().isEmpty() || isTooLong(mpn)) {
             return null;
         }
 
@@ -290,7 +311,7 @@ public class MPNUtils {
      * @return The package code if found, null otherwise
      */
     public static String getPackageCode(String mpn) {
-        if (mpn == null || mpn.trim().isEmpty()) {
+        if (mpn == null || mpn.trim().isEmpty() || isTooLong(mpn)) {
             return "";
         }
 
@@ -392,7 +413,7 @@ public class MPNUtils {
     private static String[] cleanWords(String[] words) {
         String[] result = new String[words.length];
         for (int i = 0; i < words.length; i++) {
-            String word = words[i].trim().toUpperCase();
+            String word = words[i].trim().toUpperCase(java.util.Locale.ROOT);
 
             // Handle key-value pairs with equals sign
             if (word.contains("=")) {
@@ -440,7 +461,7 @@ public class MPNUtils {
      * @return The component type, or null if not determined
      */
     public static ComponentType getComponentType(String mpn) {
-        if (mpn == null || mpn.trim().isEmpty()) {
+        if (mpn == null || mpn.trim().isEmpty() || isTooLong(mpn)) {
             return null;
         }
 
@@ -536,7 +557,7 @@ public class MPNUtils {
      * @return Set of matching component types, empty if none found
      */
     public static Set<ComponentType> getMatchingTypes(String mpn) {
-        if (mpn == null || mpn.trim().isEmpty()) {
+        if (mpn == null || mpn.trim().isEmpty() || isTooLong(mpn)) {
             return Collections.emptySet();
         }
 
@@ -586,7 +607,7 @@ public class MPNUtils {
      * @return Base part number without package suffix, empty string if input is null/empty
      */
     public static String stripPackageSuffix(String mpn) {
-        if (mpn == null || mpn.trim().isEmpty()) {
+        if (mpn == null || mpn.trim().isEmpty() || isTooLong(mpn)) {
             return "";
         }
 

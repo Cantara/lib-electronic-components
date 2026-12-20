@@ -79,7 +79,7 @@ public class TelinkHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for explicit package suffix patterns
         // Format: TLSR8258F512ET32 where last digits indicate package
@@ -130,7 +130,7 @@ public class TelinkHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // TLSR series - extract first 8 characters or until non-alphanumeric
         if (upperMpn.startsWith("TLSR")) {
@@ -197,7 +197,7 @@ public class TelinkHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Explicit matching for supported types
         if (type == ComponentType.IC || type == ComponentType.MICROCONTROLLER) {

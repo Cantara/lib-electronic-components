@@ -108,7 +108,7 @@ public final class ConnectorPartNumberDecoder {
         if (mpn == null) {
             return Decoded.EMPTY;
         }
-        String p = mpn.trim().toUpperCase();
+        String p = mpn.trim().toUpperCase(java.util.Locale.ROOT);
         Matcher m;
         if ((m = TE.matcher(p)).matches()) {
             return te(m);

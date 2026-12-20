@@ -95,7 +95,7 @@ public class RubyconHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (type == ComponentType.CAPACITOR) {
             // ZLH series
@@ -123,7 +123,7 @@ public class RubyconHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try to extract dimensions from end of MPN (e.g., 08X12)
         Matcher dimMatcher = DIMENSION_PATTERN.matcher(upperMpn);
@@ -157,7 +157,7 @@ public class RubyconHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ZLH series - Low impedance
         if (upperMpn.startsWith("ZLH")) return "ZLH (Low Impedance)";
@@ -215,7 +215,7 @@ public class RubyconHandler implements ManufacturerHandler {
      */
     public String extractVoltage(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ZLH/ZL/YXx series: voltage follows series code (e.g., ZLH35VB, YXF25VB)
         if (upperMpn.matches("^(ZLH|ZL|YX[FGAHJL])[0-9]+.*")) {
@@ -268,7 +268,7 @@ public class RubyconHandler implements ManufacturerHandler {
     private String decodeVoltageCode(String code) {
         if (code == null || code.length() < 2) return "";
 
-        return switch (code.toUpperCase()) {
+        return switch (code.toUpperCase(java.util.Locale.ROOT)) {
             case "0E" -> "2.5V";
             case "0G" -> "4V";
             case "0J" -> "6.3V";
@@ -297,7 +297,7 @@ public class RubyconHandler implements ManufacturerHandler {
      */
     public String extractCapacitance(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Look for 3-digit code followed by tolerance (M = +/-20%, K = +/-10%)
         Pattern capPattern = Pattern.compile("([0-9]{3})[MKJ]", Pattern.CASE_INSENSITIVE);

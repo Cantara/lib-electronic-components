@@ -115,7 +115,7 @@ public class VicorHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only match VOLTAGE_REGULATOR and IC types
         if (type != ComponentType.VOLTAGE_REGULATOR && type != ComponentType.IC) {
@@ -136,7 +136,7 @@ public class VicorHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle PI series with hyphenated package codes
         if (upperMpn.startsWith("PI3")) {
@@ -213,7 +213,7 @@ public class VicorHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // DCM series
         if (upperMpn.startsWith("DCM")) {
@@ -290,7 +290,7 @@ public class VicorHandler implements ManufacturerHandler {
     private String extractCoreSpec(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         String series = extractSeries(upperMpn);
 
         if (series.isEmpty()) return "";
@@ -330,7 +330,7 @@ public class VicorHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For PI series, base is everything before the hyphen
         int hyphenIdx = upperMpn.indexOf('-');

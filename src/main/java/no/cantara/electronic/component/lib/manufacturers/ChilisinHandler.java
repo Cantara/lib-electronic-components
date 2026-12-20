@@ -121,7 +121,7 @@ public class ChilisinHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry registry) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check if this is a Chilisin inductor
         if (type == ComponentType.INDUCTOR || type == ComponentType.IC) {
@@ -152,7 +152,7 @@ public class ChilisinHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract size code and map to dimensions
         String sizeCode = extractSizeCode(upperMpn);
@@ -172,7 +172,7 @@ public class ChilisinHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try to match various patterns and extract series + size
         Matcher m;
@@ -227,7 +227,7 @@ public class ChilisinHandler implements ManufacturerHandler {
     public String extractInductanceValue(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         String valueCode = null;
 
         // Extract value code from various patterns
@@ -267,7 +267,7 @@ public class ChilisinHandler implements ManufacturerHandler {
     private String parseInductanceCode(String code) {
         if (code == null || code.isEmpty()) return "";
 
-        code = code.toUpperCase();
+        code = code.toUpperCase(java.util.Locale.ROOT);
 
         // Handle R-notation at start (e.g., R10 = 0.10 uH = 100nH, R22 = 0.22 uH = 220nH)
         if (code.startsWith("R") && !code.substring(1).contains("R")) {

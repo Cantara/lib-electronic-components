@@ -82,7 +82,7 @@ public class AbraconHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Crystal packages
         if (upperMpn.startsWith("ABM") || upperMpn.startsWith("ABL")) {
@@ -150,7 +150,7 @@ public class AbraconHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Crystal series
         if (upperMpn.startsWith("ABM")) return "Standard Crystal";

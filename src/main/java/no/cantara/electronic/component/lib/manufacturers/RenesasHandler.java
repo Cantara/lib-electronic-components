@@ -59,7 +59,7 @@ public class RenesasHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Strip version suffix if present (e.g., #V1, #30, #AA0)
         int hashIndex = upperMpn.indexOf('#');
@@ -106,7 +106,7 @@ public class RenesasHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.startsWith("R5F")) {
             if (upperMpn.startsWith("R5F1")) return "RL78";
@@ -128,8 +128,8 @@ public class RenesasHandler implements ManufacturerHandler {
         if (mpn1 == null || mpn2 == null) return false;
 
         // Strip version suffixes for comparison
-        String clean1 = mpn1.toUpperCase().replaceAll("#.*$", "");
-        String clean2 = mpn2.toUpperCase().replaceAll("#.*$", "");
+        String clean1 = mpn1.toUpperCase(java.util.Locale.ROOT).replaceAll("#.*$", "");
+        String clean2 = mpn2.toUpperCase(java.util.Locale.ROOT).replaceAll("#.*$", "");
 
         String series1 = extractSeries(clean1);
         String series2 = extractSeries(clean2);

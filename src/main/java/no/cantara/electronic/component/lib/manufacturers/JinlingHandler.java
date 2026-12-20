@@ -161,7 +161,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract first 2 digits as family/series code
         if (upperMpn.length() >= 2) {
@@ -175,7 +175,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For elprint format (position 12 is connector type)
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 13) {
@@ -227,7 +227,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Explicit matching for supported types
         if (type == ComponentType.CONNECTOR || type == ComponentType.CONNECTOR_JINLING) {
@@ -269,7 +269,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public int extractPinCount(String mpn) {
         if (mpn == null || mpn.isEmpty()) return 0;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Elprint format: position 5 is rows, 6-7 is pins per row
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 8) {
@@ -311,7 +311,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public int getRowCount(String mpn) {
         if (mpn == null || mpn.isEmpty()) return 0;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 6) {
             return Character.getNumericValue(upperMpn.charAt(5));
@@ -356,7 +356,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public String getOrientation(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "Unknown";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check position 12 for elprint format
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 13) {
@@ -387,7 +387,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
         }
 
         // Check for female/male indicators in distributor format
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (upperMpn.contains("FEMALE") || upperMpn.startsWith("22")) {
             return "Female";
         }
@@ -402,7 +402,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public double getPlasticsHeight(String mpn) {
         if (mpn == null || mpn.isEmpty()) return 0.0;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 4) {
             try {
@@ -423,7 +423,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public String getInsulatorMaterial(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 9) {
             String materialCode = upperMpn.substring(8, 9);
@@ -440,7 +440,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public String getContactPlating(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 12) {
             String platingCode = upperMpn.substring(10, 12);
@@ -461,7 +461,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public boolean hasPost(String mpn) {
         if (mpn == null || mpn.isEmpty()) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 10) {
             return "W".equals(upperMpn.substring(9, 10));
@@ -477,7 +477,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public String getContactType(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 14) {
             String contactCode = upperMpn.substring(13, 14);
@@ -494,7 +494,7 @@ public class JinlingHandler extends AbstractManufacturerHandler {
     public String getPacking(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (isElprintFormat(upperMpn) && upperMpn.length() >= 15) {
             String packingCode = upperMpn.substring(14, 15);

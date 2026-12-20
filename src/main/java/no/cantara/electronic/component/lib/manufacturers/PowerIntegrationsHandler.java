@@ -123,7 +123,7 @@ public class PowerIntegrationsHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct matching for IC and VOLTAGE_REGULATOR types
         if (type == ComponentType.IC || type == ComponentType.VOLTAGE_REGULATOR) {
@@ -173,7 +173,7 @@ public class PowerIntegrationsHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract the suffix after the numeric part
         String suffix = extractPackageSuffix(upperMpn);
@@ -212,7 +212,7 @@ public class PowerIntegrationsHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract the series prefix (first 3 letters)
         if (upperMpn.startsWith("TOP")) return "TOP";
@@ -247,7 +247,7 @@ public class PowerIntegrationsHandler implements ManufacturerHandler {
     public String extractBasePartNumber(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Find the boundary between number and letters
         StringBuilder basePart = new StringBuilder();

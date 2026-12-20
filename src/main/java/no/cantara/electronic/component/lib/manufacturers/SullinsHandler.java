@@ -122,7 +122,7 @@ public class SullinsHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try SBH/SFH pattern
         Matcher sbhMatcher = SBH_PATTERN.matcher(upperMpn);
@@ -168,7 +168,7 @@ public class SullinsHandler implements ManufacturerHandler {
 
     private String decodeMountingCode(String code) {
         if (code == null) return "";
-        return switch (code.toUpperCase()) {
+        return switch (code.toUpperCase(java.util.Locale.ROOT)) {
             case "ST" -> "Through-Hole Straight";
             case "RA" -> "Through-Hole Right Angle";
             case "SM" -> "SMT";
@@ -178,7 +178,7 @@ public class SullinsHandler implements ManufacturerHandler {
 
     private String decodeMountingFromSuffix(String suffix) {
         if (suffix == null) return "";
-        return switch (suffix.toUpperCase()) {
+        return switch (suffix.toUpperCase(java.util.Locale.ROOT)) {
             case "RC" -> "Through-Hole";
             case "SC" -> "SMT";
             default -> suffix;
@@ -189,7 +189,7 @@ public class SullinsHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for specific series prefixes
         if (upperMpn.startsWith("SBH")) return "SBH";
@@ -245,7 +245,7 @@ public class SullinsHandler implements ManufacturerHandler {
     public int extractPinCount(String mpn) {
         if (mpn == null || mpn.isEmpty()) return 0;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // SBH and SFH patterns: D followed by pin count
         Matcher sbhMatcher = SBH_PATTERN.matcher(upperMpn);
@@ -305,7 +305,7 @@ public class SullinsHandler implements ManufacturerHandler {
     public int getRowCount(String mpn) {
         if (mpn == null || mpn.isEmpty()) return 0;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // SBH and SFH are always dual row (D prefix in MPN)
         if (upperMpn.startsWith("SBH") || upperMpn.startsWith("SFH")) {
@@ -362,13 +362,13 @@ public class SullinsHandler implements ManufacturerHandler {
 
     private boolean isThroughHole(String packageCode) {
         if (packageCode == null) return false;
-        String upper = packageCode.toUpperCase();
+        String upper = packageCode.toUpperCase(java.util.Locale.ROOT);
         return upper.contains("THROUGH") || upper.contains("RC") || upper.contains("ST");
     }
 
     private boolean isSurfaceMount(String packageCode) {
         if (packageCode == null) return false;
-        String upper = packageCode.toUpperCase();
+        String upper = packageCode.toUpperCase(java.util.Locale.ROOT);
         return upper.contains("SMT") || upper.contains("SC") || upper.contains("SM");
     }
 
@@ -396,7 +396,7 @@ public class SullinsHandler implements ManufacturerHandler {
     public String getOrientation(String mpn) {
         String packageCode = extractPackageCode(mpn);
         if (packageCode == null) return "Unknown";
-        String upper = packageCode.toUpperCase();
+        String upper = packageCode.toUpperCase(java.util.Locale.ROOT);
         // Check for explicit right angle markers
         // Note: Check for "RIGHT ANGLE" first, then check for standalone "-RA" or "RA-" or " RA"
         // to avoid false positive from "stRAight"
@@ -471,7 +471,7 @@ public class SullinsHandler implements ManufacturerHandler {
      */
     public String getContactPlating(String mpn) {
         if (mpn == null) return "Unknown";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Look for plating codes in the MPN
         if (upperMpn.contains("GN") || upperMpn.contains("G/")) {

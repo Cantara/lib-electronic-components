@@ -142,7 +142,7 @@ public class JAEHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // FI-RE series: FI-RE51S-HF-R1500 -> HF (option code before reel)
         Matcher fiReMatcher = FI_RE_PATTERN.matcher(upperMpn);
@@ -203,7 +203,7 @@ public class JAEHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check FI series variants
         if (upperMpn.startsWith("FI-RE")) return "FI-RE";
@@ -274,7 +274,7 @@ public class JAEHandler implements ManufacturerHandler {
     public int extractPinCount(String mpn) {
         if (mpn == null || mpn.isEmpty()) return 0;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // FI-RE series: FI-RE51S-HF -> 51 pins
         Matcher fiReMatcher = FI_RE_PATTERN.matcher(upperMpn);

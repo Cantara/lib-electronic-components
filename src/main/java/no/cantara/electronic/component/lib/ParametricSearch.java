@@ -131,7 +131,7 @@ public class ParametricSearch {
             Set<String> allowedValues = parseInValues(inMatcher.group(1));
             return part -> {
                 String value = getSpecValue(part, specKey);
-                return value != null && allowedValues.contains(value.toUpperCase());
+                return value != null && allowedValues.contains(value.toUpperCase(java.util.Locale.ROOT));
             };
         }
 
@@ -230,7 +230,7 @@ public class ParametricSearch {
         }
 
         // Check common fields
-        return switch (specKey.toLowerCase()) {
+        return switch (specKey.toLowerCase(java.util.Locale.ROOT)) {
             case "value" -> part.getValue();
             case "package", "pkg" -> part.getPkg();
             case "manufacturer", "mfr" -> part.getManufacturer();
@@ -326,7 +326,7 @@ public class ParametricSearch {
     private static Set<String> parseInValues(String valuesStr) {
         return Arrays.stream(valuesStr.split(","))
                 .map(String::trim)
-                .map(String::toUpperCase)
+                .map(s -> s.toUpperCase(java.util.Locale.ROOT))
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.toSet());
     }

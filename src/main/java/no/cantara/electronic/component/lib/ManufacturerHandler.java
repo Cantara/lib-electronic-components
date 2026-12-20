@@ -23,6 +23,6 @@ public interface ManufacturerHandler {
     default boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
         // Use handler-specific patterns to avoid matching patterns from other handlers
-        return patterns.matchesForHandler(mpn.toUpperCase(), type, getClass());
+        return patterns.matchesForHandler(mpn.toUpperCase(java.util.Locale.ROOT), type, getClass());
     }
 }

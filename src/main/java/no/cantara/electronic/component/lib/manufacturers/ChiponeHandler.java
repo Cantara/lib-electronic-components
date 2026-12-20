@@ -75,7 +75,7 @@ public class ChiponeHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle Chipone MPNs (start with ICN or ICND)
         if (!upperMpn.startsWith("ICN") && !upperMpn.startsWith("ICND")) {
@@ -111,7 +111,7 @@ public class ChiponeHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove trailing suffixes like -S, -TR (tape/reel)
         String baseMpn = upperMpn.replaceAll("-TR$", "");
@@ -149,7 +149,7 @@ public class ChiponeHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ICND2xxx series
         if (upperMpn.startsWith("ICND2") && upperMpn.length() >= 8) {
@@ -168,8 +168,8 @@ public class ChiponeHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Check for known replacements first: ICND2xxx are improved versions of ICN2xxx
         // e.g., ICND2053 is a drop-in replacement for ICN2053
@@ -209,7 +209,7 @@ public class ChiponeHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match ICN[D]?2xxx - the core part number
         Pattern basePattern = Pattern.compile("^(ICND?2[0-9]{3}).*$");
@@ -256,7 +256,7 @@ public class ChiponeHandler implements ManufacturerHandler {
      */
     public int getChannelCount(String mpn) {
         if (mpn == null) return -1;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ICN2024, ICND2024 = 24 channels
         if (upper.contains("2024")) return 24;

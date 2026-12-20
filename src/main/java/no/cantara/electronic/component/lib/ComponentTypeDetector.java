@@ -20,7 +20,7 @@ public class ComponentTypeDetector {
      * candidate in {@code Set.of} iteration order won, and that order changes between JVM runs.
      */
     public static ComponentType determineComponentType(String mpn) {
-        if (mpn == null || mpn.isEmpty()) {
+        if (mpn == null || mpn.isEmpty() || MPNUtils.isTooLong(mpn)) {
             return null;
         }
 

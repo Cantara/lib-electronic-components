@@ -79,7 +79,7 @@ public class ToshibaHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.startsWith("TPC") || upperMpn.startsWith("TPH")) {
             // Extract package code from suffix
@@ -168,7 +168,7 @@ public class ToshibaHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MOSFETs
         if (upperMpn.startsWith("TPC")) return "TPC Series";

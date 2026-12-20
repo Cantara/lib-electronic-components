@@ -136,7 +136,7 @@ public class HoltekHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for MCU types
         boolean isMCU = FLASH_MCU_PATTERN.matcher(upperMpn).matches() ||
@@ -164,7 +164,7 @@ public class HoltekHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for suffix-based package codes (-1, -2, -3)
         if (upperMpn.endsWith("-3")) {
@@ -193,7 +193,7 @@ public class HoltekHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Flash MCU series - HT66F, HT67F, HT68F
         if (upperMpn.startsWith("HT66F")) return "HT66F";
@@ -239,7 +239,7 @@ public class HoltekHandler implements ManufacturerHandler {
     public String extractProductCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove package suffix (-1, -2, -3)
         String normalized = upperMpn.replaceAll("-\\d$", "");
@@ -268,7 +268,7 @@ public class HoltekHandler implements ManufacturerHandler {
      */
     public boolean isTouchMCU(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.startsWith("HT45F") || upperMpn.startsWith("BS83");
     }
 
@@ -280,7 +280,7 @@ public class HoltekHandler implements ManufacturerHandler {
      */
     public boolean isFlashMCU(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.matches("^HT6[678]F\\d+.*");
     }
 
@@ -292,7 +292,7 @@ public class HoltekHandler implements ManufacturerHandler {
      */
     public boolean isLCDDriver(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.matches("^HT16\\d{2}[A-Z]?.*");
     }
 
@@ -304,7 +304,7 @@ public class HoltekHandler implements ManufacturerHandler {
      */
     public boolean isVoiceIC(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.startsWith("HT82V");
     }
 
@@ -316,7 +316,7 @@ public class HoltekHandler implements ManufacturerHandler {
      */
     public boolean isUSBIC(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.startsWith("HT42B");
     }
 
@@ -324,8 +324,8 @@ public class HoltekHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Must be same series
         String series1 = extractSeries(upper1);

@@ -79,7 +79,7 @@ public class KyoceraHandler extends AbstractManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry registry) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check crystal/resonator patterns
         if (type == ComponentType.CRYSTAL) {
@@ -113,7 +113,7 @@ public class KyoceraHandler extends AbstractManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CX resonator package codes
         // Format: CX-XXFFA where XX = dimensions (32 = 3.2x1.5mm, 49 = 4.5x2.0mm)
@@ -157,7 +157,7 @@ public class KyoceraHandler extends AbstractManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Ceramic Resonators
         if (upperMpn.startsWith("CX-") || upperMpn.matches("^CX[0-9].*")) {
@@ -319,7 +319,7 @@ public class KyoceraHandler extends AbstractManufacturerHandler {
     private String extractFrequency(String mpn) {
         // Try to extract frequency from MPN
         // Common formats: xxx-4.000M, xxx-16.000MHz
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Look for frequency specification after last dash
         int lastDash = upperMpn.lastIndexOf('-');

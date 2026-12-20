@@ -103,7 +103,7 @@ public class NovatekHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle Novatek MPNs (start with NT and followed by digits)
         if (!upperMpn.matches("^NT[0-9].*")) {
@@ -146,7 +146,7 @@ public class NovatekHandler implements ManufacturerHandler {
      */
     public boolean isTFTLCDDriver(String mpn) {
         if (mpn == null) return false;
-        return mpn.toUpperCase().matches("^NT35[0-9]{3}[A-Z0-9-]*$");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^NT35[0-9]{3}[A-Z0-9-]*$");
     }
 
     /**
@@ -157,7 +157,7 @@ public class NovatekHandler implements ManufacturerHandler {
      */
     public boolean isAMOLEDDriver(String mpn) {
         if (mpn == null) return false;
-        return mpn.toUpperCase().matches("^NT36[0-9]{3}[A-Z0-9-]*$");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^NT36[0-9]{3}[A-Z0-9-]*$");
     }
 
     /**
@@ -168,7 +168,7 @@ public class NovatekHandler implements ManufacturerHandler {
      */
     public boolean isTouchController(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^NT66[0-9]{3}[A-Z0-9-]*$") ||
                upper.matches("^NT67[0-9]{3}[A-Z0-9-]*$");
     }
@@ -177,7 +177,7 @@ public class NovatekHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for explicit package code after hyphen (e.g., NT35510-COG)
         int hyphenIndex = upperMpn.indexOf('-');
@@ -211,7 +211,7 @@ public class NovatekHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract the first 4 characters (NT + 2 digits) as series identifier
         if (upperMpn.matches("^NT[0-9]{2}.*")) {
@@ -255,7 +255,7 @@ public class NovatekHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match NTxxxxx - the core part number (5 digits after NT)
         Pattern basePattern = Pattern.compile("^(NT[0-9]{5}).*$");
@@ -309,7 +309,7 @@ public class NovatekHandler implements ManufacturerHandler {
      */
     public String getDisplayTechnology(String mpn) {
         if (mpn == null) return "";
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upper.matches("^NT35[0-9]{3}.*")) {
             return "TFT LCD";

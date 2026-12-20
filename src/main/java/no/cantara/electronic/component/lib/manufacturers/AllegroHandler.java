@@ -84,7 +84,7 @@ public class AllegroHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Current Sensors
         if (type == ComponentType.SENSOR_CURRENT || type == ComponentType.IC) {
@@ -130,7 +130,7 @@ public class AllegroHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Current sensors: ACS712ELCTR-05B-T -> ELC, ACS723LLCTR -> LLC
         if (upperMpn.startsWith("ACS")) {
@@ -204,7 +204,7 @@ public class AllegroHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Current sensors: ACS712, ACS723, ACS37612
         if (upperMpn.startsWith("ACS37")) {

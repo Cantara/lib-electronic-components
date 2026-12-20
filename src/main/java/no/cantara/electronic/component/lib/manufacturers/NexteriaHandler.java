@@ -208,7 +208,7 @@ public class NexteriaHandler extends AbstractManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         // Remove trailing ,215 or ,315 etc for pattern matching
         String normalizedMpn = normalizeForMatching(upperMpn);
 
@@ -309,7 +309,7 @@ public class NexteriaHandler extends AbstractManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // First check for Nexperia-specific comma-separated packaging codes
         if (upperMpn.contains(",")) {
@@ -472,7 +472,7 @@ public class NexteriaHandler extends AbstractManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         String normalizedMpn = normalizeForMatching(upperMpn);
 
         // MOSFETs
@@ -557,8 +557,8 @@ public class NexteriaHandler extends AbstractManufacturerHandler {
             return false;
         }
 
-        String normalized1 = normalizeForMatching(mpn1.toUpperCase());
-        String normalized2 = normalizeForMatching(mpn2.toUpperCase());
+        String normalized1 = normalizeForMatching(mpn1.toUpperCase(java.util.Locale.ROOT));
+        String normalized2 = normalizeForMatching(mpn2.toUpperCase(java.util.Locale.ROOT));
 
         // Logic IC cross-family compatibility
         if (series1.startsWith("74")) {

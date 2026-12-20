@@ -145,7 +145,7 @@ public class NXPHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct matching for transistors
         if (type == ComponentType.TRANSISTOR || type == ComponentType.TRANSISTOR_NXP) {
@@ -214,7 +214,7 @@ public class NXPHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // LPC Series package codes: LPC[SERIES][VARIANT][PACKAGE][PINS]
         // Example: LPC1768FBD100 -> FBD (LQFP), LPC55S69JBD100 -> JBD (LQFP)
@@ -351,7 +351,7 @@ public class NXPHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Microcontrollers
         if (upperMpn.startsWith("LPC")) return "LPC";

@@ -149,7 +149,7 @@ public class ArteryHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for Artery MCU types
         // AT32F4xx, AT32F421, AT32WB415
@@ -168,7 +168,7 @@ public class ArteryHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For AT32, package is encoded in second-to-last character
         // e.g., AT32F403AVCT7 -> T = LQFP
@@ -193,7 +193,7 @@ public class ArteryHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // AT32WB415 series (Bluetooth)
         if (upperMpn.startsWith("AT32WB415")) return "AT32WB415";
@@ -239,9 +239,9 @@ public class ArteryHandler implements ManufacturerHandler {
      * @return the flash size in KB, or -1 if not extractable
      */
     public int extractMCUFlashSizeKB(String mpn) {
-        if (mpn == null || !mpn.toUpperCase().startsWith("AT32")) return -1;
+        if (mpn == null || !mpn.toUpperCase(java.util.Locale.ROOT).startsWith("AT32")) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Flash code is 3rd character from end (e.g., AT32F403AVCT7 -> C)
         if (upperMpn.length() < 3) return -1;
@@ -260,9 +260,9 @@ public class ArteryHandler implements ManufacturerHandler {
      * @return the pin count, or -1 if not extractable
      */
     public int extractMCUPinCount(String mpn) {
-        if (mpn == null || !mpn.toUpperCase().startsWith("AT32")) return -1;
+        if (mpn == null || !mpn.toUpperCase(java.util.Locale.ROOT).startsWith("AT32")) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Pin code is 4th character from end (e.g., AT32F403AVCT7 -> V)
         if (upperMpn.length() < 4) return -1;
@@ -287,7 +287,7 @@ public class ArteryHandler implements ManufacturerHandler {
     public String extractTemperatureGrade(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (upperMpn.length() < 1) return "";
 
         char tempCode = upperMpn.charAt(upperMpn.length() - 1);
@@ -302,8 +302,8 @@ public class ArteryHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Must be same series
         String series1 = extractSeries(upper1);

@@ -49,8 +49,8 @@ public class PassiveComponentCalculator implements ComponentSimilarityCalculator
         logger.debug("Comparing passive components: {} vs {}", mpn1, mpn2);
 
         // Normalize MPNs (uppercase, trim)
-        String normalizedMpn1 = mpn1.toUpperCase().trim();
-        String normalizedMpn2 = mpn2.toUpperCase().trim();
+        String normalizedMpn1 = mpn1.toUpperCase(java.util.Locale.ROOT).trim();
+        String normalizedMpn2 = mpn2.toUpperCase(java.util.Locale.ROOT).trim();
 
         // Note: This is a generic fallback calculator. For specific types (resistor, capacitor),
         // dedicated calculators (ResistorSimilarityCalculator, CapacitorSimilarityCalculator) provide

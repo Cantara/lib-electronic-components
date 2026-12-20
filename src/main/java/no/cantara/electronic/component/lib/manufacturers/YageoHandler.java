@@ -57,7 +57,7 @@ public class YageoHandler implements ManufacturerHandler {
                 type == ComponentType.RESISTOR_CHIP_YAGEO ||
                 type == ComponentType.RESISTOR_THT_YAGEO) {
 
-            String upperMpn = mpn.toUpperCase();
+            String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
             if (upperMpn.matches("^RC[0-9]{4}[A-Z0-9-]+") ||  // RC series
                     upperMpn.matches("^RT[0-9]{4}[A-Z0-9-]+") ||  // RT series
                     upperMpn.matches("^RL[0-9]{4}[A-Z0-9-]+")) {  // RL series
@@ -65,7 +65,7 @@ public class YageoHandler implements ManufacturerHandler {
             }
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Special case for RC resistors
         if (type == ComponentType.RESISTOR_CHIP_YAGEO && upperMpn.startsWith("RC")) {

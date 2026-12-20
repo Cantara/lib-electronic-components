@@ -63,7 +63,7 @@ public class CirrusLogicHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle Cirrus Logic CS series package codes
         // Format: CSxxxx-suffix where suffix contains package info
@@ -136,7 +136,7 @@ public class CirrusLogicHandler implements ManufacturerHandler {
         // Remove any trailing reel/packaging indicators
         String cleanSuffix = suffix.replaceAll("[-/].*$", "");
 
-        return switch (cleanSuffix.toUpperCase()) {
+        return switch (cleanSuffix.toUpperCase(java.util.Locale.ROOT)) {
             case "CZZ" -> "TSSOP";
             case "CNZ" -> "QFN";
             case "DZZ" -> "SSOP";
@@ -161,7 +161,7 @@ public class CirrusLogicHandler implements ManufacturerHandler {
     private String decodeWolfsonPackageCode(String suffix) {
         if (suffix == null || suffix.isEmpty()) return "";
 
-        String cleanSuffix = suffix.toUpperCase();
+        String cleanSuffix = suffix.toUpperCase(java.util.Locale.ROOT);
 
         return switch (cleanSuffix) {
             case "SEDS" -> "SOIC";
@@ -193,7 +193,7 @@ public class CirrusLogicHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle Cirrus Logic CS series
         // CS42xx, CS43xx, CS47xx, CS48xx, CS53xx, CS84xx
@@ -245,7 +245,7 @@ public class CirrusLogicHandler implements ManufacturerHandler {
     }
 
     private String extractBasePartNumber(String mpn) {
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For CS parts: CSxxxx or CSxxLxx
         if (upper.startsWith("CS")) {
@@ -309,7 +309,7 @@ public class CirrusLogicHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct check for IC type - the main type for Cirrus Logic audio ICs
         if (type == ComponentType.IC) {

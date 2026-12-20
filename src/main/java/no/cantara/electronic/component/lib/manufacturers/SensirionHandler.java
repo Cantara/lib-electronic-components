@@ -87,7 +87,7 @@ public class SensirionHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle hyphenated MPNs: SHT31-DIS-B, SHT40-AD1B-R2, SGP40-D-R4
         int firstDash = upperMpn.indexOf('-');
@@ -127,7 +127,7 @@ public class SensirionHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract base series before any dash
         int dashIndex = upperMpn.indexOf('-');
@@ -177,7 +177,7 @@ public class SensirionHandler implements ManufacturerHandler {
      * Extract accuracy grade from MPN (A, B, F, etc.)
      */
     private String extractAccuracyGrade(String mpn) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Look for grade suffix after package code
         // SHT31-DIS-B -> B
@@ -240,7 +240,7 @@ public class SensirionHandler implements ManufacturerHandler {
      * Extract interface type from MPN.
      */
     private String extractInterface(String mpn) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Most Sensirion sensors use I2C
         // Some variants support different addresses

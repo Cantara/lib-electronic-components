@@ -650,7 +650,7 @@ public enum ComponentType {
         }
 
         // Add specific detection for common op-amps
-        if (mpn.toUpperCase().matches("^(LM358|LM324|MC1458|TL072|TL082|NE5532).*")) {
+        if (mpn.toUpperCase(java.util.Locale.ROOT).matches("^(LM358|LM324|MC1458|TL072|TL082|NE5532).*")) {
             return OPAMP;
         }
 
@@ -659,7 +659,7 @@ public enum ComponentType {
     }
 
     private static ComponentType detectGenericType(String mpn) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Prioritize op-amp detection for LM series
         if (upperMpn.startsWith("LM") &&
@@ -710,7 +710,7 @@ public enum ComponentType {
         }
 
         Set<ComponentType> matchingTypes = new HashSet<>();
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // First try manufacturer-specific detection
         ComponentManufacturer manufacturer = ComponentManufacturer.fromMPN(upperMpn);
@@ -783,7 +783,7 @@ public enum ComponentType {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check manufacturer-specific patterns first
         ComponentManufacturer manufacturer = ComponentManufacturer.fromMPN(upperMpn);

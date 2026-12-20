@@ -80,7 +80,7 @@ public class AllianceMemoryHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for SRAM types
         if (type == ComponentType.MEMORY) {
@@ -107,7 +107,7 @@ public class AllianceMemoryHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Package code is typically after the hyphen and speed grade
         // Format: AS6C4008-55PCN -> Package is 'P' (PDIP)
@@ -150,7 +150,7 @@ public class AllianceMemoryHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract the series prefix (AS6C, AS7C, AS4C, AS29LV)
         if (upperMpn.startsWith("AS29LV")) {
@@ -182,7 +182,7 @@ public class AllianceMemoryHandler implements ManufacturerHandler {
     public String extractDensity(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For AS4C series (SDRAM/DDR), extract the density differently
         // Format: AS4C[density]M[width][type]
@@ -243,7 +243,7 @@ public class AllianceMemoryHandler implements ManufacturerHandler {
     public String extractSpeedGrade(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        Matcher matcher = SPEED_PATTERN.matcher(mpn.toUpperCase());
+        Matcher matcher = SPEED_PATTERN.matcher(mpn.toUpperCase(java.util.Locale.ROOT));
         if (matcher.find()) {
             return matcher.group(1);
         }
@@ -261,7 +261,7 @@ public class AllianceMemoryHandler implements ManufacturerHandler {
     public String extractTemperatureGrade(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         int hyphenIndex = upperMpn.indexOf('-');
         if (hyphenIndex < 0) return "";
@@ -352,7 +352,7 @@ public class AllianceMemoryHandler implements ManufacturerHandler {
     }
 
     private int getTemperatureRank(String tempGrade) {
-        return switch (tempGrade.toUpperCase()) {
+        return switch (tempGrade.toUpperCase(java.util.Locale.ROOT)) {
             case "C" -> 1;  // Commercial (narrowest)
             case "I" -> 2;  // Industrial
             case "A" -> 3;  // Automotive (widest)

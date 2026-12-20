@@ -138,7 +138,7 @@ public class SamtecHandler implements ManufacturerHandler {
 
         // Samtec uses mounting type indicators in the MPN
         // Common patterns: -L- (low profile), -S (single row), -D (dual row), -DV (dual vertical)
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract the portion after pin count and pitch
         // Format: SERIES-PINS-PITCH-MOUNT-OPTIONS
@@ -160,7 +160,7 @@ public class SamtecHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check each known series
         for (String series : SERIES_FAMILIES.keySet()) {
@@ -220,7 +220,7 @@ public class SamtecHandler implements ManufacturerHandler {
         };
 
         for (Pattern pattern : patterns) {
-            Matcher matcher = pattern.matcher(mpn.toUpperCase());
+            Matcher matcher = pattern.matcher(mpn.toUpperCase(java.util.Locale.ROOT));
             if (matcher.matches()) {
                 try {
                     return Integer.parseInt(matcher.group(1));
@@ -231,7 +231,7 @@ public class SamtecHandler implements ManufacturerHandler {
         }
 
         // Generic extraction for series-pins-pitch format
-        String[] parts = mpn.toUpperCase().split("-");
+        String[] parts = mpn.toUpperCase(java.util.Locale.ROOT).split("-");
         if (parts.length >= 2) {
             try {
                 return Integer.parseInt(parts[1]);
@@ -258,7 +258,7 @@ public class SamtecHandler implements ManufacturerHandler {
         };
 
         for (Pattern pattern : patterns) {
-            Matcher matcher = pattern.matcher(mpn.toUpperCase());
+            Matcher matcher = pattern.matcher(mpn.toUpperCase(java.util.Locale.ROOT));
             if (matcher.matches()) {
                 return matcher.group(2);
             }

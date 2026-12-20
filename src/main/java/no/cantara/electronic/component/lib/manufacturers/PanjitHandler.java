@@ -168,7 +168,7 @@ public class PanjitHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Diode patterns
         if (type == ComponentType.DIODE) {
@@ -226,7 +226,7 @@ public class PanjitHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For 1N series diodes, check common suffixes
         if (upperMpn.matches("^1N[0-9]{4}.*")) {
@@ -319,7 +319,7 @@ public class PanjitHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Signal diodes (check specific before generic)
         if (upperMpn.matches("^1N4148.*")) return "1N4148";
@@ -436,7 +436,7 @@ public class PanjitHandler implements ManufacturerHandler {
      * Extract voltage rating from 1N4xxx or 1N5xxx diode
      */
     private int extractDiodeVoltageRating(String mpn) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // 1N400x series: last digit indicates voltage
         if (upperMpn.matches("^1N400[1-7].*")) {
@@ -475,7 +475,7 @@ public class PanjitHandler implements ManufacturerHandler {
      * SS[current][voltage] e.g., SS14 = 1A 40V, SS34 = 3A 40V
      */
     private int extractSchottkyRating(String mpn) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (upperMpn.matches("^SS[1-3][0-9].*")) {
             try {
                 // First digit is current (1-3A), second is voltage code
@@ -494,7 +494,7 @@ public class PanjitHandler implements ManufacturerHandler {
      * Extract base number from transistor MPN
      */
     private String extractBaseNumber(String mpn) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MMBT2222A -> 2222
         if (upperMpn.startsWith("MMBT")) {

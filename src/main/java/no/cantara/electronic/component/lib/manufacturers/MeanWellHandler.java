@@ -265,7 +265,7 @@ public class MeanWellHandler extends AbstractManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry registry) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         for (ComponentSeriesInfo info : COMPONENT_SERIES.values()) {
             if (upperMpn.matches(info.pattern)) {
                 return type == info.primaryType ||
@@ -282,7 +282,7 @@ public class MeanWellHandler extends AbstractManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract wattage from MPN (e.g., RS-25-5 -> 25W, LRS-350-24 -> 350W)
         Pattern wattagePattern = Pattern.compile("^[A-Z]+-([0-9]+)");
@@ -303,7 +303,7 @@ public class MeanWellHandler extends AbstractManufacturerHandler {
     public String extractOutputVoltage(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Pattern for voltage after wattage: SERIES-WATTAGE-VOLTAGE
         // e.g., RS-25-5 -> 5V, LRS-350-24 -> 24V
@@ -337,7 +337,7 @@ public class MeanWellHandler extends AbstractManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract series prefix (e.g., RS, LRS, SE, HLG, etc.)
         for (String seriesKey : COMPONENT_SERIES.keySet()) {
@@ -412,7 +412,7 @@ public class MeanWellHandler extends AbstractManufacturerHandler {
     public String getProductType(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         for (ComponentSeriesInfo info : COMPONENT_SERIES.values()) {
             if (upperMpn.matches(info.pattern)) {

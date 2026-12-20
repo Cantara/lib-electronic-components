@@ -78,7 +78,7 @@ public class IQDHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Crystal packages
         if (upperMpn.startsWith("CFPX") || upperMpn.startsWith("XTALS")) {
@@ -133,7 +133,7 @@ public class IQDHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Crystal series
         if (upperMpn.startsWith("LFXTAL")) return "Low Frequency Crystal";

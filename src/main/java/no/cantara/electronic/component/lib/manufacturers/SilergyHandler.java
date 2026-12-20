@@ -108,7 +108,7 @@ public class SilergyHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle Silergy MPNs (start with SY)
         if (!upperMpn.startsWith("SY")) {
@@ -177,7 +177,7 @@ public class SilergyHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract package code - typically letters after the part number
         // Pattern: SY[0-9]{4}[PACKAGE] or SYX[0-9]{3}[PACKAGE]
@@ -196,7 +196,7 @@ public class SilergyHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // SYXxxx extended series
         if (upperMpn.matches("^SYX[0-9]{3}.*")) {
@@ -235,7 +235,7 @@ public class SilergyHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match SY[0-9]{4} or SYX[0-9]{3} - the core part number
         Pattern basePattern = Pattern.compile("^(SY[X]?[0-9]{3,4}).*$");
@@ -271,7 +271,7 @@ public class SilergyHandler implements ManufacturerHandler {
      */
     public String getProductCategory(String mpn) {
         if (mpn == null) return "";
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upper.matches("^SY808[0-9].*") || upper.matches("^SY809[0-9].*") || upper.matches("^SY811[0-9].*")) {
             return "DC-DC Buck Converter";

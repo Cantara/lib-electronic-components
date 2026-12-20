@@ -12,6 +12,6 @@ public class MPNNormalizer {
         if (mpn == null || mpn.trim().isEmpty()) {
             return "";
         }
-        return SPECIAL_CHARS.matcher(mpn.trim().toUpperCase()).replaceAll("");
+        return SPECIAL_CHARS.matcher(mpn.trim().toUpperCase(java.util.Locale.ROOT)).replaceAll("");
     }
 }

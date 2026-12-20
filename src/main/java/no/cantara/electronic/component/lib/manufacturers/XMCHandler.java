@@ -107,7 +107,7 @@ public class XMCHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct checks for flash memory types
         if (type == ComponentType.MEMORY || type == ComponentType.MEMORY_FLASH || type == ComponentType.IC) {
@@ -133,7 +133,7 @@ public class XMCHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // XMC flash format: XM25QHxxxY where Y is the package code
         // Extract the letter suffix after the density digits
@@ -167,7 +167,7 @@ public class XMCHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // XM25QH series - Standard 3.3V SPI NOR Flash
         if (upperMpn.startsWith("XM25QH")) return "XM25QH";
@@ -198,7 +198,7 @@ public class XMCHandler implements ManufacturerHandler {
     public String extractDensity(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         Matcher matcher = DENSITY_PATTERN.matcher(upperMpn);
         if (matcher.find()) {

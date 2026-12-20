@@ -87,7 +87,7 @@ public class ElnaHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Silmic II and TONEREX series: package code after capacitance value
         // Example: RFS-25V101MH3#P -> H3
@@ -133,7 +133,7 @@ public class ElnaHandler implements ManufacturerHandler {
         // First letter often indicates diameter range
         // Second character (digit) indicates height range
         // Common Elna dimension codes:
-        return switch (code.toUpperCase()) {
+        return switch (code.toUpperCase(java.util.Locale.ROOT)) {
             case "H3" -> "5x11mm";      // Small radial
             case "H5" -> "6.3x11mm";    // Standard radial
             case "H7" -> "8x11.5mm";    // Medium radial
@@ -154,7 +154,7 @@ public class ElnaHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Silmic II series
         if (upperMpn.startsWith("RFS-")) return "Silmic II";
@@ -239,7 +239,7 @@ public class ElnaHandler implements ManufacturerHandler {
      */
     private String extractVoltage(String mpn) {
         if (mpn == null) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Pattern: -XXV where XX is 1-3 digits
         int dashIdx = upperMpn.indexOf('-');
@@ -262,7 +262,7 @@ public class ElnaHandler implements ManufacturerHandler {
      */
     private String extractCapacitance(String mpn) {
         if (mpn == null) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         int vIdx = upperMpn.indexOf('V');
         if (vIdx >= 0 && vIdx + 1 < upperMpn.length()) {
@@ -287,7 +287,7 @@ public class ElnaHandler implements ManufacturerHandler {
         if (mpn == null || mpn.isEmpty()) return false;
         if (type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle CAPACITOR type (Elna primarily makes capacitors)
         if (type == ComponentType.CAPACITOR) {

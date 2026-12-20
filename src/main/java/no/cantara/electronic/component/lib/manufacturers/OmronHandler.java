@@ -172,7 +172,7 @@ public class OmronHandler implements ManufacturerHandler {
     @Override
     public boolean matches(String mpn, ComponentType type, PatternRegistry registry) {
         if (mpn == null || type == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Relay matching
         if (type == ComponentType.RELAY || type == ComponentType.RELAY_OMRON) {
@@ -257,7 +257,7 @@ public class OmronHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For relays, extract contact configuration
         if (isRelay(upperMpn)) {
@@ -347,7 +347,7 @@ public class OmronHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract series up to first hyphen
         int hyphenIdx = upperMpn.indexOf('-');
@@ -372,8 +372,8 @@ public class OmronHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String series1 = extractSeries(mpn1.toUpperCase());
-        String series2 = extractSeries(mpn2.toUpperCase());
+        String series1 = extractSeries(mpn1.toUpperCase(java.util.Locale.ROOT));
+        String series2 = extractSeries(mpn2.toUpperCase(java.util.Locale.ROOT));
 
         // Different series are not replacements
         if (!series1.equals(series2)) {
@@ -386,7 +386,7 @@ public class OmronHandler implements ManufacturerHandler {
         String config2 = extractPackageCode(mpn2);
 
         // For relays, contact configuration must match
-        if (isRelay(mpn1.toUpperCase()) && isRelay(mpn2.toUpperCase())) {
+        if (isRelay(mpn1.toUpperCase(java.util.Locale.ROOT)) && isRelay(mpn2.toUpperCase(java.util.Locale.ROOT))) {
             if (!config1.isEmpty() && !config2.isEmpty() && !config1.equals(config2)) {
                 return false;
             }
@@ -395,7 +395,7 @@ public class OmronHandler implements ManufacturerHandler {
         }
 
         // For switches, different variants can be replacements
-        if (isSwitch(mpn1.toUpperCase()) && isSwitch(mpn2.toUpperCase())) {
+        if (isSwitch(mpn1.toUpperCase(java.util.Locale.ROOT)) && isSwitch(mpn2.toUpperCase(java.util.Locale.ROOT))) {
             // Different packages are not direct replacements
             if (!config1.isEmpty() && !config2.isEmpty() && !config1.equals(config2)) {
                 return false;
@@ -434,7 +434,7 @@ public class OmronHandler implements ManufacturerHandler {
     private String extractVoltage(String mpn) {
         // Look for voltage pattern at the end
         // DC5, DC12, DC24, AC120, etc.
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (upperMpn.contains("-DC")) {
             int idx = upperMpn.lastIndexOf("-DC");
             return upperMpn.substring(idx + 1).replaceAll("[^A-Z0-9]", "");
@@ -476,7 +476,7 @@ public class OmronHandler implements ManufacturerHandler {
         if (switchFamily != null) return switchFamily;
 
         // Check sensor families (ordered from most specific to least)
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         for (String[] entry : SENSOR_FAMILIES_ORDERED) {
             if (upperMpn.startsWith(entry[0])) {
                 return entry[1];
@@ -526,7 +526,7 @@ public class OmronHandler implements ManufacturerHandler {
      */
     public String getActuationForce(String mpn) {
         if (mpn == null) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // B3F series uses the last 3-4 digits to indicate force/travel
         if (upperMpn.startsWith("B3F-")) {

@@ -216,9 +216,24 @@ public enum ComponentManufacturer {
     private final String code;
     private final String name;
     private final Supplier<ManufacturerHandler> handlerFactory;
-    private volatile ManufacturerHandler handler;
-    private volatile PatternRegistry patterns;
-    private volatile Set<ManufacturerComponentType> manufacturerTypes;
+    /** Fully built handler state; published through one volatile write (safe publication). */
+    private static final class State {
+        final ManufacturerHandler handler;
+        final PatternRegistry patterns;
+        final Set<ManufacturerComponentType> types;
+
+        State(ManufacturerHandler handler, PatternRegistry patterns, Set<ManufacturerComponentType> types) {
+            this.handler = handler;
+            this.patterns = patterns;
+            this.types = types;
+        }
+    }
+
+    private volatile State state;
+    /** Handler visible to re-entrant calls on the initialising thread only (see getHandler). */
+    private ManufacturerHandler initialisingHandler;
+    private PatternRegistry initialisingPatterns;
+    private Thread initialisingThread;
 
     /**
      * Constructor accepting a Supplier for lazy handler initialization.
@@ -241,25 +256,43 @@ public enum ComponentManufacturer {
      * @return the manufacturer handler
      */
     public ManufacturerHandler getHandler() {
-        if (handler == null) {
-            synchronized (this) {
-                if (handler == null) {
-                    handler = handlerFactory.get();
-                    patterns = new PatternRegistry();
-                    manufacturerTypes = handler.getManufacturerTypes();
-                    handler.initializePatterns(patterns);
+        State s = state;
+        if (s != null) return s.handler;
+        synchronized (this) {
+            if (initialisingThread == Thread.currentThread()) {
+                // Re-entrant call from handler construction/initializePatterns on the same thread.
+                return initialisingHandler;
+            }
+            if (state == null) {
+                initialisingThread = Thread.currentThread();
+                try {
+                    ManufacturerHandler h = handlerFactory.get();
+                    PatternRegistry p = new PatternRegistry();
+                    initialisingHandler = h;
+                    initialisingPatterns = p;
+                    Set<ManufacturerComponentType> t = h.getManufacturerTypes();
+                    h.initializePatterns(p);
+                    state = new State(h, p, t); // publish last, fully built
+                } finally {
+                    initialisingThread = null;
+                    initialisingHandler = null;
+                    initialisingPatterns = null;
                 }
             }
+            return state.handler;
         }
-        return handler;
     }
 
     public PatternRegistry getPatterns() {
-        // Ensure handler (and thus patterns) is initialized
-        if (patterns == null) {
-            getHandler(); // Triggers lazy initialization
+        State s = state;
+        if (s != null) return s.patterns;
+        synchronized (this) {
+            if (initialisingThread == Thread.currentThread()) {
+                return initialisingPatterns;
+            }
         }
-        return patterns;
+        getHandler();
+        return state.patterns;
     }
 
 
@@ -331,11 +364,11 @@ public enum ComponentManufacturer {
     }
 
     public static ComponentManufacturer fromMPN(String mpn) {
-        if (mpn == null || mpn.isEmpty()) {
+        if (mpn == null || mpn.isEmpty() || MPNUtils.isTooLong(mpn)) {
             return UNKNOWN;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Microcontroller special cases - highest priority
         if (upperMpn.startsWith("DSPIC") || upperMpn.startsWith("dsPIC")) {
@@ -449,7 +482,7 @@ public enum ComponentManufacturer {
             return new ComponentManufacturer[]{UNKNOWN};
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         // EnumSet: inside a confidence level the result is in declaration order, the same in every JVM
         // (a HashSet of enum constants iterates in identity-hash order, which changes between runs)
         Set<ComponentManufacturer> matches = EnumSet.noneOf(ComponentManufacturer.class);

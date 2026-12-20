@@ -144,7 +144,7 @@ public class MPSHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle MPS MPNs (start with MP)
         if (!upperMpn.startsWith("MP")) {
@@ -208,7 +208,7 @@ public class MPSHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove common suffixes: -LF-Z, -Z, -LF, -AEC1, etc.
         String baseMpn = upperMpn.replaceAll("-(LF|Z|AEC1|TR|RT)+(-.*)?$", "");
@@ -240,7 +240,7 @@ public class MPSHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MPM series: MPMxxxx
         if (upperMpn.startsWith("MPM") && upperMpn.length() >= 7) {
@@ -293,7 +293,7 @@ public class MPSHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match MP[Q|M]?[0-9]{3,4} - the core part number
         Pattern basePattern = Pattern.compile("^(MP[QM]?[0-9]{3,4}).*$");
@@ -307,8 +307,8 @@ public class MPSHandler implements ManufacturerHandler {
     }
 
     private boolean areEquivalentParts(String mpn1, String mpn2) {
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Check if one is automotive (MPQ) version of the other (MP)
         // e.g., MP4560 <-> MPQ4560
@@ -354,7 +354,7 @@ public class MPSHandler implements ManufacturerHandler {
      */
     public boolean isAutomotiveGrade(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.startsWith("MPQ") || upper.contains("-AEC");
     }
 }

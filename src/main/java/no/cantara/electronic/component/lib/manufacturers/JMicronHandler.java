@@ -73,7 +73,7 @@ public class JMicronHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only support IC type for JMicron parts
         if (type != ComponentType.IC) {
@@ -118,7 +118,7 @@ public class JMicronHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove -REEL, -TUBE, -TRAY, -TR suffixes
         String cleanMpn = upperMpn.replaceAll("-?(REEL|TUBE|TRAY|TR)$", "");
@@ -183,7 +183,7 @@ public class JMicronHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // JMS5xx series - USB to SATA
         if (upperMpn.matches("^JMS5[0-9]{2}.*")) {

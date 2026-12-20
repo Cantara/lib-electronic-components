@@ -320,7 +320,7 @@ public final class MemoryPartNumberDecoder {
         if (mpn == null) {
             return Decoded.EMPTY;
         }
-        String s = mpn.trim().toUpperCase();
+        String s = mpn.trim().toUpperCase(java.util.Locale.ROOT);
 
         Matcher m = MICROCHIP_24_FORMAT.matcher(s);
         if (m.matches()) {

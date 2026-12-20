@@ -128,7 +128,7 @@ public class TorexHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle Torex MPNs (start with XC)
         if (!upperMpn.startsWith("XC")) {
@@ -189,7 +189,7 @@ public class TorexHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Torex MPN format: XC6206P332MR
         // XC6206 = series, P = package, 332 = voltage code, MR = tape reel suffix
@@ -226,7 +226,7 @@ public class TorexHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Standard format: XC6206, XC9265, etc.
         if (upperMpn.matches("^XC[0-9]{4}.*")) {
@@ -265,7 +265,7 @@ public class TorexHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match XC[0-9]{4} - the core part number
         Pattern basePattern = Pattern.compile("^(XC[0-9]{4}).*$");
@@ -311,7 +311,7 @@ public class TorexHandler implements ManufacturerHandler {
     public String extractVoltageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Pattern: XC6206P332MR - voltage code is 3 digits after package letter
         Pattern voltagePattern = Pattern.compile("^XC[0-9]{4}[A-Z]([0-9]{2,3})[A-Z]?.*$");
@@ -332,7 +332,7 @@ public class TorexHandler implements ManufacturerHandler {
      */
     public boolean isLDO(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^XC6[234][0-9]{2}.*");
     }
 
@@ -344,7 +344,7 @@ public class TorexHandler implements ManufacturerHandler {
      */
     public boolean isDCDCConverter(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^XC9[123][0-9]{2}.*");
     }
 
@@ -356,7 +356,7 @@ public class TorexHandler implements ManufacturerHandler {
      */
     public boolean isVoltageDetector(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^XC61[0-9]{2}.*") || upper.matches("^XC61[A-Z]{2}.*");
     }
 
@@ -368,7 +368,7 @@ public class TorexHandler implements ManufacturerHandler {
      */
     public boolean isBatteryCharger(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^XC68[0-9]{2}.*");
     }
 
@@ -380,7 +380,7 @@ public class TorexHandler implements ManufacturerHandler {
      */
     public boolean isLoadSwitch(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^XC81[0-9]{2}.*");
     }
 }

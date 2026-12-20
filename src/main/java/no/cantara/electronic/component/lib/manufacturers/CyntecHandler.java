@@ -101,7 +101,7 @@ public class CyntecHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry registry) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check if this is a Cyntec inductor
         if (type == ComponentType.INDUCTOR || type == ComponentType.IC) {
@@ -132,7 +132,7 @@ public class CyntecHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract series prefix and map to package type
         String series = extractSeriesPrefix(upperMpn);
@@ -147,7 +147,7 @@ public class CyntecHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try to match various patterns and extract series + size
         Matcher m;
@@ -193,7 +193,7 @@ public class CyntecHandler implements ManufacturerHandler {
     public String extractInductanceValue(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         String valueCode = null;
 
         // Extract value code from various patterns
@@ -239,7 +239,7 @@ public class CyntecHandler implements ManufacturerHandler {
     private String parseInductanceCode(String code) {
         if (code == null || code.isEmpty()) return "";
 
-        code = code.toUpperCase();
+        code = code.toUpperCase(java.util.Locale.ROOT);
 
         // Handle R-notation for values < 10 uH (e.g., 1R0 = 1.0 uH, R47 = 0.47 uH)
         if (code.contains("R")) {
@@ -300,7 +300,7 @@ public class CyntecHandler implements ManufacturerHandler {
     public String extractSizeCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher m;
 
         m = PCMC_PATTERN.matcher(upperMpn);

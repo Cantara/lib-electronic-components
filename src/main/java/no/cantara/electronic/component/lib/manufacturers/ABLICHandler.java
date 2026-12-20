@@ -112,7 +112,7 @@ public class ABLICHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle ABLIC MPNs (start with S-)
         if (!upperMpn.startsWith("S-")) {
@@ -171,7 +171,7 @@ public class ABLICHandler implements ManufacturerHandler {
      */
     public boolean isRTC(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.matches("^S-35[0-9]{3}[A-Z0-9-]*$");
     }
 
@@ -183,7 +183,7 @@ public class ABLICHandler implements ManufacturerHandler {
      */
     public boolean isBatteryManagement(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.matches("^S-82[0-9]{2,3}[A-Z0-9-]*$");
     }
 
@@ -191,7 +191,7 @@ public class ABLICHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ABLIC package codes are typically single letters in the suffix
         // Pattern: S-xxxx[variant][voltage][package]-[suffix]
@@ -233,7 +233,7 @@ public class ABLICHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // LDO series: S-1xxx
         if (upperMpn.matches("^S-1[0-9]{3}.*")) {
@@ -299,7 +299,7 @@ public class ABLICHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For most ABLIC parts: S-xxxxx[variant] followed by optional suffixes
         // Remove trailing suffix after last hyphen
@@ -346,7 +346,7 @@ public class ABLICHandler implements ManufacturerHandler {
      */
     public boolean isLDORegulator(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^S-1[0-9]{3}[A-Z0-9-]*$");
     }
 
@@ -358,7 +358,7 @@ public class ABLICHandler implements ManufacturerHandler {
      */
     public boolean isVoltageDetector(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^S-80[0-9]{3}[A-Z0-9-]*$") ||
                upper.matches("^S-8[07]9[0-9]{2}[A-Z0-9-]*$");
     }
@@ -371,7 +371,7 @@ public class ABLICHandler implements ManufacturerHandler {
      */
     public boolean isEEPROM(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^S-24C[0-9]+[A-Z0-9-]*$") ||
                upper.matches("^S-93C[0-9]+[A-Z0-9-]*$");
     }
@@ -384,7 +384,7 @@ public class ABLICHandler implements ManufacturerHandler {
      */
     public boolean isI2CEEPROM(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^S-24C[0-9]+[A-Z0-9-]*$");
     }
 
@@ -396,7 +396,7 @@ public class ABLICHandler implements ManufacturerHandler {
      */
     public boolean isMicrowireEEPROM(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^S-93C[0-9]+[A-Z0-9-]*$");
     }
 }

@@ -274,7 +274,7 @@ public class ComponentValueStandardizer {
             return false;
         }
 
-        String normalizedValue = value.trim().toUpperCase();
+        String normalizedValue = value.trim().toUpperCase(java.util.Locale.ROOT);
         ComponentType baseType = type.getBaseType();
 
         try {
@@ -364,7 +364,7 @@ public class ComponentValueStandardizer {
         }
 
         // Remove any spaces and convert to uppercase
-        value = value.replaceAll("\\s+", "").toUpperCase();
+        value = value.replaceAll("\\s+", "").toUpperCase(java.util.Locale.ROOT);
 
         // Handle special case for zero ohm resistors
         if (value.equals("0") || value.equalsIgnoreCase("0R")) {
@@ -403,7 +403,7 @@ public class ComponentValueStandardizer {
             return "";
         }
 
-        value = value.replaceAll("\\s+", "").toUpperCase();
+        value = value.replaceAll("\\s+", "").toUpperCase(java.util.Locale.ROOT);
 
         // Handle special notations
         value = value.replace("UF", "µF")
@@ -431,7 +431,7 @@ public class ComponentValueStandardizer {
         if (value.matches("^\\d+(\\.\\d+)?[PNUMKG]$")) {
             String number = value.replaceAll("[PNUMKG]$", "");
             String prefix = value.substring(value.length() - 1);
-            return number + prefix.toLowerCase() + "F";
+            return number + prefix.toLowerCase(java.util.Locale.ROOT) + "F";
         }
 
         return value;
@@ -445,7 +445,7 @@ public class ComponentValueStandardizer {
             return "";
         }
 
-        value = value.replaceAll("\\s+", "").toUpperCase();
+        value = value.replaceAll("\\s+", "").toUpperCase(java.util.Locale.ROOT);
 
         // Handle special notations
         value = value.replace("UH", "µH")
@@ -472,7 +472,7 @@ public class ComponentValueStandardizer {
         if (value.matches("^\\d+(\\.\\d+)?[PNUMKG]$")) {
             String number = value.replaceAll("[PNUMKG]$", "");
             String prefix = value.substring(value.length() - 1);
-            return number + prefix.toLowerCase() + "H";
+            return number + prefix.toLowerCase(java.util.Locale.ROOT) + "H";
         }
 
         return value;
@@ -542,7 +542,7 @@ public class ComponentValueStandardizer {
                 String prefix = matcher.group(2);
 
                 // Convert 'u' to 'µ' for inductors and always add 'H'
-                if (prefix != null && prefix.toLowerCase().equals("u")) {
+                if (prefix != null && prefix.toLowerCase(java.util.Locale.ROOT).equals("u")) {
                     return number + "µH";
                 }
             }
@@ -605,7 +605,7 @@ public class ComponentValueStandardizer {
     }
 
     private String standardizePrefix(String prefix) {
-        return switch (prefix.toLowerCase()) {
+        return switch (prefix.toLowerCase(java.util.Locale.ROOT)) {
             case "p" -> "p";
             case "n" -> "n";
             case "u", "µ" -> "u";

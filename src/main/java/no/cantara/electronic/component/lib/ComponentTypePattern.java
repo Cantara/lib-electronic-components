@@ -47,6 +47,6 @@ public enum ComponentTypePattern {
     }
 
     public boolean matches(String mpn) {
-        return mpn != null && mpn.toUpperCase().matches(regex);
+        return mpn != null && mpn.toUpperCase(java.util.Locale.ROOT).matches(regex);
     }
 }

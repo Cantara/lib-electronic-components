@@ -109,7 +109,7 @@ public class MacronixHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct checks for flash memory types
         if (type == ComponentType.MEMORY || type == ComponentType.MEMORY_FLASH) {
@@ -139,7 +139,7 @@ public class MacronixHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For serial NOR flash (MX25L, MX25U, MX25R, MX25V, MX66L)
         // Package code typically appears after the density, e.g., MX25L6433FMI-08G
@@ -195,7 +195,7 @@ public class MacronixHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Serial NOR Flash - MX25L, MX25U, MX25R, MX25V
         if (upperMpn.startsWith("MX25L")) return "MX25L";
@@ -233,7 +233,7 @@ public class MacronixHandler implements ManufacturerHandler {
     public String extractDensity(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Serial NOR Flash (MX25L, MX25U, MX25R, MX25V, MX66L)
         // Format: MX25L6433F means 64Mb (first 2-3 digits encode density)

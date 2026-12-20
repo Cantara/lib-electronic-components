@@ -67,7 +67,7 @@ public class ProlificHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only support IC type for Prolific parts
         if (type != ComponentType.IC) {
@@ -102,7 +102,7 @@ public class ProlificHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove -REEL, -TUBE, -TRAY, -TR suffixes
         String cleanMpn = upperMpn.replaceAll("-?(REEL|TUBE|TRAY|TR)$", "");
@@ -170,7 +170,7 @@ public class ProlificHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // PL2303 series - USB to serial (most common)
         if (upperMpn.matches("^PL2303.*")) {
@@ -252,7 +252,7 @@ public class ProlificHandler implements ManufacturerHandler {
     }
 
     private boolean isPL2303Family(String mpn) {
-        return mpn != null && mpn.toUpperCase().matches("^PL2303.*");
+        return mpn != null && mpn.toUpperCase(java.util.Locale.ROOT).matches("^PL2303.*");
     }
 
     /**
@@ -332,7 +332,7 @@ public class ProlificHandler implements ManufacturerHandler {
     public String getPL2303Variant(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (!upperMpn.startsWith("PL2303")) {
             return "";

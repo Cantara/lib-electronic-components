@@ -123,7 +123,7 @@ public class RichtekHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle Richtek MPNs (start with RT)
         if (!upperMpn.startsWith("RT")) {
@@ -201,7 +201,7 @@ public class RichtekHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove common suffixes: -TR, -E, etc.
         String baseMpn = upperMpn.replaceAll("-(TR|E|RL|REEL)+$", "");
@@ -232,7 +232,7 @@ public class RichtekHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // RTQ series: RTQxxxx
         if (upperMpn.startsWith("RTQ") && upperMpn.length() >= 7) {
@@ -279,7 +279,7 @@ public class RichtekHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match RT[Q]?[0-9]{3,4} - the core part number
         Pattern basePattern = Pattern.compile("^(RTQ?[0-9]{4}).*$");
@@ -293,8 +293,8 @@ public class RichtekHandler implements ManufacturerHandler {
     }
 
     private boolean areEquivalentParts(String mpn1, String mpn2) {
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Check if one is automotive (RTQ) version of the other (RT)
         // e.g., RT6150 <-> RTQ6150
@@ -340,7 +340,7 @@ public class RichtekHandler implements ManufacturerHandler {
      */
     public boolean isAutomotiveGrade(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.startsWith("RTQ") || upper.contains("-AEC");
     }
 
@@ -352,7 +352,7 @@ public class RichtekHandler implements ManufacturerHandler {
      */
     public boolean isBatteryCharger(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         // RT9455, RT9466, RT9467 are battery chargers
         return upper.matches("^RT945[0-9].*") ||
                upper.matches("^RT946[0-9].*") ||

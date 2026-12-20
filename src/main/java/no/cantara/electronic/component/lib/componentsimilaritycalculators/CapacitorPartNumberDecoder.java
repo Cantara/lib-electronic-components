@@ -335,7 +335,7 @@ public final class CapacitorPartNumberDecoder {
         if (mpn == null) {
             return Decoded.EMPTY;
         }
-        String s = mpn.trim().toUpperCase();
+        String s = mpn.trim().toUpperCase(java.util.Locale.ROOT);
 
         Matcher m = MURATA.matcher(s);
         if (m.find()) {

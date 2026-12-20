@@ -129,7 +129,7 @@ public class CosmoHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // IC type - matches all Cosmo products
         if (type == ComponentType.IC) {
@@ -168,7 +168,7 @@ public class CosmoHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for suffix-based package codes
         // -1 = Standard DIP-4
@@ -236,7 +236,7 @@ public class CosmoHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // KPTR series (check first as it's longest prefix)
         Matcher kptrMatcher = KPTR_PATTERN.matcher(upperMpn);
@@ -361,7 +361,7 @@ public class CosmoHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // KPC series CTR grades
         Matcher kpcMatcher = KPC_PATTERN.matcher(upperMpn);
@@ -386,7 +386,7 @@ public class CosmoHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.startsWith("KPTR")) {
             return "Reflective Sensor";

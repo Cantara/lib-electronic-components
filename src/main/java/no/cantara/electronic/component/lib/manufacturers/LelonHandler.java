@@ -77,7 +77,7 @@ public class LelonHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (type == ComponentType.CAPACITOR) {
             return isLelonCapacitorMPN(upperMpn);
@@ -107,7 +107,7 @@ public class LelonHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Package code is typically the last 4 digits indicating diameter x height in mm
         // Format: DDLL where DD is diameter and LL is length
@@ -193,7 +193,7 @@ public class LelonHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // V-series (with hyphen)
         if (upperMpn.startsWith("VE-")) return "VE Low Impedance";
@@ -222,7 +222,7 @@ public class LelonHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Look for voltage code pattern: digit + letter
         // Common codes: 0J=6.3V, 1A=10V, 1C=16V, 1E=25V, 1V=35V, 1H=50V, 2A=100V
@@ -291,7 +291,7 @@ public class LelonHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Find start position after series prefix
         int startPos = 0;

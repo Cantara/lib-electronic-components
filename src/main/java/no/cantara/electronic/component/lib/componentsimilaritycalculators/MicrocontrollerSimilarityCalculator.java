@@ -42,8 +42,8 @@ public class MicrocontrollerSimilarityCalculator implements ComponentSimilarityC
         logger.debug("Comparing microcontrollers: {} vs {}", mpn1, mpn2);
 
         // Normalize MPNs (uppercase, trim)
-        String normalizedMpn1 = mpn1.toUpperCase().trim();
-        String normalizedMpn2 = mpn2.toUpperCase().trim();
+        String normalizedMpn1 = mpn1.toUpperCase(java.util.Locale.ROOT).trim();
+        String normalizedMpn2 = mpn2.toUpperCase(java.util.Locale.ROOT).trim();
 
         // Get metadata for spec-based comparison
         Optional<ComponentTypeMetadata> metadataOpt = metadataRegistry.getMetadata(ComponentType.MICROCONTROLLER);

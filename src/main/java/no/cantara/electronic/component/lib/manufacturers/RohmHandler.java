@@ -87,7 +87,7 @@ public class RohmHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Transistor and MOSFET packages
         if (upperMpn.startsWith("R") && upperMpn.length() >= 6) {
@@ -112,7 +112,7 @@ public class RohmHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.startsWith("RN")) return "NPN Transistor";
         if (upperMpn.startsWith("RP")) return "PNP Transistor";

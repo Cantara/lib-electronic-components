@@ -300,7 +300,7 @@ public class HartingHandler implements ManufacturerHandler {
      * Normalize MPN by removing spaces and converting to uppercase.
      */
     private String normalizeMpn(String mpn) {
-        return mpn.toUpperCase().trim();
+        return mpn.toUpperCase(java.util.Locale.ROOT).trim();
     }
 
     /**

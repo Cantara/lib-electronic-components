@@ -88,7 +88,7 @@ public class AVXHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Tantalum case codes
         if (upperMpn.startsWith("T")) {
@@ -135,7 +135,7 @@ public class AVXHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Tantalum series
         if (upperMpn.startsWith("TAJ")) return "Standard MnO2";
