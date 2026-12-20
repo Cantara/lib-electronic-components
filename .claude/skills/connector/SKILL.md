@@ -126,12 +126,13 @@ types.add(ComponentType.CONNECTOR_MANUFACTURER);
 
 ## Similarity Calculation
 
-`ConnectorSimilarityCalculator` compares:
-- Pin count
-- Pitch
-- Connector type (header, socket, wire-to-board)
-- Current rating
-- Series family
+`ConnectorSimilarityCalculator` (see `/similarity-connector`) scores from `ConnectorPartNumberDecoder`, which reads a part only
+from a cited document; the handlers below are used for type detection and are no longer consulted for scoring. Pitch, pin
+count and row count are CRITICAL; gender and mounting where a document states them; orientation HIGH; plating LOW. Decoded: TE
+282836, 282837, 282838, 282842, 284392 and AMP CT 292161; Samtec TSW and SSW; JST XH, PH, SH, GH, ZH; Harwin M20-999. NOT decoded:
+Molex (all series) and Amphenol decode nothing, nor Hirose, Wurth, Phoenix Contact and other TE series: a pair from those
+scores as undecoded (at most 0.4) and 0.0 against a decoded part. The Molex series table above is handler knowledge, not a
+decoded document source.
 
 ## Key Handler Methods
 

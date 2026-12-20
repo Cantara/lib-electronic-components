@@ -38,7 +38,7 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | MEMORY | 50 | 0.7% |
 | MICROCONTROLLER_NXP | 50 | 0.7% |
 | OPTOCOUPLER_TOSHIBA | 49 | 0.7% |
-| TEMPERATURE_SENSOR | 49 | 0.7% |
+| TEMPERATURE_SENSOR | 48 | 0.7% |
 | TVS_DIODE_LITTELFUSE | 47 | 0.7% |
 | OSCILLATOR_TCXO_NDK | 45 | 0.7% |
 | CONNECTOR_HIROSE | 41 | 0.6% |
@@ -108,6 +108,7 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | OSCILLATOR_ABRACON | 7 | 0.1% |
 | OSCILLATOR_TCXO_IQD | 7 | 0.1% |
 | SENSOR_PROXIMITY | 7 | 0.1% |
+| TEMPERATURE_SENSOR_AD | 7 | 0.1% |
 | TRANSISTOR_VISHAY | 7 | 0.1% |
 | VOLTAGE_REGULATOR_LINEAR_ST | 7 | 0.1% |
 | ACCELEROMETER_AD | 6 | 0.1% |
@@ -119,7 +120,6 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | POWER_SUPPLY_DC_DC_MEANWELL | 6 | 0.1% |
 | RELAY_SIGNAL | 6 | 0.1% |
 | SENSOR_PROXIMITY_OMRON | 6 | 0.1% |
-| TEMPERATURE_SENSOR_AD | 6 | 0.1% |
 | CAPACITOR_CERAMIC_AVX | 5 | 0.1% |
 | CAPACITOR_TANTALUM_AVX | 5 | 0.1% |
 | DIODE_ROHM | 5 | 0.1% |
@@ -207,7 +207,7 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | OSCILLATOR | 54 | 0.8% |
 | OPAMP | 49 | 0.7% |
 | OPTOCOUPLER_TOSHIBA | 49 | 0.7% |
-| TEMPERATURE_SENSOR | 49 | 0.7% |
+| TEMPERATURE_SENSOR | 48 | 0.7% |
 | TVS_DIODE_LITTELFUSE | 47 | 0.7% |
 | OSCILLATOR_TCXO_NDK | 45 | 0.7% |
 | RF_IC_SKYWORKS | 38 | 0.6% |
@@ -242,12 +242,12 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 | LOGIC_IC_NEXPERIA | 8 | 0.1% |
 | VARISTOR_LITTELFUSE | 8 | 0.1% |
 | OSCILLATOR_TCXO_IQD | 7 | 0.1% |
+| TEMPERATURE_SENSOR_AD | 7 | 0.1% |
 | ACCELEROMETER_AD | 6 | 0.1% |
 | ADC_AD | 6 | 0.1% |
 | GYROSCOPE | 6 | 0.1% |
 | SENSOR_FLOW | 6 | 0.1% |
 | SENSOR_OPTICAL | 6 | 0.1% |
-| TEMPERATURE_SENSOR_AD | 6 | 0.1% |
 | CAPACITOR_CERAMIC_AVX | 5 | 0.1% |
 | DIODE_ROHM | 5 | 0.1% |
 | ESP32_WROOM_MODULE | 5 | 0.1% |
@@ -375,9 +375,9 @@ No type: 1554/6733 (23.1%).
 | MEMORY_ISSI | 10 | 0.1% |
 | MICROCONTROLLER_CYPRESS | 10 | 0.1% |
 | SENSOR_CURRENT | 10 | 0.1% |
-| TEMPERATURE_SENSOR_TI | 10 | 0.1% |
 | CRYSTAL_IQD | 9 | 0.1% |
 | MOSFET_NXP | 9 | 0.1% |
+| TEMPERATURE_SENSOR_TI | 9 | 0.1% |
 | ENCODER | 8 | 0.1% |
 | FUSE_LITTELFUSE | 8 | 0.1% |
 | SWITCH_TACT | 8 | 0.1% |
@@ -386,6 +386,7 @@ No type: 1554/6733 (23.1%).
 | INDUCTOR_CHIP_MURATA | 7 | 0.1% |
 | OSCILLATOR_ABRACON | 7 | 0.1% |
 | OSCILLATOR_TCXO_IQD | 7 | 0.1% |
+| TEMPERATURE_SENSOR_AD | 7 | 0.1% |
 | ACCELEROMETER_AD | 6 | 0.1% |
 | ADC_AD | 6 | 0.1% |
 | CRYSTAL_NDK | 6 | 0.1% |
@@ -393,7 +394,6 @@ No type: 1554/6733 (23.1%).
 | INDUCTOR_CHIP_BOURNS | 6 | 0.1% |
 | OPAMP_ON | 6 | 0.1% |
 | SENSOR_PROXIMITY_OMRON | 6 | 0.1% |
-| TEMPERATURE_SENSOR_AD | 6 | 0.1% |
 | VOLTAGE_REGULATOR_LINEAR_ST | 6 | 0.1% |
 | BIPOLAR_TRANSISTOR_NEXPERIA | 5 | 0.1% |
 | CAPACITOR_CERAMIC_AVX | 5 | 0.1% |
@@ -458,11 +458,11 @@ No type: 1554/6733 (23.1%).
 
 ## Manufacturer: `ComponentManufacturer.fromMPN`
 
-No manufacturer (UNKNOWN): 635/6733 (9.4%).
+No manufacturer (UNKNOWN): 636/6733 (9.4%).
 
 | manufacturer | MPNs | share |
 |---|---|---|
-| UNKNOWN | 635 | 9.4% |
+| UNKNOWN | 636 | 9.4% |
 | MICROCHIP | 380 | 5.6% |
 | VISHAY | 315 | 4.7% |
 | MURATA | 286 | 4.2% |
@@ -505,11 +505,11 @@ No manufacturer (UNKNOWN): 635/6733 (9.4%).
 | ALPHA_OMEGA | 42 | 0.6% |
 | FTDI | 42 | 0.6% |
 | CUI | 41 | 0.6% |
-| NIPPON_CHEMICON | 41 | 0.6% |
 | EVERLIGHT | 40 | 0.6% |
 | INVSENSE | 40 | 0.6% |
 | LITTELFUSE | 40 | 0.6% |
 | MEAN_WELL | 40 | 0.6% |
+| NIPPON_CHEMICON | 40 | 0.6% |
 | SAMSUNG | 39 | 0.6% |
 | TOSHIBA | 39 | 0.6% |
 | AIROHA | 37 | 0.5% |

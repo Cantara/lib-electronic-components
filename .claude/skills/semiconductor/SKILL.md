@@ -142,11 +142,23 @@ types.add(ComponentType.MOSFET);
 types.add(ComponentType.MOSFET_MANUFACTURER);
 ```
 
+## Type detection
+
+`PartFamilyTypes` is read before the handlers: BD135 to BD140 and onsemi PNP codes are transistors (BD135 to BD140 were typed
+as voltage regulators before #200), and LED families listed in `/similarity-led` are typed from their documents.
+
 ## Similarity Calculators
 
-- `DiodeSimilarityCalculator` - Compares voltage, current, type (rectifier/Schottky/Zener)
-- `TransistorSimilarityCalculator` - Compares hFE, Vce, Ic
-- `MosfetSimilarityCalculator` - Compares Vds, Rds(on), Id, package
+All three are on documented-spec gated scoring: a part is decoded only from a datasheet table cited in the decoder, unknown is
+a mismatch, and the first argument is the original, the second the replacement (ratings are directional).
+
+- `DiodeSimilarityCalculator` (`/similarity-diode`): type (signal, rectifier, Schottky, zener) CRITICAL, voltage and current
+  CRITICAL (zener voltage exact). Only the families in that skill are decoded; SS/SB/SR/MBR, BAV/BAS/BAW, BZX79, BZT52 are not.
+- `TransistorSimilarityCalculator` (`/similarity-transistor`): polarity, VCEO and IC CRITICAL; another gain group is held at 0.74.
+  NPN against PNP is 0.0. SMD MMBT/PMBT numbers are not in the decoder tables.
+- `MosfetSimilarityCalculator` (`/similarity-mosfet`): channel, voltage and current CRITICAL. Only 25 listed devices
+  (Vishay, Infineon, onsemi, ST) are decoded; there are no cross-manufacturer equivalence groups.
+- IGBTs have no similarity calculator.
 
 ## Common Packages
 

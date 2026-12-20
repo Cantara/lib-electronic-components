@@ -1,3 +1,8 @@
+---
+name: parametric-search
+description: Use when filtering ElectronicPart or BOMEntry collections by specification with ParametricSearch - unit-aware comparison operators, ranges, IN sets, the fluent builder, and missing-spec handling.
+---
+
 # Parametric Search Skill
 
 This skill provides guidance for using the ParametricSearch utility to filter electronic components by their specifications.

@@ -49,10 +49,17 @@ Not decoded (unknown, documents not read or not readable): bare `7805`/`7812`/`7
 `PackagingSuffix` drops only codes of a read table: onsemi `G`/`R4G`/`RKG` on MC78, MC79, LM317; ST `-TR` on L78
 DPAK/D2PAK; ST L78L `-TR`/`TR`/`-AP`; Diodes `TRG1`; since 2026-12 also onsemi MC78M `RKG`/`G`, MC78L `R2G`/`RAG`/`REG`/`RMG`/`RPG`, LM2931 `R2G`/`RAG`/`RPG`, and TI `X` (large reel) on LM2576/LM2937/LM2940/LM1117, TLV755P `R`/`T`, TPS5430/31 `R` (`PackagingRules`). ST L79 `-DG` (dual gauge lead frame) is NOT dropped: it is a lead-frame variant, not packaging.
 
-## Routing gap
+## Routing
 
-`MPNUtils.calculateSimilarity` now answers 1.0 before type detection for a pair that differs only in a documented packaging suffix. The type detector gives no type to `LM340`, `LM1117`, `AMS1117`, `LD1117`, `LM2596`, `LM2940`, `LM2937`, and `LM337` is
-an op amp, so `MPNUtils.calculateSimilarity` answers 0.0 for pairs of these even when the calculator scores them high.
+`MPNUtils.calculateSimilarity` answers 1.0 before type detection for a pair that differs only in a documented packaging
+suffix. Otherwise it needs a type for both parts. Since #196 and #200 `PartFamilyTypes` (read before the handlers, one rule
+per family with its document URL) types `LM340`, `LM1117`, `AMS1117`, `LD1117`, `LM2596`, `LM2576`, `LM2940`, `LM2937` and
+`LM337` as voltage regulators; `LM337` is no longer an op-amp and `BD135` to `BD140` are no longer regulators (they are
+transistors). Measured through `MPNUtils.calculateSimilarity` on this repository's code (not on real BOMs): LM7805 / LM7812 0.0,
+LM7805 / LM7905 0.0, LM317 / LM337 0.0, LM317 / LM317K 0.0, LM7805MP / LM7805T 0.0, LM7805CT/NOPB / MC7805CTG 1.0,
+L7805CV / MC7805CTG 1.0. A regulator family that has no `PartFamilyTypes` rule can still get no type or a wrong type from
+the handlers, and the facade then answers 0.0 even when the calculator would score the pair; check with
+`MPNUtils.getComponentType` first.
 
 ## Adding a part
 

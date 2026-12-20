@@ -95,11 +95,14 @@ types.add(ComponentType.RESISTOR_CHIP_MANUFACTURER);
 
 ## Similarity Calculation
 
-`ResistorSimilarityCalculator` compares:
-- Resistance value (extracted from MPN)
-- Package size (0402, 0603, 0805, etc.)
-- Tolerance class (1%, 5%, etc.)
-- Power rating (if determinable)
+`ResistorSimilarityCalculator` (see `/similarity-resistor`) scores from `ResistorValueExtractor`, which reads value, case size,
+tolerance, TCR and termination only from documented numbering schemes (URL beside each in the class). Two decoded values that
+differ score 0.0; another case size is held at 0.74; tolerance is CRITICAL and directional (the replacement must be as tight or
+tighter, looser is 0.0); TCR is scored when both parts read one. Unknown is a mismatch. There is no power-rating comparison.
+Decoded: Vishay CRCW, TNPW, MRS16/25, PTN; Yageo RC and RT; Panasonic ERJ and ERA; Bourns CR/CRM/CRA; KOA RK73H/B/G and RN73H;
+ROHM MCR; Stackpole RMCF/RMCP; Walsin WR; Kamaya RMC; Susumu RG. NOT decoded: TE CRGP, Yageo AC, and any vendor not listed.
+Type detection: MRS16/MRS25 are resistors (they were typed as Nippon Chemi-Con capacitors before #200/#207) and RN73H is a
+resistor (was a transistor).
 
 ## Common Package Sizes
 

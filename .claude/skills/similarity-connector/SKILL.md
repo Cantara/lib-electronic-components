@@ -31,8 +31,14 @@ number after the last dash is the position count, prefix `1-` adds ten (TE produ
 series, centers, pins per row, lead style, plating, row option, other option). JST XH, PH, SH, GH, ZH (series page
 tables). Harwin M20-999 (positions, size/finish).
 
-Not decoded: Molex Micro-Fit, KK, PicoBlade (molex.com did not answer), Amphenol, Wuerth WR-PHD (no document read),
-other TE series. Add a series only after reading its page or catalog.
+Not decoded (stated plainly): Molex (Micro-Fit, Mini-Fit, KK, PicoBlade; molex.com did not answer) and Amphenol decode
+nothing (#209), nor do Hirose, Wuerth WR-PHD (no document read) and other TE series. `MolexHandler` and `AmphenolHandler`
+still type their numbers as connectors, but a pair of them has no readable spec, so it scores `UndecodedPartScore`
+(at most 0.4; 43045-0212 / 43045-0412 measured 0.36, an Amphenol pair 0.0) and a Molex part against a decoded one scores 0.0. Add a series only after reading its page or catalog.
+
+Measured through `MPNUtils.calculateSimilarity` on this repository's code (not on real BOMs): `1-292161-0` / `1-284392-0` 0.0;
+TSW-110-07-L-S / TSW-110-07-F-S (plating only) about 0.99. The sensor and connector held-out documents also fed the decoder
+tables (#205), so held-out figures for these two families say less about generalisation.
 
 ## Gotchas
 

@@ -70,6 +70,14 @@ MLF 2012 A 100 K T 000
 | Common Mode Choke | Coupled inductors | EMI filtering |
 | Ferrite Bead | Lossy inductor | Noise suppression |
 
+## Similarity
+
+There is no inductor similarity calculator and no inductor decoder: `MPNUtils.calculateSimilarity` for two inductors falls
+through to the default similarity (type, manufacturer and series heuristics, never a documented-spec score). Do not present it as
+a replacement verdict: measured on this repository's code, LQG15HS2N2S02D against LQG15HS2N7S02D (2.2 nH against 2.7 nH) and
+against LQG15HS10NJ02D (10 nH) both score 0.9. Inductor value, current rating and size are not read from any part number by the
+library.
+
 ## Related ComponentTypes for EMI
 
 ```java

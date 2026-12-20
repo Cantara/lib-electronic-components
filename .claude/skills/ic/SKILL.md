@@ -179,12 +179,29 @@ types.add(ComponentType.OPAMP);
 types.add(ComponentType.OPAMP_MANUFACTURER);
 ```
 
+## Type detection
+
+`PartFamilyTypes` (one rule per family, document URL beside each) is read before the manufacturer handlers. Newly typed in
+26.12.20 (#196, #200, #209): LM340, LM1117, AMS1117, LD1117, LM2940, LM2937, LM2596, LM2576, LM337 (now
+`VOLTAGE_REGULATOR_LINEAR_TI`, it was `OPAMP_TI`), LMV321/324/358, MCP6001/2/4, TI `SN74`/`SN54`, `CD74HC`/`HCT`, onsemi `MC74`
+(logic is `LOGIC_IC` from `getComponentType`, `IC` from `determineComponentType`). LM2903, LM386 and LM3914 are typed null (they
+were `OPAMP_TI`). There is no comparator type: LM339 and LM393 stay `OPAMP_TI`. The handler tables and "Common Op-Amp Series"
+above describe patterns, not equivalence.
+
 ## Similarity Calculators
 
-- `MicrocontrollerSimilarityCalculator` - Compares architecture, flash, RAM, peripherals
-- `OpAmpSimilarityCalculator` - Compares GBW, slew rate, supply voltage
-- `VoltageRegulatorSimilarityCalculator` - Compares output voltage, current, dropout
-- `LogicICSimilarityCalculator` - Compares function, family, voltage levels
+All four are on documented-spec gated scoring (`GatedSpecScore`): decoded only from a cited document, unknown is a mismatch,
+the first argument is the original and the second the replacement.
+
+- `VoltageRegulatorSimilarityCalculator` (`/similarity-regulator`): type, output voltage and polarity are CRITICAL. 78xx/79xx, LM317/337,
+  1117 family, LM2940/2937, AP2112, LM2596/2576 are decoded; bare `7805`, LM338, LM350, `TPS7xxxx`, `MCP1700` and others are not.
+- `OpAmpSimilarityCalculator` (`/similarity-opamp`): channel count CRITICAL; input stage, supply range, temperature HIGH. The
+  dual-op-amp boost and the equivalence families are gone (LM358 / MC1458 is 0.0, LM358 / TL072 is below 0.75).
+- `LogicICSimilarityCalculator` (`/similarity-logic`): function CRITICAL; another technology (HC against HCT, LS against HC)
+  or package is held at 0.74.
+- `MicrocontrollerSimilarityCalculator` (`/similarity-mcu`): NOT decoded. A heuristic over the handler's series and package
+  guess; it does not compare flash, RAM or peripherals, and it is not on gated scoring. Do not read an MCU score as a replacement
+  verdict.
 
 ## Common Packages
 

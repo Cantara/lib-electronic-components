@@ -54,6 +54,14 @@ Dropped only where a document lists them for that device: HLMP `00` bulk, `02` t
 T-1 tape and reel; C503B kit digit 1 Bulk / 2 Ammo; Rohm SML-D12Y3W/FW `T86`. HLMP `01` (crimped leads) and the right
 angle options stay part of the part number (lead form).
 
+## What was measured (own truth set, not real BOMs)
+
+Figures quoted from the PR bodies (#201, #206, CHANGELOG 26.12.20), measured on the repository's own truth set at 0.75:
+held-out LED recall went from 11/29 to 0/29 and held-out LED false equivalences from 8/88 to 0/88 when the generic
+calculator was replaced (#201), and #206 (Broadcom PLCC-2, Cree XLamp, one Everlight entry) did not recover it (still 0/29).
+Parts of vendors the decoder does not read score 0.0 by design, so recall on unread vendors is low and false equivalences
+are not the risk. The truth rows were written by the same agents that built the decoders.
+
 ## Gotchas
 
 - Every decoded family has a `PartFamilyTypes` rule citing its document; a family without a document gets no rule.

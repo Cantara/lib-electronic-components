@@ -56,6 +56,8 @@ Guidance for working with `OpAmpSimilarityCalculator` and `OpAmpPartNumberDecode
   decoder follows the orderable rows (the onsemi table agrees).
 - onsemi gives LM2904 as -40 to +105 C, TI -40 to 125 C; onsemi supply is 3 V to 32 V, TI 3 V to 30 V. The decoder keeps
   each vendor's numbers, so LM358DG (3 to 32) and LM358DR (3 to 30) differ in supply direction.
+- There is no comparator type: LM339 and LM393 are still typed `OPAMP_TI`; LM2903, LM386 and LM3914 are typed null (they were
+  `OPAMP_TI` before #200); LM337 is a voltage regulator. `LM339 / LM393` through the facade scores 0.24 (undecoded pair).
 - TL07x and TL08x state identical electrical conditions in the TI documents, but are different series: held at 0.74.
 - LM2904, LM2902, LM358B, NE5532, NE5534, LM741 and LMV3xx have no input stage in the documents read: empty. Two parts
   of the same device still count as equal on that spec.

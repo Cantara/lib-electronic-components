@@ -1,3 +1,8 @@
+---
+name: lifecycle
+description: Use when working with component lifecycle tracking - ComponentLifecycle, ComponentLifecycleStatus, replacement parts with compatibility levels, last-time-buy deadlines, status history, and lifecycle on ElectronicPart and BOMEntry.
+---
+
 # Component Lifecycle Tracking Skill
 
 This skill provides guidance for working with component lifecycle tracking in the lib-electronic-components library.
@@ -289,7 +294,7 @@ lifecycle.setSource("Manual review 2026-01-12");
 // Each setStatus() call automatically adds to statusHistory
 // No need to manually track changes
 lifecycle.setStatus(ComponentLifecycleStatus.NRFND);  // Recorded
-lifecycle.setStatus(ComponentLifecycleStatus.LTB);    // Recorded
+lifecycle.setStatus(ComponentLifecycleStatus.LAST_TIME_BUY);    // Recorded
 ```
 
 ### 6. UNKNOWN vs Null
