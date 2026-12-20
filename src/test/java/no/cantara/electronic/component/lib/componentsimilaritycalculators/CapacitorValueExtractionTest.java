@@ -100,7 +100,7 @@ class CapacitorValueExtractionTest {
     @Test
     @DisplayName("Part numbers in a format we cannot decode never score above the cap, and are not 0 when nearly identical")
     void undecodedNeverAboveCap() {
-        double samePartOtherPackaging = score("CL10B104KB8NNNC", "CL10B104KB8NNND");   // Samsung: not decoded
+        double samePartOtherPackaging = score("CC0603KRX7R9BB104", "CC0603KRX7R9BB10X");   // Yageo CC: not decoded (document not readable)
         assertTrue(samePartOtherPackaging > 0.0 && samePartOtherPackaging <= UndecodedPartScore.CAP,
                 "scored " + samePartOtherPackaging);
     }

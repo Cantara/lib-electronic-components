@@ -10,15 +10,15 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| capacitor | 215 | 70 | 145 | 37/145 | 39/70 | 37/145 | 39/70 | 9/145 | 39/70 | 9/145 | 39/70 |
+| capacitor | 215 | 70 | 145 | 50/145 | 49/70 | 50/145 | 49/70 | 17/145 | 49/70 | 17/145 | 49/70 |
 | diode | 211 | 49 | 162 | 51/162 | 18/49 | 51/162 | 18/49 | 45/162 | 18/49 | 36/162 | 18/49 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
 | led | 194 | 26 | 168 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 |
-| logic | 299 | 120 | 179 | 134/179 | 100/120 | 133/179 | 100/120 | 0/179 | 94/120 | 0/179 | 94/120 |
+| logic | 276 | 112 | 164 | 125/164 | 92/112 | 125/164 | 92/112 | 0/164 | 86/112 | 0/164 | 86/112 |
 | memory | 198 | 47 | 151 | 57/151 | 23/47 | 57/151 | 23/47 | 43/151 | 23/47 | 43/151 | 23/47 |
 | mosfet | 213 | 42 | 171 | 5/171 | 7/42 | 5/171 | 7/42 | 5/171 | 7/42 | 5/171 | 7/42 |
 | opamp | 354 | 148 | 206 | 54/206 | 39/148 | 43/206 | 39/148 | 0/206 | 39/148 | 0/206 | 39/148 |
-| resistor | 299 | 93 | 206 | 12/206 | 30/93 | 12/206 | 30/93 | 6/206 | 30/93 | 6/206 | 30/93 |
+| resistor | 299 | 93 | 206 | 16/206 | 30/93 | 16/206 | 30/93 | 6/206 | 30/93 | 6/206 | 30/93 |
 | transistor | 299 | 82 | 217 | 36/217 | 59/82 | 36/217 | 59/82 | 34/217 | 59/82 | 34/217 | 59/82 |
 | voltage_regulator | 325 | 87 | 238 | 40/238 | 36/87 | 40/238 | 36/87 | 0/238 | 36/87 | 0/238 | 36/87 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
@@ -27,12 +27,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3214 | 880 | 2334 | 440/2334 | 390/880 | 426/2334 | 390/880 | 143/2334 | 362/880 | 134/2334 | 362/880 |
-| **ALL excluding easy-* and xvendor-*** | 2607 | 764 | 1843 | 426/1843 | 351/764 | 414/1843 | 351/764 | 142/1843 | 345/764 | 133/1843 | 345/764 |
+| **ALL** | 3191 | 872 | 2319 | 448/2319 | 392/872 | 435/2319 | 392/872 | 151/2319 | 364/872 | 142/2319 | 364/872 |
+| **ALL excluding easy-* and xvendor-*** | 2584 | 756 | 1828 | 434/1828 | 353/756 | 423/1828 | 353/756 | 150/1828 | 347/756 | 141/1828 | 347/756 |
 
 ## Misclassified at t=0.75
 
-661 of 3214 pairs.
+659 of 3191 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -44,21 +44,19 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | capacitor | `C0805C104K6PACTU` | `C0805C104K5PACTU` | NOT_EQUIVALENT | 0.9874 | 50 | KEMET X5R: voltage code 6=35V vs 5=50V |
 | false equivalence | capacitor | `C1206C107M9PACTU` | `C1206C107M8PACTU` | NOT_EQUIVALENT | 0.9874 | 52 | KEMET X5R: voltage code 9=6.3V vs 8=10V (100uF) |
 | false equivalence | capacitor | `C0603C104K7PACTU` | `C0603C104K1PACTU` | NOT_EQUIVALENT | 0.9874 | 54 | KEMET X5R: voltage code 7=4V vs 1=100V |
-| missed equivalent | capacitor | `T491A475K010AT` | `T491A475K010AT7280` | EQUIVALENT | 0.3111 | 55 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
-| missed equivalent | capacitor | `T491B226K016AT` | `T491B226K016AT7280` | EQUIVALENT | 0.3111 | 56 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
-| missed equivalent | capacitor | `T491C106K016AT` | `T491C106K016AT7280` | EQUIVALENT | 0.3111 | 57 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
-| missed equivalent | capacitor | `T491D226K025AT` | `T491D226K025AT7280` | EQUIVALENT | 0.3111 | 58 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
-| missed equivalent | capacitor | `T491B475K025AT` | `T491B475K025AT7280` | EQUIVALENT | 0.3111 | 59 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
-| missed equivalent | capacitor | `T491A226K006AT` | `T491A226K006AT7280` | EQUIVALENT | 0.3111 | 60 | KEMET T491 ordering: only packaging differs (blank = 7in reel vs 7280 = 13in reel); same case, capacitance, tolerance, voltage, termination |
+| false equivalence | capacitor | `T491A475K010AT` | `T491A475K016AT` | NOT_EQUIVALENT | 0.9874 | 62 | KEMET T491: rated voltage 010=10V vs 016=16V |
+| false equivalence | capacitor | `T491D226K025AT` | `T491D226K035AT` | NOT_EQUIVALENT | 0.9874 | 66 | KEMET T491: rated voltage 025=25V vs 035=35V |
+| false equivalence | capacitor | `T491D106K020AT` | `T491D106K025AT` | NOT_EQUIVALENT | 0.9874 | 67 | KEMET T491: rated voltage 020=20V vs 025=25V |
+| false equivalence | capacitor | `T491A226K006AT` | `T491A226K010AT` | NOT_EQUIVALENT | 0.9874 | 69 | KEMET T491: rated voltage 006=6.3V vs 010=10V |
 | missed equivalent | capacitor | `TPSB107M004R0200` | `TPSB107M004S0200` | EQUIVALENT | 0.0000 | 72 | AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
 | missed equivalent | capacitor | `TPSB476M006R0250` | `TPSB476M006S0250` | EQUIVALENT | 0.0000 | 73 | AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
 | missed equivalent | capacitor | `TPSA106M006R1500` | `TPSA106M006S1500` | EQUIVALENT | 0.0000 | 74 | AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
 | missed equivalent | capacitor | `TPSB107M004R0500` | `TPSB107M004S0500` | EQUIVALENT | 0.0000 | 75 | AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
-| missed equivalent | capacitor | `08055C103MAT2A` | `08055C103MAT4A` | EQUIVALENT | 0.3714 | 84 | AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
 | missed equivalent | capacitor | `06033C104KAT2A` | `06033C104KAT4A` | EQUIVALENT | 0.0000 | 85 | AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
-| missed equivalent | capacitor | `08055C102KAT2A` | `08055C102KAT4A` | EQUIVALENT | 0.3714 | 86 | AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
-| missed equivalent | capacitor | `12065C106KAT2A` | `12065C106KAT4A` | EQUIVALENT | 0.3714 | 87 | AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
-| missed equivalent | capacitor | `08053C104MAT2A` | `08053C104MAT4A` | EQUIVALENT | 0.3714 | 88 | AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
+| false equivalence | capacitor | `08055C103MAT2A` | `08055C103KAT2A` | NOT_EQUIVALENT | 0.9975 | 90 | AVX X7R: tolerance M=20% vs K=10% |
+| false equivalence | capacitor | `08055C103KAT2A` | `08055C103JAT2A` | NOT_EQUIVALENT | 0.9975 | 91 | AVX X7R: tolerance K=10% vs J=5% |
+| false equivalence | capacitor | `08055C103MAT2A` | `08051C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 93 | AVX X7R: voltage code 5=50V vs 1=100V |
+| false equivalence | capacitor | `08055C103MAT2A` | `08057C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 98 | AVX X7R: voltage code 5=50V vs 7=500V |
 | missed equivalent | capacitor | `08053G104ZAT2A` | `08053G104ZAT4A` | EQUIVALENT | 0.3714 | 99 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
 | missed equivalent | capacitor | `06033G104ZAT2A` | `06033G104ZAT4A` | EQUIVALENT | 0.0000 | 100 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
 | missed equivalent | capacitor | `08055G104ZAT2A` | `08055G104ZAT4A` | EQUIVALENT | 0.3714 | 101 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
@@ -700,7 +698,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-146/3214 pairs.
+162/3191 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -718,6 +716,18 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | capacitor | `C0805C104K6PACTU` | `C0805C104K5PACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | capacitor | `C1206C107M9PACTU` | `C1206C107M8PACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | capacitor | `C0603C104K7PACTU` | `C0603C104K1PACTU` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `T491A475K010AT` | `T491A475M010AT` | NOT_EQUIVALENT | 0.7400 | 0.9975 |
+| capacitor | `T491A475K010AT` | `T491A475K016AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `T491D226K025AT` | `T491D226K035AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `T491D106K020AT` | `T491D106K025AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `T491C475K050AT` | `T491C475K025AT` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `T491A226K006AT` | `T491A226K010AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `08055C103MAT2A` | `08055C103KAT2A` | NOT_EQUIVALENT | 0.9975 | 0.7400 |
+| capacitor | `08055C103KAT2A` | `08055C103JAT2A` | NOT_EQUIVALENT | 0.9975 | 0.7400 |
+| capacitor | `08055C103MAT2A` | `08053C103MAT2A` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `08055C103MAT2A` | `08051C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `08053C104KAT2A` | `0805YC104KAT2A` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `08055C103MAT2A` | `08057C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | diode | `1N4001` | `1N4002` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4003` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4004` | `1N4005` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
@@ -757,6 +767,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | resistor | `RC0402FR-0710KL` | `RC0402JR-0710KL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | resistor | `RC1210JR-07100RL` | `RC1210FR-07100RL` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
 | resistor | `RC0603FR-0710KP` | `RC0603JR-0710KP` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `CR0603-FX-1004ELF` | `CR0603-FW-1004ELF` | NOT_EQUIVALENT | 0.7400 | 0.9842 |
+| resistor | `CR0603-FX-1002ELF` | `CR0603-JW-103ELF` | NOT_EQUIVALENT | 0.0000 | 0.9763 |
+| resistor | `CRM2512-FX-R100ELF` | `CRM2512-JX-R100ELF` | NOT_EQUIVALENT | 0.0000 | 0.9921 |
+| resistor | `CRM2512-FX-1000ELF` | `CRM2512-FW-1000ELF` | NOT_EQUIVALENT | 0.7400 | 0.9842 |
 | diode | `1N5820` | `1N5821` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N5821` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N5820` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
@@ -855,11 +869,11 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | false-equivalence | interval | recall | interval |
 |---|---|---|---|---|
-| capacitor | 9/145 | 3-11% | 39/70 | 44-67% |
+| capacitor | 17/145 | 7-18% | 49/70 | 58-79% |
 | diode | 45/162 | 21-35% | 18/49 | 25-51% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
 | led | 0/168 | 0-2% | 0/26 | 0-13% |
-| logic | 0/179 | 0-2% | 94/120 | 70-85% |
+| logic | 0/164 | 0-2% | 86/112 | 68-84% |
 | memory | 43/151 | 22-36% | 23/47 | 35-63% |
 | mosfet | 5/171 | 1-7% | 7/42 | 8-31% |
 | opamp | 0/206 | 0-2% | 39/148 | 20-34% |
@@ -872,8 +886,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 143/2334 | 5-7% | 362/880 | 38-44% |
-| **ALL excluding easy-* and xvendor-*** | 142/1843 | 7-9% | 345/764 | 42-49% |
+| **ALL** | 151/2319 | 6-8% | 364/872 | 39-45% |
+| **ALL excluding easy-* and xvendor-*** | 150/1828 | 7-10% | 347/756 | 42-49% |
 
 ## Exceptions thrown by the library
 

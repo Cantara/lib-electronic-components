@@ -117,3 +117,16 @@ calculator.calculateSimilarity("CRCW0603100RFKEA", "CRCW060310K0FKEA", registry)
 - Tests: `ToleranceHostilePairTest`, `ToleranceDecoderTest`.
 
 <!-- Add new learnings above this line -->
+
+### Passive vendor schemes (December 2026)
+
+`ResistorValueExtractor.SCHEMES` decodes, from numbering documents that were fetched and read (URL beside each pattern in the
+class): KOA RK73H/B/G and RN73H, ROHM MCR01/03/10, Bourns CR/CRM/CRA, Stackpole RMCF/RMCP, Walsin WR, Kamaya RMC, Vishay TNPW,
+MRS16/25 and PTN, Panasonic ERA, Susumu RG, Yageo RT (2004 sheet). Not decoded because the document could not be read: TE CRGP,
+Yageo AC, KOA RN73 old sheet, Kamaya `RMC1/16K...` spelling.
+- Value, tolerance, case size and TCR (`tcrPpm`) are read; a code that the document does not list gives an empty result and a mismatch.
+- Where a document does not give the inch size (ROHM MCR, Vishay MRS) the size is the series code (`MCR03`): it equals only the same series.
+- TCR is scored when both parts read one (LOW spec); a replacement with a larger coefficient is held at 0.74.
+- Packaging that sits at the end is dropped by `PackagingSuffix` (separate marked block at the end of the rule list); packaging in the
+  middle of the number (KOA, ROHM, Stackpole, Yageo RT) is read by the decoder and never part of the score.
+- Tests: `PassiveVendorDecodersTest` (worked examples and hostile pairs per vendor), `PassivePackagingSuffixTest`.
