@@ -391,6 +391,10 @@ public class TIHandler implements ManufacturerHandler {
         // A family from a published numbering scheme (PartFamilyTypes) is that type and no other; the broad
         // fallback patterns below (LM + three digits = op-amp) must not claim a regulator such as LM337 or LM1117.
         PartFamilyTypes.Rule family = PartFamilyTypes.ruleFor(upperMpn);
+        if (family != null && family.analog() && family.detectorType() == null) {
+            // claimed with no suitable type (LM2903, LM386, LM3914): only the generic types
+            return type == ComponentType.ANALOG_IC || type == ComponentType.IC;
+        }
         if (family != null && family.analog()) {
             return type == family.detectorType() || type == family.detectorType().getBaseType()
                     || type == ComponentType.ANALOG_IC || type == ComponentType.IC;

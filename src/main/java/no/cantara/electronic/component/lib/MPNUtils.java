@@ -447,9 +447,9 @@ public class MPNUtils {
         logger.debug("Determining component type for MPN: {}", mpn);
 
         // Families from the manufacturers' published numbering schemes (see PartFamilyTypes)
-        ComponentType familyType = PartFamilyTypes.lookupTypeOf(mpn);
-        if (familyType != null) {
-            return familyType;
+        PartFamilyTypes.Rule familyRule = PartFamilyTypes.ruleFor(mpn);
+        if (familyRule != null) {
+            return familyRule.lookupType();
         }
 
         // Collect the types with the top specificity score. The first handler (class-name order) that reaches

@@ -40,9 +40,10 @@ public class ComponentTypeDetector {
         }
 
         // Families from the manufacturers' published numbering schemes (see PartFamilyTypes)
-        ComponentType familyType = PartFamilyTypes.detectorTypeOf(mpn);
-        if (familyType != null) {
-            return familyType;
+        // A claimed family is answered by its rule, also when the rule's type is null (no suitable type exists).
+        PartFamilyTypes.Rule familyRule = PartFamilyTypes.ruleFor(mpn);
+        if (familyRule != null) {
+            return familyRule.detectorType();
         }
 
         // Special case for 74-series logic ICs - always identify as generic IC

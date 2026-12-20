@@ -11,6 +11,23 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Part families, step 2: passives, BD139/BD140 and the broad TI fallback (behaviour change, step/detect-2)
+
+`PartFamilyTypes` gained rules (URL beside each) for: KOA RK73H/B/G and RN73H (RN73H was TRANSISTOR), ROHM MCR01/03/10/18/25,
+Stackpole RMCF/RMCP, Walsin WR, Kamaya RMC, Vishay TNPW/PTN (RESISTOR_CHIP_VISHAY) and MRS16/25 (was CAPACITOR, a resistor),
+Susumu RG, Vishay 293D/592D, TDK C (metric size + dielectric + voltage code; Cree C503B no longer typed as a TDK capacitor, now untyped),
+AVX MLCC, Nichicon UWT/UHE, Chemi-con EMVE, Rubycon ZLH;
+BD135/136/139/140 are TRANSISTOR (were VOLTAGE_REGULATOR_ROHM; the pinning test was rewritten with a comment); LM2576 is
+VOLTAGE_REGULATOR_SWITCHING_TI; LM2903 (comparator), LM386 (audio amplifier), LM3914 (display driver) are claimed with a null
+type because ComponentType has none of those, so they are no longer OPAMP_TI. A claimed family now answers its rule's type
+even when that type is null (call sites changed from `detectorTypeOf != null` to `ruleFor != null`).
+
+- **LED families deliberately left out**: the delivered change also typed Kingbright APT, Broadcom HLMP/HSMx, Vishay VLMx/TLC/TLH,
+  Osram LG/LP M676, Lite-On LTST, Everlight 19-217, ROHM SML-D12 and Cree C503B as LEDs. That sends them to the generic LED
+  calculator, which does not read colour, option or package: development false equivalences led 0/168 -> 37/168, held-out
+  8/88 -> 37/88, recall 0/26 -> 9/26. Those rules wait for the S17 LED decoder and calculator and ship with it.
+- Not done: LM339/LM393 (comparators, still OPAMP_TI, pinned by a test), 592D/AVX tantalum families beyond the cited sizes.
+
 ### Compatibility pairs, data first (step 1 of the compatibility-class plan, no behaviour change)
 
 New `src/test/resources/truth/compat-pairs.tsv`: 166 part-number pairs classified from datasheet pin tables, pin figures and

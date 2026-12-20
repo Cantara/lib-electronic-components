@@ -60,6 +60,15 @@ public final class PartFamilyTypes {
         return new Rule(regex, type, type, true, source);
     }
 
+    private static Rule part(String regex, ComponentType type, String source) {
+        return new Rule(regex, type, type, false, source);
+    }
+
+    /** A family whose document names no component type this library has: claimed, typed null (never a guess). */
+    private static Rule untyped(String regex, String source) {
+        return new Rule(regex, null, null, true, source);
+    }
+
     private static Rule logic(String regex, String source) {
         // determineComponentType answers IC for every logic family (the 74-series policy of that method);
         // getComponentType answers LOGIC_IC, as it does for CD4001B.
@@ -102,6 +111,97 @@ public final class PartFamilyTypes {
             // MCP6001/1R/1U/2/4 1 MHz op-amps (Microchip DS20001733): MCP6001T-I/OT, MCP6002-I/SN, MCP6004-I/P
             analog("^MCP600[124](?![0-9])", ComponentType.OPAMP,
                     "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"),
+            // LM2576 SIMPLE SWITCHER 3 A step-down: LM2576T-5.0, LM2576HVS-ADJ, LM2576SX-12
+            analog("^LM2576(?![0-9])", ComponentType.VOLTAGE_REGULATOR_SWITCHING_TI,
+                    "https://www.ti.com/lit/ds/symlink/lm2576.pdf"),
+            // --- TI parts that are not op-amps and for which ComponentType has no type: claimed, typed null ---
+            // LM2903 dual comparator (no COMPARATOR type exists): LM2903DR, LM2903N, LM2903VQDR
+            untyped("^LM2903(?![0-9])", "https://www.ti.com/lit/ds/symlink/lm2903.pdf"),
+            // LM386 audio power amplifier (no audio amplifier type exists): LM386N-1, LM386M-1
+            untyped("^LM386(?![0-9])", "https://www.ti.com/lit/ds/symlink/lm386.pdf"),
+            // LM3914 dot/bar display driver (no display driver type exists): LM3914N-1, LM3914V
+            untyped("^LM3914(?![0-9])", "https://www.ti.com/lit/ds/symlink/lm3914.pdf"),
+            // --- bipolar transistors ---
+            // BD135/BD136/BD139/BD140 complementary low voltage bipolar transistors, TO-126 (ST datasheet; ROHM's
+            // BD-prefixed parts are ICs with 4 or more digits): BD139, BD139-16, BD140-10
+            part("^BD1(?:35|36|39|40)(?![0-9])", ComponentType.TRANSISTOR,
+                    "https://www.st.com/resource/en/datasheet/bd135.pdf"),
+            // --- chip resistors ---
+            // KOA RK73H/RK73B/RK73G/RN73H: series, size code, termination, packaging (TD, TE, TP, ...), value, tolerance
+            part("^RK73H(?:1F|1H|1E|1J|2A|2B|2E|W3A2|W3A|W2H|2H|3A)[TG]T", ComponentType.RESISTOR,
+                    "https://www.koaspeer.com/pdfs/RK73H.pdf"),
+            part("^RK73B(?:1F|1H|1E|1J|2A|2B|2E|W3A2|W3A|W2H|2H|3A)[TG]T", ComponentType.RESISTOR,
+                    "https://www.koaspeer.com/pdfs/RK73B.pdf"),
+            part("^RK73G(?:1F|1H|1E|1J|2A|2B|2E|W3A2|W3A|W2H|2H|3A)[TL]T", ComponentType.RESISTOR,
+                    "https://www.koaspeer.com/pdfs/RK73G.pdf"),
+            part("^RN73H(?:1H|1E|1J|2A|2B|2E)[TG]T", ComponentType.RESISTOR,
+                    "https://www.koaspeer.com/pdfs/RN73H.pdf"),
+            // ROHM MCR01/03/10/18/25 ("Part No. Explanation": series, 3 letter packaging/power code, tolerance D/F/J):
+            // MCR03EZPFX1002, MCR01MZPJ103, MCR10EZPJ103, MCR18EZPJ103, MCR25JZHJ103
+            part("^MCR(?:01|03|10|18|25)[A-Z]{3}[DFJ]", ComponentType.RESISTOR,
+                    "https://fscdn.rohm.com/en/products/databook/datasheet/passive/resistor/chip_resistor/mcr03-e.pdf"),
+            // Stackpole RMCF/RMCP ("Part number": series, size, tolerance F/J/Z, packaging T/G/B, value): RMCF0603FT10K0
+            part("^RMC[FP](?:0201|0402|0603|0805|1206|1210|2010|2512)[FJZ][TGB]", ComponentType.RESISTOR,
+                    "https://www.mouser.com/datasheet/3/1099/1/SEI_RMCF_RMCP.pdf"),
+            // Walsin WR (size code, X or W, value, tolerance, packaging): WR06X1002FTL, WR04X103JTL
+            part("^WR(?:10|12|08|06|04)[XW][0-9R]", ComponentType.RESISTOR,
+                    "https://www.farnell.com/datasheets/3744488.pdf"),
+            // Kamaya RMC (size code, optional dash, value, tolerance F/G/J, packaging): RMC10-103JT
+            part("^RMC(?:16S|16|10|18|14|12|01)-?(?:[0-9]{3,4}|[0-9]+R[0-9]*|R[0-9]+)[FGJ](?:TH|TP|BA|T|B)",
+                    ComponentType.RESISTOR,
+                    "https://assets.sourcengine.com/datasheets/d93d5be0-ca8c-489f-97d4-a301ac83fd27.pdf"),
+            // Vishay TNPW e3 thin film chip (doc 28758: series, size, value, tolerance, TCR, packaging): TNPW12061K32DEEA
+            part("^TNPW(?:0201|0402|0603|0805|1206|1210)[0-9R]", ComponentType.RESISTOR_CHIP_VISHAY,
+                    "https://www.vishay.com/en/product/28758"),
+            // Vishay PTN thin film chip (doc 60026: case, TCR, value, tolerance): PTN1206E1002BBT1
+            part("^PTN(?:0402|0502|0505|0603|0805|1005|1010|1206|1505|2208|2010|2512)[DEHKLY][0-9R]",
+                    ComponentType.RESISTOR_CHIP_VISHAY, "https://www.vishay.com/docs/60026/ptn.pdf"),
+            // Vishay MRS16/MRS25 thin film MELF (doc 28724: type, 000, TCR, value, tolerance): MRS25000C1002FCT00.
+            // A resistor; the CAPACITOR answer the C of the TCR code used to give was wrong.
+            part("^MRS(?:16|25)000C[0-9]", ComponentType.RESISTOR,
+                    "https://docs.rs-online.com/b69a/A700000015807037.pdf"),
+            // Susumu RG thin film chip (size, TCR, value, tolerance, packaging): RG1608P-1002-B-T5
+            part("^RG(?:0603|1005|1608|2012|3216)[VNPQR]-", ComponentType.RESISTOR,
+                    "https://rhopointcomponents.com/download/susumu-rg-series-datasheet"),
+            // --- capacitors ---
+            // Vishay 293D / 592D solid tantalum (docs 40002, 40004: capacitance code, tolerance X0/X9, voltage, case):
+            // 293D106X9016B2TE3, 592D107X0010R2T
+            part("^293D[0-9]{2}[0-7](?:X0|X9)", ComponentType.CAPACITOR,
+                    "https://www.vishay.com/docs/40002/293d.pdf"),
+            part("^592D[0-9]{2}[0-7](?:X0|X9)", ComponentType.CAPACITOR,
+                    "https://www.vishay.com/docs/40004/592d.pdf"),
+            // TDK C series MLCC: C + metric size + temperature characteristic + voltage code: C1608X7R1H104K080AA,
+            // C3216X7R1E106K160AB. The Cree LED C503B-RAN-... has no such size and is claimed below.
+            part("^C(?:1005|1608|2012|3216|3225|4532|5750)(?:CH|C0G|JB|X5R|X6S|X7R|X7S|X7T|X8R|JF|Y5V)"
+                            + "(?:0G|0J|1A|1C|1E|1V|1H|2A|2D|2E|2J|3A|3D|3F|2V|2W)",
+                    ComponentType.CAPACITOR_CERAMIC_TDK, "https://www.farnell.com/datasheets/3184272.pdf"),
+            // AVX MLCC: size, voltage code, dielectric code, capacitance code, tolerance, then the 4 fixed codes:
+            // 0603YC104KAT2A, 0805ZC106KAT2A
+            part("^(?:0101|0201|0402|0603|0805|1206|1210|1812|1825|2220)[46ZY3D5127FEV9X8][ACDFGUWZ]"
+                            + "[0-9R]{3}[BCDFGJKM][A4][T7UZX1][24U][AKHJ1]",
+                    ComponentType.CAPACITOR_CERAMIC_AVX, "https://www.farnell.com/datasheets/2118263.pdf"),
+            // Nichicon UWT (chip type) and UHE (radial): series, voltage code, capacitance code, tolerance K/M:
+            // UWT1V101MCL1GS, UHE1V101MPD
+            part("^UWT(?:0E|0G|0L|0J|1A|1C|1D|1E|1V|1H|1J|1K|2A|2Q|2B|2C|2Z|2D|2P|2E|2F|2V|2G|W6|2W|2H|2L|2X)"
+                            + "[0-9]{3}[KM]",
+                    ComponentType.CAPACITOR_ELECTROLYTIC_NICHICON,
+                    "https://www.nichicon.com/getmedia/a7a75426-cecc-4dfa-8e50-a9e2541da7cb/e-chip.pdf"),
+            part("^UHE(?:0E|0G|0L|0J|1A|1C|1D|1E|1V|1H|1J|1K|2A|2Q|2B|2C|2Z|2D|2P|2E|2F|2V|2G|W6|2W|2H|2L|2X)"
+                            + "[0-9]{3}[KM]",
+                    ComponentType.CAPACITOR_ELECTROLYTIC_NICHICON,
+                    "https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/UHE-Aluminium-Capacitor_Nichicon.pdf"),
+            // Chemi-con EMVE (MVE series, SMD): EMVE160ARA101MF55G
+            part("^EMVE(?:[0-9]{3}|[0-9]R[0-9])[AGJ](?:RA|TR)[0-9]{3}M", ComponentType.CAPACITOR,
+                    "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/al-pns_all-e.pdf"),
+            // Rubycon ZLH (voltage, ZLH, microfarads, M): 16ZLH100MEFC5X11
+            part("^(?:6\\.3|10|16|25|35|50|63|80|100)ZLH[0-9]+M", ComponentType.CAPACITOR,
+                    "https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/ZLH-Aluminium-Capacitor_Rubycon.pdf"),
+            // --- LEDs ---
+            // Kingbright WP7113 (5 mm T-1 3/4) and WP710A10 (WP710A10 family sheet): WP7113SRD/D, WP710A10SRD/D
+            part("^WP7113[A-Z]", ComponentType.LED_STANDARD_KINGBRIGHT,
+                    "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113SRD-D.pdf"),
+            part("^WP710A10[A-Z]", ComponentType.LED_STANDARD_KINGBRIGHT,
+                    "https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10SRD-D.pdf"),
             // --- logic with a vendor prefix ---
             // TI: SN74/SN54 + optional family + function digits (SN7404N, SN74LS04N, SN74HC00DR, SN74LVC1G08DBVR)
             logic("^SN(?:74|54)(?:" + TI_LOGIC_FAMILIES + ")?[0-9]",
