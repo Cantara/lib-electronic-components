@@ -19,14 +19,14 @@ This skill provides architectural guidance for enhancing and cleaning up the lib
                          ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │              ComponentManufacturer (Enum)                       │
-│                    50+ manufacturers                            │
+│            ~130 manufacturers (enum entries)                    │
 │         Each holds: regex pattern + ManufacturerHandler         │
 └────────────────────────┬────────────────────────────────────────┘
                          │ delegates to
                          ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │              ManufacturerHandler (Interface)                    │
-│                    50+ implementations                          │
+│        one handler class per manufacturer (~138 classes)        │
 │     initializePatterns(), extractPackageCode(), extractSeries() │
 └────────────────────────┬────────────────────────────────────────┘
                          │ populates
@@ -40,8 +40,8 @@ This skill provides architectural guidance for enhancing and cleaning up the lib
                          ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │          ComponentSimilarityCalculator (Interface)              │
-│                    20+ implementations                          │
-│     Per-component-type similarity strategies                    │
+│        13 registered in MPNUtils, first applicable wins         │
+│  decoder (documented tables) + GatedSpecScore per component type │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -54,6 +54,16 @@ This skill provides architectural guidance for enhancing and cleaning up the lib
 | Strategy | `ComponentSimilarityCalculator` | Different algorithms per type |
 | Enum Dispatch | `ComponentManufacturer` | Enum + handler association |
 | Template Method | `ManufacturerHandler.matches()` | Default with override |
+| Document-bound table | `PartFamilyTypes`, `PackagingSuffix`/`PackagingRules`, `PinSignatures`, every `*PartNumberDecoder` | One rule per family with the URL of the document it was read from; unknown is empty, never a guess |
+| Gated scoring | `GatedSpecScore`, `UndecodedPartScore` | Unreadable spec = mismatch, CRITICAL mismatch = 0.0, directional rules |
+
+### Layers since 26.12.20
+
+1. **Type** - `PartFamilyTypes` (documented family rules) is read before the manufacturer handlers; the handler guess is only the fallback. See `/component-type-detection-hierarchy`.
+2. **Decode** - `componentsimilaritycalculators/*PartNumberDecoder`, `ResistorValueExtractor`: tables with a document URL beside each, empty when unknown.
+3. **Score** - one calculator per family through `GatedSpecScore`; first argument is the original, the second the replacement. See `/similarity` and `/similarity-calculator-architecture`.
+4. **Pins** - `PinSignatures`, `PinCompatibility`, `netcheck/`: what a swap does on the board; no influence on scores (`PIN-COMPAT.md`).
+5. **Evidence** - golden master (what the code answers) and truth set (whether the answers agree with documents). See the root `CLAUDE.md`, "How scoring works now".
 
 ---
 
@@ -110,41 +120,16 @@ boolean isPower = PackageCodeRegistry.isPowerPackage("TO-220"); // Returns true
 
 ---
 
-## Test Coverage Status (January 2026)
+## Test Coverage Status
 
-| Area | Files | With Tests | Gap | Priority |
-|------|-------|------------|-----|----------|
-| Handlers | 56 | 40 (71.4%) | 16 handlers | HIGH |
-| Similarity Calculators | 20 | 0 (0%) | All untested | HIGH |
-| PatternRegistry | 1 | 0 | No tests | MEDIUM |
-| ManufacturerHandlerFactory | 1 | 0 | No tests | LOW |
+Checked against the tree at 26.12.21-SNAPSHOT (counts drift: re-check before quoting):
 
-**Handlers WITHOUT Tests (16)**:
-Abracon, AKM, Cree, DiodesInc, Epson, Fairchild, IQD, LG, LogicIC, Lumileds, NDK, Nexteria, OSRAM, Qualcomm, Spansion, Unknown
+- Handlers: tests live in `src/test/java/.../lib/handlers/`; `ManufacturerHandlerWiringTest` fails when a handler class is neither wired to the enum nor in its allow-list. Do not put handler tests in the `manufacturers` package (classpath shadowing).
+- Similarity calculators: each registered calculator has a calculator test, and the decoded families also have decoder tests and `*HostilePairTest` (same prefix, other device) in `.../componentsimilaritycalculators/`.
+- `PartFamilyTypesTest` (no two rules claim the same part), `PinSignatureTest`, `netcheck/` tests, `TypeTieBreakTest`.
+- `GoldenMasterTest` (characterization over a committed corpus) and `truth/TruthSetTest` (measurement against document-sourced labels).
 
-**Similarity Calculators (ALL untested)**:
-CapacitorSimilarityCalculator, ConnectorSimilarityCalculator, DiodeSimilarityCalculator, LEDSimilarityCalculator, MCUSimilarityCalculator, MemorySimilarityCalculator, MosfetSimilarityCalculator, OpAmpSimilarityCalculator, ResistorSimilarityCalculator, SensorSimilarityCalculator, TransistorSimilarityCalculator, VoltageRegulatorSimilarityCalculator, MicrocontrollerSimilarityCalculator, DefaultSimilarityCalculator, PassiveComponentCalculator, LevenshteinCalculator
-
-**Priority tests to add**:
-
-1. **Handler tests** - For each handler:
-   ```java
-   @Test void shouldDetectComponentType()
-   @Test void shouldExtractPackageCode()
-   @Test void shouldExtractSeries()
-   @Test void shouldIdentifyReplacements()
-   ```
-
-2. **Pattern conflict tests**:
-   ```java
-   @Test void noTwoHandlersShouldClaimSameMPN()
-   ```
-
-3. **Similarity calculator tests**:
-   ```java
-   @Test void resistorsSameValueShouldBeHighSimilarity()
-   @Test void differentComponentTypesShouldBeLowSimilarity()
-   ```
+Gaps are no longer "untested": they are parts the corpus and truth set do not cover. Add a pair row or a truth row rather than a bare assertion.
 
 ---
 
@@ -172,16 +157,12 @@ CapacitorSimilarityCalculator, ConnectorSimilarityCalculator, DiodeSimilarityCal
 
 ### Priority 2: Medium (Quality Improvements)
 
-4. **Add Handler Unit Tests**
-   - Test each handler's pattern matching
-   - New files: `*HandlerTest.java`
+4. ~~**Add Handler Unit Tests**~~ - DONE (see Test Coverage Status)
 
 5. ~~**Fix ComponentType.getManufacturer()**~~ - DONE
    - Fixed with explicit MANUFACTURER_SUFFIX_MAP
 
-6. **Add Similarity Calculator Tests**
-   - Test each calculator
-   - New files: `*SimilarityCalculatorTest.java`
+6. ~~**Add Similarity Calculator Tests**~~ - DONE
 
 ### Priority 3: Low (Enhancements)
 
@@ -191,74 +172,19 @@ CapacitorSimilarityCalculator, ConnectorSimilarityCalculator, DiodeSimilarityCal
 
 ---
 
-## Technical Debt Inventory (January 2026)
+## Technical Debt Inventory
 
-### Production Debug Statements (181 total - HIGH priority)
+Re-counted on the 26.12.21-SNAPSHOT tree (`grep` over `src/main`):
 
-| File | Count | Notes |
-|------|-------|-------|
-| MPNUtils.java | 35 | Heaviest concentration |
-| ManufacturerHandlerFactory.java | 17 | Also has 8 printStackTrace() |
-| ComponentTypeDetector.java | 17 | |
-| ConnectorSimilarityCalculator.java | 16 | |
-| Similarity calculators (combined) | 97 | All 13 calculators affected |
+| Item | Count now | Note |
+|------|-----------|------|
+| `printStackTrace()` | 0 | Was 9; use `logger.error("message", exception)` |
+| `System.out` | 4 | Debug output in production code: replace with SLF4J when touched |
+| `new HashSet` in handler classes | 0 files | `getSupportedTypes()` uses `Set.of()` everywhere |
 
-**Action**: Replace with SLF4J logging framework.
+**Rule kept from earlier cleanups**: when you add a type to `getSupportedTypes()` you MUST also register its patterns in `initializePatterns()`; otherwise `matches()` returns false for a declared type.
 
-### printStackTrace() Calls (9 total - HIGH priority)
-
-| File | Lines |
-|------|-------|
-| ManufacturerHandlerFactory.java | 56, 66, 110, 123, 149, 155, 186, 191 |
-| MPNUtils.java | 298 |
-
-**Action**: Replace with `logger.error("message", exception)`.
-
-### Inconsistent getSupportedTypes() Pattern
-
-| Pattern | Count | Handlers |
-|---------|-------|----------|
-| **Set.of() (modern)** | 28 | AtmelHandler, STHandler, TIHandler, BoschHandler, HiroseHandler, JSTHandler, MolexHandler, EspressifHandler, LogicICHandler, MaximHandler, PanasonicHandler, VishayHandler, etc. |
-| **new HashSet() (legacy)** | 29 | CreeHandler, AbraconHandler, LGHandler, NordicHandler, etc. |
-
-**Action**: Standardize all to Set.of() for immutability and conciseness.
-**Note**: 5 handlers fixed in PR #89: EspressifHandler, LogicICHandler, MaximHandler, PanasonicHandler, VishayHandler
-
-### Type/Pattern Registration Mismatches (Critical bugs)
-
-| Handler | Issue | Status |
-|---------|-------|--------|
-| MaximHandler | Declared INTERFACE_IC_MAXIM, RTC_MAXIM, BATTERY_MANAGEMENT_MAXIM without patterns | ✅ FIXED (PR #89) |
-| EspressifHandler | Declared ESP8266_SOC, ESP32_SOC, all module types but only registered MICROCONTROLLER | ✅ FIXED (PR #89) |
-| PanasonicHandler | Declared capacitor/inductor types but no patterns registered | ✅ FIXED (PR #89) |
-
-**Impact**: `matches()` returns false for declared types because patterns aren't registered.
-
-**Fix pattern**: When adding a type to `getSupportedTypes()`, MUST also add patterns in `initializePatterns()`.
-
-### Code Quality Issues
-
-| File | Issue | Line(s) | Status |
-|------|-------|---------|--------|
-| LogicICHandler.java | Debug System.out.println in production code | 70, 75, 84, 85 | ✅ FIXED (PR #89) |
-| EspressifHandler.java | NPE risk - substring without indexOf check | 153-154 | ✅ FIXED (PR #89) |
-| InfineonHandler.java | Commented-out code blocks | 44, 49, 51 | Open |
-
-### Magic Numbers in Scoring (108+ instances)
-
-All similarity calculators use hardcoded weights:
-```java
-// Varies by calculator - no consistent values!
-HIGH_SIMILARITY = 0.9
-MEDIUM_SIMILARITY = 0.5-0.7  // Inconsistent!
-LOW_SIMILARITY = 0.3
-
-// Scoring increments vary wildly
-valueMatch = 0.3-0.5
-packageMatch = 0.2-0.4
-```
-
-**Action**: Extract to configurable SimilarityWeights constants class.
+**Scoring constants**: the old "magic numbers in every calculator" are replaced for the gated families by `SpecImportance` weights, `SimilarityProfile` and the shared helpers in `GatedSpecScore` (0.74 hold, 1.0 same part) and `UndecodedPartScore` (cap 0.4). Still open: `MCUSimilarityCalculator`, `PassiveComponentCalculator`, `DefaultSimilarityCalculator` and the default score in `MPNUtils` keep their own constants.
 
 ---
 
@@ -281,9 +207,9 @@ When reviewing code, watch for:
 | Task | Primary Files |
 |------|---------------|
 | Add manufacturer | `ComponentManufacturer.java`, new `*Handler.java` |
-| Add component type | `ComponentType.java`, handler `initializePatterns()` |
+| Add component type | `ComponentType.java` (and `getBaseType()`), handler `initializePatterns()`; for a documented family, a `PartFamilyTypes` rule |
 | Fix pattern matching | Handler's `matches()` method |
-| Add similarity logic | New `*SimilarityCalculator.java`, register in `MPNUtils` |
+| Add similarity logic | New `*PartNumberDecoder` + `*SimilarityCalculator.java` (via `GatedSpecScore`), register in `MPNUtils`, type rule in `PartFamilyTypes`, truth rows, golden regeneration (root `CLAUDE.md`, "Adding or extending a family") |
 | Debug MPN detection | `ComponentManufacturer.fromMPN()`, handler patterns |
 
 ---
@@ -293,7 +219,7 @@ When reviewing code, watch for:
 ### Architecture Decisions
 - `ComponentManufacturer` enum tightly couples manufacturer identity with handler - this is intentional for performance (single lookup)
 - `PatternRegistry` supports multi-handler per type but this feature is largely unused
-- Similarity calculators are registered in `MPNUtils` static initializer (lines 34-48)
+- Similarity calculators are registered in the `calculators` list of `MPNUtils` (13 entries; order matters, first applicable wins)
 
 ### Critical Implementation Details
 

@@ -38,7 +38,10 @@ Use this checklist BEFORE running `/commit` or creating a PR:
 - [ ] Did I add spec extraction logic? → Update `/component-spec-extraction`
 - [ ] Did I convert a calculator to metadata? → Update `/metadata-driven-similarity-conversion`
 - [ ] Did I modify manufacturer detection? → Update `/manufacturer-detection-from-mpn`
-- [ ] Did I add equivalent groups? → Update `/equivalent-group-identification`
+- [ ] Did I add or change a decoder, a `PartFamilyTypes` rule, a packaging rule or a calculator? → Update `/similarity`, `/component-type-detection-hierarchy`, the family's `similarity-*` skill, and add a `CHANGELOG.md` entry that names every behaviour change (scores and detected types, with the measured old and new value)
+- [ ] Did I change what makes two parts equivalent? → Update `/equivalent-group-identification` (there are no hard-coded groups; equivalence comes from documented tables)
+- [ ] Did I change pin signatures or `netcheck`? → Update `PIN-COMPAT.md`
+- [ ] Did I change golden-master or truth-set files? → Update their READMEs (`src/test/resources/golden/README.md`, `src/test/resources/truth/README.md`) and commit the regenerated baselines
 - [ ] Is this a cross-cutting change? → Update `CLAUDE.md`
 
 ---
@@ -101,7 +104,8 @@ Update `.claude/skills/mpn-normalization/SKILL.md`:
 | Spec extraction, SpecValue usage | `/component-spec-extraction` |
 | Metadata conversion steps | `/metadata-driven-similarity-conversion` |
 | Manufacturer regex, fromMPN() | `/manufacturer-detection-from-mpn` |
-| Equivalent groups, cross-refs | `/equivalent-group-identification` |
+| Equivalence, cross-refs, packaging suffix rules | `/equivalent-group-identification` |
+| Scoring rules, decoders, `GatedSpecScore` | `/similarity` and root `CLAUDE.md` ("How scoring works now") |
 
 ---
 
@@ -114,7 +118,7 @@ Update `.claude/skills/mpn-normalization/SKILL.md`:
 
 | Anti-Pattern | Problem | Solution |
 |-------------|---------|----------|
-| **Using matches() instead of matchesForCurrentHandler()** | Cross-handler false matches | Use `patterns.matchesForCurrentHandler()` |
+| **Using matches() instead of matchesForHandler()** | Cross-handler false matches | Use `patterns.matchesForHandler(upperMpn, type, getClass())` |
 ```
 
 **If you discovered a new pattern, document it:**
@@ -231,7 +235,7 @@ Add to `/equivalent-group-identification/SKILL.md`:
 
 ### Example 1: Bug Fix (Handler Pattern)
 
-**What:** Fixed NXPHandler to use matchesForCurrentHandler() instead of matches()
+**What:** Fixed NXPHandler to use matchesForHandler() (earlier matchesForCurrentHandler(), now deprecated) instead of matches()
 
 **Documentation updates:**
 
@@ -240,49 +244,28 @@ Add to `/equivalent-group-identification/SKILL.md`:
 ### Cross-Handler Pattern Matching Bug (PR #89)
 - Using `patterns.matches()` caused NXPHandler to match STM32 parts (ST manufacturer)
 - Root cause: matches() searches ALL handlers, not just current
-- Fix: Always use `patterns.matchesForCurrentHandler()` in handler matches() method
+- Fix: Always use `patterns.matchesForHandler(upperMpn, type, getClass())` in handler matches() method
 ```
 
 2. **`CLAUDE.md`** - Update Known Technical Debt:
 ```markdown
 **Fixed (PR #89):**
-- ~~NXPHandler cross-handler matching bug~~ - Uses matchesForCurrentHandler() now
+- ~~NXPHandler cross-handler matching bug~~ - Uses matchesForHandler() now (was matchesForCurrentHandler(), deprecated)
 ```
 
 ---
 
-### Example 2: New Feature (Equivalent Groups)
+### Example 2: New Feature (Documented Decoder for a Family)
 
-**What:** Added EquivalentPartRegistry centralization
+**What:** Added a decoder, calculator rule and type rule for a family from a manufacturer's numbering document
 
 **Documentation updates:**
 
-1. **`/equivalent-group-identification/SKILL.md`** - Add section:
-```markdown
-## EquivalentPartRegistry Implementation
-
-**Status:** ✅ Implemented in PR #XXX
-
-**API:**
-```java
-EquivalentPartRegistry.getInstance().registerGroup(ComponentType.TRANSISTOR, Set.of("2N2222", "PN2222"));
-```
-```
-
-2. **`CLAUDE.md`** - Add to Architecture section:
-```markdown
-### Equivalent Part Matching
-- `EquivalentPartRegistry` - Centralized registry for cross-manufacturer equivalent groups
-```
-
-3. **`HISTORY.md`** - Add entry:
-```markdown
-### PR #XXX: Centralized Equivalent Part Registry (2026-01-24)
-**What:** Created EquivalentPartRegistry to centralize hardcoded equivalent groups
-**Why:** Eliminate duplication across 4 similarity calculators
-**Impact:** Easier to add new equivalent groups, single source of truth
-**Files:** EquivalentPartRegistry.java, TransistorSimilarityCalculator.java, etc.
-```
+1. **The family's `similarity-*` skill** - the specs scored, which are critical or directional, and the document URLs
+2. **`/component-type-detection-hierarchy`** - only if the order of detection or a rule class changed (a new `PartFamilyTypes` rule needs no skill edit beyond a pointer)
+3. **`CHANGELOG.md`** - an "Added" line, and under "Behaviour changes" every pair whose score or type changed, with old and new value taken from the golden-master diff
+4. **`src/test/resources/golden/README.md` / `truth/README.md`** - only if the corpus or the rules of the set changed
+5. **Never** a new unmeasured figure (recall, counts, "all tests pass") in CLAUDE.md or a skill: cite the PR or the report it came from, or leave it out
 
 ---
 
@@ -395,7 +378,7 @@ fi
 
 **3. Documenting in code comments only**
 ```java
-// IMPORTANT: Must use matchesForCurrentHandler() not matches()
+// IMPORTANT: Must use matchesForHandler(mpn, type, getClass()) not matches()
 ```
 → Code comments aren't searchable in skills. Add to skill file too.
 
@@ -477,7 +460,8 @@ git diff --name-only | grep Handler → echo "Consider updating /handler-pattern
 - [ ] Spec extraction → Check `/component-spec-extraction`
 - [ ] Metadata conversion → Check `/metadata-driven-similarity-conversion`
 - [ ] Manufacturer detection → Check `/manufacturer-detection-from-mpn`
-- [ ] Equivalent groups → Check `/equivalent-group-identification`
+- [ ] Equivalence or packaging rules → Check `/equivalent-group-identification`
+- [ ] Decoder, calculator or type rule → Check `/similarity` and `CHANGELOG.md`
 
 ### Learnings Added
 - [ ] Added quirks/gotchas to relevant skill file
@@ -512,7 +496,10 @@ git diff --name-only | grep Handler → echo "Consider updating /handler-pattern
 | `*Spec.java`, `SpecValue.java` | `/component-spec-extraction` |
 | Calculator metadata conversion | `/metadata-driven-similarity-conversion` |
 | `ComponentManufacturer.java` | `/manufacturer-detection-from-mpn` |
-| Equivalent groups in calculators | `/equivalent-group-identification` |
+| `PackagingSuffix.java`, `PackagingRules.java` | `/equivalent-group-identification`, `/mpn-normalization` |
+| `PartFamilyTypes.java` | `/component-type-detection-hierarchy` |
+| `*PartNumberDecoder.java`, `GatedSpecScore.java`, `UndecodedPartScore.java` | `/similarity`, family `similarity-*` skill |
+| `PinSignatures.java`, `PinCompatibility.java`, `netcheck/` | `PIN-COMPAT.md` |
 | Cross-cutting patterns | `CLAUDE.md` |
 | Significant features | `HISTORY.md` |
 
@@ -531,6 +518,8 @@ git diff --name-only | grep Handler → echo "Consider updating /handler-pattern
 - Documenting in code comments instead of skill files
 - Forgetting to update cross-references
 - Skipping HISTORY.md for significant changes
+- Quoting a number (test count, recall, score) that nobody measured or that is out of date: drop it or cite its source
+- Leaving a skill describing a removed mechanism (equivalent-group tables, "metadata first, legacy fallback", `matchesForCurrentHandler`)
 
 ---
 
@@ -539,4 +528,4 @@ git diff --name-only | grep Handler → echo "Consider updating /handler-pattern
 - **CLAUDE.md** - Main project documentation, skill listing
 - **HISTORY.md** - Chronological project history
 - `/architecture` - Refactoring and cleanup guidance
-- All 8 advanced component skills - Specific domain documentation
+- The advanced component skills listed in CLAUDE.md - Specific domain documentation

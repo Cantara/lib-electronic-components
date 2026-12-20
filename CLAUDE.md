@@ -4,6 +4,102 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Agent navigation: `knowledge.yaml` (KCP manifest) lists where each question is answered.
 
+## How scoring works now (read this first)
+
+`MPNUtils.calculateSimilarity(a, b)` answers "how good a replacement is `b` for `a`", from the part numbers alone. Since
+release 26.12.20 (details and behaviour changes: `CHANGELOG.md`) the rules below hold for the decoded families. Evidence for
+any accuracy claim is the repository's own truth set, not real BOMs; never quote a score or recall figure that you did not
+measure or that is not in `CHANGELOG.md`.
+
+### Rules
+
+1. **Decode only from a published document.** A decoder (`*PartNumberDecoder`, `ResistorValueExtractor`) reads a part number
+   only where a manufacturer's numbering or ordering document says what the code means. The URL of that document is in a
+   comment next to each table. A code not in a table is not read.
+2. **Unknown is empty, never a guess.** An undecodable part gives empty fields. No default ratings, no "probably 50 V", no value
+   taken from the first digits found.
+3. **An unreadable spec is a mismatch.** In `GatedSpecScore` a spec that cannot be read from either part scores 0 for that spec.
+4. **A mismatch on a critical spec gives 0.0.** `SpecImportance.isMandatory()` (CRITICAL) mismatch: the whole score is 0.0.
+   A mismatch on a HIGH spec, or a call to `holdBelowMinimumIf(true)`, holds the score just below the profile minimum
+   (0.74 for the REPLACEMENT profile, minimum 0.75). Otherwise the score is the weighted average of the spec scores.
+5. **Directional: the first argument is the original, the second the replacement.** A tighter tolerance, a higher voltage or
+   current rating, a brighter LED bin, a supply range that covers the original's are accepted; the reverse is not
+   (`CRCW060310K0JNEA` to `CRCW060310K0FKEA` 0.99, the reverse 0.0; `BD135` to `BD139` 0.986, `BD139` to `BD135` 0.0).
+6. **Same text is the same part (1.0)**, `GatedSpecScore.sameText`, also for parts the library cannot decode. Two parts that
+   differ only in a packaging suffix that a cited ordering table lists are also one device (`PackagingSuffix.base`; the
+   `MPNUtils.calculateSimilarity` shortcut runs before type detection). A suffix that is in no table stays part of the part number.
+7. **Nothing decodes: `UndecodedPartScore`.** A string similarity capped at 0.4, and 0.0 when the two parts are detected as
+   different component families. It never says "equivalent". When only one of two parts decodes, the other has unreadable
+   specs: 0.0.
+8. **No equivalence tables.** The old hard-coded groups (2N2222 = PN2222, LM358 = MC1458 = TL072, 78xx of any voltage) are gone.
+   Two different devices score as replacements only through documented ratings. `LM358` to `MC1458` is 0.0, `LM7805` to
+   `LM7812` 0.0, `74HC00` to `74LS00` 0.74 (technology differs), `BME280` to `BMP280` 0.0.
+
+### Order of type detection (`ComponentTypeDetector.determineComponentType`)
+
+1. Special cases `78xx/79xx` (with optional `LM`/`MC` prefix) and `LM317` give `VOLTAGE_REGULATOR_LINEAR_TI`.
+2. `PartFamilyTypes.ruleFor(mpn)`: one rule per family, each with the URL of the document it was read from, read **before**
+   the manufacturer handlers because the manufacturer lookup is a guess from the prefix. A claimed family answers its rule's
+   type, also when that type is `null` (no suitable `ComponentType` exists: LM2903, LM386, LM3914 stay untyped, never guessed).
+3. Other `74...` parts give `IC`.
+4. The manufacturer's handler: `LM358` as op-amp, then all matching types, chosen by specificity and `TypeTieBreak`.
+
+`MPNUtils.getComponentType` consults `PartFamilyTypes` first, then the handlers. `TIHandler.matches` reads the table too, so the
+broad TI fallback op-amp pattern does not claim a regulator. No two `PartFamilyTypes` rules may claim the same part number
+(`PartFamilyTypesTest`).
+
+### Where calculators are chosen
+
+`MPNUtils.calculateSimilarity`: null gives 0.0, same text 1.0, same documented packaging base 1.0, then both types are
+detected (either `null` gives 0.0) and the first calculator in the `MPNUtils.calculators` list for which `isApplicable` holds
+for either type answers, even with 0.0. List order: voltage regulator, LED, op-amp, logic IC, memory, diode, sensor, MOSFET,
+transistor, microcontroller, resistor, capacitor, connector. No match: `calculateDefaultSimilarity` (a coarse base-type and
+manufacturer score). All of the first twelve except microcontroller use `GatedSpecScore`.
+
+### Adding or extending a family (checklist)
+
+1. **Read the document.** Fetch the manufacturer's numbering or ordering document. Do not work from memory or a mirror if the
+   manufacturer's own copy can be read; if a mirror is the only copy, say so in the PR.
+2. **Decoder** (`componentsimilaritycalculators/*PartNumberDecoder`): tables with the document URL in a comment beside each;
+   anything not in a table returns empty. Packaging, reel and finish codes go into `PackagingSuffix` / `PackagingRules` only when
+   the ordering table says they do not change the device.
+3. **Calculator**: score through `GatedSpecScore`, say which specs are CRITICAL/HIGH, which are directional, and use
+   `UndecodedPartScore` when nothing decodes. First argument original, second replacement. Add the calculator to the list in
+   `MPNUtils` only if it is new, and mind the order.
+4. **Type rule**: add one rule to `PartFamilyTypes` with its document URL (family name followed by a non-digit, or a prefix and
+   family letters for logic). `PartFamilyTypesTest` fails when two rules overlap.
+5. **Truth rows**: append rows to `src/test/resources/truth/dev-<type>.tsv` **and** `heldout-<type>.tsv`. The split is by source
+   document: a document feeds one set only (`TruthSetTest` fails if a URL is on both sides). Columns: type, mpnA, mpnB, label,
+   source-URL, reason. See `src/test/resources/truth/README.md`.
+6. **Golden master**: extend the tables in `src/test/resources/golden/make-pairs.py` (and merge new part numbers into
+   `corpus-mpns.txt` only if the script says so), then from `src/test/resources/golden/` run `python3 make-pairs.py > corpus-pairs.txt`,
+   then `GOLDEN_UPDATE=1 mvn test -Dtest=GoldenMasterTest`. Read the diff; every changed row needs a cause in the PR text.
+7. **Truth baseline**: `TRUTH_UPDATE=1 mvn test -Dtest='TruthSetTest,CoverageReportTest'` and commit `baseline-report.md` and
+   `baseline-coverage.md`.
+8. **Tests, CHANGELOG, skill**: decoder test, calculator test, hostile pairs (same prefix, other device), the skill of the
+   family, and a `CHANGELOG.md` entry that names every behaviour change.
+
+### Truth-set discipline
+
+- Every label comes from a document someone read, never from running this library or reading its decoders.
+- **Never tune a label to the model.** If the library and a row disagree, check the row against its document first; fix the row
+  only by naming the document that shows it was wrong.
+- The held-out files (`heldout-*.tsv`) are not read for calculator work. The held-out report is written to
+  `target/truth-heldout-report.md` only: it is not printed and has no committed baseline, and must not be committed.
+- Labels are symmetric (`EQUIVALENT` / `NOT_EQUIVALENT`) while scoring is directional. A one-way-valid replacement (a tighter
+  tolerance, a higher voltage) therefore counts as a false equivalence in the report when it is listed in the valid direction.
+  Put the looser part second when you add a tolerance row.
+- Report counts, not just fractions, and say which set (development or held-out) a number is from.
+
+### Pin compatibility (separate from the score)
+
+`PinSignatures.lookup(mpn)` gives the pin function of each pin as a document states it; `PinCompatibility.classify(a, b)`
+returns class A to D or UNKNOWN plus the list of differences; `netcheck.NetlistCheck` checks a substitute against the pads and
+nets of one designator and answers UNKNOWN, never COMPATIBLE, when data is missing. None of them changes a similarity score.
+See `PIN-COMPAT.md`.
+
+---
+
 ## Build Commands
 
 ```bash
@@ -30,7 +126,11 @@ mvn package -DskipTests
 
 `GoldenMasterTest` compares current behaviour over a committed corpus with `src/test/resources/golden/baseline`.
 A refactor PR must show zero diff; a behaviour change must explain every changed row and update the baseline in
-the same PR (`GOLDEN_UPDATE=1 mvn test -Dtest=GoldenMasterTest`). Details: `src/test/resources/golden/README.md`.
+the same PR (`GOLDEN_UPDATE=1 mvn test -Dtest=GoldenMasterTest`; pairs are regenerated first with `python3 make-pairs.py > corpus-pairs.txt`, run from `src/test/resources/golden/`). Details: `src/test/resources/golden/README.md`.
+
+## Testing: truth set
+
+`TruthSetTest` measures `MPNUtils.calculateSimilarity` against labelled pairs whose labels come from documents (`src/test/resources/truth/`, development rows `truth-pairs.tsv` + `dev-*.tsv`, held-out rows `heldout-*.tsv`). It is a measurement, not a gate. Commit the new reports with `TRUTH_UPDATE=1 mvn test -Dtest='TruthSetTest,CoverageReportTest'`. Rules: see "Truth-set discipline" above and `src/test/resources/truth/README.md`.
 Handler tests that pin today's behaviour, including known defects, are listed in HISTORY.md (December 2026); `ManufacturerHandlerWiringTest` fails when a handler class is neither wired to the enum nor in its allow-list.
 
 ## Git Workflow
@@ -168,7 +268,9 @@ Each major manufacturer (TI, ST, Microchip, Murata, etc.) has a handler implemen
 
 ### Similarity Calculators (`no.cantara.electronic.component.lib.componentsimilaritycalculators`)
 
-Component-type-specific calculators (e.g., `ResistorSimilarityCalculator`, `MosfetSimilarityCalculator`) that compare MPNs based on electrical characteristics rather than just string matching.
+Component-type-specific calculators (e.g., `ResistorSimilarityCalculator`, `MosfetSimilarityCalculator`) that compare MPNs based on electrical characteristics rather than just string matching. Most pair with a `*PartNumberDecoder` (documented tables only) and score through `GatedSpecScore`; `UndecodedPartScore`, `PackagingSuffix` and `PackagingRules` hold the shared rules.
+
+Other packages: `PartFamilyTypes` (type per family, in `lib`), `PinSignatures` / `PinCompatibility` (in `lib`) and `netcheck/` (pin-level substitution check).
 
 ## Key Patterns
 
@@ -181,9 +283,9 @@ Component-type-specific calculators (e.g., `ResistorSimilarityCalculator`, `Mosf
 `ComponentType` enum uses a base type pattern. Manufacturer-specific types like `MOSFET_INFINEON` map to base type `MOSFET` via `getBaseType()`.
 
 ### MPN Processing Flow
-1. `ComponentManufacturer.fromMPN()` identifies manufacturer
-2. Manufacturer's handler matches patterns to determine `ComponentType`
-3. `MPNUtils.calculateSimilarity()` uses type-specific calculators for comparison
+1. `PartFamilyTypes` (one documented rule per family) is consulted first for the type; the 78xx/79xx and LM317 special cases come before it (see "Order of type detection")
+2. Otherwise `ComponentManufacturer.fromMPN()` identifies the manufacturer and its handler matches patterns to determine `ComponentType`
+3. `MPNUtils.calculateSimilarity()` answers same text and documented-packaging-suffix pairs with 1.0, then uses the first applicable type-specific calculator, which decodes both part numbers (`*PartNumberDecoder`) and scores them with `GatedSpecScore`
 
 ## Component Skills
 
@@ -208,8 +310,8 @@ Deep-dive skills for complex subsystems and architectural patterns:
 - `/component-type-detection-hierarchy` - **Type hierarchy and detection** (309 types, specificity levels, getBaseType() mapping)
 - `/component-spec-extraction` - **Spec extraction patterns** (SpecValue wrapper, camelCase naming, type-specific extraction)
 - `/metadata-driven-similarity-conversion` - **Metadata migration guide** (5-step conversion, dual-path implementation, weighted scoring)
-- `/manufacturer-detection-from-mpn` - **Manufacturer regex patterns** (120+ manufacturers, detection ordering, shared prefixes)
-- `/equivalent-group-identification` - **Equivalent part groups** (2N2222≈PN2222, IRF530≈STF530, hardcoded groups in 4 calculators)
+- `/manufacturer-detection-from-mpn` - **Manufacturer regex patterns** (detection ordering, shared prefixes; a guess from the prefix, so type detection reads `PartFamilyTypes` first)
+- `/equivalent-group-identification` - **Equivalence today** (no hard-coded groups; decoder tables and documented packaging suffixes decide)
 
 ## Similarity Calculator Skills
 
@@ -217,10 +319,10 @@ Skills for working with component similarity calculations in `.claude/skills/sim
 - `/similarity` - **Main skill**: Architecture, interfaces, calculator selection
 - `/similarity-resistor` - Value, package, tolerance matching
 - `/similarity-capacitor` - Capacitance, voltage, dielectric matching
-- `/similarity-transistor` - NPN/PNP, equivalent groups (2N2222≈PN2222)
+- `/similarity-transistor` - NPN/PNP, documented ratings, gain groups
 - `/similarity-mosfet` - N/P channel, IRF/IRFP families
-- `/similarity-diode` - Signal/rectifier/zener, 1N400x equivalents
-- `/similarity-opamp` - Single/dual/quad, LM358≈MC1458 families
+- `/similarity-diode` - Function (signal/rectifier/zener/Schottky), voltage, current, package
+- `/similarity-opamp` - Channel count, input stage, supply range, grade (no "equivalent family" table)
 - `/similarity-mcu` - Family/series/feature weighted comparison
 - `/similarity-memory` - I2C/SPI EEPROM, Flash equivalents
 - `/similarity-sensor` - Temperature, accelerometer, humidity families
@@ -231,33 +333,22 @@ Skills for working with component similarity calculations in `.claude/skills/sim
 
 ---
 
-## Metadata-Driven Similarity Framework (January 2026)
+## Metadata-Driven Similarity Framework
 
-The similarity system has been significantly enhanced with a **metadata-driven architecture** for configurable, type-specific similarity rules.
+Every calculator that scores specs takes its importance levels, tolerance rules and profile from `ComponentTypeMetadata`
+(`similarity/config/`). The scoring itself, with the gates of "How scoring works now", is in `GatedSpecScore`.
 
-### Conversion Status
+### Calculator status (from the code)
 
-**14 of 17 calculator classes converted**
+| Calculator | Scoring |
+|-----------|---------|
+| Resistor, Capacitor | decoder + `GatedSpecScore`; tolerance directional (replacement equal or tighter) |
+| Transistor, Diode, Mosfet | decoder + `GatedSpecScore` |
+| VoltageRegulator, OpAmp, LogicIC, LED, Sensor, Connector, Memory | decoder + `GatedSpecScore` |
+| Microcontroller (registered), MCU (not registered), PassiveComponentCalculator, DefaultSimilarityCalculator, LevenshteinCalculator | not on `GatedSpecScore`; older metadata or string scoring |
 
-| Calculator | Status | PR | Specs | Critical Specs |
-|-----------|--------|-----|-------|----------------|
-| ResistorSimilarityCalculator | ✅ | - | resistance, package, tolerance | resistance |
-| CapacitorSimilarityCalculator | ✅ | - | capacitance, voltage, dielectric, package | capacitance, voltage |
-| TransistorSimilarityCalculator | ✅ | - | polarity, voltageRating, currentRating, hfe, package | polarity, voltageRating, currentRating |
-| DiodeSimilarityCalculator | ✅ | - | type, voltageRating, currentRating, package | type, voltageRating, currentRating |
-| MosfetSimilarityCalculator | ✅ | - | channel, voltageRating, currentRating, rdsOn, package | channel, voltageRating, currentRating |
-| VoltageRegulatorSimilarityCalculator | ✅ | - | regulatorType, outputVoltage, polarity, currentRating, package | regulatorType, outputVoltage, polarity |
-| OpAmpSimilarityCalculator | ✅ | #116 | configuration, family, package | configuration |
-| MemorySimilarityCalculator | ✅ | #117 | memoryType, capacity, interface, package | memoryType, capacity |
-| LEDSimilarityCalculator | ✅ | #118, S17 | colour family, package (critical); viewing angle, minimum intensity (high, directional); forward-voltage group; decoded by `LEDPartNumberDecoder` | colour, package |
-| ConnectorSimilarityCalculator | ✅ | pre-existing, S19 | pitch, pinCount, rows, gender, mountingType (critical); orientation; plating; decoded by `ConnectorPartNumberDecoder` | pitch, pinCount, rows, gender, mountingType |
-| LogicICSimilarityCalculator | ✅ | #119 | function, series, technology, package | function |
-| SensorSimilarityCalculator | ✅ | #120, S18 | sensorType, interface, package (critical); accuracy, supply, temperature range, full scale (high, directional); decoded by `SensorPartNumberDecoder` | sensorType, interface, package |
-| MCUSimilarityCalculator | ✅ | - | family, series, features | - |
-| MicrocontrollerSimilarityCalculator | ✅ | - | manufacturer, series, package | - |
-| PassiveComponentCalculator | ⏳ | - | value, sizeCode, tolerance | - |
-| DefaultSimilarityCalculator | ⏳ | - | - | - |
-| LevenshteinCalculator | ⏳ | - | - | - |
+`ResistorSimilarityCalculator` and `CapacitorSimilarityCalculator` still contain a legacy path used only when no metadata is
+registered for the type.
 
 ### Core Architecture Classes
 
@@ -271,80 +362,25 @@ ComponentTypeMetadataRegistry (Singleton)
 └── SpecValue<T> (type-safe wrapper: value + unit)
 ```
 
-### Implementation Pattern
-
-Converted calculators follow this dual-path approach:
+### Implementation pattern (current)
 
 ```java
-@Override
-public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry registry) {
-    if (mpn1 == null || mpn2 == null) return 0.0;
-
-    // Try metadata-driven approach first
-    Optional<ComponentTypeMetadata> metadataOpt = metadataRegistry.getMetadata(ComponentType.OPAMP);
-    if (metadataOpt.isPresent()) {
-        logger.trace("Using metadata-driven similarity calculation");
-        return calculateMetadataDrivenSimilarity(mpn1, mpn2, metadataOpt.get());
-    }
-
-    // Fallback to legacy pattern-based approach
-    logger.trace("No metadata found, using legacy approach");
-    return calculateLegacySimilarity(mpn1, mpn2);
-}
-
-private double calculateMetadataDrivenSimilarity(String mpn1, String mpn2, ComponentTypeMetadata metadata) {
-    SimilarityProfile profile = metadata.getDefaultProfile();
-
-    // Extract specs from MPNs
-    String config1 = extractConfiguration(mpn1);
-    String config2 = extractConfiguration(mpn2);
-    // ... extract other specs
-
-    // Short-circuit check for CRITICAL incompatibility
-    if (!config1.isEmpty() && !config2.isEmpty() && !config1.equals(config2)) {
-        logger.debug("CRITICAL spec mismatch - returning LOW_SIMILARITY");
-        return LOW_SIMILARITY;
-    }
-
-    double totalScore = 0.0;
-    double maxPossibleScore = 0.0;
-
-    // Compare each spec with weighted scoring
-    ComponentTypeMetadata.SpecConfig configSpec = metadata.getSpecConfig("configuration");
-    if (configSpec != null && !config1.isEmpty() && !config2.isEmpty()) {
-        ToleranceRule rule = configSpec.getToleranceRule();
-        SpecValue<String> orig = new SpecValue<>(config1, SpecUnit.NONE);
-        SpecValue<String> cand = new SpecValue<>(config2, SpecUnit.NONE);
-
-        double specScore = rule.compare(orig, cand);
-        double specWeight = profile.getEffectiveWeight(configSpec.getImportance());
-
-        totalScore += specScore * specWeight;
-        maxPossibleScore += specWeight;
-    }
-
-    // Repeat for other specs (family, package, etc.)
-    // ...
-
-    double similarity = maxPossibleScore > 0 ? totalScore / maxPossibleScore : 0.0;
-
-    // Apply boosts for known equivalent groups
-    if (areEquivalentParts(mpn1, mpn2)) {
-        similarity = Math.max(similarity, HIGH_SIMILARITY);
-    }
-
-    return similarity;
-}
+GatedSpecScore score = new GatedSpecScore(profile);
+score.add(metadata.getSpecConfig("resistance"), specValueOrNull(orig), specValueOrNull(candidate)); // null = unreadable = mismatch
+score.holdBelowMinimumIf(candidateIsLooserThanOriginal);   // not a drop-in: held at profile minimum - 0.01
+double similarity = score.result();                        // 0.0 on a CRITICAL mismatch
 ```
+
+Order inside a calculator: same text 1.0 (after `PackagingSuffix.base`), decode both, `UndecodedPartScore` when nothing decodes,
+then `GatedSpecScore`. The old dual-path "metadata first, legacy fallback" and the "boost known equivalent groups to HIGH_SIMILARITY" steps are gone.
 
 ### Key Features
 
-**1. Spec Importance Levels**
-- **CRITICAL** (1.0): Must match, short-circuit on mismatch
-- **HIGH** (0.7): Primary characteristics
-- **MEDIUM** (0.4): Secondary characteristics
-- **LOW** (0.2): Minor details (package, suffix)
-- **OPTIONAL** (0.0): Informational only
+**1. Spec Importance Levels** (base weights from `SpecImportance`)
+- **CRITICAL** (1.0, mandatory): a mismatch makes the whole score 0.0
+- **HIGH** (0.7): a mismatch holds the score below the profile minimum
+- **MEDIUM** (0.4), **LOW** (0.2): weighted
+- **OPTIONAL** (0.0): informational only
 
 **2. Tolerance Rules**
 - `exactMatch()` - Strings must be identical
@@ -353,57 +389,28 @@ private double calculateMetadataDrivenSimilarity(String mpn1, String mpn2, Compo
 - `maximumAllowed(double)` - Must not exceed maximum
 - `rangeTolerance(double, double)` - Within min/max range
 
-**3. Context-Aware Profiles**
-```java
-| Profile | Threshold | CRITICAL | HIGH | MEDIUM | LOW | Use Case |
-|---------|-----------|----------|------|--------|-----|----------|
-| DESIGN_PHASE | 0.85 | 1.0 | 0.9 | 0.7 | 0.4 | Exact match for new designs |
-| REPLACEMENT | 0.75 | 1.0 | 0.7 | 0.4 | 0.2 | Direct replacement (default) |
-| COST_OPTIMIZATION | 0.60 | 1.0 | 0.4 | 0.2 | 0.0 | Maintain critical specs only |
-| EMERGENCY_SOURCING | 0.50 | 0.8 | 0.4 | 0.2 | 0.0 | Urgent, relaxed requirements |
-```
+**3. Context-Aware Profiles** (`SimilarityProfile`; calculators use the default, `REPLACEMENT`). The columns are multipliers: effective weight = base weight x multiplier (REPLACEMENT, HIGH: 0.7 x 0.7 = 0.49).
+
+| Profile | Minimum | CRITICAL | HIGH | MEDIUM | LOW |
+|---------|---------|----------|------|--------|-----|
+| DESIGN_PHASE | 0.85 | 1.0 | 0.9 | 0.7 | 0.4 |
+| REPLACEMENT (default) | 0.75 | 1.0 | 0.7 | 0.4 | 0.2 |
+| PERFORMANCE_UPGRADE | 0.70 | 1.0 | 0.8 | 0.5 | 0.2 |
+| COST_OPTIMIZATION | 0.60 | 1.0 | 0.4 | 0.2 | 0.0 |
+| EMERGENCY_SOURCING | 0.50 | 0.8 | 0.4 | 0.2 | 0.0 |
 
 **4. Weighted Scoring Formula**
-```java
+```
 similarity = totalScore / maxPossibleScore
-
-where:
-  totalScore = Σ(specScore × effectiveWeight)
-  maxPossibleScore = Σ(effectiveWeight)
+  totalScore = sum(specScore x effectiveWeight)
+  maxPossibleScore = sum(effectiveWeight)
   effectiveWeight = profile.getEffectiveWeight(specImportance)
 ```
+An unreadable spec adds its weight to `maxPossibleScore` and nothing to `totalScore`.
 
-### Behavior Improvements
+### Converting or adding a calculator
 
-The metadata-driven approach provides more accurate similarity scores:
-
-**OpAmp Example**:
-- LM358 vs MC1458: **0.977** (exact configuration + family match)
-- LM358 vs LM324: **0.0** (short-circuit on configuration: dual vs quad)
-
-**Memory Example**:
-- 24LC256 vs AT24C256: **0.956** (equivalent I2C EEPROM)
-
-**Sensor Example**:
-- ADXL345 vs ADXL346: 0.3 → **0.703** (same type + interface = MEDIUM)
-- DS18B20 vs DS18B20+: 0.9 → **1.0** (equivalent variants boost)
-
-### Migration Guidelines
-
-**For converting existing calculators:**
-1. Add imports: `SimilarityProfile`, `ToleranceRule`, `SpecUnit`, `SpecValue`
-2. Modify `calculateSimilarity()` to check for metadata first
-3. Implement `calculateMetadataDrivenSimilarity()` method
-4. Add spec extraction helper methods
-5. Update tests to use threshold assertions (`>= HIGH_SIMILARITY`)
-6. Verify backward compatibility with full test suite
-
-**Benefits of conversion:**
-- More precise similarity scores
-- Configurable importance weights
-- Context-aware thresholds
-- Better documentation of comparison logic
-- Easier to maintain and extend
+See "Adding or extending a family" above and the skills `/metadata-driven-similarity-conversion` and `/similarity-calculator-architecture`. Update tests with threshold assertions (`>= HIGH_SIMILARITY`) only where the rule is a range; pin exact values (0.0, 0.74, 1.0) where the rule is a gate.
 
 **See `/similarity` skill for complete documentation.**
 
@@ -447,8 +454,7 @@ This ensures institutional knowledge is preserved for future sessions.
 ### Testing
 - `MPNUtilsTest` and `MPNExtractionTest` are the primary tests for MPN parsing logic
 - Many test MPNs are real-world part numbers from datasheets
-- **Test coverage**: 134 handler test classes (12,666 tests), 17 calculator test classes (366 tests)
-- **Handler test coverage**: 134/138 handler classes; no test class: AbstractManufacturerHandler, UnknownHandler, RichtekHandler, SGMicroHandler
+- **Test coverage**: handler tests are in `src/test/java/.../lib/handlers/` (`ManufacturerHandlerWiringTest` fails when a handler class is neither wired to the enum nor in its allow-list); calculator, decoder and hostile-pair tests are in `.../componentsimilaritycalculators/`; truth-set tests in `.../truth/`. The 26.12.20 release notes record 16,122 tests found in a whole-root run; do not copy test counts into docs, they drift
 - **Flaky tests**: If tests pass individually but fail in suite, check for non-deterministic iteration (HashSet → TreeSet)
 
 ### Handler Test Gotchas (IMPORTANT)
@@ -481,7 +487,8 @@ This ensures institutional knowledge is preserved for future sessions.
 - First matching handler wins in `getManufacturerHandler()` - order matters!
 
 **Type Detection Specificity**:
-- `MPNUtils.getComponentType()` uses specificity scoring to return most specific type
+- `PartFamilyTypes` is read before any handler (see "Order of type detection"); the rest of this applies to parts no family rule claims
+- `MPNUtils.getComponentType()` uses specificity scoring to return most specific type; ties are broken by `TypeTieBreak`, not by set iteration order
 - Manufacturer-specific types (OPAMP_TI) score higher than generic (IC, ANALOG_IC)
 - Without scoring, HashSet iteration could return IC instead of OPAMP_TI
 
@@ -592,7 +599,7 @@ All handlers documented with bugs have been fixed in previous work:
 
 ### Architecture Notes
 - `PatternRegistry` supports multi-handler per ComponentType but this is largely unused
-- Similarity calculators registered in `MPNUtils` (lines 37-51, 13 calculators)
+- Similarity calculators are registered in the `calculators` list of `MPNUtils` (13 calculators, order matters: first applicable wins)
 - `ManufacturerHandlerFactory` uses reflection-based classpath scanning with TreeSet for deterministic order
 
 ### MPN Package Suffix Support (January 2026)
@@ -636,10 +643,9 @@ Optional<String> suffix = MPNUtils.getPackageSuffix("MAX3483EESA+");  // → Opt
 - **Case-insensitive**: Equivalence checks ignore case differences
 
 **Test Coverage**:
-- 32 comprehensive tests in `MPNPackageSuffixTest.java`
-- Real-world production MPNs tested (Maxim, Linear Tech, NXP, ON Semi)
-- Integration tests for datasheet search, BOM validation, deduplication scenarios
-- All 32 tests passing ✅
+- `MPNPackageSuffixTest.java` (real-world MPNs: Maxim, Linear Tech, NXP, ON Semi; datasheet search, BOM validation, deduplication)
+
+**Not the similarity rule**: `stripPackageSuffix` is a generic delimiter strip for search and deduplication. `MPNUtils.calculateSimilarity` and the calculators drop a suffix only through `PackagingSuffix` / `PackagingRules`, where each code is listed per device family with the ordering document that lists it. Do not add a code to either from memory.
 
 **Gotchas**:
 1. **No manufacturer-specific logic**: Uses generic patterns, not ManufacturerHandler integration
@@ -663,7 +669,7 @@ The library uses a **metadata-driven architecture** for component similarity cal
 - Spec importance levels (CRITICAL, HIGH, MEDIUM, LOW, OPTIONAL)
 - Tolerance rules (exactMatch, percentageTolerance, minimumRequired, etc.)
 - Context-aware profiles (DESIGN_PHASE, REPLACEMENT, COST_OPTIMIZATION, etc.)
-- 14 of 17 calculator classes converted
+- 12 of the 13 registered calculators score through `GatedSpecScore` (see "Calculator status")
 
 **For complete documentation**, see `.claude/skills/similarity-metadata/SKILL.md`:
 - ComponentTypeMetadata architecture
@@ -671,7 +677,6 @@ The library uses a **metadata-driven architecture** for component similarity cal
 - ToleranceRule types and scoring
 - SimilarityProfile contexts
 - Calculator integration patterns
-- 165 comprehensive tests
 - Gotchas and learnings
 
 ---

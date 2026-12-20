@@ -2,6 +2,24 @@
 
 Use this skill when working with MPN (Manufacturer Part Number) normalization, package suffix handling, and component equivalence checking.
 
+## Two suffix mechanisms: do not mix them
+
+| | `MPNUtils.stripPackageSuffix` / `getSearchVariations` / `isEquivalentMPN` | `PackagingSuffix.base` / `PackagingRules` |
+|---|---|---|
+| Purpose | Search variants and deduplication of BOM text | What `calculateSimilarity` and the calculators treat as "the same device" |
+| Rule | Generic delimiters `+`, `#`, `/`, `,` (conservative, no per-vendor knowledge) | A code is dropped only when a cited manufacturer ordering table lists it for that device family; the URL is in the rule |
+| Unknown suffix | Kept (single letters never stripped) | Kept, so the pair stays a mismatch: this class never guesses |
+| To extend | Not for similarity | Read the ordering table, add the code to the device's rule with the URL, add a test (`PackagingSuffixTableTest`, `PackagingSuffixAndCrossTypeTest`); never add a code from memory |
+
+`MPNUtils.calculateSimilarity` does not call `stripPackageSuffix`. Its same-device shortcut is: `mpn1.equals(mpn2)` gives 1.0; otherwise, if at least one
+of the two parts changes under `PackagingSuffix.base` and the two bases are equal ignoring case, 1.0, before type detection (so it holds also for families
+whose type is unknown). Each calculator also answers same text (`GatedSpecScore.sameText`) before it decodes. Some vendors put the packaging code inside
+the number the decoder reads, so calculators decode the full strings after the check (resistors, for example).
+
+Example: `SN74HC00DR` and `MC74HC00ADR2G` are 1.0 (reel codes in two vendors' tables); `LM317` and `LM317K` are 0.0 (`K` is a package).
+
+---
+
 ## Core Methods
 
 ### 1. stripPackageSuffix() - Remove Packaging Codes
@@ -528,7 +546,8 @@ MPNUtils.isEquivalentMPN("lm358n", "LM358N");
 
 - `/component` - Base skill for general component work
 - `/handler-pattern-design` - Handler patterns (uses normalization for package extraction)
-- `MPNUtils.java` (lines 54-697) - Implementation details
-- `MPNPackageSuffixTest.java` - 32 comprehensive tests
+- `MPNUtils.java` - `normalize`, `stripPackageSuffix`, `getSearchVariations`, `isEquivalentMPN`, `getPackageSuffix`, and the packaging shortcut in `calculateSimilarity`
+- `PackagingSuffix.java`, `PackagingRules.java` - the documented packaging codes used for similarity
+- `MPNPackageSuffixTest.java` - tests of the generic strip
 - `CLAUDE.md` - MPN Package Suffix Support section
 - `HISTORY.md` - PR #128 (MPN package suffix support)

@@ -4,7 +4,7 @@ Use this skill when working with ComponentType enum, type detection from MPNs, s
 
 ## Specificity Levels
 
-The ~450 component types are organized into 4 specificity levels:
+The 309 component types are organized into 4 specificity levels:
 
 ### Level 4: Manufacturer-Specific Types (Most Specific)
 
@@ -144,93 +144,65 @@ void allManufacturerSpecificTypesShouldHaveBaseType() {
 
 ## Type Detection from MPN
 
-### Detection Flow
+### Detection Flow (order matters)
+
+`ComponentTypeDetector.determineComponentType(mpn)` (the type `MPNUtils.calculateSimilarity` uses):
 
 ```
-1. MPN Input
-   ↓
-2. ComponentManufacturer.fromMPN(mpn)
-   ↓
-3. manufacturer.getHandler()
-   ↓
-4. handler.matches(mpn, type, patterns)
-   ↓
-5. Return matched type with highest specificity
+1. null/empty                      -> null
+2. 78xx/79xx (optional LM|MC)      -> VOLTAGE_REGULATOR_LINEAR_TI
+   LM317...                        -> VOLTAGE_REGULATOR_LINEAR_TI
+3. PartFamilyTypes.ruleFor(mpn)    -> that rule's detectorType(), even if it is null
+4. 74...                           -> IC
+5. LM358...                        -> an op-amp type the handler declares (TypeTieBreak picks)
+6. manufacturer handler            -> all declared+matching types, most specific by rule,
+                                      ties by TypeTieBreak
+   (LOGIC_IC for a 74-series       -> IC)
 ```
 
-**Example:**
+`MPNUtils.getComponentType(mpn)` (a different entry point, used for lookups) reads `PartFamilyTypes.ruleFor(mpn)` first and answers
+the rule's `lookupType()` (for logic families `LOGIC_IC`, where the detector answers `IC`); only then it scores the types of all handlers
+and lets `TypeTieBreak` pick among the top-scoring types of the first handler that reaches the top score. `determineSpecificType`
+is step 6 alone, without the special cases.
+
+**Why `PartFamilyTypes` comes before the handlers.** `ComponentManufacturer.fromMPN` is a guess from the prefix (MCP6001 resolves to
+ON_SEMI, LD1117 to AVX, CD74HC to UNKNOWN) and several handlers declare no pattern for these parts. Each rule is bound to the
+family name followed by a non-digit (`LM1117` yes, `LM11170` no) and carries the URL of the manufacturer document it was read from.
+A family whose document names no type this library has is declared with `untyped(...)`: claimed, typed `null`, never guessed
+(LM2903, LM386, LM3914). `TIHandler.matches` reads the table too, so its broad op-amp fallback does not claim a regulator.
+
+**Adding a family type**: add one rule to `PartFamilyTypes` with its document URL and a part-number example in a comment. No two
+rules may claim the same part number (`PartFamilyTypesTest`). Type changes move scores (a part that was untyped scored 0.0 before any
+calculator ran): regenerate the golden master and state each changed row (root `CLAUDE.md`, "Adding or extending a family").
+
+**Example (handler path):**
 ```java
 String mpn = "LM358N";
-
-// Step 1: Detect manufacturer
-ComponentManufacturer mfr = ComponentManufacturer.fromMPN("LM358N");
-// → TEXAS_INSTRUMENTS
-
-// Step 2: Get handler
-ManufacturerHandler handler = mfr.getHandler();
-// → TIHandler
-
-// Step 3: Check all types, score by specificity
-Map<ComponentType, Integer> matches = new HashMap<>();
-for (ComponentType type : ComponentType.values()) {
-    if (handler.matches(mpn, type, registry)) {
-        matches.put(type, getSpecificityScore(type));
-    }
-}
-
-// Matches:
-// IC                → 50 points
-// ANALOG_IC        → 50 points
-// OPAMP            → 100 points
-// OPAMP_TI         → 150 points (WINNER!)
-
-// Step 4: Return highest specificity
-return OPAMP_TI;
+ComponentManufacturer mfr = ComponentManufacturer.fromMPN(mpn);   // TI
+ManufacturerHandler handler = mfr.getHandler();                   // TIHandler
+// the LM358 special case picks among the op-amp types the handler declares (OPAMP, OPAMP_TI);
+// TypeTieBreak decides, so the answer does not depend on Set.of iteration order
 ```
 
-### Specificity Scoring (ComponentTypeDetector.java)
+### Specificity Scoring (ComponentTypeDetector.getSpecificityLevel)
 
 ```java
-private int getSpecificityScore(ComponentType type) {
-    String name = type.name();
-
-    // Level 4: Manufacturer-specific (contains underscore)
-    if (name.contains("_")) {
-        // But not generic types like ANALOG_IC, DIGITAL_IC
-        if (!name.equals("ANALOG_IC") &&
-            !name.equals("DIGITAL_IC") &&
-            !name.equals("LOGIC_IC")) {
-            return 150;
-        }
-    }
-
-    // Level 3: Base types
-    if (type == ComponentType.RESISTOR ||
-        type == ComponentType.CAPACITOR ||
-        type == ComponentType.MOSFET ||
-        type == ComponentType.OPAMP) {
-        return 100;
-    }
-
-    // Level 2: Category types
-    if (type == ComponentType.IC ||
-        type == ComponentType.ANALOG_IC ||
-        type == ComponentType.SEMICONDUCTOR) {
-        return 50;
-    }
-
-    // Level 1: Unknown/generic
-    if (type == ComponentType.UNKNOWN) {
-        return -50;
-    }
-
-    return 0;
-}
+if (name.equals("LOGIC_IC")) return 1;                  // like IC, for 74-series
+if (name.contains("_")) return 4;                       // manufacturer-specific (OPAMP_TI)
+if (name.equals("IC")) return 1;                        // most generic
+if (name.equals("ANALOG_IC") || name.equals("DIGITAL_IC")) return 2;   // category
+return 3;                                               // component-specific (OPAMP, TRANSISTOR, ...)
 ```
+
+`isMoreSpecific` also prefers a voltage regulator over an op-amp (LM317) and an op-amp over a temperature sensor (LM358), and a
+descendant in the `getBaseType()` chain over its ancestor. `isMoreSpecific` is not a total order, so the candidates nothing beats
+go to `TypeTieBreak.pick`. (`MPNUtils.getTypeSpecificityScore` uses its own numeric scale: +100 for a name with an underscore, -50 for IC.)
 
 ---
 
 ## Why Specificity Scoring Matters
+
+> The point values in this skill (150/100/50) are an illustration. The code uses levels 1 to 4 in `ComponentTypeDetector` and a different numeric scale in `MPNUtils.getTypeSpecificityScore`, and breaks ties with `TypeTieBreak`.
 
 **Without scoring (using HashSet iteration):**
 ```java
@@ -314,25 +286,9 @@ if (type.isSemiconductor()) {
 
 ## Component Type Statistics
 
-**Total types:** ~450
-
-**By specificity:**
-- Manufacturer-specific (Level 4): ~250 types
-- Base types (Level 3): ~80 types
-- Category types (Level 2): ~15 types
-- Generic (Level 1): ~5 types
-
-**Top 10 types by handler registration:**
-1. RESISTOR (65+ handlers register patterns)
-2. CAPACITOR (60+ handlers)
-3. IC (50+ handlers)
-4. MOSFET (30+ handlers)
-5. MICROCONTROLLER (25+ handlers)
-6. DIODE (20+ handlers)
-7. TRANSISTOR (18+ handlers)
-8. LED (15+ handlers)
-9. OPAMP (12+ handlers)
-10. VOLTAGE_REGULATOR (10+ handlers)
+**Total types:** 309 enum constants in `ComponentType` (counted from the source). Manufacturer-specific types contain an underscore
+(`OPAMP_TI`); the per-level and per-handler counts that used to be listed here were estimates and are not kept. Count from the
+code when you need them.
 
 ---
 
@@ -357,5 +313,7 @@ Without scoring, HashSet iteration could return any matching type randomly. Scor
 - `/component` - Base skill for general component work
 - `/similarity` - How types are used in similarity calculation
 - `/handler-pattern-design` - How handlers register patterns for types
-- `ComponentType.java` (873 lines) - Full enum definition
+- `ComponentType.java` - Full enum definition
+- `PartFamilyTypes.java` - Documented type rules per family, read before the handlers
+- `TypeTieBreak.java` - The one rule for tied candidates
 - `ComponentTypeDetector.java` - Type detection logic

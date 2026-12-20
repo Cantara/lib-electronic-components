@@ -184,20 +184,11 @@ registry.register(customMetadata);
 
 ## Pre-Registered Component Types
 
-The registry initializes with metadata for:
-
-| ComponentType | Critical Specs | HIGH Specs | Notes |
-|---------------|----------------|------------|-------|
-| RESISTOR | resistance, tolerance | package | 2 critical, 5 total specs |
-| CAPACITOR | capacitance, voltage, dielectric | package | 3 critical, 7 total specs |
-| MOSFET | voltageRating, currentRating, channel | rdsOn | 3 critical, 6 total specs |
-| TRANSISTOR | polarity, voltageRating | collectorCurrent | 2 critical, 6 total specs |
-| DIODE | type, voltageRating | currentRating | 2 critical, 5 total specs |
-| OPAMP | configuration, inputType | supplyVoltageMin | 2 critical, 6 total specs |
-| MICROCONTROLLER | family, flashSize | ramSize | 2 critical, 5 total specs |
-| MEMORY | type, capacity, interface | speed | 3 critical, 5 total specs |
-| LED | color, brightness | wavelength | 2 critical, 4 total specs |
-| CONNECTOR | pinCount, pitch, gender | mountingType | 3 critical, 6 total specs |
+`ComponentTypeMetadataRegistry` registers 13 types: RESISTOR, CAPACITOR, MOSFET, TRANSISTOR, DIODE, OPAMP, MICROCONTROLLER, MEMORY, LED,
+CONNECTOR, VOLTAGE_REGULATOR, LOGIC_IC, SENSOR. The spec names, importance levels and tolerance rules of each are in that class (one builder
+block per type); the calculators look specs up by name with `metadata.getSpecConfig("...")`. The earlier per-type table of critical and HIGH specs
+was removed: it listed names that no longer match (for example op-amp `inputType` and `supplyVoltageMin`, LED `brightness`; the op-amp calculator now scores `function`,
+`inputType`, `supplyRange`, `temperature`, `package`). Read the registry and the calculator Javadoc for the current names.
 
 ---
 
@@ -244,71 +235,37 @@ boolean passesEmergency = emergencyProfile.meetsThreshold(0.55); // true
 
 ## Calculator Integration Pattern
 
-Each refactored calculator follows this pattern:
+Calculators score through `GatedSpecScore` (see root `CLAUDE.md`, "How scoring works now"):
 
 ```java
-public class XxxSimilarityCalculator implements ComponentSimilarityCalculator {
-    private final ComponentTypeMetadataRegistry metadataRegistry;
+public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry registry) {
+    if (mpn1 == null || mpn2 == null) return 0.0;
+    if (GatedSpecScore.sameText(PackagingSuffix.base(mpn1), PackagingSuffix.base(mpn2))) return GatedSpecScore.SAME_PART;
 
-    public XxxSimilarityCalculator() {
-        this.metadataRegistry = ComponentTypeMetadataRegistry.getInstance();
-    }
+    ComponentTypeMetadata metadata = metadataRegistry.getMetadata(ComponentType.XXX).orElseThrow();
+    Decoded a = XxxPartNumberDecoder.decode(mpn1), b = XxxPartNumberDecoder.decode(mpn2);
+    if (a.isEmpty() && b.isEmpty()) return UndecodedPartScore.score(mpn1, mpn2);   // string score, capped 0.4
 
-    @Override
-    public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry registry) {
-        // Get metadata
-        Optional<ComponentTypeMetadata> metadataOpt = metadataRegistry.getMetadata(ComponentType.XXX);
-        if (metadataOpt.isEmpty()) {
-            return calculateLegacySimilarity(mpn1, mpn2); // Fallback
-        }
-
-        ComponentTypeMetadata metadata = metadataOpt.get();
-        SimilarityProfile profile = metadata.getDefaultProfile();
-
-        // Extract specs from MPNs
-        String spec1 = extractSpec(mpn1);
-        String spec2 = extractSpec(mpn2);
-
-        double totalScore = 0.0;
-        double maxPossibleScore = 0.0;
-
-        // For each spec: compare using ToleranceRule
-        ComponentTypeMetadata.SpecConfig config = metadata.getSpecConfig("specName");
-        if (config != null && spec1 != null && spec2 != null) {
-            ToleranceRule rule = config.getToleranceRule();
-            SpecValue<T> orig = new SpecValue<>(parseSpec(spec1), SpecUnit.XXX);
-            SpecValue<T> cand = new SpecValue<>(parseSpec(spec2), SpecUnit.XXX);
-
-            double specScore = rule.compare(orig, cand);
-            double specWeight = profile.getEffectiveWeight(config.getImportance());
-
-            totalScore += specScore * specWeight;
-            maxPossibleScore += specWeight;
-        }
-
-        // Normalize to [0.0, 1.0]
-        return maxPossibleScore > 0 ? totalScore / maxPossibleScore : 0.0;
-    }
-
-    private double calculateLegacySimilarity(String mpn1, String mpn2) {
-        // Keep old hardcoded logic for backward compatibility
-    }
+    GatedSpecScore score = new GatedSpecScore(metadata.getDefaultProfile());
+    // null SpecValue = the spec could not be read from that part = mismatch
+    score.add(metadata.getSpecConfig("specName"), a.hasSpec() ? new SpecValue<>(a.spec(), SpecUnit.XXX) : null,
+                                                  b.hasSpec() ? new SpecValue<>(b.spec(), SpecUnit.XXX) : null);
+    score.holdBelowMinimumIf(candidateIsNotADropIn);   // 0.74 for the default profile
+    return score.result();                             // 0.0 when a CRITICAL spec mismatched
 }
 ```
+
+The gates: an unreadable spec scores 0 for that spec and counts in the maximum; a CRITICAL (mandatory) mismatch makes the result 0.0; a HIGH mismatch
+or `holdBelowMinimumIf(true)` caps the result at the profile minimum minus 0.01. First argument original, second replacement. Older versions of this
+skill showed a "metadata first, `calculateLegacySimilarity` fallback" pattern; only `Resistor` and `Capacitor` still have a legacy path, used when no metadata is registered.
 
 ### Key Implementation Details
 
-**1. Legacy Fallback**
-```java
-if (metadataOpt.isEmpty()) {
-    logger.warn("No metadata found for {} type, falling back to legacy scoring", type);
-    return calculateLegacySimilarity(mpn1, mpn2);
-}
-```
-Ensures backward compatibility if metadata unavailable.
+**1. Legacy fallback (Resistor and Capacitor only)**
+If no metadata is registered for the type the old scoring runs; the gated calculators have no such path.
 
 **2. Value Parsing**
-Add type-specific parsing methods:
+Parsing lives in the documented decoder of the family, not in the calculator. Examples of what a decoder returns:
 - `parseResistanceValue(String)` → Double (in ohms): "10K" → 10000.0
 - `parseCapacitanceValue(String)` → Double (in farads): "0.1µF" → 1.0e-7
 

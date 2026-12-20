@@ -120,39 +120,26 @@ STMICROELECTRONICS("^(?:STM32|...|LM).*", ...)  // 2nd - some LM parts
 ON_SEMICONDUCTOR("^(?:LM|MC|...).*", ...)        // 3rd - some LM parts
 ```
 
-**Result:**
-- LM358 → TEXAS_INSTRUMENTS (wins first)
-- LM7805 → TEXAS_INSTRUMENTS (wins first)
-- MC78L05 → STMICROELECTRONICS (ST prefix checked before ON_SEMI)
+**Result:** in `fromMPN` the `LM/TL/TPS` special case answers TI first (ST only if the MPN contains "ST"), so `LM358` and `LM7805` are TI whatever the enum order. The enum-order example above shows the principle for the prefix loop; the `MC78L05 -> ST` claim in older versions of this skill was not verified and is removed.
 
 **This is intentional!** TI produces the majority of LM-series parts (LM358, LM324, LM7805, etc.).
 
-### fromMPN() Detection Flow
+### fromMPN() Detection Flow (`ComponentManufacturer.fromMPN`)
 
-```java
-public static ComponentManufacturer fromMPN(String mpn) {
-    if (mpn == null || mpn.isEmpty()) {
-        return UNKNOWN;
-    }
+The method is not a plain loop over enum patterns. In order, the first rule that answers wins:
 
-    String normalized = MPNUtils.normalize(mpn);  // Uppercase, remove special chars
-
-    // Iterate enum values in declaration order
-    for (ComponentManufacturer manufacturer : values()) {
-        if (normalized.matches(manufacturer.pattern)) {
-            return manufacturer;  // First match wins!
-        }
-    }
-
-    return UNKNOWN;  // No match (should never reach here - UNKNOWN pattern is .*)
-}
-```
+1. null or empty gives `UNKNOWN`; the MPN is uppercased.
+2. Hard-coded special cases: microcontrollers (DSPIC, PIC, STM32/STM8, ATMEGA/ATTINY, MSP430, ESP32/ESP8266), `1N...` diodes, `BAT/BAS/BAV`, passives (CRCW, RC/RT/RL + 4 digits, ERJ, GRM/LQG/LQW),
+   connectors (Wurth 61/62 + 8 digits, Molex, TE `1-`/`2-`, JST prefixes), `LM/TL/TPS` (TI unless the MPN contains "ST"), `IRF/IRL` (Infineon).
+3. Loop over the enum entries in declaration order: first whose `code` is a prefix of the MPN.
+4. Heuristics (supply-pin names, then each entry's type patterns via `matchesAnyPattern`, then `-ST`, `-TI`, `-NXP`, `-INF` markers), then `UNKNOWN`.
 
 **Critical properties:**
-1. **Enum declaration order matters** - First match wins
-2. **Normalization first** - MPNs are uppercased, special chars removed
-3. **No fallback chain** - Returns immediately on first match
-4. **UNKNOWN always matches** - Catch-all pattern `.*` at end
+1. **Order matters**: special cases first, then enum declaration order; first match wins
+2. **It is a guess from the prefix**, not a statement from a numbering document. `MCP6001` resolves to ON_SEMI, `LD1117` to AVX, `CD74HC` to UNKNOWN. That is why type detection reads `PartFamilyTypes`
+   (one documented rule per family, URL beside each) before the handler; see `/component-type-detection-hierarchy`. Do not fix a type problem by changing a manufacturer pattern if the family has a published numbering document.
+3. **No fallback chain**: it returns immediately on the first match
+4. **`UNKNOWN`** is the result when nothing matched
 
 ---
 
@@ -243,7 +230,7 @@ String normalized = MPNUtils.normalize(mpn);  // Uppercases
 
 ## Manufacturer Count and Categories
 
-**Total manufacturers:** 120+
+**Total manufacturers:** over 130 enum entries (count from `ComponentManufacturer.java`; the figure drifts)
 
 **By category:**
 - **Semiconductors:** 40+ (TI, ST, NXP, Infineon, ON Semi, Analog Devices, etc.)
@@ -350,8 +337,8 @@ The UNKNOWN enum entry has pattern `.*` (matches anything), ensuring fromMPN() a
 ### Shared Prefixes are Common
 Many manufacturers share prefixes (LM, MC, BC). Ordering and specificity matter.
 
-### Handler Supplier is Stateless
-Each call to `getHandler()` creates a new handler instance. This prevents shared state issues but uses more memory.
+### Handler is created once per enum entry
+`ComponentManufacturer.getHandler()` lazily creates the handler and its `PatternRegistry` once (double-checked locking) and returns the same instance afterwards. Patterns are filled in `initializePatterns`; the first use of a manufacturer on two threads at once is not safe to rely on in tests (see `src/test/resources/golden/README.md`, "Known limits").
 
 ---
 
@@ -359,6 +346,7 @@ Each call to `getHandler()` creates a new handler instance. This prevents shared
 
 - `/handler-pattern-design` - How handlers are implemented
 - `/component-type-detection-hierarchy` - How types are detected after manufacturer
-- `ComponentManufacturer.java` (627 lines) - Full enum definition
+- `ComponentManufacturer.java` - Full enum definition and `fromMPN`
+- `PartFamilyTypes.java` - Documented family types, read before the handlers
 - `MPNUtils.java` - normalize() method used in detection
 - `ManufacturerHandler.java` - Interface for handler implementations

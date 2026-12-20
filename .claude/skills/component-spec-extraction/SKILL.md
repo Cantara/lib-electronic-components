@@ -4,32 +4,39 @@ Use this skill when working with component specification extraction, SpecValue w
 
 ## Spec Class Locations
 
-**24 spec classes** organized in 4 packages:
+Spec model classes under `lib/specs/` (checked against the source tree at 26.12.21-SNAPSHOT):
 
 ### base/ Package (Core Specs)
-- `ComponentSpecs.java` - Base interface for all specs
-- `Spec.java` - Generic spec value holder
-- `SpecUnit.java` - Enum of measurement units
+- `BaseComponentSpecs.java`, `ComponentSpecification.java` - Base types for specs
+- `SpecUnit.java` - Enum of measurement units (`OHMS`, `MILLIOHMS`, `KILOOHMS`, ...)
 - `SpecValue.java` - Type-safe unit-aware wrapper
+- `ComponentTolerance.java`, `TemperatureCoefficient.java`
 
-### passive/ Package (Passive Components)
-- `ResistorSpecs.java` - Resistance, tolerance, power rating
-- `CapacitorSpecs.java` - Capacitance, voltage, dielectric, ESR
-- `InductorSpecs.java` - Inductance, current rating, DCR
+### passive/ Package
+- `ResistorSpecs.java`, `CapacitorSpecs.java`, `InductorSpecs.java`, `PassiveComponentSpecs.java`, `PassiveComponentUtils.java`
 
-### semiconductor/ Package (Semiconductors)
-- `DiodeSpecs.java` - Forward voltage, reverse voltage, current
-- `TransistorSpecs.java` - VCE, IC, hFE, polarity
-- `MosfetSpecs.java` - VDS, ID, RDS(on), channel type
-- `OpAmpSpecs.java` - Configuration, GBW, input offset
-- `VoltageRegulatorSpecs.java` - Output voltage, current, dropout
+### semiconductor/ Package
+- `DiodeSpecs.java`, `BJTSpecs.java`, `MOSFETSpecs.java`, `OpAmpSpecs.java`, `ICSpecs.java`, `MCUSpecs.java`, `SemiconductorSpecs.java`, `SemiconductorPackage.java`, `SemiconductorTechnology.java`
 
-### power/ Package (Power Components)
-- `PowerSupplySpecs.java` - Input/output voltage, efficiency
-- `BatterySpecs.java` - Capacity, chemistry, voltage
+### power/ Package
+- `PowerSupplySpecs.java`, `VoltageRegulatorSpecs.java`, `RegulatorType.java`
 
-**Additional specs:**
-- MemorySpecs, SensorSpecs, ConnectorSpecs, LEDSpecs, LogicICSpecs, MCUSpecs, etc.
+There are no `MemorySpecs`, `SensorSpecs`, `ConnectorSpecs`, `LEDSpecs`, `LogicICSpecs` or `BatterySpecs` classes: those families carry their decoded values in the
+`Decoded` record of their `*PartNumberDecoder` in `componentsimilaritycalculators/` (see "Reading specs from a part number" below).
+
+## Reading specs from a part number (the rule since 26.12.20)
+
+Spec extraction for similarity lives in the decoders (`CapacitorPartNumberDecoder`, `ResistorValueExtractor`, `DiodePartNumberDecoder`, `TransistorPartNumberDecoder`,
+`MosfetPartNumberDecoder`, `VoltageRegulatorPartNumberDecoder`, `OpAmpPartNumberDecoder`, `LogicICPartNumberDecoder`, `LEDPartNumberDecoder`, `SensorPartNumberDecoder`,
+`ConnectorPartNumberDecoder`, `MemoryPartNumberDecoder`). The rules:
+
+1. **Read a code only from a manufacturer document** whose URL sits in a comment next to the table; a code that is in no table is not read.
+2. **Unknown is empty, never a guess.** Return `Optional.empty()` / `OptionalDouble.empty()` / an `EMPTY` record. Never take the first digits of a part number as a value, never fall back to a default rating.
+3. **Units are converted at decode time** to a base unit (ohms, farads, volts, amperes, millimetres) so that comparison needs no string handling.
+4. **Do not share a table across vendors** unless a document says the codes mean the same; the same letters mean different things in different families.
+5. A decoder is tested with the codes of its table, with neighbours not in the table, and with truncated input.
+
+---
 
 ---
 
@@ -40,11 +47,11 @@ Use this skill when working with component specification extraction, SpecValue w
 **Constructor (NO static factory method):**
 ```java
 // ✅ CORRECT: Use constructor directly
-SpecValue<Double> resistance = new SpecValue<>(1000.0, SpecUnit.OHM);
+SpecValue<Double> resistance = new SpecValue<>(1000.0, SpecUnit.OHMS);
 SpecValue<String> dielectric = new SpecValue<>("X7R", SpecUnit.NONE);
 
 // ❌ WRONG: No factory method exists
-// SpecValue<Double> resistance = SpecValue.of(1000.0, SpecUnit.OHM);  // DOESN'T EXIST!
+// SpecValue<Double> resistance = SpecValue.of(1000.0, SpecUnit.OHMS);  // DOESN'T EXIST!
 ```
 
 **Implementation:**
@@ -81,7 +88,7 @@ public class SpecValue<T> {
 **Examples:**
 ```java
 // Resistance with tolerance
-SpecValue<Double> resistance = new SpecValue<>(10000.0, SpecUnit.OHM, 9500.0, 10500.0);
+SpecValue<Double> resistance = new SpecValue<>(10000.0, SpecUnit.OHMS, 9500.0, 10500.0);
 
 // Capacitance
 SpecValue<Double> capacitance = new SpecValue<>(100e-9, SpecUnit.FARAD);  // 100nF
@@ -289,7 +296,7 @@ public Optional<String> extractDielectric(String mpn) {
 }
 ```
 
-**Recommendation:** Use empty string for String returns, null for numeric returns.
+**Recommendation (current):** new decoders return `Optional` / `OptionalDouble` or a record whose fields are empty when unknown. The empty-string and null patterns exist in older extraction helpers; do not copy them into a decoder, and never replace "unknown" with a default value.
 
 ### Validation Before Extraction
 
@@ -313,31 +320,16 @@ public String extractResistance(String mpn) {
 
 ## Integration with Similarity Calculators
 
-**Metadata-driven similarity uses spec extraction:**
+Calculators turn decoded values into `SpecValue`s and let `GatedSpecScore` compare them; an empty value is passed as `null`, which counts as a mismatch:
 
 ```java
-// In ResistorSimilarityCalculator.calculateMetadataDrivenSimilarity():
-
-// Extract resistance spec
-String resistance1 = extractResistance(mpn1);
-String resistance2 = extractResistance(mpn2);
-
-if (!resistance1.isEmpty() && !resistance2.isEmpty()) {
-    // Create SpecValue
-    SpecValue<Double> r1 = new SpecValue<>(parseResistance(resistance1), SpecUnit.OHM);
-    SpecValue<Double> r2 = new SpecValue<>(parseResistance(resistance2), SpecUnit.OHM);
-
-    // Get tolerance rule from metadata
-    ComponentTypeMetadata.SpecConfig resistanceConfig = metadata.getSpecConfig("resistance");
-    ToleranceRule rule = resistanceConfig.getToleranceRule();
-
-    // Compare
-    double specScore = rule.compare(r1, r2);
-    double specWeight = profile.getEffectiveWeight(resistanceConfig.getImportance());
-
-    totalScore += specScore * specWeight;
-}
+OptionalDouble ohms1 = ResistorValueExtractor.ohms(mpn1), ohms2 = ResistorValueExtractor.ohms(mpn2);
+score.add(metadata.getSpecConfig("resistance"),
+        ohms1.isPresent() && ohms2.isPresent() ? new SpecValue<>(ohms1.getAsDouble(), SpecUnit.OHMS) : null,
+        ohms1.isPresent() && ohms2.isPresent() ? new SpecValue<>(ohms2.getAsDouble(), SpecUnit.OHMS) : null);
 ```
+
+The first argument is the original part, the second the replacement; the tolerance rule decides direction (see `/similarity`).
 
 ---
 
@@ -366,6 +358,6 @@ Each manufacturer has unique MPN encoding. Resistor extraction for Yageo differs
 
 - `/similarity-metadata` - How specs are used in metadata-driven similarity
 - `/metadata-driven-similarity-conversion` - Converting calculators to use spec extraction
-- 24 spec classes in 4 packages (base/, passive/, semiconductor/, power/)
+- Spec model classes in `lib/specs/` (base/, passive/, semiconductor/, power/) and the `*PartNumberDecoder` classes
 - `SpecValue.java` - Type-safe wrapper implementation
 - `SpecUnit.java` - Measurement units enum

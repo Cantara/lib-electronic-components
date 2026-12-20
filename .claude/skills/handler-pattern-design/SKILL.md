@@ -1,6 +1,6 @@
 # Handler Pattern Design
 
-Use this skill when creating new manufacturer handlers or refactoring existing ones. This skill codifies proven patterns, anti-patterns, and best practices from 67 production handlers.
+Use this skill when creating new manufacturer handlers or refactoring existing ones. This skill codifies proven patterns, anti-patterns, and best practices from the manufacturer handlers (about 138 classes in `manufacturers/`, 137 initialised by `ManufacturerHandlerFactory` at the time of writing).
 
 ## Core Patterns
 
@@ -33,7 +33,7 @@ public Set<ComponentType> getSupportedTypes() {
 }
 ```
 
-**Technical debt:** 34 handlers still use HashSet and need migration to Set.of().
+**Status:** no handler class in `manufacturers/` uses `new HashSet` any more; keep it that way.
 
 ---
 
@@ -544,8 +544,14 @@ mvn test                             # Full suite
 ### ComponentType.getBaseType() Completeness
 All manufacturer-specific types MUST be in the switch statement. Missing types fall through to `default -> this` (returns self, not base type).
 
+### A handler is a guess; a documented family is a rule
+Since 26.12.20 `PartFamilyTypes` (one rule per family, document URL beside each) is read before the handlers by `ComponentTypeDetector.determineComponentType` and
+`MPNUtils.getComponentType`, and `TIHandler.matches` reads it too. When a handler gives a wrong type for a family that a manufacturer document names (LM337 as an op-amp, MRS16 as a capacitor),
+add a `PartFamilyTypes` rule with the URL instead of making the handler pattern cleverer; a family whose document names no type this library has is declared `untyped` (typed null, never guessed).
+Handler tests that pin today's behaviour, including known defects, are listed in `HISTORY.md` (December 2026); `ManufacturerHandlerWiringTest` fails when a handler class is neither wired to the enum nor in its allow-list.
+
 ### Pattern Specificity Scoring
-`MPNUtils.getComponentType()` uses specificity scoring:
+`MPNUtils.getComponentType()` uses specificity scoring (after `PartFamilyTypes`; ties go to `TypeTieBreak`, not to set iteration order). Illustrative scale:
 - Manufacturer-specific (OPAMP_TI): 150 points
 - Base type (OPAMP): 100 points
 - Category (ANALOG_IC): 50 points
