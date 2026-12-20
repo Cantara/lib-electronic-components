@@ -4179,7 +4179,7 @@ MPXA6115	handler=NXPHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHan
 MPXV5004	handler=NXPHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=MPXV Pressure Sensor	mpnTypeAfter=SENSOR	matchingAfter=[SENSOR]	findInTextAfter=MPXV5004
 MPXV5010	handler=NXPHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=MPXV Pressure Sensor	mpnTypeAfter=SENSOR	matchingAfter=[SENSOR]	findInTextAfter=MPXV5010
 MPXV7002	handler=NXPHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=MPXV Pressure Sensor	mpnTypeAfter=SENSOR	matchingAfter=[SENSOR]	findInTextAfter=MPXV7002
-MRS25000C1002FCT00	handler=NipponChemiConHandler	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=	mpnTypeAfter=RESISTOR	matchingAfter=[CAPACITOR]	findInTextAfter=MRS25000C1002FCT00
+MRS25000C1002FCT00	handler=null	curHandler=YangjieHandler	pkgCode=	curPkg=YangjieHandler	series=null	mpnTypeAfter=RESISTOR	matchingAfter=[]	findInTextAfter=null
 MS51BA9AE	handler=NuvotonHandler	curHandler=YangjieHandler	pkgCode=LQFP-48	curPkg=YangjieHandler	series=MS51	mpnTypeAfter=MICROCONTROLLER	matchingAfter=[MICROCONTROLLER]	findInTextAfter=MS51BA9AE
 MS51DA9AE	handler=NuvotonHandler	curHandler=YangjieHandler	pkgCode=LQFP-48	curPkg=YangjieHandler	series=MS51	mpnTypeAfter=MICROCONTROLLER	matchingAfter=[MICROCONTROLLER]	findInTextAfter=MS51DA9AE
 MS51EC0AE	handler=NuvotonHandler	curHandler=YangjieHandler	pkgCode=LQFP-48	curPkg=YangjieHandler	series=MS51	mpnTypeAfter=MICROCONTROLLER	matchingAfter=[MICROCONTROLLER]	findInTextAfter=MS51EC0AE

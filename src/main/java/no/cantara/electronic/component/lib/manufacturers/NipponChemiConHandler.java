@@ -90,8 +90,10 @@ public class NipponChemiConHandler implements ManufacturerHandler {
         // Format 2: EK + 2 letters + digit + letter (e.g., EKAB1C...)
         registry.addPattern(ComponentType.CAPACITOR, "^EK[A-Z]{2}[0-9]{3}.*");
         registry.addPattern(ComponentType.CAPACITOR, "^EK[A-Z]{2}[0-9][A-Z].*");
-        registry.addPattern(ComponentType.CAPACITOR, "^M[A-Z]{2}[0-9]{3}.*");
-        registry.addPattern(ComponentType.CAPACITOR, "^M[A-Z]{2}[0-9][A-Z].*");
+        // MRS16/MRS25 are Vishay thin film MELF resistors (https://www.vishay.com/doc?28724), not capacitors:
+        // the generic M + 2 letters + digits shape must not claim them.
+        registry.addPattern(ComponentType.CAPACITOR, "^(?!MRS)M[A-Z]{2}[0-9]{3}.*");
+        registry.addPattern(ComponentType.CAPACITOR, "^(?!MRS)M[A-Z]{2}[0-9][A-Z].*");
     }
 
     @Override

@@ -121,6 +121,10 @@ class PartFamilyTypesTest {
         // the types answered today stay
         assertEquals(ComponentType.VOLTAGE_REGULATOR_LINEAR_TI, ComponentTypeDetector.determineComponentType("LM317T"));
         assertEquals(ComponentType.VOLTAGE_REGULATOR_LINEAR_TI, ComponentTypeDetector.determineComponentType("L7805CV".replace("L", "LM")));
+        // LM339 (quad) and LM393 (dual) are comparators, not op-amps (TI SLCS006 https://www.ti.com/lit/ds/symlink/lm339.pdf,
+        // SLCS005 https://www.ti.com/lit/ds/symlink/lm393.pdf). ComponentType has no COMPARATOR (nor a generic
+        // analog-IC type for TI other than OPAMP_TI), and inventing one is out of scope, so the existing answer
+        // is pinned as "nearest existing TI analog family", not as a claim that they are op-amps.
         assertEquals(ComponentType.OPAMP_TI, ComponentTypeDetector.determineComponentType("LM339N"));
         assertEquals(ComponentType.OPAMP_TI, ComponentTypeDetector.determineComponentType("LM393DR"));
         assertEquals(ComponentType.OPAMP_TI, ComponentTypeDetector.determineComponentType("LM358N"));
@@ -175,6 +179,10 @@ class PartFamilyTypesTest {
         // RN73H was TRANSISTOR and MRS25 CAPACITOR before
         assertNotEquals(ComponentType.TRANSISTOR, ComponentTypeDetector.determineComponentType("RN73H1ETTP1002B25"));
         assertNotEquals(ComponentType.CAPACITOR, ComponentTypeDetector.determineComponentType("MRS25000C1002FCT00"));
+        // no handler may claim the resistor as a capacitor either (Nippon Chemi-Con's generic M-prefix pattern did)
+        assertFalse(MPNUtils.matchesType("MRS25000C1002FCT00", ComponentType.CAPACITOR));
+        assertFalse(MPNUtils.matchesType("MRS16000C5119FCT00", ComponentType.CAPACITOR));
+        assertTrue(MPNUtils.matchesType("MRS25000C1002FCT00", ComponentType.RESISTOR));
     }
 
     @Test
