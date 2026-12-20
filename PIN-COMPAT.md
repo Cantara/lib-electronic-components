@@ -62,6 +62,42 @@ Limits:
 - Not covered by a signature: AP7335 and AP7311 codes without a package letter that has two packages, automotive Q
   variants, AMS1117 in SOT-223, TL431 in SOT-23-5, IRFZ44N.
 
+## Checking a design: `NetlistCheck`
+
+`classify` compares two parts. `no.cantara.electronic.component.lib.netcheck.NetlistCheck` asks what a swap does to ONE
+placed component: you give the pads of one designator (`PadRecord`: pin, net, optional pin name, no-connect flag), the
+original MPN and the substitute MPN, and get a verdict per pad (`PinVerdict`: COMPATIBLE, INCOMPATIBLE, UNKNOWN,
+NOT_APPLICABLE, with a reason) and an overall `PIN_COMPATIBLE`, `NOT_PIN_COMPATIBLE` or `UNKNOWN`. It is pure: no board
+format, no other library; the caller reads its netlist and builds the records.
+
+```java
+NetlistResult r = NetlistCheck.check("AP7333-33SA", "AP7333-33SR",
+        List.of(new PadRecord("1", "VIN_NET"), new PadRecord("2", "VOUT_NET"), new PadRecord("3", "GND_NET")));
+r.overall();            // NOT_PIN_COMPATIBLE
+r.pins().get(0);        // pin 1 on VIN_NET: original VIN, substitute GND -> INCOMPATIBLE
+```
+
+- No signature for either part, parts of another kind of device, or a positional signature (the Diodes SOT-23 diodes,
+  transistors and MOSFETs, keyed `TOP`/`BL`/`BR`): every pad and the overall verdict are UNKNOWN. Pads 1, 2, 3 of a design
+  cannot be mapped to drawing positions. No pad data at all is UNKNOWN too.
+- Another footprint or pad count, another device function, or fixed versus adjustable output: NOT_PIN_COMPATIBLE (the
+  design's land pattern is the original's). Pad verdicts are UNKNOWN then, since pin numbers do not map.
+- Same footprint: each pad is COMPATIBLE when both parts give its pin the same function. A wired pad (on a net, not marked
+  no-connect) whose function differs is INCOMPATIBLE, including a function lost to NC or an NC pad of the original that is
+  wired. A pad that is not wired is never INCOMPATIBLE: the substitute's pin NC is COMPATIBLE, another function there is
+  UNKNOWN (needs review).
+- A pin the signatures give a function but the design has no pad for is UNKNOWN. Pad count of the design different from the
+  original's signature makes the overall verdict UNKNOWN. A pad number neither signature has is UNKNOWN.
+- Pad names are trimmed, upper-cased, leading zeros of plain numbers are dropped (`01` is `1`), and `TAB`, `EP`, `EPAD`, `PAD`,
+  `TAB1`, `0` and `THERMAL` mean the tab. A tab described by only one of the two documents is UNKNOWN (a silent document
+  compares as not connected); a design without a tab pad is NOT_APPLICABLE on the tab.
+- Repeated identical records of one pad (two layers) count once; the same pad on different nets is UNKNOWN. A pin name in the
+  design that names another function of the original's table is UNKNOWN; a name the table does not use (`IN` for `VIN`) is
+  ignored.
+- PIN_COMPATIBLE needs every judged pad COMPATIBLE and nothing UNKNOWN. It says the pins match, not that ratings do.
+
+`NetlistCheckTest` uses invented nets only and checks the check against `classify` on every row of `compat-pairs.tsv`.
+
 ## Test
 
 `PinSignatureTest` checks every family against the pin table it cites. `PinCompatibilityTest` classifies all 166 rows of
