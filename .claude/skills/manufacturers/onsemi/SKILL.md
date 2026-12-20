@@ -246,6 +246,10 @@ MC[BASE][VARIANT][PACKAGE]
 - MC324 = Quad op-amp (equivalent to LM324)
 - MC741 = Single op-amp (equivalent to LM741)
 
+Scope note (26.12.20): the "equivalent to" remarks are historical cross-references. The library scores LM358 / MC1458 as 0.0 because
+no document read calls them compatible, and `MC1458P` is not decoded by `OpAmpPartNumberDecoder` (the onsemi LM358 ordering table
+is). BD135 to BD140 and onsemi PNP codes are typed as transistors by `PartFamilyTypes`.
+
 ---
 
 ## Package Codes

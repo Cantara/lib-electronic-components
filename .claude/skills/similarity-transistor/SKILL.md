@@ -41,6 +41,7 @@ The second part number is the candidate replacement, so the score is directional
 | Both types in the table, a rating of the candidate is lower | 0.0 |
 | Both in the table, ratings met, package differs or unknown | below 0.75 (REPLACEMENT minimum) |
 | Both in the table, ratings and package met | 0.9 or above |
+| Same type, another documented gain group (BC547A against BC547B, BD139-10 against BD139-16, BC337-16 against BC337-25), or an ungrouped part replacing a grouped one | held at 0.74 (#204: they were 1.0) |
 | Only one of the two is in the table | 0.0 (the other's ratings are unreadable) |
 | Neither is in the table | string similarity capped at 0.4 (`UndecodedPartScore`; 0.0 when the two are detected as different families) |
 | One side is not a 2N/PN/BC/BD/TIP/2SA/2SB/2SC/2SD/MPS number | 0.0 |
@@ -62,9 +63,17 @@ MOSFETs go to `MosfetSimilarityCalculator`.
 
 ## Known limits
 
-- Through `MPNUtils.calculateSimilarity` several transistor numbers never reach this calculator, because the
-  type detector does not classify them as transistors (BD139 is detected as a ROHM voltage regulator, TIP31C and
-  2SC945 get no type). That is a detection problem, pinned by the facade assertions of the hostile-pair test.
+- Measured through `MPNUtils.calculateSimilarity` on this repository's code (not on real BOMs): BD135 / BD139 0.986 (higher
+  VCEO accepted), BD139 / BD135 0.0 (lower VCEO), BC548 / BC547 0.986 (BC548 is 30 V, BC547 45 V), BC547 / BC548 0.0,
+  2N3904 / 2N3906 0.0 (NPN against PNP), BC547A / BC547B 0.74.
+- Type detection no longer sends BD135 to BD140 to the voltage regulator type (#200, #209: `PartFamilyTypes` types them
+  `TRANSISTOR`). Several transistor numbers still get no type from `MPNUtils.getComponentType` (`TIP31C` gives null), and then
+  `MPNUtils.calculateSimilarity` answers 0.0 before this calculator runs. `2SC945` is typed by `getComponentType` but not by
+  `ComponentTypeDetector.determineComponentType`. Those are detection gaps, pinned by the facade assertions of the hostile-pair
+  test.
+- Decoded only from the datasheet tables: JEDEC 2N and PN/MPS types, MPSA, BC546 to BC550, BC556 to BC558, BC327/337/338,
+  BC846 to BC850, BC856 to BC859, BC807/BC817, BD135 to BD140, TIP29/30/31/32/41/42 (see the decoder for the complete list).
+  JIS 2SA/2SB/2SC/2SD numbers give polarity only, no ratings. Not decoded: every other transistor, including SMD MMBT/PMBT.
 - Only maximum ratings, package and gain class are compared. Transition frequency, noise and pinout are not.
 
 <!-- Add new learnings above this line -->

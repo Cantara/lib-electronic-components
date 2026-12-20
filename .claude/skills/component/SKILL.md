@@ -35,8 +35,7 @@ Use `getBaseType()` to map specific types to their base type.
 public class NewMfrHandler implements ManufacturerHandler {
     @Override
     public void initializePatterns(PatternRegistry registry) {
-        registry.registerPattern(ComponentType.RESISTOR,
-            Pattern.compile("^NMF[0-9]{4}.*", Pattern.CASE_INSENSITIVE));
+        registry.addPattern(ComponentType.RESISTOR, "^NMF[0-9]{4}.*");
     }
 
     @Override
@@ -106,7 +105,7 @@ ComponentManufacturer mfr = ComponentManufacturer.fromMPN("STM32F103C8T6");
 ComponentType type = ComponentType.fromMPN("IRF540N"); // MOSFET
 
 // Calculate similarity
-double sim = MPNUtils.calculateSimilarity("LM358", "MC1458"); // 0.9
+double sim = MPNUtils.calculateSimilarity("LM358", "MC1458"); // 0.0 since 26.12.20: no document read says they are compatible
 ```
 
 ### Package Suffix Support
@@ -123,15 +122,41 @@ MPNUtils now supports manufacturer-specific package suffixes:
 - BOM validation: Match supplier MPNs to design MPNs
 - Inventory matching: Ignore packaging differences
 
+## Type detection order (26.12.20)
+
+`MPNUtils.getComponentType` and `ComponentTypeDetector.determineComponentType` consult `PartFamilyTypes` FIRST: one rule per
+part family, each citing the manufacturer document it was read from (voltage regulators, op-amps, logic, LEDs, sensors,
+connectors, passive vendor families, BD135 to BD140). Only if no rule claims the part do they fall back to the manufacturer
+handlers, whose ties are broken by `TypeTieBreak`. So a new family belongs in `PartFamilyTypes` with its document URL, not
+only in a handler pattern: the manufacturer lookup is a guess from the prefix (`MCP6001` resolves to ON_SEMI, `LD1117` to AVX).
+A family whose document names no type this library has is claimed and typed null (never a guess). There is no comparator
+type, so LM339 and LM393 stay `OPAMP_TI`.
+
 ## Similarity Calculators
 
-Each component type can have a dedicated similarity calculator in `componentsimilaritycalculators/`:
-- `ResistorSimilarityCalculator` - compares resistance values, tolerances, packages
-- `CapacitorSimilarityCalculator` - compares capacitance, voltage, dielectric
-- `MosfetSimilarityCalculator` - compares Vds, Rds(on), package
-- etc.
+`MPNUtils.calculateSimilarity(a, b)`: equal strings 1.0; a pair that differs only in a documented packaging suffix
+(`PackagingSuffix`, `PackagingRules`) 1.0 before type detection; either type null 0.0; otherwise the first applicable
+calculator in the list in `MPNUtils` answers (regulator, LED, op-amp, logic, memory, diode, sensor, MOSFET, transistor,
+microcontroller, resistor, capacitor, connector).
 
-Implement `ComponentSimilarityCalculator` interface and add to list in `MPNUtils`.
+The first argument is the original, the second the candidate replacement, so scores are directional (a tighter tolerance, a
+higher voltage rating, a brighter LED bin replaces, not the reverse). The rule for a calculator on documented-spec scoring
+(`GatedSpecScore`) is:
+
+- A decoder reads a part only from a numbering document that is cited, with its URL, in the Javadoc beside the table. Never
+  invent a code or a URL. Unknown is a mismatch, not a guess; there are no default values and no equivalence tables.
+- One part decoded and the other not: 0.0. Neither decoded: `UndecodedPartScore`, string similarity capped at 0.4.
+- A HIGH or lower-importance mismatch (another package, technology, variant) is held at 0.74, below the 0.75 acceptance threshold.
+
+Decoded today (each has its own `similarity-*` skill): voltage regulators, op-amps, logic ICs, LEDs for the vendor families
+listed there, sensors and connectors for the families listed there, diodes, MOSFETs and transistors from datasheet tables,
+memory (EEPROM, NOR flash), resistors and capacitors including 27 chip vendor families, with tolerance as a directional spec.
+NOT decoded: microcontrollers (heuristic series and package guess only, see `/similarity-mcu`), Molex and Amphenol connectors,
+LED vendors not read (Lite-On, Wurth, Lumileds, Samsung, Nichia, Seoul and others), parallel memory, SRAM and DRAM, and every
+vendor suffix that no read document lists. Scores are measured only on the repository's own truth set (labelled part pairs with
+a source document per row, split into development and held-out), not on real BOMs.
+
+Implement `ComponentSimilarityCalculator` and add it to the list in `MPNUtils`.
 
 ## Testing
 
@@ -151,6 +176,7 @@ Use specialized skills for specific component types:
 - `/ic` - Microcontrollers, op-amps, voltage regulators
 - `/connector` - Connector manufacturer patterns
 - `/memory` - Flash, EEPROM, RAM components
+- `/lifecycle`, `/parametric-search` - lifecycle tracking and unit-aware filtering of `ElectronicPart` collections
 
 ## See Also
 

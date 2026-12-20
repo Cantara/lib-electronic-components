@@ -1,206 +1,50 @@
 ---
 name: similarity-mcu
-description: Use when working with MCU/microcontroller similarity calculations - comparing microcontroller MPNs, understanding family/series/feature matching, or MCU-specific similarity logic.
+description: Use when working with MCU/microcontroller similarity calculations - comparing microcontroller MPNs, what MicrocontrollerSimilarityCalculator does and does not know, why MCU scores are heuristic, or why an MCU pair is not decoded.
 ---
 
 # MCU Similarity Calculator Skill
 
-Guidance for working with MCU similarity calculators in the lib-electronic-components library.
+Guidance for the MCU-related calculators in the lib-electronic-components library.
 
----
+**For metadata-driven similarity architecture**, see `/similarity-metadata` and `/similarity-calculator-architecture`.
 
-**For metadata-driven similarity architecture**, see `/similarity-metadata`:
-- SpecImportance levels (CRITICAL, HIGH, MEDIUM, LOW, OPTIONAL)
-- ToleranceRule types (exactMatch, percentageTolerance, minimumRequired, etc.)
-- SimilarityProfile contexts (DESIGN_PHASE, REPLACEMENT, COST_OPTIMIZATION, etc.)
-- Calculator integration patterns and gotchas
+## Status: not decoded
 
----
+Microcontrollers are NOT on the documented-spec gated scoring of 26.12.20. There is no `McuPartNumberDecoder`, no cited
+document per family, no `GatedSpecScore` and no `UndecodedPartScore`. Flash size, RAM, I/O count, clock and peripherals are
+not read from any part number (the metadata declares them, but the calculator code says they are "not extracted yet").
+Every MCU score is a heuristic over the manufacturer handler's series and package guess. Do not treat an MCU score as a
+replacement verdict, and do not quote a figure for it as measured accuracy: the repository's truth set has no MCU rows.
+Families the library detects as MCU (STM32, AVR, PIC, MSP430, ESP32, LPC and others) are detected, not decoded.
 
-## Overview
+## Which calculator runs
 
-There are two MCU-related calculators:
+- `MicrocontrollerSimilarityCalculator` is the only one registered in `MPNUtils.calculateSimilarity`. Applicable types:
+  `MICROCONTROLLER`, `MICROCONTROLLER_ATMEL`, `MICROCONTROLLER_INFINEON`, `MICROCONTROLLER_ST`, `MCU_ATMEL`. Other MCU types
+  (for example `MICROCONTROLLER_MICROCHIP`, `MICROCONTROLLER_NXP`) are not applicable here and fall through to the default
+  similarity of `MPNUtils`.
+- `MCUSimilarityCalculator` (family 50 %, series 30 %, feature letters 20 %, family groups PIC/STM/ATM/MSP) is not in the
+  `MPNUtils` calculator list. It can be called directly; do not describe it as what the facade does.
 
-### MCUSimilarityCalculator (Simple Interface)
-- Implements `SimilarityCalculator`
-- Uses pattern matching for family/series/features
-- No PatternRegistry required
+## How `MicrocontrollerSimilarityCalculator` scores (metadata path)
 
-### MicrocontrollerSimilarityCalculator (Component Interface)
-- Implements `ComponentSimilarityCalculator`
-- Uses manufacturer handlers for extraction
-- Requires PatternRegistry
+1. `isOfficialReplacement` of the manufacturer handler in either direction: 0.9.
+2. Otherwise a weighted average of two comparisons, normalised: series (same series 1.0, same manufacturer 0.7, other
+   manufacturer 0.5) and package code (equal 1.0, different 0.3). Series and package come from the handler's
+   `extractSeries` and `extractPackageCode`, which are pattern guesses, not documented decoders.
+3. No spec compared: 0.5.
 
-## Applicable Types (MicrocontrollerSimilarityCalculator)
+Measured through `MPNUtils.calculateSimilarity` on this repository's code (not on real BOMs, and not an accuracy figure):
+ATMEGA328P-AU / ATMEGA328P-PU 0.9; ATMEGA328P / ATMEGA328 0.9; STM32F103C8T6 / STM32F103CBT6 0.77; PIC16F877A / PIC18F4550 0.7;
+ATMEGA328P / STM32F103C8T6 0.5. Notably a different flash size or pin count within one STM32 line is not penalised by any
+documented rule.
 
-```java
-ComponentType.MICROCONTROLLER
-ComponentType.MICROCONTROLLER_ATMEL
-ComponentType.MICROCONTROLLER_INFINEON
-ComponentType.MICROCONTROLLER_ST
-ComponentType.MCU_ATMEL
-```
+## Rules when changing it
 
-## Similarity Weights (MCUSimilarityCalculator)
-
-```java
-familySimilarity * 0.5   // Family is most important
-seriesSimilarity * 0.3   // Series number
-featureSimilarity * 0.2  // Feature codes (F, L, U, etc.)
-```
-
-## MCU Families
-
-### Family Groups
-| Group | Members |
-|-------|---------|
-| PIC | PIC16, PIC18, PIC24, PIC32 |
-| STM | STM8, STM32 |
-| ATM | ATMEGA, ATTINY, ATXMEGA |
-| MSP | MSP430, MSP432 |
-
-```java
-// Same family = 1.0 family similarity
-calculator.calculateSimilarity("STM32F103", "STM32F407");
-// High similarity (same STM32 family)
-
-// Related family = 0.8 family similarity
-calculator.calculateSimilarity("PIC16F877", "PIC18F4550");
-// Good similarity (both PIC family)
-```
-
-## Feature Codes
-
-| Code | Meaning |
-|------|---------|
-| F | Flash memory |
-| L | Low power |
-| U | USB capable |
-| W | Wireless |
-| R | ROM version |
-| T | Extended temperature |
-
-```java
-// Same feature codes contribute to similarity
-calculator.calculateSimilarity("STM32F103", "STM32F407");
-// Both have F (Flash) feature
-```
-
-## Series Similarity
-
-Series numbers are compared numerically:
-- Same series = 1.0
-- Close numbers (within 100) = partial similarity
-- Far numbers = lower similarity
-
-```java
-// Same series
-calculator.calculateSimilarity("ATMEGA328", "ATMEGA328P");
-// Very high similarity
-
-// Close series
-calculator.calculateSimilarity("ATMEGA328", "ATMEGA329");
-// High similarity
-
-// Far series
-calculator.calculateSimilarity("ATMEGA328", "ATMEGA2560");
-// Lower similarity
-```
-
-## MicrocontrollerSimilarityCalculator Scoring
-
-| Condition | Score |
-|-----------|-------|
-| Same manufacturer, same series, same package | 1.0 |
-| Same manufacturer, same series, different package | 0.9 |
-| Official replacement parts | 0.8 |
-| Same series across manufacturers | 0.7 |
-| Both microcontrollers, different series | 0.5 |
-
-## Test Examples
-
-### MCUSimilarityCalculator
-```java
-// Identical MCU
-calculator.calculateSimilarity("ATMEGA328P", "ATMEGA328P");
-// Returns 1.0
-
-// Same family, different series
-calculator.calculateSimilarity("STM32F103", "STM32F407");
-// Returns > 0.5
-
-// Different families
-calculator.calculateSimilarity("STM32F103", "ATMEGA328");
-// Returns lower similarity
-```
-
-### MicrocontrollerSimilarityCalculator
-```java
-// Same part, different package
-calculator.calculateSimilarity("ATMEGA328P-AU", "ATMEGA328P-PU", registry);
-// Returns >= 0.5
-
-// Different MCUs
-calculator.calculateSimilarity("ATMEGA328P", "STM32F103C8T6", registry);
-// Returns 0.5 (base MCU similarity)
-```
-
-## Common MCU Patterns
-
-### Atmel/Microchip AVR
-```
-ATMEGA 328 P -AU
-│      │   │  │
-│      │   │  └── Package (AU=TQFP)
-│      │   └───── Variant (P=Picopower)
-│      └───────── Series number
-└──────────────── Family
-```
-
-### STMicroelectronics STM32
-```
-STM32 F 103 C8 T6
-│     │ │   │  │
-│     │ │   │  └── Package (T6=LQFP48)
-│     │ │   └───── Memory/pins
-│     │ └───────── Series
-│     └─────────── Type (F=Foundation)
-└───────────────── Family
-```
-
-### Microchip PIC
-```
-PIC16 F 877 A
-│     │ │   │
-│     │ │   └── Variant
-│     │ └────── Series
-│     └──────── Memory type (F=Flash)
-└────────────── Family
-```
-
----
-
-## Learnings & Quirks
-
-### Family Detection
-- Regex `^([A-Z]+)\d+` extracts family prefix
-- Empty family = 0.0 family similarity
-
-### Series Number Extraction
-- Extracts first numeric sequence
-- Compared as integers for proximity
-
-### Feature Code Position
-- Usually at end of part number
-- Regex `[A-Z]+$` extracts trailing letters
-
-### Package Codes
-- Vary significantly by manufacturer
-- Don't affect core part equivalence
-- Same MCU in different package = HIGH similarity
-
-### Cross-Family Comparison
-- Different families get Levenshtein similarity
-- Never returns > 0.8 for different families
+- Follow the other families: add a decoder that reads only documented ordering schemes (URL beside each table), score with
+  `GatedSpecScore`, unknown is a mismatch, and add hostile pairs at both levels (calculator and `MPNUtils`) and truth rows
+  with the document URL. Until then, keep MCU scores out of any claim of "equivalent".
+- Package codes vary by manufacturer and by position (STM32 second-to-last character, AVR after the hyphen).
 
 <!-- Add new learnings above this line -->

@@ -38,6 +38,10 @@ PS-MPU-6000A-00 Rev. 3.4; device names only, the document has no ordering table)
 Not decoded: TMP35 and TMP37 (same document, not asked for), MPU-6050 package or reel suffixes and the spelling MPU6050 (the document has neither), BME680, SHT4x, ADXL335, ACS758, every
 other sensor. Add a family only after reading its ordering table; put the URL next to the pattern and add a decoder test.
 
+Measured through `MPNUtils.calculateSimilarity` on this repository's code (not on real BOMs): BME280 / BMP280 0.0, LM35CAZ /
+LM35CZ 0.74, TMP36GT9Z / TMP36FT9Z 0.0, MPU-6050 / MPU-6000 0.0. The sensor and connector held-out documents also fed the
+decoder tables (#205), so held-out figures for these families say less about generalisation.
+
 ## Gotchas
 
 - Truth labels are symmetric and a swapped pair counts as a duplicate row, the library is directional: put the looser

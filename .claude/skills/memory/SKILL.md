@@ -47,8 +47,9 @@ ComponentType.MEMORY_MAXIM
 ```
 W25Q 128 JV SIQ
 │    │   │  │
-│    │   │  └── Package (SIQ=SOIC-8 150mil)
-│    │   └───── Voltage/Grade (JV=3.3V, FV=1.8V)
+│    │   │  └── Package + temperature + option (S=SOIC-8 208mil, I=industrial, Q=factory option that sets
+│    │   │      the device ID and QE default; the package code differs by density, see the decoder table)
+│    │   └───── Series/option (JV and FV are 3.3 V parts; the 1.8 V series is JW/FW, which the decoder does not read)
 │    └───────── Density (128=128Mbit)
 └────────────── Series
 ```
@@ -119,24 +120,19 @@ types.add(ComponentType.MEMORY_MANUFACTURER);
 
 ## Similarity Calculation
 
-`MemorySimilarityCalculator` compares:
-- Memory type (Flash, EEPROM, SRAM)
-- Density/capacity
-- Interface (SPI, I2C, parallel)
-- Voltage range
-- Speed grade
-- Package
+`MemorySimilarityCalculator` scores serial EEPROM and NOR flash through `MemoryPartNumberDecoder` and `GatedSpecScore` (see
+`/similarity-memory` for the gates and measured examples). Type, capacity and interface are CRITICAL and must be equal (a
+larger part is not accepted); the supply range, EEPROM page size and flash device option are directional; package is exact;
+speed grade and temperature grade are NOT scored. It only knows the families listed in that skill (Microchip 24/25/93,
+Atmel AT24/AT25, six Winbond W25Q parts, six Macronix MX25 parts). NOT decoded: ISSI IS25, Winbond 1.8 V series, ST M24/M95,
+onsemi CAT24, SST25, S25FL, GD25, Micron, parallel memories, SRAM and DRAM. Those score as undecoded (at most 0.4, or 0.0 against
+a decoded part).
 
 ## Package Codes
 
-| Code | Package |
-|------|---------|
-| SIQ | SOIC-8 150mil |
-| SIG | SOIC-8 208mil |
-| DIQ | DFN-8 |
-| CIQ | WSON-8 |
-| BIQ | BGA |
-| PIQ | PDIP-8 |
+Package codes are not universal. Winbond W25Q32JV: `SN` SOIC-8 150mil, `SS` SOIC-8 208mil, `SF` SOIC-16 300mil, `ZP` WSON-8 6x5mm;
+W25Q128JV: `S` SOIC-8 208mil, `F` SOIC-16 300mil, `P` WSON-8 6x5mm. Microchip EEPROM: `SN` SOIC-8 3.90mm, `P` PDIP-8,
+`ST` TSSOP-8. Read the per-density table in `MemoryPartNumberDecoder` (each cites its datasheet) instead of a general list.
 
 ## Memory Type Detection
 
@@ -149,7 +145,8 @@ ComponentType type = ComponentType.fromMPN("W25Q128JVSIQ");
 
 // Detect EEPROM
 ComponentType type = ComponentType.fromMPN("AT24C256");
-// Returns MEMORY_EEPROM or MEMORY_ATMEL
+// MPNUtils.getComponentType gives MEMORY_ATMEL, ComponentTypeDetector gives MEMORY_MICROCHIP:
+// the two paths can disagree, and the similarity facade needs a type for both parts
 ```
 
 ---

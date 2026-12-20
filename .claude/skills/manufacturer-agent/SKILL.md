@@ -299,6 +299,24 @@ class {Handler}Test {
 
 ---
 
+## What a handler is, and is not (26.12.20)
+
+A handler guesses type, series and package from a prefix. It is not the source of truth for type detection or similarity:
+
+- `MPNUtils.getComponentType` and `ComponentTypeDetector.determineComponentType` read `PartFamilyTypes` first (one rule per
+  family, with the manufacturer document URL), and only then the handlers. A new family that must be typed correctly belongs in
+  `PartFamilyTypes` with its document; adding a handler pattern alone can lose to a rule or to another handler.
+- Similarity is scored from decoders (`*PartNumberDecoder`) that read a part only from a numbering document cited with its URL
+  in the Javadoc. Decode only from published documents you fetched and read; never invent a code or a URL; unknown is a
+  mismatch (0.0), not a guess; do not add equivalence tables. A handler's `isOfficialReplacement()` no longer drives scores for
+  op-amps, regulators, logic, LEDs, sensors, connectors, resistors, capacitors, diodes, transistors, MOSFETs or memory; only
+  `MicrocontrollerSimilarityCalculator` (heuristic, not decoded) still uses it.
+- Phase 2 web research feeds the decoder and `PartFamilyTypes`, not just the SKILL.md: record the URL you actually read, and say
+  which datasheets could not be read (the Molex, Lite-On and Nexperia sites refused automated requests; those families stay
+  undecoded and are listed as such).
+- Decoded vendor families are listed in the `similarity-*` skills; Molex and Amphenol connectors, MCUs, and the LED vendors not
+  read are not decoded.
+
 ## Common Handler Issues to Check
 
 From previous work on TI, Atmel, and ST handlers:

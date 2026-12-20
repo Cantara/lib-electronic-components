@@ -1,230 +1,70 @@
 ---
 name: similarity-logic
-description: Use when working with logic IC similarity calculations - comparing 74xx series, CD4000 CMOS, technology families (LS, HC, HCT), function groups (NAND, NOR, flip-flops), or logic IC-specific similarity logic.
+description: Use when working with logic IC similarity calculations - comparing 74xx series and CD4000 CMOS part numbers, LogicICPartNumberDecoder, technology family (LS, HC, HCT, AHC, LVC), package, grade and revision gates, or why a logic pair scores 0.0, 0.74 or is not decoded.
 ---
 
 # Logic IC Similarity Calculator Skill
 
-Guidance for working with `LogicICSimilarityCalculator` in the lib-electronic-components library.
+Guidance for `LogicICSimilarityCalculator` and `LogicICPartNumberDecoder` (S15, behaviour change in 26.12.20, PR #194).
+The older behaviour (technology groups "interchangeable" at 0.9, function groups, 0.3 for different functions,
+`CD4001BE`/`CD4001BM` at 0.96) is gone: no document calls those families interchangeable.
 
----
+**For the scoring architecture**, see `/similarity-metadata` and `/similarity-calculator-architecture`.
 
-**For metadata-driven similarity architecture**, see `/similarity-metadata`:
-- SpecImportance levels (CRITICAL, HIGH, MEDIUM, LOW, OPTIONAL)
-- ToleranceRule types (exactMatch, percentageTolerance, minimumRequired, etc.)
-- SimilarityProfile contexts (DESIGN_PHASE, REPLACEMENT, COST_OPTIMIZATION, etc.)
-- Calculator integration patterns and gotchas
+## Applicable types
 
----
+`LOGIC_IC`, `LOGIC_IC_NEXPERIA`, `LOGIC_IC_DIODES` and `IC`. `null` gives `false`. Logic families are typed by
+`PartFamilyTypes` (one rule per family with its document URL), which is read before the manufacturer handlers; TI
+`SN74`/`SN54`, `CD74HC`/`HCT` and onsemi `MC74` are typed `LOGIC_IC` by `MPNUtils.getComponentType`
+(`ComponentTypeDetector.determineComponentType` answers `IC` for the 74-series by policy).
 
-## Overview
+## How it scores
 
-The `LogicICSimilarityCalculator` compares logic ICs based on:
-- **Logic function** - NAND, NOR, NOT, AND, OR, flip-flops, etc.
-- **Technology family** - LS, ALS, HC, HCT, F, etc.
-- **Part number series** - 74xx vs CD4000
+The first part number is the original, the second the candidate replacement. `PackagingSuffix.base` drops tube/reel
+codes and the `G4`/`E4` finish codes that the cited TI and onsemi documents say do not change the device. Then
+`LogicICPartNumberDecoder.decode` reads the part, but only from a numbering document cited in the class Javadoc.
+A value it cannot read is unknown, and unknown is a mismatch in `GatedSpecScore`. Neither part decoded: `UndecodedPartScore`
+(at most 0.4). Same text: 1.0.
 
-## Applicable Types
+| Spec | Importance | Rule |
+|------|-----------|------|
+| function | CRITICAL | function number together with the bit width (`1G`, `2G`, `3G`): a single gate is not the quad gate with the same number. Different function: 0.0 |
+| series | HIGH | 74xx against 4000: 0.0 |
+| technology | MEDIUM and a gate | family and special feature (`HC`, `HCT`, `LS`, `AHC`, `LVC`, `LVCH`, 4000 `B`/`UB`). Another technology is held at 0.74, also HC against HCT in both directions (different supply range and input thresholds in the TI datasheets) |
+| package | LOW and a gate | canonical package name; another or unreadable package is held at 0.74. A bare name (`74HC00`) states no package and is not compared on package |
+| grade | gate | 54 (military) against 74 (commercial): held below the minimum |
+| revision letter | gate | compared only between the same manufacturer (`SN74HC574` and `SN74HC574A` are two devices in the TI tables) |
 
-```java
-ComponentType.LOGIC_IC
-ComponentType.LOGIC_IC_NEXPERIA
-ComponentType.LOGIC_IC_DIODES
-ComponentType.IC  // Generic IC type also supported
-```
+Measured through `MPNUtils.calculateSimilarity` on this repository's code (not on real BOMs):
 
-Returns `false` for `null` type.
+| Pair | Score |
+|------|-------|
+| 74HC00 / 74LS00, either direction | 0.74 |
+| CD4001BE / CD4001BM (DIP against SOIC) | 0.74 |
+| SN74HC00N / SN74HC00D | 0.74 |
+| SN74HC00N / SN74HCT00N | 0.74 |
+| 74LS00 / 74LS74, 74HC00 / 74HC02, CD4001BE / CD4011BE | 0.0 |
+| 74LS00 / CD4001 (74xx against 4000) | 0.0 |
+| bare `74HC` against `74HC00` | 0.0 |
+| SN74HC00DR / SN74HC00D (reel) | 1.0 |
+| SN74HC00DR / MC74HC00ADR2G (TI against onsemi, both documented) | 1.0 |
 
-## Similarity Thresholds
+## Decoded, and not decoded
 
-```java
-HIGH_SIMILARITY = 0.9;   // Same function, compatible technology
-MEDIUM_SIMILARITY = 0.5; // Related parts
-LOW_SIMILARITY = 0.3;    // Different functions
-```
+Decoded (document URL next to each table in the class): TI `SN74`/`SN54` with the families of the SLYB236 list and the
+package codes of the cited datasheets; `CD74HC`/`HCT`; `CD4000` buffered `B` and unbuffered `UB`; standard TTL without a
+family letter (`SN7400`); onsemi `MC74HC/HCT/VHC/VHCT/LCX/AC/ACT` and `MC14017B`, `MC14040B`, `MC14051B/52B/53B`, `MC14093B`
+(read as the same function as the `CD4xxx` part, because those data sheets say pin-for-pin replacement); bare names such
+as `74HC00` with the TI family list and no package.
 
-## 74xx Series
+Not decoded (every field empty): Nexperia (the server refused every request), TI `SNJ54`/`5962`, onsemi/Fairchild `NC7S`,
+`MM74`, other onsemi `MC14xxx`, ST `M74HC`, Nexperia `HEF40xx`, `74LVC1G` with a vendor suffix, onsemi `N` (PDIP) and `-Q`
+suffixes, and any family not in SLYB236.
 
-### Technology Families (Interchangeable within groups)
-| Family | Speed | Power | Compatible With |
-|--------|-------|-------|-----------------|
-| LS | Fast | Low | ALS, F, HC, HCT |
-| ALS | Faster | Lower | LS, F, HC, HCT |
-| F | Fast | Medium | LS, ALS, HC, HCT |
-| HC | Fast | Very Low | LS, ALS, F, HCT |
-| HCT | Fast | Very Low | LS, ALS, F, HC |
+## Rules when extending
 
-```java
-// Compatible technologies = HIGH
-calculator.calculateSimilarity("74LS00", "74HC00", registry);
-// Returns 0.9
-
-calculator.calculateSimilarity("74LS04", "74ALS04", registry);
-// Returns 0.9
-```
-
-### Function Groups
-| Function | Part Numbers |
-|----------|--------------|
-| NAND Gates | 00, 10, 20, 30, 40 |
-| NOR Gates | 02, 12, 22, 32, 42 |
-| Inverters | 04, 14, 24, 34, 44 |
-| AND Gates | 08, 18, 28, 38, 48 |
-| OR Gates | 32, 42 |
-| Flip-Flops | 73, 74, 75, 76, 77, 78 |
-| Multiplexers | 151, 153, 157, 158 |
-| Decoders | 138, 139, 154, 155 |
-
-```java
-// Different functions = LOW
-calculator.calculateSimilarity("74LS00", "74LS74", registry);
-// Returns 0.3 (NAND vs Flip-Flop)
-```
-
-## CD4000 CMOS Series
-
-### Common CD4000 Parts
-| Part | Function |
-|------|----------|
-| CD4001 | Quad 2-input NOR |
-| CD4011 | Quad 2-input NAND |
-| CD4013 | Dual D flip-flop |
-| CD4017 | Decade counter |
-| CD4040 | 12-bit binary counter |
-| CD4051 | 8-channel mux |
-| CD4066 | Quad bilateral switch |
-
-### CD4000 Package Codes
-| Suffix | Package |
-|--------|---------|
-| BE | PDIP (plastic) |
-| BM | SOIC |
-| UBE | Unbuffered PDIP |
-| N, P | DIP variants |
-| DG, PW, DR | SMD variants |
-
-```java
-// Same CD4000 IC, different package = HIGH
-calculator.calculateSimilarity("CD4001BE", "CD4001BM", registry);
-// Returns 0.9
-
-// Different CD4000 ICs = LOW
-calculator.calculateSimilarity("CD4001BE", "CD4011BE", registry);
-// Returns 0.3
-```
-
-## Cross-Series Comparison
-
-74xx and CD4000 are generally not interchangeable:
-
-```java
-// 74xx vs CD4000 with same function
-calculator.calculateSimilarity("74HC00", "CD4011BE", registry);
-// Returns LOW (different series, even if same function)
-```
-
-## Test Examples
-
-```java
-// Same 74xx, compatible technologies
-calculator.calculateSimilarity("74LS00", "74HC00", registry);
-// Returns 0.9
-
-// Same CD4000 IC, different package
-calculator.calculateSimilarity("CD4001BE", "CD4001BM", registry);
-// Returns 0.9
-
-// Same function group in 74xx
-calculator.calculateSimilarity("74LS04", "74ALS04", registry);
-// Returns 0.9
-
-// Different functions
-calculator.calculateSimilarity("74LS00", "74LS74", registry);
-// Returns 0.3
-```
-
----
-
-## Learnings & Quirks
-
-### 74xx Part Number Structure
-```
-74 LS 04 N
-│  │  │  │
-│  │  │  └── Package (N=DIP)
-│  │  └───── Function (04=Inverter)
-│  └──────── Technology (LS=Low-power Schottky)
-└─────────── Series prefix
-```
-
-### CD4000 Part Number Structure
-```
-CD 4001 BE
-│  │    │
-│  │    └── Package (BE=Plastic DIP)
-│  └─────── Function number
-└────────── Series prefix
-```
-
-## Metadata-Driven Implementation (January 2026)
-
-**Status**: ✅ Converted (PR #119)
-
-The `LogicICSimilarityCalculator` now uses a **metadata-driven approach** with spec-based comparison.
-
-### Specs Compared
-
-| Spec | Importance | Tolerance Rule | Description |
-|------|-----------|----------------|-------------|
-| **function** | CRITICAL | exactMatch | NAND, NOR, NOT, AND, OR, flip-flop, etc. |
-| **series** | HIGH | exactMatch | 74xx vs CD4000 |
-| **technology** | MEDIUM | exactMatch | LS, HC, HCT, ALS, F, etc. |
-| **package** | LOW | exactMatch | N, D, P, PW, etc. |
-
-### Implementation Pattern
-
-```java
-// Short-circuit check for CRITICAL incompatibility
-if (!function1.isEmpty() && !function2.isEmpty() && !areSameFunction(mpn1, mpn2)) {
-    return LOW_SIMILARITY;
-}
-
-// Short-circuit for series incompatibility (74xx vs CD4000)
-if (!series1.isEmpty() && !series2.isEmpty() && !series1.equals(series2)) {
-    return 0.0;
-}
-
-// Extract function from both 74xx and CD4000 series
-private String extractFunction(String mpn) {
-    if (mpn.matches("^CD4.*")) {
-        // CD4001 → "001", CD4011 → "011"
-        return cmosPatternMatcher.group(1);
-    }
-    // 74LS00 → "00", 74HC138 → "138"
-    return ttlPatternMatcher.group(3);
-}
-```
-
-### Behavior Changes
-
-| Comparison | Legacy Result | Metadata Result | Notes |
-|-----------|--------------|-----------------|-------|
-| 74LS00 vs 74HC00 | 0.9 | 0.88 | Compatible technologies |
-| CD4001BE vs CD4001BM | 0.9 | 0.96 | Same IC, different package |
-| CD4001 vs CD4011 | 0.3 | 0.3 | Short-circuit on function |
-| 74LS00 vs CD4001 | undefined | 0.0 | Short-circuit on series |
-
-**Why more accurate**: Metadata approach correctly handles both 74xx and CD4000 series, with series check preventing false matches.
-
----
-
-### Technology Compatibility Notes
-- HC is CMOS, LS is TTL - but they're voltage compatible at 5V
-- HCT is specifically designed for TTL compatibility
-- 74LVC series is for 3.3V operation
-
-### Function Group Patterns
-- The 2-digit function number after technology code determines function
-- Same function number = same function across technologies
+1. Read the document and put its URL next to the table. Never invent a code or a URL.
+2. Add the decoder test row, a hostile pair at both levels (calculator and `MPNUtils`), and truth rows with the URL.
+3. Different technology families are never called equivalent without a document that says so.
 
 <!-- Add new learnings above this line -->

@@ -9,7 +9,8 @@ Guidance for working with Jackson 3.x JSON serialization in the lib-electronic-c
 
 ## Overview
 
-This project uses **Jackson 3.2.2** for JSON serialization. Jackson 3 is a major version upgrade with significant API changes from Jackson 2.x.
+This project uses **Jackson 3.3.1** (databind and the XML dataformat, `jackson.version` in the pom) with the Jackson 2.x annotations
+artifact at **2.23** (`jackson-annotations`), as of the 26.12.21-SNAPSHOT pom. Jackson 3 is a major version upgrade with significant API changes from Jackson 2.x.
 
 ## Quick Reference
 
@@ -68,7 +69,7 @@ MyClass obj = mapper.readValue(new File("data.json"), MyClass.class);
 
 ```xml
 <properties>
-    <jackson.version>3.0.3</jackson.version>
+    <jackson.version>3.3.1</jackson.version>
 </properties>
 
 <dependencies>
@@ -83,7 +84,7 @@ MyClass obj = mapper.readValue(new File("data.json"), MyClass.class);
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-annotations</artifactId>
-        <version>2.20</version>
+        <version>2.23</version>
     </dependency>
 
     <!-- XML format (optional) -->
@@ -175,7 +176,7 @@ JsonMapper mapper = JsonMapper.builder()
 1. **Update pom.xml**
    - Change groupId: `com.fasterxml.jackson.core` → `tools.jackson.core`
    - Remove `jackson-datatype-jdk8` and `jackson-datatype-jsr310` (built-in)
-   - Keep annotations at `com.fasterxml.jackson.core:jackson-annotations:2.20`
+   - Keep annotations at `com.fasterxml.jackson.core:jackson-annotations` (2.23 in this project's pom)
 
 2. **Update module-info.java**
    - Change: `com.fasterxml.jackson.databind` → `tools.jackson.databind`

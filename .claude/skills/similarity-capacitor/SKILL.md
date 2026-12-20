@@ -19,43 +19,63 @@ Guidance for working with `CapacitorSimilarityCalculator` in the lib-electronic-
 
 ## Overview
 
-The `CapacitorSimilarityCalculator` compares capacitors based on:
-- **Capacitance value** - Must match for high similarity
-- **Package size** - 0402, 0603, 0805, etc.
-- **Voltage rating** - Should be compatible
-- **Dielectric type** - X5R, X7R, C0G, etc.
+`CapacitorSimilarityCalculator` scores two capacitor part numbers from what `CapacitorPartNumberDecoder.decode` reads, with the
+shared `GatedSpecScore` (first argument = original, second = candidate replacement). The decoder reads a part only from a
+numbering scheme documented by the manufacturer (URL next to each scheme in the class); anything else is empty, and a spec
+that cannot be read is a mismatch, not a guess.
+
+| Spec | Importance | Rule |
+|------|-----------|------|
+| capacitance | CRITICAL | within 5 % |
+| voltage | CRITICAL | candidate rating at least the original's |
+| dielectric | CRITICAL | exact (tantalum, aluminium electrolytic and ceramic dielectrics never match each other) |
+| package (case size) | HIGH | exact; another size is held at 0.74 |
+| tolerance | HIGH, directional | see Tolerance below |
+
+The same text after `PackagingSuffix.base` is 1.0. Neither part decoded: `UndecodedPartScore` (string similarity, at most 0.4,
+0.0 when the two are detected as different families). One decoded and one not: 0.0. The score is not "same value gives about
+0.8": any CRITICAL mismatch is 0.0, a package mismatch is held at 0.74, and a pair that agrees on every spec scores close to 1.0.
+The old `calculateLegacySimilarity` (0.3 package, 0.4 value, 0.2 voltage) runs only if the metadata registry has no
+`CAPACITOR` entry.
+
+Measured through `MPNUtils.calculateSimilarity` on this repository's code (not on real BOMs):
+
+| Pair | Score |
+|------|-------|
+| GRM188R71H104KA01D / GRM188R71H104KA93D (packaging/special code only) | 1.0 |
+| GRM188R71H104KA01D / GRM21BR71H104KA01D (0603 against 0805) | 0.74 |
+| GRM188R71H104KA01D / GRM188R71H103KA01D (100 nF against 10 nF) | 0.0 |
+| GRM188R71H104KA93D / GRM188R61H104KA93D (X7R against X5R) | 0.0 |
+| GRM188R71H104KA93D / GRM188R71E104KA93D (50 V replaced by 25 V) | 0.0 |
+| GRM188R71E104KA93D / GRM188R71H104KA93D (25 V replaced by 50 V) | 0.987 |
+| GRM188R71H104MA93D / GRM188R71H104KA93D (20 % replaced by 10 %) | 0.9975 |
+| GRM188R71H104KA93D / GRM188R71H104MA93D (10 % replaced by 20 %) | 0.74 |
+
+**Quirk found while writing this skill (not fixed here):** `GRM188R71H104KA01D` against the Samsung `CL10B104KB8NNNC` scores
+0.0 although both decode to 100 nF, 50 V, X7R, 0603, 10 %. The calculator runs `PackagingSuffix.base` first, which drops the
+final `C` of `...NNNC`; `CapacitorPartNumberDecoder.decode("CL10B104KB8NNN")` is then empty, so one part is decoded and the
+other not. The full Samsung number decodes on its own. Check `PackagingSuffix` before relying on Samsung CL numbers.
 
 ## Applicable Types
 
 ```java
 ComponentType.CAPACITOR
 ComponentType.CAPACITOR_CERAMIC_MURATA
-ComponentType.CAPACITOR_CERAMIC_TDK
-ComponentType.CAPACITOR_CERAMIC_SAMSUNG
-ComponentType.CAPACITOR_CERAMIC_YAGEO
-ComponentType.CAPACITOR_ELECTROLYTIC_NICHICON
+ComponentType.CAPACITOR_CERAMIC_KEMET
 // Any type starting with "CAPACITOR_"
 ```
 
 Returns `false` for `null` type.
 
-## Similarity Scoring
-
-| Condition | Score |
-|-----------|-------|
-| Same value, same package, same voltage | ~0.8+ |
-| Same value, different package | ~0.5-0.7 |
-| Same package, different value | ~0.3 |
-| Different everything | ~0.0-0.3 |
-
 ## Capacitance Value Extraction
 
 | MPN Pattern | Value |
 |-------------|-------|
-| `104` in MPN | 100nF (10×10⁴ pF) |
-| `103` in MPN | 10nF (10×10³ pF) |
-| `100N` | 100nF |
-| `10U` | 10µF |
+| `104` in a Murata/Samsung/KEMET ceramic number | 100 nF (10 x 10^4 pF) |
+| `103` | 10 nF |
+| electrolytics (Nichicon, Chemi-con, Rubycon) | read in microfarads from the documented code (two digits and a power of ten) |
+
+A bare `10U` or `100N` outside a documented scheme is not decoded.
 
 ## Common Manufacturers & Patterns
 
@@ -87,7 +107,7 @@ CL 10 B 104 K B8 NNNC
 └──────────────────── Series
 ```
 
-### Yageo CC Series
+### Yageo CC Series (layout only: the decoder does NOT read it, see the December 2026 section)
 ```
 CC 0603 KRX 7R 9 BB 104
 │  │    │   │  │ │  │
@@ -100,14 +120,6 @@ CC 0603 KRX 7R 9 BB 104
 └──────────────────────  Series
 ```
 
-## Cross-Manufacturer Matching
-
-```java
-// Murata vs Samsung same value/size
-calculator.calculateSimilarity("GRM188R71H104KA01D", "CL10B104KB8NNNC", registry);
-// Returns >= 0.5 (both 100nF, 0603)
-```
-
 ## Dielectric Types
 
 | Type | Characteristics | Temp Range |
@@ -116,26 +128,6 @@ calculator.calculateSimilarity("GRM188R71H104KA01D", "CL10B104KB8NNNC", registry
 | X5R | Higher capacity | -55 to +85°C |
 | X7R | General purpose | -55 to +125°C |
 | Y5V | High capacity, variable | -30 to +85°C |
-
-## Test Examples
-
-```java
-// Same Murata capacitor
-calculator.calculateSimilarity("GRM188R71H104KA01D", "GRM188R71H104KA01D", registry);
-// Returns ~0.8
-
-// Same value, different package
-calculator.calculateSimilarity("GRM188R71H104KA01D", "GRM21BR71H104KA01D", registry);
-// Returns ~0.5-0.7
-
-// Different values
-calculator.calculateSimilarity("GRM188R71H104KA01D", "GRM188R71H103KA01D", registry);
-// Returns ~0.3 (100nF vs 10nF)
-
-// Cross-manufacturer
-calculator.calculateSimilarity("GRM188R71H104KA01D", "CL10B104KB8NNNC", registry);
-// Returns >= 0.5
-```
 
 ---
 
@@ -160,8 +152,8 @@ calculator.calculateSimilarity("GRM188R71H104KA01D", "CL10B104KB8NNNC", registry
 - Always verify voltage compatibility
 
 ### Dielectric Compatibility
-- X7R and X5R are often interchangeable for general use
-- C0G is preferred for precision applications
+- Dielectric is a CRITICAL exact match: X7R against X5R scores 0.0, even though they are often interchangeable in a given
+  design. The library only says what a document states; it does not decide that a design tolerates the swap.
 
 ### Unicode Gotcha: Micro Sign (Milestone 2, January 2026)
 **Critical Bug**: The micro sign µ (U+00B5) becomes Greek capital MU Μ (U+039C) when uppercased:

@@ -97,12 +97,13 @@ types.add(ComponentType.CAPACITOR_CERAMIC_MANUFACTURER);
 
 ## Similarity Calculation
 
-`CapacitorSimilarityCalculator` compares:
-- Capacitance value
-- Voltage rating
-- Dielectric type (C0G, X7R, X5R, etc.)
-- Package size
-- Tolerance
+`CapacitorSimilarityCalculator` (see `/similarity-capacitor`) scores from `CapacitorPartNumberDecoder`, which reads only
+documented numbering schemes (URL beside each in the class). Capacitance (within 5 %), voltage (replacement at least the
+original's) and dielectric are CRITICAL, case size HIGH, tolerance HIGH and directional (the replacement must be as tight or
+tighter). Unknown is a mismatch; a part the decoder does not read scores 0.0 against one it does. Decoded: Murata GRM, KEMET
+ceramic and tantalum T491, Samsung CL, TDK C-series, AVX MLCC, Vishay 293D/592D, Nichicon UWT/UCD/UHE/UWX, Chemi-con MVE and
+KMQ, Rubycon ZLH. NOT decoded: TDK CGA/CGJ, Yageo CC, AVX TAJ/TPS, KEMET COTS, film capacitors, and any vendor not listed;
+the `CC####` Yageo and `TAJ` AVX patterns in the table above are type-detection patterns only.
 
 ## Common Package Sizes
 

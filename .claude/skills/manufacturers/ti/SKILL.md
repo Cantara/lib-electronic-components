@@ -158,6 +158,11 @@ LM7905CT  → -5V regulator, TO-220
 
 ## Common Series Reference
 
+> Scope note (26.12.20): the "Equivalent" columns below are historical cross-reference knowledge, not what the library scores.
+> `MPNUtils.calculateSimilarity` gives LM358 / MC1458 0.0 (no document read says they are compatible), LM317 / LM350 0.0 and
+> LM7805 / LM7812 0.0; type detection reads `PartFamilyTypes` before `TIHandler`. LM337 is `VOLTAGE_REGULATOR_LINEAR_TI` (not an
+> op-amp), LM2903, LM386 and LM3914 are typed null, LM339 and LM393 stay `OPAMP_TI` (no comparator type).
+
 ### Op-Amps
 
 | Series | Type | Equivalent |

@@ -41,6 +41,8 @@ TEHandler manages TE Connectivity components including terminal blocks, PCB head
 | Series | Family | Pitch | Notes |
 |--------|--------|-------|-------|
 | 282837 | Terminal Block | 5.08mm | |
+| 282838 | Terminal Block | 10.00mm | pitch table corrected in #205 |
+| 292161 | AMP CT header | 2.00mm | pitch table corrected in #205 |
 | 282836 | Terminal Block | 5.00mm | |
 | 5-826 | PCB Header | 2.54mm | |
 | 5-103 | PCB Header | 2.54mm | |
