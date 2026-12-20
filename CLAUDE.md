@@ -227,7 +227,7 @@ Skills for working with component similarity calculations in `.claude/skills/sim
 - `/similarity-led` - Color bin, brightness bin, family matching
 - `/similarity-connector` - Pin count, pitch, mounting type
 - `/similarity-regulator` - 78xx/79xx fixed, LM317 adjustable
-- `/similarity-logic` - 74xx/CD4000 decoder, function and technology gates (HC, HCT, LS, LVC differ)
+- `/similarity-logic` - 74xx/CD4000 series, LS/HC/HCT technologies
 
 ---
 

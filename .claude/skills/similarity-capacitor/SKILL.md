@@ -187,3 +187,16 @@ if (normalized.contains("UF")) { // Matches both µF and plain UF
 - Tests: `ToleranceHostilePairTest`, `ToleranceDecoderTest`.
 
 <!-- Add new learnings above this line -->
+
+### Passive vendor schemes (December 2026)
+
+`CapacitorPartNumberDecoder.SCHEMES` decodes, from numbering documents that were fetched and read (URL beside each scheme in the
+class): TDK C-series short and long form (C1608X7R1H104K080AA), Samsung CL, AVX MLCC (08055A101JAT2A), Vishay 293D and 592D tantalum,
+KEMET T491 tantalum, Nichicon UWT/UCD/UHE/UWX, Chemi-con MVE (SMD) and KMQ (radial), Rubycon ZLH. Not decoded because the document
+could not be read: TDK CGA/CGJ automotive, Yageo CC, AVX TAJ/TPS, KEMET COTS T-series, Nichicon UWX code tables, Rubycon lead-forming codes.
+- Tantalum and aluminium electrolytic return the dielectric `tantalum` / `aluminium electrolytic`, so they never match a ceramic part
+  (dielectric is CRITICAL). Capacitance of electrolytics is read in microfarads (2 digits and a power of ten); ceramics in picofarads.
+- Samsung `K` is `X7R(S)` (X7R with a DC-bias spec), a different dielectric from `B` = X7R. Asymmetric tolerance letters (Z, P, H, L, U, V) are empty.
+- A configuration or case code the document does not map to an inch size (592D letters, Nichicon configuration, Chemi-con size) is
+  returned with its series as an opaque size key.
+- Tests: `PassiveVendorDecodersTest`, `PassivePackagingSuffixTest`.

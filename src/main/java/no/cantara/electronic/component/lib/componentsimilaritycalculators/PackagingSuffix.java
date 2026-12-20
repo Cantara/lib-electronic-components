@@ -129,7 +129,51 @@ final class PackagingSuffix {
             new Rule("TI LMV321-LMV324 (SLOS263Y) E4", "LMV321IDBVR|LMV324IDR|LMV324IPWR|LMV324QPWR|LMV358IDR", List.of("E4"),
                     "https://www.ti.com/lit/ds/symlink/lmv321.pdf"),
             new Rule("TI LMV321-LMV324 (SLOS263Y) G4", "LMV321IDBVR|LMV324IDR|LMV324IPWR|LMV324QDR|LMV358IDGKR|LMV358IDR|LMV358IPWR|LMV358QDGKR", List.of("G4"),
-                    "https://www.ti.com/lit/ds/symlink/lmv321.pdf")
+                    "https://www.ti.com/lit/ds/symlink/lmv321.pdf"),
+
+            // ===== BEGIN passive vendors (chip resistors and capacitors) =====================================
+            // Rules for the trailing packaging codes of the passive numbering schemes read by ResistorValueExtractor and
+            // CapacitorPartNumberDecoder. A packaging code that sits in the middle of a part number (KOA, ROHM,
+            // Stackpole, Yageo RT, Nichicon, Chemi-con, AVX) is read by the decoder itself and is not listed here.
+            // Capacitors
+            new Rule("TDK C short form", "C(?:1005|1608|2012|3216|3225|4532|5750)(?:CH|C0G|JB|X5R|X6S|X7R|X7S|X7T|X8R|JF|Y5V)"
+                    + "(?:0G|0J|1A|1C|1E|1V|1H|2A|2D|2E|2J|3A|3D|3F|2V|2W)(?:\\d{3}|\\dR\\d|R\\d{2})[CDFGJKM]",
+                    List.of("B", "T", "C"),
+                    "https://www.farnell.com/datasheets/1537204.pdf (TDK product guide, B = bulk, T = tape and reel, C = bulk cassette)"),
+            new Rule("Samsung CL paper tape", "CL(?:03|05|10|21|31|32|42|43|55)[CGAXWBKYZFMEJ](?:\\d{3}|\\dR\\d|R\\d{2})"
+                    + "[NABCDFGJKM][SRQPOALBCDEFGHIJK][0-9A-Z][A-Z][0-9A-Z][A-Z]",
+                    List.of("8", "C", "H", "J", "Z", "Y", "O", "3", "D", "L", "2", "7", "E", "G", "R", "W", "S", "F"),
+                    "https://m.samsungsem.com/resources/file/jp/support/product_catalog/MLCC_2512.pdf (Part Numbering, 11 Packaging: reel and tape codes, paper and embossed)"),
+            new Rule("Vishay 293D matte tin", "293D\\d{2}[0-7]X[09](?:\\d{3}|\\dR\\d)[A-E]", List.of("2TE3", "2WE3", "2DE3", "2RE3"),
+                    "https://www.vishay.com/docs/40002/293d.pdf (termination and packaging: 7 inch reel, 13 inch reel, dry pack)"),
+            new Rule("Vishay 293D tin/lead", "293D\\d{2}[0-7]X[09](?:\\d{3}|\\dR\\d)[A-E]", List.of("8T", "8W", "8D", "8R"),
+                    "https://www.vishay.com/docs/40002/293d.pdf (termination and packaging, tin/lead)"),
+            new Rule("KEMET T491", "T491[ABCDEMSTUVWX]\\d{2}[0-7][KM](?:2R5|003|004|006|010|016|020|025|035|050)A[THGNM]", List.of("7280"),
+                    "https://content.kemet.com/datasheets/KEM_T2005_T491.pdf (packaging C-Spec: blank = 7 inch reel, 7280 = 13 inch reel)"),
+            // Resistors
+            new Rule("Panasonic ERA 0201", "ERA-?1A[RPEHK][WBCD](?:\\d{3,4})", List.of("C"),
+                    "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf (C = pressed carrier tape, 2 mm pitch)"),
+            new Rule("Panasonic ERA 0402", "ERA-?2A[RPEHK][WBCD](?:\\d{3,4})", List.of("X"),
+                    "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf (X = punched carrier tape, 2 mm pitch)"),
+            new Rule("Panasonic ERA 0603-1206", "ERA-?(?:3A|6A|8A)[RPEHK][WBCD](?:\\d{3,4})", List.of("V"),
+                    "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf (V = punched carrier tape, 4 mm pitch)"),
+            new Rule("Vishay TNPW 0201-0402", "TNPW(?:0201|0402)(?:\\d+[RKM]\\d*|[RKM]\\d+)[BDF][HEXY]", List.of("ED"),
+                    "https://docs.rs-online.com/3272/A700000015009971.pdf (doc 28758: ED = 10000 pieces, 180 mm reel, 2 mm pitch)"),
+            new Rule("Vishay TNPW 0603-1210", "TNPW(?:0603|0805|1206|1210)(?:\\d+[RKM]\\d*|[RKM]\\d+)[BDF][HEXY]", List.of("EA"),
+                    "https://docs.rs-online.com/3272/A700000015009971.pdf (doc 28758: EA = 5000 pieces, 180 mm reel, 4 mm pitch)"),
+            new Rule("Vishay TNPW 0603-1210 13 inch", "TNPW(?:0603|0805|1206|1210)(?:\\d+[RKM]\\d*|[RKM]\\d+)[BDF][HE]", List.of("EC"),
+                    "https://docs.rs-online.com/3272/A700000015009971.pdf (doc 28758: EC = 20000 pieces, 330 mm reel, only for 25 and 50 ppm)"),
+            new Rule("Vishay MRS", "MRS(?:16|25)000C\\d{4}F", List.of("RP", "CT", "C1"),
+                    "https://docs.rs-online.com/b69a/A700000015807037.pdf (doc 28724: RP reel, CT and C1 fan-folded tape in a box)"),
+            new Rule("Vishay PTN", "PTN\\d{4}[DEHKLY](?:\\d{4}|\\d+R\\d*|R\\d+)[ABDFGJ][BGS]", List.of("BS", "W0", "WS", "T0", "T1", "T3", "T5", "TF", "TS"),
+                    "https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/PTN_SMD-Resistor-High-Precision-Series_(VISHAY).pdf (doc 60026 packaging table, single-lot codes not listed)"),
+            new Rule("Susumu RG", "RG(?:0603|1005|1608|2012|3216)[VNPQR]-(?:\\d{3,4}|\\d+R\\d*|R\\d+)-[WBD]", List.of("-T5", "-T10"),
+                    "https://rhopointcomponents.com/download/susumu-rg-series-datasheet (T5 = 5000, T10 = 10000 pieces)"),
+            new Rule("Walsin WR", "WR(?:10|12|08|06|04)[XW](?:\\d{3,4}|\\d+R\\d*|R\\d+)[FJ]", List.of("TL", "QL", "GL", "DL", "TLJ", "QLJ", "GLJ", "DLJ"),
+                    "https://www.farnell.com/datasheets/3744488.pdf (packaging T 7 inch, Q 10 inch, G 13 inch, D 7 inch 20k; L = Sn termination, J = AEC-Q200 marker)"),
+            new Rule("Kamaya RMC", "RMC(?:16S|16|10|18|14|12|01)-?(?:\\d{3,4}|\\d+R\\d*|R\\d+)[FGJ]", List.of("T", "TP", "TH", "B", "BA"),
+                    "https://assets.sourcengine.com/datasheets/d93d5be0-ca8c-489f-97d4-a301ac83fd27.pdf (B bulk, T tape and reel, TP plastic, TH 2 mm pitch, BA bulk cartridge)")
+            // ===== END passive vendors ====================================================================
     );
 
     private static final List<Pattern> PATTERNS = RULES.stream().map(Rule::pattern).toList();

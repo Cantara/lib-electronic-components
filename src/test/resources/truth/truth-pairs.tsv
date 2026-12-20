@@ -286,26 +286,3 @@ capacitor	GRM188R71H104KA93D	GRM188R71H104MA93D	NOT_EQUIVALENT	https://pim.murat
 capacitor	GRM1885C1H101GA01D	GRM1885C1H101JA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: tolerance G=2% vs J=5%, 100 pF C0G
 capacitor	GRM1885C1H101FA01D	GRM1885C1H101JA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: tolerance F=1% vs J=5%, 100 pF C0G
 capacitor	GRM1555C1H1R0BA01D	GRM1555C1H1R0CA01D	NOT_EQUIVALENT	https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/SMD-EN_PDF_CERAMICCAPACITORSMD	Murata GRM: tolerance B=+-0.1pF vs C=+-0.25pF, 1.0 pF C0G
-logic	SN74HC00	SN74AHC00	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74ahc00.pdf	HC00 VCC 2-6 V (sn74hc00) vs AHC00 VCC 2-5.5 V: a 6 V supply is outside AHC00 range
-logic	SN74HC04	SN74HCT04	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hct04.pdf	HCT04 VCC 4.5-5.5 V with TTL-level inputs vs HC04 VCC 2-6 V with CMOS-level inputs (VIH 3.15 V at 4.5 V)
-logic	SN74HC04	SN74LS04	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74ls04.pdf	LS04 bipolar VCC 4.75-5.25 V (SN74 grade) vs HC04 CMOS 2-6 V; HC04 VIH 3.15 V at 4.5 V vs LS04 VIH 2 V
-logic	SN74HC04	SN74HC00	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc04.pdf	HC04 = hex inverter, HC00 = quadruple 2-input NAND
-logic	SN74HC244	SN74HC245	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc245.pdf	HC245 = octal bus transceiver (two-way), HC244 = octal buffer and line driver (sn74hc244)
-logic	SN74LVC1G00DBVR	SN74LVC00AD	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74lvc1g00.pdf	LVC1G00 single gate, 5-pin SOT-23 (DBV); LVC00A quadruple gate, 14-pin SOIC
-logic	SN74LVC1G00DBVR	SN74LVC2G00DCTR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74lvc2g00.pdf	LVC2G00 is a dual 2-input NAND gate; LVC1G00 is a single gate
-logic	SN74HC00N	SN74HC00DR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc00.pdf	ordering table: N = PDIP (14), DR = SOIC (D) 14: different package
-logic	SN74HC00DR	SN74HC00PWR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc00.pdf	ordering table: DR = SOIC (D) 14, PWR = TSSOP (PW) 14: different package
-logic	CD4011BE	CD4001BE	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/cd4001b.pdf	CD4011B quad 2-input NAND (cd4011b) vs CD4001B quad 2-input NOR
-logic	CD4069UBE	CD4011BE	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/cd4069ub.pdf	CD4069UB = hex inverter, CD4011B = quad 2-input NAND
-logic	CD4066BE	CD74HC4066E	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/cd74hc4066.pdf	CD74HC4066 supply 2-10 V (high-speed CMOS) vs CD4066B VDD 3-18 V (cd4066b); same function number, different series
-logic	CD4011BE	CD4011BM	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/cd4011b.pdf	ordering table: BE = PDIP (N) 14, BM = SOIC (D) 14: different package
-logic	MC74HC00ADG	MC74HC00ADTR2G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/mc74hc00a-d.pdf	ordering table: ADG = SOIC-14 NB, ADTR2G = TSSOP-14: different package
-logic	SN54HC00J	SN74HC00N	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/sn74hc00.pdf	SN54HC00 -55 to 125 C CDIP (J) vs SN74HC00 -40 to 85 C PDIP (N)
-logic	SN74LVC00ADR	SN74LVC00ADT	EQUIVALENT	https://ti.com/lit/ml/slyb236/slyb236.pdf	both SOIC (D) 14 LVC00A; SLYB236: R = large tape and reel, T = small tape and reel
-logic	SN74LVC00ADR	SN74LVC00ADRG4	EQUIVALENT	https://ti.com/lit/ml/slyb236/slyb236.pdf	SLYB236 question 2: no difference in performance between a device labelled G4 and the same without it
-logic	SN74LVC1G00DCKR	SN74LVC1G00DCKRG4	EQUIVALENT	https://ti.com/lit/ml/slyb236/slyb236.pdf	both SC70 (DCK) 5 pin; SLYB236: G4 suffix makes no difference in performance
-logic	SN74LS00N	SN74LS00NE4	EQUIVALENT	https://ti.com/lit/ml/slyb236/slyb236.pdf	both PDIP (N) 14 tube of 25 (sn74ls00 table); SLYB236: E4 suffix makes no difference in performance
-logic	SN74HC138DRE4	SN74HC138DRG4	EQUIVALENT	https://ti.com/lit/ml/slyb236/slyb236.pdf	both SOIC (D) 16 reel of 2500 (sn74hc138 table); SLYB236: E4 and G4 make no difference in performance
-logic	SN74HC574PWR	SN74HC574PWRG4	EQUIVALENT	https://ti.com/lit/ml/slyb236/slyb236.pdf	both TSSOP (PW) 20 reel of 2000 (sn74hc574 table); SLYB236: G4 makes no difference
-logic	CD4011BE	CD4011BEE4	EQUIVALENT	https://ti.com/lit/ml/slyb236/slyb236.pdf	both PDIP (N) 14 (cd4011b table); SLYB236: E4 suffix makes no difference in performance
-logic	CD74HC00M96	CD74HC00M96G4	EQUIVALENT	https://ti.com/lit/ml/slyb236/slyb236.pdf	both SOIC (D) 14 reel of 2500 (cd74hc00 table); SLYB236: G4 makes no difference

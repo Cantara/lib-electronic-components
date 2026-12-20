@@ -89,6 +89,18 @@ public class ResistorSimilarityCalculator implements ComponentSimilarityCalculat
                     both ? new SpecValue<>(tol2.getAsDouble(), SpecUnit.PERCENTAGE) : null);
         }
 
+        // Temperature coefficient: only the vendors whose document lists a TCR code read one. Scored when both parts
+        // read it (a part with no TCR code is a plain spec gap, not a mismatch). The replacement must not have a
+        // larger coefficient than the original: a looser one is held below the acceptance threshold.
+        OptionalDouble tcr1 = ResistorValueExtractor.tcrPpm(mpn1);
+        OptionalDouble tcr2 = ResistorValueExtractor.tcrPpm(mpn2);
+        if (tcr1.isPresent() && tcr2.isPresent()) {
+            score.add(metadata.getSpecConfig("temperatureCoefficient"),
+                    new SpecValue<>(tcr1.getAsDouble(), SpecUnit.PPM),
+                    new SpecValue<>(tcr2.getAsDouble(), SpecUnit.PPM));
+            score.holdBelowMinimumIf(tcr2.getAsDouble() > tcr1.getAsDouble());
+        }
+
         double similarity = score.result();
         logger.debug("Resistor similarity: {}", similarity);
         return similarity;
