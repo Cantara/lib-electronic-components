@@ -286,6 +286,12 @@ ComponentType type = ComponentTypeDetector.determineComponentType("ADXL345");  /
 
 
 
+## Pin compatibility
+
+`PinCompatibility.classify(mpnA, mpnB)` says how an alternative differs at the PCB (same footprint and pinout, same footprint with
+another pinout, new footprint with the same pin functions, similar only) for the families that have a document-backed pin
+signature, and answers `UNKNOWN` for the rest. See [PIN-COMPAT.md](PIN-COMPAT.md).
+
 ## Manufacturer Coverage
 
 The library supports **133 manufacturers** with dedicated handlers for MPN parsing, type detection, and component matching:
