@@ -18,8 +18,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | 198 | 47 | 151 | 57/151 | 38/47 | 57/151 | 38/47 | 43/151 | 38/47 | 43/151 | 38/47 |
 | mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
 | opamp | 354 | 148 | 206 | 54/206 | 72/148 | 43/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
-| resistor | 299 | 93 | 206 | 42/206 | 56/93 | 42/206 | 56/93 | 17/206 | 56/93 | 17/206 | 56/93 |
-| transistor | 299 | 82 | 217 | 42/217 | 67/82 | 42/217 | 67/82 | 40/217 | 67/82 | 40/217 | 67/82 |
+| resistor | 299 | 93 | 206 | 38/206 | 56/93 | 38/206 | 56/93 | 13/206 | 56/93 | 13/206 | 56/93 |
+| transistor | 299 | 82 | 217 | 42/217 | 67/82 | 42/217 | 67/82 | 10/217 | 67/82 | 10/217 | 67/82 |
 | voltage_regulator | 325 | 87 | 238 | 47/238 | 71/87 | 47/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
 | xvendor-logic | 36 | 32 | 4 | 3/4 | 29/32 | 3/4 | 29/32 | 0/4 | 11/32 | 0/4 | 11/32 |
@@ -27,12 +27,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3212 | 884 | 2328 | 516/2328 | 613/884 | 502/2328 | 613/884 | 185/2328 | 585/884 | 176/2328 | 585/884 |
-| **ALL excluding easy-* and xvendor-*** | 2605 | 768 | 1837 | 502/1837 | 574/768 | 490/1837 | 574/768 | 184/1837 | 568/768 | 175/1837 | 568/768 |
+| **ALL** | 3212 | 884 | 2328 | 512/2328 | 613/884 | 498/2328 | 613/884 | 151/2328 | 585/884 | 142/2328 | 585/884 |
+| **ALL excluding easy-* and xvendor-*** | 2605 | 768 | 1837 | 498/1837 | 574/768 | 486/1837 | 574/768 | 150/1837 | 568/768 | 141/1837 | 568/768 |
 
 ## Misclassified at t=0.75
 
-484 of 3212 pairs.
+450 of 3212 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -123,7 +123,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | led | `C503B-ACS-CX0Z0251` | `C503B-ACS-CX0Z0341` | NOT_EQUIVALENT | 1.0000 | 162 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
 | false equivalence | led | `C503B-ACS-CY0Z0251` | `C503B-ACS-CY0Z0341` | NOT_EQUIVALENT | 1.0000 | 163 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
 | false equivalence | led | `C503B-ACN-CX0Z0251` | `C503B-ACN-CX0Z0341` | NOT_EQUIVALENT | 1.0000 | 164 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
-| false equivalence | led | `C503B-RBS-CW0Z0AA1` | `C503B-RBS-CX0Y0AA1` | NOT_EQUIVALENT | 0.9918 | 166 | Cree C503B red order code table: 15 degree vs 23/30 degree viewing angle series |
+| false equivalence | led | `C503B-RBS-CW0Z0AA1` | `C503B-RBS-CX0Y0AA1` | NOT_EQUIVALENT | 0.9918 | 166 | Cree C503B red order code table: same 23 degree viewing angle and package; Iv range 3000-12000 mcd vs 4180-8200 mcd (a different selection; replacing CW0Z by the narrower CX0Y is acceptable one way, the labels are symmetric) |
 | missed equivalent | logic | `MC14017B` | `CD4017B` | EQUIVALENT | 0.0000 | 205 | onsemi MC14017B feature list states "Pin-for-Pin Replacement for CD4017B" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14040B` | `CD4040B` | EQUIVALENT | 0.0000 | 208 | onsemi MC14040B feature list states "Pin-for-Pin Replacement for CD4040B" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14051B` | `CD4051B` | EQUIVALENT | 0.0000 | 212 | onsemi MC14051B feature list states "Pin-for-Pin Replacement for CD4051, CD4052, and CD4053" (cross-vendor, same function and pinout) |
@@ -226,9 +226,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | resistor | `RL1206FR-070R1L` | `RL1206FR-100R1L` | EQUIVALENT | 0.3467 | 42 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
 | missed equivalent | resistor | `RL0603JR-070R1L` | `RL0603JR-130R1L` | EQUIVALENT | 0.3467 | 43 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
 | missed equivalent | resistor | `RL1210FR-070R12L` | `RL1210FR-130R12L` | EQUIVALENT | 0.3500 | 44 | Yageo RL: only taping reel code differs (7/10/13 inch paper reel per ordering key and Table 3); size, tolerance, value same |
-| false equivalence | resistor | `MRS16000C5119FCT00` | `MRS16000C5129FCT00` | NOT_EQUIVALENT | 1.0000 | 59 | Vishay MRS16/MRS25 part-number key: value 51.1 vs 51.2 ohm (3 digits + multiplier 9=1e-1) |
-| false equivalence | resistor | `PTN1206E1002BBT1` | `PTN1206E1002BST1` | NOT_EQUIVALENT | 1.0000 | 74 | Vishay PTN Global Part Number key: termination B=Sn63 solder wraparound vs S=pure matte tin |
-| false equivalence | resistor | `PTN1206E1002BBT1` | `PTN1206E1002BGT1` | NOT_EQUIVALENT | 1.0000 | 75 | Vishay PTN Global Part Number key: termination B=Sn/Pb solder vs G=gold over Ni |
 | false equivalence | resistor | `RK73H2BTTD1003F` | `RK73H2BTTD1003D` | NOT_EQUIVALENT | 0.9920 | 80 | KOA RK73H ordering information: tolerance F=1% vs D=0.5% |
 | false equivalence | resistor | `RK73H1JTTD1002F` | `RK73H1JTTD1002D` | NOT_EQUIVALENT | 0.9920 | 86 | KOA RK73H ordering information: tolerance F=1% vs D=0.5% |
 | false equivalence | resistor | `MCR03EZPFX1002` | `MCR03EZPD1002` | NOT_EQUIVALENT | 0.9920 | 90 | ROHM MCR03 EZP product model: tolerance F=1% vs D=0.5% (and special code X TCR +-100 vs D class +-50 ppm for 100R-1M) |
@@ -327,14 +324,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | opamp | `AD825AR-REEL` | `AD825AR-REEL7` | EQUIVALENT | 0.3692 | 299 | Analog Devices AD825 ordering guide: 13-inch REEL vs 7-inch REEL7, same part |
 | false equivalence | transistor | `BC849B` | `BC850B` | NOT_EQUIVALENT | 0.9863 | 308 | Philips/Nexperia BC849;BC850 limiting values and marking table: VCEO 30 V (BC849) vs 45 V (BC850), both gain selection B |
 | false equivalence | transistor | `BC849C` | `BC850C` | NOT_EQUIVALENT | 0.9863 | 309 | Philips/Nexperia BC849;BC850 limiting values and marking table: VCEO 30 V vs 45 V, both gain selection C |
-| false equivalence | transistor | `BC849B` | `BC849C` | NOT_EQUIVALENT | 0.9562 | 310 | Philips/Nexperia BC849;BC850 limiting values and marking table: same 30 V type, gain selection B vs C (marking 2B vs 2C) |
-| false equivalence | transistor | `BC850B` | `BC850C` | NOT_EQUIVALENT | 0.9562 | 311 | Philips/Nexperia BC849;BC850 limiting values and marking table: same 45 V type, gain selection B vs C (marking 2F vs 2G) |
-| false equivalence | transistor | `BC849B` | `BC850C` | NOT_EQUIVALENT | 0.9425 | 312 | Philips/Nexperia BC849;BC850 limiting values and marking table: VCEO 30 V vs 45 V and gain selection B vs C |
-| false equivalence | transistor | `BC857A` | `BC857B` | NOT_EQUIVALENT | 0.9562 | 318 | NXP BC856;BC857;BC858 limiting values/hFE: gain selection A vs B |
-| false equivalence | transistor | `BC857B` | `BC857C` | NOT_EQUIVALENT | 0.9562 | 319 | NXP BC856;BC857;BC858 limiting values/hFE: gain selection B (200-450) vs C (420-800) |
-| false equivalence | transistor | `BC856A` | `BC856B` | NOT_EQUIVALENT | 0.9562 | 320 | NXP BC856;BC857;BC858 limiting values/hFE: gain selection A vs B |
-| false equivalence | transistor | `BC846A` | `BC846B` | NOT_EQUIVALENT | 0.9562 | 327 | NXP BC846/BC546 series: gain group A (110-220) vs B (200-450) |
-| false equivalence | transistor | `BC546A` | `BC546B` | NOT_EQUIVALENT | 0.9562 | 328 | NXP BC846/BC546 series: gain group A vs B |
 | missed equivalent | transistor | `BC846,215` | `BC846,235` | EQUIVALENT | 0.3556 | 336 | NXP BC846/BC546 series: packing table: same SOT23 type, only 12NC packing code differs (-215 vs -235, reel quantity 3000 vs 10000) |
 | missed equivalent | transistor | `BC846W,115` | `BC846W,135` | EQUIVALENT | 0.3600 | 337 | NXP BC846/BC546 series: packing table: -115 vs -135 only changes reel quantity, same SOT323 type |
 | missed equivalent | transistor | `BC846T,115` | `BC846T,135` | EQUIVALENT | 0.3600 | 338 | NXP BC846/BC546 series: packing table: -115 vs -135 only changes reel quantity, same SOT416 type |
@@ -361,27 +350,9 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | transistor | `BD135` | `BD139` | NOT_EQUIVALENT | 0.9863 | 27 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
 | false equivalence | transistor | `BD135` | `BD135-16` | NOT_EQUIVALENT | 0.9562 | 28 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
 | false equivalence | transistor | `BD139` | `BD139-10` | NOT_EQUIVALENT | 0.9562 | 29 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
-| false equivalence | transistor | `BD139-10` | `BD139-16` | NOT_EQUIVALENT | 0.9562 | 30 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
 | false equivalence | transistor | `BD136` | `BD136-16` | NOT_EQUIVALENT | 0.9562 | 31 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
 | false equivalence | transistor | `BD136` | `BD140` | NOT_EQUIVALENT | 0.9863 | 34 | ST BD135/136/139/140 ratings: BD135/BD139 NPN, BD136/BD140 PNP; VCEO 45 V (BD135/136) vs 80 V (BD139/140); -16 order codes are hFE group 100-250 vs 40-250 ungrouped |
-| false equivalence | transistor | `BC817-16LT1G` | `BC817-25LT1G` | NOT_EQUIVALENT | 0.9562 | 49 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
-| false equivalence | transistor | `BC817-25LT1G` | `BC817-40LT1G` | NOT_EQUIVALENT | 0.9562 | 50 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
-| false equivalence | transistor | `BC817-16LT1G` | `BC817-40LT1G` | NOT_EQUIVALENT | 0.9562 | 51 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
-| false equivalence | transistor | `BC817-16LT3G` | `BC817-25LT3G` | NOT_EQUIVALENT | 0.9562 | 52 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
-| false equivalence | transistor | `BC817-25LT3G` | `BC817-40LT3G` | NOT_EQUIVALENT | 0.9562 | 53 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
-| false equivalence | transistor | `BC817-16LT3G` | `BC817-40LT3G` | NOT_EQUIVALENT | 0.9562 | 54 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
-| false equivalence | transistor | `BC817-16LT1G` | `BC817-40LT3G` | NOT_EQUIVALENT | 0.9562 | 55 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
-| false equivalence | transistor | `BC847ALT1G` | `BC847BLT1G` | NOT_EQUIVALENT | 0.9562 | 81 | Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800 |
-| false equivalence | transistor | `BC847BLT1G` | `BC847CLT1G` | NOT_EQUIVALENT | 0.9562 | 82 | Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800 |
-| false equivalence | transistor | `BC846BLT1G` | `BC846CLT1G` | NOT_EQUIVALENT | 0.9562 | 83 | Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800 |
-| false equivalence | transistor | `BC847ALT3G` | `BC847CLT3G` | NOT_EQUIVALENT | 0.9562 | 84 | Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800 |
-| false equivalence | transistor | `BC848BLT1G` | `BC848CLT1G` | NOT_EQUIVALENT | 0.9562 | 85 | Electrical table: hFE at 2 mA group A 110-220, B 200-450, C 420-800 |
 | false equivalence | transistor | `BC549CTA` | `BC550CTA` | NOT_EQUIVALENT | 0.9863 | 106 | Max ratings: NPN VCEO BC546 65 V, BC547/BC550 45 V, BC548/BC549 30 V |
-| false equivalence | transistor | `BC547BTA` | `BC547CTA` | NOT_EQUIVALENT | 0.9562 | 110 | hFE classification: A 110-220, B 200-450, C 420-800 |
-| false equivalence | transistor | `BC547ATA` | `BC547BTA` | NOT_EQUIVALENT | 0.9562 | 111 | hFE classification: A 110-220, B 200-450, C 420-800 |
-| false equivalence | transistor | `BC546ATA` | `BC546BTA` | NOT_EQUIVALENT | 0.9562 | 112 | hFE classification: A 110-220, B 200-450, C 420-800 |
-| false equivalence | transistor | `BC548BTA` | `BC548CTA` | NOT_EQUIVALENT | 0.9562 | 113 | hFE classification: A 110-220, B 200-450, C 420-800 |
-| false equivalence | transistor | `BC549BTA` | `BC549CTA` | NOT_EQUIVALENT | 0.9562 | 114 | hFE classification: A 110-220, B 200-450, C 420-800 |
 | false equivalence | transistor | `BC547CBU` | `BC550CBU` | NOT_EQUIVALENT | 1.0000 | 115 | BC549/BC550 are low-noise types (noise figure spec) with VEBO 5 V; BC547 has VEBO 6 V and no noise figure limit; BC548 vs BC549 same VCEO 30 V |
 | false equivalence | transistor | `BC548CTA` | `BC549CTA` | NOT_EQUIVALENT | 1.0000 | 116 | BC549/BC550 are low-noise types (noise figure spec) with VEBO 5 V; BC547 has VEBO 6 V and no noise figure limit; BC548 vs BC549 same VCEO 30 V |
 | missed equivalent | transistor | `TIP42C` | `TIP42CTU` | EQUIVALENT | 0.0000 | 123 | onsemi/Fairchild TIP42C ordering table: same TO-220 PNP device, bulk vs rail only |
@@ -492,7 +463,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-logic | `74HC125PW,118` | `MC74HC125ADTR2G` | EQUIVALENT | 0.7400 | 165 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Nexperia 74HC125PW,118 listed as Direct replacement for onsemi MC74HC125ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC125D,652` | `MC74HC125ADR2G` | EQUIVALENT | 0.7400 | 166 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Nexperia 74HC125D,652 listed as Direct replacement for onsemi MC74HC125ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC125T14-13` | `MC74HC125ADTR2G` | EQUIVALENT | 0.7400 | 167 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Diodes Inc 74HC125T14-13 listed as Direct replacement for onsemi MC74HC125ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| false equivalence | resistor | `CRCW0603562RFKEA` | `CRCW0603560RFKEA` | NOT_EQUIVALENT | 1.0000 | 7 | Vishay CRCW: resistance field 562R vs 560R |
 | false equivalence | resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9920 | 12 | Vishay CRCW: tolerance J=5%/N=200ppm vs F=1%/K=100ppm |
 | false equivalence | resistor | `ERJ-3EKF1002V` | `ERJ-3RBD1002V` | NOT_EQUIVALENT | 0.9920 | 23 | Panasonic: tolerance F=1% (3EK) vs D=0.5% (3R series, TCR B=50ppm) |
 | false equivalence | resistor | `ERJ-3RBD1002V` | `ERJ-3RED1002V` | NOT_EQUIVALENT | 1.0000 | 24 | Panasonic ERJ3R: TCR code B=+-50ppm vs E=+-100ppm |
@@ -503,10 +473,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | diode | `1N4001` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 68 | VRRM 50 V vs 1000 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N5817` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 69 | VRRM 20 V vs 40 V |
 | false equivalence | diode | `1N5818` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 70 | VRRM 30 V vs 40 V |
-| false equivalence | transistor | `BC547A` | `BC547B` | NOT_EQUIVALENT | 0.9562 | 140 | hFE group A 110-220 vs group B 200-450 at Ic 2 mA |
-| false equivalence | transistor | `BC547B` | `BC547C` | NOT_EQUIVALENT | 0.9562 | 141 | hFE group B 200-450 vs group C 420-800 |
-| false equivalence | transistor | `BC847A` | `BC847B` | NOT_EQUIVALENT | 0.9562 | 156 | hFE group A 110-220 vs B 200-450 |
-| false equivalence | transistor | `BC847B` | `BC847C` | NOT_EQUIVALENT | 0.9562 | 157 | hFE group B 200-450 vs C 420-800 |
 | false equivalence | mosfet | `IRF510` | `IRF520` | NOT_EQUIVALENT | 0.9836 | 169 | both 100 V N-ch TO-220AB; Rds(on) 0.54 vs 0.27 ohm (IRF510 doc 91015) |
 | false equivalence | mosfet | `IRF520` | `IRF530` | NOT_EQUIVALENT | 0.9836 | 170 | Rds(on) 0.27 vs 0.16 ohm, both 100 V TO-220AB (IRF520 doc 91017) |
 | false equivalence | mosfet | `IRF530` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 171 | Rds(on) 0.16 vs 0.077 ohm, Qg 26 vs 72 nC (IRF530 doc 91019) |
@@ -523,7 +489,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-190/3212 pairs.
+194/3212 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -626,13 +592,16 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | diode | `1N5820` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | transistor | `BC849B` | `BC850B` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | transistor | `BC849C` | `BC850C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
-| transistor | `BC849B` | `BC850C` | NOT_EQUIVALENT | 0.9425 | 0.0000 |
+| transistor | `BC849B` | `BC850C` | NOT_EQUIVALENT | 0.7400 | 0.0000 |
 | transistor | `BC856B` | `BC857B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC857B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC856B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
-| transistor | `BC857C` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
+| transistor | `BC857C` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.7400 |
 | transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
 | transistor | `BD135` | `BD139` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `BD135` | `BD135-16` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
+| transistor | `BD139` | `BD139-10` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
+| transistor | `BD136` | `BD136-16` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
 | transistor | `BD136` | `BD140` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | transistor | `BC846ALT1G` | `BC847ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC847ALT1G` | `BC848ALT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
@@ -664,6 +633,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | `LM2904VQPWRG4` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
 | xvendor-opamp | `LM2904BIDR` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
 | xvendor-opamp | `LM2904BAIDR` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
+| xvendor-transistor | `BC857` | `BC857BLT1G` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
 | resistor | `CRCW0603562RFKEA` | `CRCW0603562RJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
 | resistor | `RC0603FR-0756RL` | `RC0603JR-0756RL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
@@ -730,8 +700,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | memory | 43/151 | 22-36% | 38/47 | 67-90% |
 | mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
 | opamp | 0/206 | 0-2% | 72/148 | 41-57% |
-| resistor | 17/206 | 5-13% | 56/93 | 50-70% |
-| transistor | 40/217 | 14-24% | 67/82 | 72-89% |
+| resistor | 13/206 | 4-10% | 56/93 | 50-70% |
+| transistor | 10/217 | 3-8% | 67/82 | 72-89% |
 | voltage_regulator | 0/238 | 0-2% | 71/87 | 72-88% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
 | xvendor-logic | 0/4 | 0-49% | 11/32 | 20-52% |
@@ -739,8 +709,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 185/2328 | 7-9% | 585/884 | 63-69% |
-| **ALL excluding easy-* and xvendor-*** | 184/1837 | 9-11% | 568/768 | 71-77% |
+| **ALL** | 151/2328 | 6-8% | 585/884 | 63-69% |
+| **ALL excluding easy-* and xvendor-*** | 150/1837 | 7-10% | 568/768 | 71-77% |
 
 ## Exceptions thrown by the library
 

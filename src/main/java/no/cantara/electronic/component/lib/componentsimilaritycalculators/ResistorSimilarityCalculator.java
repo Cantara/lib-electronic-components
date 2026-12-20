@@ -72,6 +72,22 @@ public class ResistorSimilarityCalculator implements ComponentSimilarityCalculat
             return UndecodedPartScore.score(mpn1, mpn2);
         }
 
+        // Both values are read exactly from the numbering documents (3 or 4 significant digits and a multiplier),
+        // so two different values are two different parts: the 1 % tolerance rule of the metadata, meant for
+        // measured values, must not make 51.1 ohm and 51.2 ohm (Vishay MRS16, doc 28724) the same part.
+        if (ohms1.isPresent() && ohms2.isPresent()
+                && Math.abs(ohms1.getAsDouble() - ohms2.getAsDouble()) > 1e-9 * Math.max(Math.abs(ohms1.getAsDouble()), Math.abs(ohms2.getAsDouble()))) {
+            return 0.0;
+        }
+
+        // Termination (Vishay PTN: B Sn/Pb solder, G gold, S matte tin): a different or unreadable termination is a
+        // different part. Scored only when at least one part reads one.
+        Optional<String> term1 = ResistorValueExtractor.terminationCode(mpn1);
+        Optional<String> term2 = ResistorValueExtractor.terminationCode(mpn2);
+        if ((term1.isPresent() || term2.isPresent()) && !term1.equals(term2)) {
+            return 0.0;
+        }
+
         GatedSpecScore score = new GatedSpecScore(profile);
         score.add(metadata.getSpecConfig("package"),
                 size1.isPresent() && size2.isPresent() ? new SpecValue<>(size1.get(), SpecUnit.NONE) : null,

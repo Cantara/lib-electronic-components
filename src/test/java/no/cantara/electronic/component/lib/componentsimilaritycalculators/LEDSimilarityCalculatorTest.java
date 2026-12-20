@@ -131,6 +131,19 @@ class LEDSimilarityCalculatorTest {
         assertTrue(score("C503B-RAS-CY0Z0AA", "C503B-RAS-CY0B0AA") < MIN);
     }
 
+    @Test
+    @DisplayName("C503B RBS CW0Z and CX0Y have the same 23 degree angle: only the intensity bin and its direction differ")
+    void c503bSameAngleDifferentIntensityBin() {
+        // C503B-RxS order code table: both rows are 23 degrees, CW0Z 3000-12000 mcd, CX0Y 4180-8200 mcd
+        assertEquals(23.0, LEDPartNumberDecoder.decode("C503B-RBS-CW0Z0AA1").viewingAngleDeg().getAsDouble());
+        assertEquals(23.0, LEDPartNumberDecoder.decode("C503B-RBS-CX0Y0AA1").viewingAngleDeg().getAsDouble());
+        assertTrue(score("C503B-RBS-CW0Z0AA1", "C503B-RBS-CX0Y0AA1") >= MIN);
+        assertTrue(score("C503B-RBS-CX0Y0AA1", "C503B-RBS-CW0Z0AA1") < MIN);
+        // 15 degree (RA) against 23 degree (RB) is another angle: below the minimum both ways
+        assertTrue(score("C503B-RAS-CY0Z0AA1", "C503B-RBS-CW0Z0AA1") < MIN);
+        assertTrue(score("C503B-RBS-CW0Z0AA1", "C503B-RAS-CY0Z0AA1") < MIN);
+    }
+
     @ParameterizedTest(name = "{0} -> {1}")
     @DisplayName("packaging codes of the documents are the same device")
     @CsvSource(delimiter = '|', value = {

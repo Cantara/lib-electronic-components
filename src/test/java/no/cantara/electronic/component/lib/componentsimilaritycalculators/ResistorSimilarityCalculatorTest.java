@@ -231,4 +231,39 @@ class ResistorSimilarityCalculatorTest {
                     "Same size should have higher similarity than different sizes");
         }
     }
+
+    @Nested
+    @DisplayName("Exact values and terminations read from the Vishay numbering tables")
+    class VishayNumberingTests {
+
+        @Test
+        @DisplayName("MRS16 5119 (51.1 ohm) and 5129 (51.2 ohm) are different values, not within a 1 % tolerance")
+        void mrsDifferentValue() {
+            // Vishay doc 28724: 3 digit value plus multiplier 9 = 10^-1, so 511 -> 51.1 ohm and 512 -> 51.2 ohm
+            assertEquals(0.0, calculator.calculateSimilarity("MRS16000C5119FCT00", "MRS16000C5129FCT00", registry));
+            assertEquals(0.0, calculator.calculateSimilarity("MRS16000C5129FCT00", "MRS16000C5119FCT00", registry));
+        }
+
+        @Test
+        @DisplayName("MRS16 packaging code only: still the same part")
+        void mrsPackagingOnly() {
+            assertTrue(calculator.calculateSimilarity("MRS16000C5119FCT00", "MRS16000C5119FRP00", registry) >= 0.9);
+        }
+
+        @Test
+        @DisplayName("PTN termination B (Sn63 solder), G (gold) and S (matte tin) are different parts")
+        void ptnTermination() {
+            // Vishay doc 60026, Global Part Number Information, TERMINATION column
+            for (String other : new String[]{"PTN1206E1002BGT1", "PTN1206E1002BST1"}) {
+                assertEquals(0.0, calculator.calculateSimilarity("PTN1206E1002BBT1", other, registry), other);
+                assertEquals(0.0, calculator.calculateSimilarity(other, "PTN1206E1002BBT1", registry), other);
+            }
+        }
+
+        @Test
+        @DisplayName("PTN reel quantity code only: still the same part")
+        void ptnPackagingOnly() {
+            assertTrue(calculator.calculateSimilarity("PTN1206E1002BBT1", "PTN1206E1002BBT5", registry) >= 0.9);
+        }
+    }
 }

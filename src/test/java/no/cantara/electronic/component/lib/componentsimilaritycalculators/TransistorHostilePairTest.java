@@ -151,12 +151,27 @@ class TransistorHostilePairTest {
     @CsvSource({
             "TIP31C,  TIP31CG,   onsemi TIP31/TIP32 ordering table: G is Pb-free",
             "BD139,   BD139G,    onsemi BD135/137/139 ordering table",
-            "BD140,   BD14016STU, onsemi BD136/138/140 ordering table: gain group 16 in a tube",
+            // BD140 vs BD14016STU left this table: group 16 (hFE 100-250) is a narrower guaranteed range than the
+            // ungrouped BD140 (40-250), so the ungrouped part is no replacement for it (see gainGroupRanges below).
             "BC337-25, BC337-25, Diotec BC337/BC338: the same gain group",
     })
     void sameTypeOtherPackingDirect(String a, String b, String why) {
         assertTrue(direct(a, b) >= 0.9, "direct " + a + " -> " + b + " = " + direct(a, b) + ": " + why);
         assertTrue(direct(b, a) >= 0.9, "direct " + b + " -> " + a + " = " + direct(b, a) + ": " + why);
+    }
+
+    @ParameterizedTest(name = "{0} replaced by {1}: {2}")
+    @DisplayName("Different hFE group, or an ungrouped part replacing a grouped one, is held below 0.75")
+    @CsvSource({
+            "BD139-10, BD139-16, ST BD135/136/139/140: group 10 is hFE 63-160, group 16 is 100-250",
+            "BD139-16, BD139-10, ST BD135/136/139/140: group 16 is hFE 100-250, group 10 is 63-160",
+            "BD140-16, BD140-10, ST BD135/136/139/140: PNP groups 16 (100-250) and 10 (63-160)",
+            "BD139-16, BD139,    ST BD135/136/139/140: ungrouped is hFE 40-250, wider than group 16 (100-250)",
+            "BD14016STU, BD140STU, onsemi BD136/138/140 ordering table: group 16 replaced by ungrouped 40-250",
+    })
+    void gainGroupRanges(String original, String candidate, String why) {
+        assertTrue(direct(original, candidate) < 0.75,
+                "direct = " + direct(original, candidate) + ": " + why);
     }
 
     @ParameterizedTest(name = "{0} replaced by {1}: {2}")
