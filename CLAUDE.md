@@ -249,7 +249,7 @@ The similarity system has been significantly enhanced with a **metadata-driven a
 | VoltageRegulatorSimilarityCalculator | ✅ | - | regulatorType, outputVoltage, polarity, currentRating, package | regulatorType, outputVoltage, polarity |
 | OpAmpSimilarityCalculator | ✅ | #116 | configuration, family, package | configuration |
 | MemorySimilarityCalculator | ✅ | #117 | memoryType, capacity, interface, package | memoryType, capacity |
-| LEDSimilarityCalculator | ✅ | #118 | color, family, brightness, package | color |
+| LEDSimilarityCalculator | ✅ | #118, S17 | colour family, package (critical); viewing angle, minimum intensity (high, directional); forward-voltage group; decoded by `LEDPartNumberDecoder` | colour, package |
 | ConnectorSimilarityCalculator | ✅ | pre-existing | pinCount, pitch, family, mountingType | pinCount, pitch |
 | LogicICSimilarityCalculator | ✅ | #119 | function, series, technology, package | function |
 | SensorSimilarityCalculator | ✅ | #120 | sensorType, family, interface, package | sensorType |

@@ -156,13 +156,13 @@ public class ComponentMatchingTest {
 
     @Test
     void testLEDAlternatives() {
-        // Standard LEDs
-        assertHighSimilarity("TLHR5400", "TLHR5401", "Same LED different bin");
-        assertHighSimilarity("LG R971", "LG R971-KN", "Same LED with/without suffix");
-
-        // RGB LEDs
-        assertHighSimilarity("CLVBA-FKA", "CLVBA-FKB", "Same RGB LED different bins");
+        // No document read lists TLHR5400/5401, LG R971 or CLVBA bins as interchangeable (S17): undecoded parts score
+        // as capped string similarity, never as a replacement.
+        assertLowSimilarity("TLHR5400", "TLHR5401", "Undecoded LED family: capped score");
+        assertLowSimilarity("LG R971", "LG R971-KN", "Undecoded LED suffix: capped score");
+        assertLowSimilarity("CLVBA-FKA", "CLVBA-FKB", "Undecoded RGB LED bins: capped score");
         assertLowSimilarity("CLVBA-FKA", "CLVBA-FCA", "Different color temperatures");
+        assertHighSimilarity("TLHR5400", "TLHR5400", "Same LED");
     }
 
     @Test

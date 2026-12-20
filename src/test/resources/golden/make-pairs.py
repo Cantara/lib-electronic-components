@@ -985,6 +985,54 @@ n_before_passive = len(pairs)
 for a, b in passive_vendor_pairs():
     add(a, b)
 n_passive = len(pairs) - n_before_passive
+def led_pairs():
+    """LED pairs (LEDPartNumberDecoder, S17): every table part against the next one, colour and package
+    mismatches, viewing angle, the intensity bins in both directions, the packaging codes of the cited documents,
+    unknown against known, unknown against unknown. Part numbers are not in corpus-mpns.txt (pair rows only)."""
+    P = []
+    kb = ["APT1608CGCK", "APT1608QBC/D", "APT1608SECK", "APT1608SGC", "APT2012QBC/D", "APT2012SECK", "APT2012SGC",
+          "APT2012SURCK", "APT2012SYCK", "APT2012YC", "APT3216SGC", "APTD3216CGCK", "APTD3216SURCK", "APTD3216ZGCK",
+          "WP710A10ID", "WP710A10SGD", "WP7113EC", "WP7113ID", "WP7113QBC/D", "WP7113SEC/J3", "WP7113SRD/D", "WP7113YD"]
+    hsm = ["HSMG-C110", "HSMG-C120", "HSMG-C150", "HSMG-C170", "HSMG-C177", "HSMG-C190", "HSMG-C191", "HSMG-C197",
+           "HSMG-C265", "HSMS-C110", "HSMS-C150", "HSMS-C190", "HSMD-C110", "HSMD-C190", "HSMY-C110", "HSMY-C190",
+           "HSMH-C110", "HSMH-C150", "HSMH-C190", "HSMH-C265"]
+    vlm = ["VLMS1300-GS08", "VLMO1300-GS08", "VLMY1300-GS08", "VLMY1301-GS08", "VLMG1300-GS08", "VLMTG1300-GS08",
+           "VLMB1300-GS08", "VLMB1310-GS08"]
+    hl = ["HLMP-4700", "HLMP-4700-C0000", "HLMP-4700-C0001", "HLMP-4700-C0002", "HLMP-4700-C00A1", "HLMP-4700-D0000",
+          "HLMP-4700-CD000", "HLMP-4700-CD0FH", "HLMP-4700-CB000", "HLMP-4700-A0000", "HLMP-4719", "HLMP-4719-A0000",
+          "HLMP-4719-A0002", "HLMP-4719-B0000", "HLMP-4740", "HLMP-4740-A0001", "HLMP-4740-C0000", "HLMP-1700",
+          "HLMP-1700-B0000", "HLMP-1700-B00BH", "HLMP-1700-B0001", "HLMP-1719-A0000", "HLMP-1790-A0000",
+          "HLMP-1790-A0002", "HLMP-1790-AB0FH"]
+    c5 = ["C503B-RAS-CY0B0AA1", "C503B-RAS-CY0B0AA2", "C503B-RAS-CY0Z0AA1", "C503B-RAN-CY0B0AA1", "C503B-RBS-CW0Z0AA1",
+          "C503B-RCS-CX0Y0AA2", "C503B-AAS-CY0B0251", "C503B-AAS-CY0B0252", "C503B-ACN-CX0Y0341", "C503B-ACN-CX0Y0342",
+          "C503B-ABS-CW0X0341", "C503B-RAS-CY0B0AA3", "C503B-RAS-CZ0Z0AA1"]
+    rest = ["LG M676-N2Q1-24", "LP M676-L1M2-25", "LSY T676-P2R1-1-0+Q2S1-35", "TLCR5800", "TLCR5800-AS21",
+            "TLCY5800", "SML-D12Y3W", "SML-D12Y3WT86", "SML-D12FW", "SML-D12FWT86", "SML-D12Y1WT86",
+            "19-217/BHC-ZL1M2RY/3T", "19-217/G7C-AL1M2B/3T", "LTST-C190KRKT", "LTST-C190KGKT", "LTST-C150CKT",
+            "LTST-C170KRKT", "TLHR5400", "TLHR5401", "WP7113MGC", "APTL3216SGC"]
+    for grp in (kb, hsm, vlm, hl, c5):
+        for i, x in enumerate(grp):
+            P.append((x, grp[(i + 1) % len(grp)]))
+            P.append((grp[(i + 1) % len(grp)], x))
+            P.append((x, grp[(i + 3) % len(grp)]))
+    for i, x in enumerate(rest):
+        P.append((x, rest[(i + 1) % len(rest)]))
+        P.append((x, rest[(i + 4) % len(rest)]))
+    P += [("WP7113ID", "WP7113EC"), ("WP7113EC", "WP7113ID"), ("WP7113SRD/D", "WP7113SEC/J3"),
+          ("VLMY1300-GS08", "VLMY1301-GS08"), ("VLMY1301-GS08", "VLMY1300-GS08"),
+          ("HLMP-4700-C00", "HLMP-4700-D00"), ("HLMP-4700-D00", "HLMP-4700-C00"),
+          ("HLMP-4700-C00", "HLMP-4700-CD0"), ("HLMP-4700-CD0", "HLMP-4700-C00"),
+          ("C503B-RAS-CY0B0AA", "C503B-RAS-CY0Z0AA"), ("C503B-RAS-CY0Z0AA", "C503B-RAS-CY0B0AA"),
+          ("VLMS1300-GS08", "HSMS-C190"), ("HSMS-C190", "VLMS1300-GS08"), ("APT2012SGC", "HSMG-C170"),
+          ("HSMG-C170", "APT2012SGC"), ("VLMB1300-GS08", "APT1608QBC/D"), ("HLMP-4700-C0000", "WP7113ID"),
+          ("WP7113ID", "HLMP-4700-C0000"), ("LG M676-N2Q1-24", "APT1608SGC"), ("1N4148", "WP7113ID"),
+          ("WP7113ID", "RC0603FR-07562RL"), ("LTST-C190KRKT", "LM358")]
+    return P
+
+n_before_led = len(pairs)
+for a, b in led_pairs():
+    add(a, b)
+n_led = len(pairs) - n_before_led
 
 out = []
 out.append("# corpus-pairs.txt: part number pairs for the golden master (tab separated: A<TAB>B).")
@@ -1002,6 +1050,7 @@ out.append("#   %d voltage regulator pairs (VoltageRegulatorPartNumberDecoder: e
 out.append("#   %d op-amp pairs (OpAmpPartNumberDecoder: TI lm358, lm324, tl072, tl081, ne5532, ne5534, lmv321 and op07 orderables, onsemi LM358 ordering table, Microchip MCP6001/2/4; channel count, input stage, supply range, temperature grade, package, tube against reel, E4 and G4 variants, undecoded parts; appended after the transistor pairs, part numbers not in corpus-mpns.txt)" % n_opamp)
 out.append("#   %d tolerance pairs (tolerance letters of the Vishay CRCW, Yageo RC, Panasonic ERJ, Murata GRM and KEMET C tables: every listed letter against every other, unlisted letters, bare value against part number, cross vendor; appended last, part numbers not in corpus-mpns.txt)" % n_tolerance)
 out.append("#   %d passive vendor pairs (the vendors added to ResistorValueExtractor and CapacitorPartNumberDecoder from fetched numbering documents: value, tolerance, size, voltage, dielectric and TCR differences, packaging-only pairs, against vendors already read, unreadable forms; appended last, part numbers not in corpus-mpns.txt)" % n_passive)
+out.append("#   %d LED pairs (LEDPartNumberDecoder: every table part against its neighbours in Kingbright, Broadcom HSM and HLMP, Vishay VLM and Cree C503B, colour and package mismatches, viewing angle, intensity bins in both directions, packaging codes of the cited documents, unknown against known, unknown against unknown; appended last, part numbers not in corpus-mpns.txt)" % n_led)
 out.append("# Lines starting with # are ignored. Do not edit by hand: change make-pairs.py and regenerate.")
 for a, b in pairs:
     out.append(a + "\t" + b)

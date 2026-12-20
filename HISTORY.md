@@ -25,7 +25,7 @@ even when that type is null (call sites changed from `detectorTypeOf != null` to
 - **LED families deliberately left out**: the delivered change also typed Kingbright APT, Broadcom HLMP/HSMx, Vishay VLMx/TLC/TLH,
   Osram LG/LP M676, Lite-On LTST, Everlight 19-217, ROHM SML-D12 and Cree C503B as LEDs. That sends them to the generic LED
   calculator, which does not read colour, option or package: development false equivalences led 0/168 -> 37/168, held-out
-  8/88 -> 37/88, recall 0/26 -> 9/26. Those rules wait for the S17 LED decoder and calculator and ship with it.
+  8/88 -> 37/88, recall 0/26 -> 9/26. Those rules shipped with the S17 LED decoder and calculator.
 - Not done: LM339/LM393 (comparators, still OPAMP_TI, pinned by a test), 592D/AVX tantalum families beyond the cited sizes.
 
 ### Compatibility pairs, data first (step 1 of the compatibility-class plan, no behaviour change)
@@ -140,6 +140,43 @@ series is held at 0.74; unknown against known is 0.0. New `PackagingSuffix` rule
 - **Routing gap (not fixed here):** `ComponentTypeDetector` gives no type to `LM340`, `LM1117`, `AMS1117`, `LD1117`,
   `LM2596`, `LM2940`, `LM2937`, and `LM337*` is an op amp; `MPNUtils.calculateSimilarity` answers 0.0 for pairs of these
   although the calculator scores them correctly.
+### LED similarity: documented decoding and gated scoring (S17, behaviour change)
+
+`LEDSimilarityCalculator` no longer uses equivalence groups that no document lists (TLHR5400/5401, LG R971, LM301B,
+LW E67C, NCSW170, L130, XPERED), a colour guessed from letters in the part number, or a boost of 0.9 for two parts
+with the same prefix. The boost scored `333-2SUBC/C530-A3` against `333-2SURC/S400-A3` (blue against red) 1.0 and
+two power supplies (`HLG-240H-48B`, `LPV-60-12`) 0.9. `LEDPartNumberDecoder` reads colour family, package, viewing
+angle, minimum luminous intensity (and the upper limit of a maximum bin) and one forward-voltage group, only for
+parts of the cited documents: Kingbright WP7113, WP710A10, APT1608, APT2012, APT3216, APTD3216 (per-part tables),
+Broadcom HSMx-C110 to C265 and HLMP-4700/1700 (the part numbering system and the intensity bin tables), Vishay
+VLMx1300 and TLCR5800/TLCY5800, Cree C503B (order code table), Osram LG M676 and LP M676, Rohm SML-D12Y3W/FW and
+Everlight 19-217/BHC-ZL1M2RY/3T. The score comes from `GatedSpecScore`: colour family (colour word plus dominant
+wavelength within 5 nm, a library rule) and package/size are CRITICAL (0603 against 0805, red against green: 0.0);
+viewing angle and minimum intensity are HIGH. Intensity is directional: a replacement with the same or a higher
+guaranteed minimum is accepted, a dimmer one is held at 0.74; an original with a maximum bin is not replaced by a part
+with a higher or no maximum. Parts of another manufacturer, another lens or chip material, another reverse-voltage
+behaviour (VLMB1310) and colour bin B against 0 are held at 0.74. A spec that neither part states is not scored.
+One part decoded and the other not is 0.0; neither decoded is `UndecodedPartScore` (at most 0.4).
+
+`PackagingSuffix`: HLMP `00`, `02` (and `BH` on the T-1 parts), Cree C503B kit digit `1`/`2` (bulk/ammo, 42 kit bases
+the table lists both ways) and Rohm SML-D12Y3W/FW `T86`. HLMP `01` (crimped leads) and the right angle options are
+lead forms and stay part of the part number, so three existing EQUIVALENT rows with `01` stay missed.
+
+Golden master (`pairs.txt`, 85 existing rows changed, 227 added): 15 rows from 0.9 or 1.0 to 0.25 to 0.38 (undecoded
+LED-like parts that the old boost called equivalent; better), 70 rows from 0.0 to a small positive value (the capped
+string score of two undecoded parts; 45 in `sim`, 25 only in the `calc.LED` column for pairs the facade does not route
+to the LED calculator; worse in sign, all below 0.4). No row reaches 0.75. The new rows only cover the Kingbright families that the
+detector types as LED; the other families have no `calc.LED` column because the detector gives them no type.
+
+Detector gap (not fixed here): `ComponentTypeDetector` gives no type to HLMP, HSMx, VLMx, TLC/TLH, LG/LP M676, SML-D12,
+APT1608/2012/3216, 19-217 and LTST, and types C503B as a TDK capacitor, so `MPNUtils.calculateSimilarity` never reaches
+the LED calculator for them (truth recall for led stays 0/38 at 0.75). Not decoded: Lite-On LTST-C150/170/190 and Vishay
+TLH.54 (their only documents are held-out), Osram LS/LT/LW T676, Kingbright APTL3216 and WP7113 parts without a read
+datasheet, Cree XP/CLV, Lumileds, Samsung, Nichia, Kingbright intensity (no bin code is printed).
+
+Tests: `LEDHostilePairTest` (both levels for the detected Kingbright families), `LEDPartNumberDecoderTest`, the old
+`LEDSimilarityCalculatorTest` rewritten (its same-family 0.9 expectations asserted the old behaviour). 21 truth rows
+added (12 EQUIVALENT packaging pairs, 9 NOT_EQUIVALENT).
 ### Op-amp similarity: documented decoding and gated scoring (S16, behaviour change)
 
 `OpAmpSimilarityCalculator` no longer uses a table of "equivalent families", a channel count guessed from digits in

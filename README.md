@@ -185,7 +185,7 @@ The similarity system uses a **metadata-driven architecture** with configurable,
 - ✅ **VoltageRegulatorSimilarityCalculator** (pre-existing) - Regulator type, output voltage, polarity, current rating
 - ✅ **OpAmpSimilarityCalculator** (PR #116) - Configuration, family, package comparison
 - ✅ **MemorySimilarityCalculator** (PR #117) - Memory type, capacity, interface, package
-- ✅ **LEDSimilarityCalculator** (PR #118) - Color, family, brightness, package
+- ✅ **LEDSimilarityCalculator** (PR #118, S17) - Colour family, package, viewing angle, minimum intensity, read from cited datasheets
 - ✅ **ConnectorSimilarityCalculator** (pre-existing) - Pin count, pitch, family, mounting
 - ✅ **LogicICSimilarityCalculator** (PR #119) - Function, series, technology, package
 - ✅ **SensorSimilarityCalculator** (PR #120) - Sensor type, family, interface, package
@@ -237,7 +237,7 @@ The library includes 17 similarity calculator classes. MPNUtils.calculateSimilar
 | MicrocontrollerSimilarityCalculator | Microcontrollers | Series, package |
 | MemorySimilarityCalculator | Memory ICs | Interface (I2C/SPI), density, package |
 | SensorSimilarityCalculator | Sensors | Sensor type, interface, measurement range |
-| LEDSimilarityCalculator | LEDs | Color bin, brightness bin, package |
+| LEDSimilarityCalculator | LEDs | Colour family, package, viewing angle, intensity bin (directional) |
 | ConnectorSimilarityCalculator | Connectors | Pin count (must match), pitch, mounting type |
 | VoltageRegulatorSimilarityCalculator | Regulators | Fixed (78xx) vs adjustable (LM317), voltage |
 | LogicICSimilarityCalculator | Logic ICs | Function (NAND/NOR), technology (LS/HC/HCT) |

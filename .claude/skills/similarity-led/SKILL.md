@@ -1,206 +1,56 @@
 ---
 name: similarity-led
-description: Use when working with LED similarity calculations - comparing LED MPNs, understanding color bins, brightness bins, families, or LED-specific similarity logic.
+description: Use when working with LED similarity calculations - comparing LED MPNs, colour family, package, viewing angle, intensity bins, packaging codes, or why an LED pair scores 0.0, below 0.75 or is not decoded.
 ---
 
 # LED Similarity Calculator Skill
 
-Guidance for working with `LEDSimilarityCalculator` in the lib-electronic-components library.
+Guidance for `LEDSimilarityCalculator` and `LEDPartNumberDecoder` (S17, behaviour change). For the scoring
+architecture see `/similarity-metadata` and `/similarity-calculator-architecture`.
 
----
+## What it does now
 
-**For metadata-driven similarity architecture**, see `/similarity-metadata`:
-- SpecImportance levels (CRITICAL, HIGH, MEDIUM, LOW, OPTIONAL)
-- ToleranceRule types (exactMatch, percentageTolerance, minimumRequired, etc.)
-- SimilarityProfile contexts (DESIGN_PHASE, REPLACEMENT, COST_OPTIMIZATION, etc.)
-- Calculator integration patterns and gotchas
+The first part number is the original, the second the candidate replacement. Both are cleaned of packaging suffixes
+that a manufacturer document lists (`PackagingSuffix`), then decoded by `LEDPartNumberDecoder`, which knows a part only
+from a cited document. Everything else decodes to empty (unknown, never a guess).
 
----
+| Spec | Importance | Rule |
+|------|-----------|------|
+| colour family | CRITICAL | the document's colour word (RED, ORANGE, AMBER, YELLOW, YELLOW_GREEN, GREEN, PURE_GREEN, BLUE) and the typical dominant wavelengths within 5 nm (a library design rule, not a manufacturer statement). Red against green, 525 nm green against 568 nm green: 0.0 |
+| package / size | CRITICAL | exact string from the document (1.6x0.8x0.75 SMD against 2.0x1.25x0.75 SMD, T-1 against T-1 3/4, standoff against none): 0.0 |
+| viewing angle (2 theta 1/2) | HIGH | exact; another angle is held below 0.75 |
+| minimum luminous intensity | HIGH, directional | replacement minimum at or above the original's is accepted (a brighter bin replaces a dimmer one); dimmer is held below 0.75. If the original has a maximum bin, the replacement must have one that is not higher |
+| forward-voltage group | MEDIUM | only where a document names the group (Everlight R) |
 
-## Overview
+A spec that neither part states is not scored (Kingbright print no bin code, Rohm no angle in the table). A spec one part
+states and the other does not is a mismatch. Another manufacturer, another lens or chip material, another reverse
+voltage behaviour (VLMB1310), colour bin B against 0 are held below 0.75: no document calls them interchangeable.
+One part decoded and the other not: 0.0 (unreadable is a mismatch). Neither decoded: `UndecodedPartScore` (at most 0.4).
+Same text: 1.0.
 
-The `LEDSimilarityCalculator` compares LEDs based on:
-- **LED family** - Same manufacturer series
-- **Bin codes** - Brightness and color temperature bins
-- **Color temperature** - Must match for high similarity
+## Decoded families (document next to each table in `LEDPartNumberDecoder`)
 
-## Applicable Types
+Kingbright WP7113, WP710A10, APT1608, APT2012, APT3216, APTD3216 (per-part table from each datasheet, no intensity);
+Broadcom HSMx-C110 to C265 (selection guide), HLMP-4700/4719/4740/1700/1719/1790 (part numbering system with the
+intensity bin tables); Vishay VLMx1300 and TLCR5800/TLCY5800 (parts tables); Cree C503B (order code table, 42 kit
+bases, last digit 1 bulk / 2 ammo); Osram LG M676 and LP M676 (ordering information, brightness groups); Rohm
+SML-D12Y3W/FW; Everlight 19-217/BHC-ZL1M2RY/3T.
 
-```java
-ComponentType.LED
-// Any type starting with "LED_"
-// Uses getBaseType() == ComponentType.LED
-```
+Not decoded (score as undecoded): Lite-On LTST-C150/170/190, Vishay TLH.54 (TLHR5400 ...), Osram LS/LT/LW T676,
+Kingbright APTL3216, WP7113 parts not in a read datasheet, Cree XP/CLV, Lumileds, Samsung, Nichia.
+Add a family only after reading its document; put the URL next to the table and add a decoder test.
 
-Returns `false` for `null` type.
+## Packaging codes (`PackagingSuffix`)
 
-## Similarity Thresholds
+Dropped only where a document lists them for that device: HLMP `00` bulk, `02` tape and reel straight leads, `BH`
+T-1 tape and reel; C503B kit digit 1 Bulk / 2 Ammo; Rohm SML-D12Y3W/FW `T86`. HLMP `01` (crimped leads) and the right
+angle options stay part of the part number (lead form).
 
-```java
-HIGH_SIMILARITY = 0.9;   // Same LED, same color temp
-MEDIUM_SIMILARITY = 0.7; // Different families but valid LEDs
-LOW_SIMILARITY = 0.3;    // Different color temperatures
-```
+## Gotchas
 
-## LED Equivalent Groups
-
-### TI High-Power LED Series
-| Group | Members |
-|-------|---------|
-| TLHR5400 (Red) | TLHR5400, TLHR5401, TLHR5402, TLHR5403 |
-| TLHG5800 (Green) | TLHG5800, TLHG5801, TLHG5802, TLHG5803 |
-| TLHB5800 (Blue) | TLHB5800, TLHB5801, TLHB5802, TLHB5803 |
-
-### LG LED Series
-| Group | Members |
-|-------|---------|
-| LG R971 (Red) | LG R971, LG R971-KN, LG R971-PK |
-| LG B971 (Blue) | LG B971, LG B971-KN, LG B971-PK |
-| LG G971 (Green) | LG G971, LG G971-KN, LG G971-PK |
-
-### Samsung LM Series
-| Group | Members |
-|-------|---------|
-| LM301B | LM301B, LM301B-K, LM301B-V2 |
-| LM281B | LM281B, LM281B-K, LM281B-V2 |
-
-### Nichia NCS Series
-| Group | Members |
-|-------|---------|
-| NCSW (White) | NCSW170, NCSW170T, NCSW170AT |
-| NCSR (Red) | NCSR170, NCSR170T, NCSR170AT |
-
-## Bin Code Handling
-
-LEDs use bin codes for brightness and color sorting:
-
-### Brightness Bins (Typical)
-- `K`, `L`, `M`, `N` - Brightness grades
-
-### Color Temperature Bins (Cree)
-- `FK*` - One color temperature
-- `FC*` - Different color temperature
-
-```java
-// Same color temperature = HIGH
-calculator.calculateSimilarity("XPERED-L1-FKA", "XPERED-L1-FKB", registry);
-// Returns 0.9
-
-// Different color temperatures = LOW
-calculator.calculateSimilarity("XPERED-L1-FKA", "XPERED-L1-FCA", registry);
-// Returns 0.3
-```
-
-## Family Detection
-
-| Prefix | Manufacturer | Family |
-|--------|--------------|--------|
-| TLHR | TI | Red LED |
-| TLHG | TI | Green LED |
-| TLHB | TI | Blue LED |
-| TLW | TI | White LED |
-| LG R/B/G | LG | Color LEDs |
-| LW, LR, LS | Osram | Standard LEDs |
-| XP, XB, XQ | Cree | High-power LEDs |
-| L130, L135 | Lumileds | LUXEON series |
-| LM | Samsung | LM series |
-| NCS | Nichia | Standard series |
-
-## Package Compatibility
-
-| Package Type | Compatible Packages |
-|--------------|---------------------|
-| SMD | SMD, PLCC, 3528, 5050, 2835, 3030, 5630, 0603, 0805, 1206 |
-| Through-Hole | TH, DIP, 5MM, 3MM, 8MM, 10MM, T-1, T-1¾ |
-| High-Power | STAR, MCE, XPE, XPG, XML, LUXEON, REBEL |
-
-## Test Examples
-
-```java
-// Same LED
-calculator.calculateSimilarity("TLHR5400", "TLHR5400", registry);
-// Returns 0.9
-
-// Same family, different bin
-calculator.calculateSimilarity("TLHR5400", "TLHR5401", registry);
-// Returns 0.9
-
-// LG variants with suffix
-calculator.calculateSimilarity("LG R971", "LG R971-KN", registry);
-// Returns 0.9
-
-// Different color temps
-calculator.calculateSimilarity("XPERED-L1-FKA", "XPERED-L1-FCA", registry);
-// Returns 0.3
-```
-
----
-
-## Metadata-Driven Implementation (January 2026)
-
-**Status**: ✅ Converted (PR #118)
-
-The `LEDSimilarityCalculator` now uses a **metadata-driven approach** with spec-based comparison.
-
-### Specs Compared
-
-| Spec | Importance | Tolerance Rule | Description |
-|------|-----------|----------------|-------------|
-| **color** | CRITICAL | exactMatch | Red, Green, Blue, White, etc. |
-| **family** | HIGH | exactMatch | TLHR, LG R, LM301, XP-E, etc. |
-| **brightness** | HIGH | exactMatch | Brightness bin code |
-| **package** | LOW | exactMatch | 0603, 0805, 5mm, SMD, etc. |
-
-### Implementation Pattern
-
-```java
-// Short-circuit check for CRITICAL incompatibility
-if (!color1.isEmpty() && !color2.isEmpty() && !color1.equals(color2)) {
-    return LOW_SIMILARITY;
-}
-
-// Weighted spec scoring
-// color: CRITICAL (1.0 weight)
-// family: HIGH (0.7 weight)
-// brightness: HIGH (0.7 weight)
-// package: LOW (0.2 weight)
-
-// Family boost for known equivalent groups
-if (areSameFamily(mpn1, mpn2)) {
-    similarity = Math.max(similarity, HIGH_SIMILARITY);
-}
-```
-
-### Behavior Changes
-
-| Comparison | Legacy Result | Metadata Result | Notes |
-|-----------|--------------|-----------------|-------|
-| TLHR5400 vs TLHR5401 | 0.9 | 0.96 | Same family, different bins |
-| LG R971 vs LG R971-KN | 0.9 | 1.0 | Exact family + color match |
-| TLHR5400 vs LCW E6SF | 0.7 | 0.66 | Different families, same color |
-| XPERED-L1-FKA vs XPERED-L1-FCA | 0.3 | 0.3 | Short-circuit on color temp |
-
-**Why more accurate**: Metadata approach prioritizes color matching (CRITICAL) and separates family from brightness considerations.
-
----
-
-## Learnings & Quirks
-
-### Color Temperature Codes
-- Cree uses `FK`/`FC` in bin codes to indicate color temp
-- Same base LED with different color temps are NOT equivalent
-
-### Brightness Bin Codes
-- Adjacent brightness bins (K vs L) are usually interchangeable
-- Large gaps in brightness bins may not be suitable substitutes
-
-### LG LED Format
-- Format: `LG R971-KN` where `-KN` is the suffix variant
-- All suffix variants of same base part are equivalent
-
-### Package Suffixes
-- `-RL`, `-RT` = Tape and reel packaging
-- `-TUBE` = Tube packaging
-- These don't affect LED equivalence
-
-<!-- Add new learnings above this line -->
+- The detector gives a type only to the Kingbright WP7113 and WP710A10 families; the other families are decoded and
+  scored by the calculator but `MPNUtils.calculateSimilarity` answers 0.0 for them until detection patterns exist.
+  C503B is detected as a TDK capacitor.
+- The old equivalence groups (TLHR5400/5401, LG R971, LM301B, LW E67C, NCSW170, L130, XPERED) and the old 0.9 boost
+  for "same family" are gone: no document lists them as interchangeable.
+- Truth labels are symmetric, the library is directional: put the dimmer part second in a NOT_EQUIVALENT intensity row.

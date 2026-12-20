@@ -203,6 +203,27 @@ public final class PackagingSuffix {
             // ===== END passive vendors ====================================================================
     );
 
+    // LED (S17). Each code is a package column or mechanical option of the cited document, bound to the devices the
+    // document lists it for.
+    private static final List<Rule> LED_RULES = List.of(
+            // Cree C503B order code table: the last digit of the kit number is the package column, 1 = Bulk, 2 = Ammo.
+            // Only kit numbers the table lists with both rows (identical colour, angle, intensity, wavelength bins
+            // and standoff) are bound.
+            new Rule("Cree C503B", "(?:" + LEDPartNumberDecoder.C503B_PACKAGED_BASES + ")", List.of("1", "2"),
+                    "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4176/C503B-RxS_RxN_AxS_AxN_2011.pdf"),
+            // Broadcom HLMP-4700/1700 part numbering system, mechanical option matrix: 00 bulk, 02 tape and reel
+            // with straight leads, BH tape and reel with straight leads (T-1 only). 01 (crimped leads), the right
+            // angle housings, FH and R1 change the lead form or the selection and stay part of the part number.
+            new Rule("Broadcom HLMP T-1 3/4", "HLMP-(?:4700|4719|4740)-[A-Z][A-Z0-9][0B]", List.of("00", "02"),
+                    "https://users.ece.utexas.edu/~valvano/mspm0/HLMP-4700.pdf"),
+            new Rule("Broadcom HLMP T-1", "HLMP-(?:1700|1719|1790)-[A-Z][A-Z0-9][0B]", List.of("00", "02", "BH"),
+                    "https://users.ece.utexas.edu/~valvano/mspm0/HLMP-4700.pdf"),
+            // Rohm SML-D12 data sheet: Taping (T86), 3,000 pcs per reel
+            new Rule("Rohm SML-D12", "SML-D12(?:Y3W|FW)", List.of("T86"),
+                    "https://www.farnell.com/datasheets/2943876.pdf")
+    );
+
+
     private record Compiled(Pattern pattern, String replacement) {
     }
 
@@ -211,6 +232,7 @@ public final class PackagingSuffix {
     private static List<Compiled> allPatterns() {
         List<Rule> all = new ArrayList<>(RULES);
         all.addAll(PackagingRules.RULES);
+        all.addAll(LED_RULES);
         all.addAll(tiOrderableRules());
         return all.stream().map(r -> new Compiled(r.pattern(), r.replacement())).toList();
     }
