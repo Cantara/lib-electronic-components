@@ -273,6 +273,128 @@ public final class PinSignatures {
                 "1:QB 2:QC 3:QD 4:QE 5:QF 6:QG 7:QH 8:GND 9:QH' 10:SRCLR 11:SRCLK 12:RCLK 13:OE 14:SER 15:QA 16:VCC",
                 "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf");
 
+        // =========================== more regulators, references, comparators, timer, memory ===========================
+        // LM2596 (TI SNVS124G), Table 6-1: TO-263 (KTT, 5 pins) VIN1 OUTPUT2 (the switch node) GROUND3 FEEDBACK4 ON/OFF5.
+        // The tab is not described in the pin table and is not modelled. Order codes: S, SX = TO-263.
+        String lm2596 = "https://www.ti.com/lit/ds/symlink/lm2596.pdf";
+        reg("^LM2596SX?-(?:ADJ|\\d{1,2}(?:\\.\\d)?)(?:/NOPB)?$", "buck-regulator", "TO-263-5", "TO-263 (KTT)", 5,
+                "1:VIN 2:SW 3:GND 4:FB 5:ON/OFF", lm2596);
+        // TLV700 (TI SLVSA00E), Pin Functions: SOT (DDC) and SC70 (DCK) IN1 GND2 EN3 NC4 OUT5 (WSON-6 not modelled).
+        String tlv700 = "https://www.ti.com/lit/ds/symlink/tlv700.pdf";
+        reg("^TLV700\\d{2}DDC[RT]$", POS, "SOT-23-5", "SOT-23 (DDC)", 5, "1:VIN 2:GND 3:EN 4:NC 5:VOUT", tlv700);
+        reg("^TLV700\\d{2}DCK[RT]$", POS, "SC-70-5", "SC-70 (DCK)", 5, "1:VIN 2:GND 3:EN 4:NC 5:VOUT", tlv700);
+        // AMS1117 (Advanced Monolithic Systems), Pin Connections: 8L SOIC GND/ADJ1 VOUT2,3,6,7 VIN4 NC5,8;
+        // TO-252 GND/ADJ1 VOUT2 VIN3, "TAB IS OUTPUT". The code without a voltage is the adjustable part (GND/ADJ is ADJ).
+        // The SOT-223 figure draws the tab without saying what it is: not modelled.
+        String ams1117 = "http://www.advanced-monolithic.com/pdf/ds1117.pdf";
+        reg("^AMS1117CD-\\d\\.\\d{1,2}$", POS, "TO-252", "TO-252 (CD)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", ams1117);
+        reg("^AMS1117CD$", POS, "TO-252", "TO-252 (CD)", 3, "1:ADJ 2:VOUT 3:VIN TAB:VOUT", ams1117);
+        reg("^AMS1117CS-\\d\\.\\d{1,2}$", POS, "SO-8", "8L SOIC (CS)", 8,
+                "1:GND 2:VOUT 3:VOUT 4:VIN 5:NC 6:VOUT 7:VOUT 8:NC", ams1117);
+        reg("^AMS1117CS$", POS, "SO-8", "8L SOIC (CS)", 8, "1:ADJ 2:VOUT 3:VOUT 4:VIN 5:NC 6:VOUT 7:VOUT 8:NC", ams1117);
+        // L78L (ST DS0424), Figure 2 (top view, bottom view for TO-92): TO-92 (Z) 1 VOUT 2 GND 3 VIN; SOT-89 (U) 1 VOUT
+        // 2 GND 3 VIN, tab GND; SO-8 (D13) VOUT1 GND2,3,6,7 NC4,5 VIN8.
+        String l78l = "https://www.st.com/resource/en/datasheet/l78l.pdf";
+        reg("^L78L\\d{2}(?:AB|AC|C)Z(?:-AP|-TR|TR)?$", POS, "TO-92", "TO-92 (Z)", 3, "1:VOUT 2:GND 3:VIN", l78l);
+        reg("^L78L\\d{2}(?:AB|AC)UTR$", POS, "SOT-89-3", "SOT-89 (U)", 3, "1:VOUT 2:GND 3:VIN TAB:GND", l78l);
+        reg("^L78L\\d{2}(?:AB|AC|C)D13(?:TR)?$", POS, "SO-8", "SO-8 (D13)", 8,
+                "1:VOUT 2:GND 3:GND 4:NC 5:NC 6:GND 7:GND 8:VIN", l78l);
+        // TL431 and TL432 (TI SLVS543S), Table 5-1, DBZ (SOT-23-3): TL431 CATHODE1 REF2 ANODE3; TL432 REF1 CATHODE2 ANODE3.
+        // (The DBV SOT-23-5 pin 2 "attached to substrate, connect to ANODE or leave open" is not modelled.)
+        String tl431 = "https://www.ti.com/lit/ds/symlink/tl431.pdf";
+        rule("^TL431[AB]?[CIQ]DBZ[RT]$", "reference", "shunt-reference", "SOT-23-3", "SOT-23 (DBZ)", 3,
+                "1:CATHODE 2:REF 3:ANODE", tl431);
+        rule("^TL432[AB]?[CIQ]DBZ[RT]$", "reference", "shunt-reference", "SOT-23-3", "SOT-23 (DBZ)", 3,
+                "1:REF 2:CATHODE 3:ANODE", tl431);
+        // LM393 comparator (TI SLCS005AH), Table 4-1: D SOIC, DGK VSSOP, P PDIP, PS SO, PW TSSOP, 8 pins:
+        // 1OUT1 1IN-2 1IN+3 GND4 2IN+5 2IN-6 2OUT7 VCC8.
+        String lm393 = "https://www.ti.com/lit/ds/symlink/lm393.pdf";
+        String cmp2 = "1:OUT1 2:IN1- 3:IN1+ 4:GND 5:IN2+ 6:IN2- 7:OUT2 8:VCC";
+        rule("^LM393[AB]?I?D[RT]?$", "comparator", "comparator", "SOIC-8", "SOIC (D)", 8, cmp2, lm393);
+        rule("^LM393[AB]?I?DGK[RT]?$", "comparator", "comparator", "VSSOP-8", "VSSOP (DGK)", 8, cmp2, lm393);
+        rule("^LM393[AB]?I?PW[RT]?$", "comparator", "comparator", "TSSOP-8", "TSSOP (PW)", 8, cmp2, lm393);
+        rule("^LM393[AB]?I?P$", "comparator", "comparator", "PDIP-8", "PDIP (P)", 8, cmp2, lm393);
+        // LM339 comparator (TI SLCS006Z), Table 5-1 (the document's channel names, which it says some manufacturers
+        // transpose): D SOIC, N PDIP, NS SO, PW TSSOP, 14 pins: OUT1 1, OUT2 2, VCC3, IN2- 4, IN2+ 5, IN1- 6, IN1+ 7,
+        // IN3- 8, IN3+ 9, IN4- 10, IN4+ 11, GND12, OUT4 13, OUT3 14.
+        String lm339 = "https://www.ti.com/lit/ds/symlink/lm339.pdf";
+        String cmp4 = "1:OUT1 2:OUT2 3:VCC 4:IN2- 5:IN2+ 6:IN1- 7:IN1+ 8:IN3- 9:IN3+ 10:IN4- 11:IN4+ 12:GND 13:OUT4 14:OUT3";
+        rule("^LM339[AB]?I?D[RT]?$", "comparator", "comparator", "SOIC-14", "SOIC (D)", 14, cmp4, lm339);
+        rule("^LM339[AB]?I?PW[RT]?$", "comparator", "comparator", "TSSOP-14", "TSSOP (PW)", 14, cmp4, lm339);
+        rule("^LM339[AB]?I?N$", "comparator", "comparator", "PDIP-14", "PDIP (N)", 14, cmp4, lm339);
+        rule("^LM339[AB]?I?NS[RT]?$", "comparator", "comparator", "SO-14-5.3mm", "SO (NS)", 14, cmp4, lm339);
+        // NE555 timer (TI SLFS022), Table 4-1: D SOIC, P PDIP, PS SO, PW TSSOP, 8 pins: GND1 TRIG2 OUT3 RESET4 CONT5
+        // THRES6 DISCH7 VCC8.
+        String ne555 = "https://www.ti.com/lit/ds/symlink/ne555.pdf";
+        String t555 = "1:GND 2:TRIG 3:OUT 4:RESET 5:CONT 6:THRES 7:DISCH 8:VCC";
+        rule("^NE555D[RT]?$", "timer", "timer-555", "SOIC-8", "SOIC (D)", 8, t555, ne555);
+        rule("^NE555P$", "timer", "timer-555", "PDIP-8", "PDIP (P)", 8, t555, ne555);
+        rule("^NE555PS[RT]?$", "timer", "timer-555", "SO-8-5.3mm", "SO (PS)", 8, t555, ne555);
+        rule("^NE555PW[RT]?$", "timer", "timer-555", "TSSOP-8", "TSSOP (PW)", 8, t555, ne555);
+        // 24AA256 / 24LC256 / 24FC256 I2C EEPROM (Microchip 21203R), Table 2-1: PDIP, SOIC, TSSOP 8 pins:
+        // A0 1, A1 2, A2 3, VSS 4, SDA 5, SCL 6, WP 7, VCC 8. Package codes (Product Identification System): P = PDIP,
+        // SN = SOIC, ST = TSSOP; T after the device is tape and reel.
+        String ee256 = "https://ww1.microchip.com/downloads/en/DeviceDoc/21203R.pdf";
+        String eep = "1:A0 2:A1 3:A2 4:GND 5:SDA 6:SCL 7:WP 8:VCC";
+        rule("^24(?:AA|LC|FC)256T?-[IE]/SN$", "memory", "i2c-eeprom-256k", "SOIC-8", "SOIC (SN)", 8, eep, ee256);
+        rule("^24(?:AA|LC|FC)256-[IE]/P$", "memory", "i2c-eeprom-256k", "PDIP-8", "PDIP (P)", 8, eep, ee256);
+        rule("^24(?:AA|LC|FC)256T?-[IE]/ST$", "memory", "i2c-eeprom-256k", "TSSOP-8", "TSSOP (ST)", 8, eep, ee256);
+
+        // =========================== Diodes SOT-23 diodes (figures with no pin numbers: keys are positions) ===========================
+        // The top-view figures of the Diodes SOT-23 diodes draw one lead at the top (TOP) and two at the bottom (BL, BR) and
+        // print no pin numbers. A = anode, K = cathode, K/A = the junction of two series diodes; a lead the figure leaves
+        // unconnected is NC. Figures read as follows (arrow = anode to cathode):
+        //   single:        BL anode, TOP cathode, BR not connected      (BAT54, BAS40)
+        //   common anode:  TOP anode, BL cathode, BR cathode            (BAT54A, BAS40-06, BAW56)
+        //   common cathode: TOP cathode, BL anode, BR anode             (BAT54C, BAS40-05, BAV70)
+        //   series pair:   BL anode, TOP junction, BR cathode           (BAT54S, BAS40-04, BAV99)
+        String dSingle = "BL:A TOP:K BR:NC";
+        String dCommonAnode = "BL:K TOP:A BR:K";
+        String dCommonCathode = "BL:A TOP:K BR:A";
+        String dSeries = "BL:A TOP:K/A BR:K";
+        String bat54 = "https://www.diodes.com/assets/Datasheets/ds11005.pdf";
+        rule("^BAT54-(?:7|13)-F(?:-N)?$", "diode", "schottky-diode", "SOT-23-3", "SOT23", 3, dSingle, bat54);
+        rule("^BAT54A-(?:7|13)-F(?:-N)?$", "diode", "schottky-diode", "SOT-23-3", "SOT23", 3, dCommonAnode, bat54);
+        rule("^BAT54C-(?:7|13)-F(?:-N)?$", "diode", "schottky-diode", "SOT-23-3", "SOT23", 3, dCommonCathode, bat54);
+        rule("^BAT54S-(?:7|13)-F(?:-N)?$", "diode", "schottky-diode", "SOT-23-3", "SOT23", 3, dSeries, bat54);
+        String bas40 = "https://www.diodes.com/assets/Datasheets/ds11006.pdf";
+        rule("^BAS40-(?:7|13)-F(?:-N)?$", "diode", "schottky-diode", "SOT-23-3", "SOT23", 3, dSingle, bas40);
+        rule("^BAS40-04-(?:7|13)-F(?:-N)?$", "diode", "schottky-diode", "SOT-23-3", "SOT23", 3, dSeries, bas40);
+        rule("^BAS40-05-(?:7|13)-F(?:-N)?$", "diode", "schottky-diode", "SOT-23-3", "SOT23", 3, dCommonCathode, bas40);
+        rule("^BAS40-06-(?:7|13)-F(?:-N)?$", "diode", "schottky-diode", "SOT-23-3", "SOT23", 3, dCommonAnode, bas40);
+        // BAV99 series pair, BAV70 common cathode, BAW56 common anode (the datasheet text says "common anode configuration").
+        rule("^BAV99-(?:7|13)-F(?:-N)?$", "diode", "switching-diode", "SOT-23-3", "SOT23", 3, dSeries,
+                "https://www.diodes.com/assets/Datasheets/BAV99.pdf");
+        rule("^BAV70-(?:7|13)-F(?:-N)?$", "diode", "switching-diode", "SOT-23-3", "SOT23", 3, dCommonCathode,
+                "https://www.diodes.com/assets/Datasheets/BAV70.pdf");
+        rule("^BAW56-(?:7|13)-F(?:-N)?$", "diode", "switching-diode", "SOT-23-3", "SOT23", 3, dCommonAnode,
+                "https://www.diodes.com/assets/Datasheets/BAW56.pdf");
+        // Diodes SOT-23 transistors, "Top View Pinout": C at the single lead (TOP), B bottom left, E bottom right. The
+        // MMBT2222A and MMBT5551 pinout is drawn turned by a quarter turn (C left, E top right, B bottom right); the same
+        // pads turned back are C TOP, B BL, E BR (a quarter turn counter-clockwise takes TOP to left and BL to bottom right).
+        String mmbt = "BL:B TOP:C BR:E";
+        rule("^MMBT3904-(?:7|13)-F$", "bjt", "NPN", "SOT-23-3", "SOT23", 3, mmbt, "https://www.diodes.com/assets/Datasheets/MMBT3904.pdf");
+        rule("^MMBT3906-(?:7|13)-F$", "bjt", "PNP", "SOT-23-3", "SOT23", 3, mmbt, "https://www.diodes.com/assets/Datasheets/MMBT3906.pdf");
+        rule("^MMBT2222A-(?:7|13)-F$", "bjt", "NPN", "SOT-23-3", "SOT23", 3, mmbt, "https://www.diodes.com/assets/Datasheets/MMBT2222A.pdf");
+        rule("^MMBT5551-(?:7|13)-F$", "bjt", "NPN", "SOT-23-3", "SOT23", 3, mmbt, "https://www.diodes.com/assets/Datasheets/MMBT5551.pdf");
+        // SOT-23 MOSFETs, top-view figures: D at the single lead (TOP), G bottom left, S bottom right.
+        // DMG2301L is a P-channel part (document title), DMN3404L and AO3400A are N-channel. AO3400A: the top view of the
+        // photograph labels G, S and D on the leads, the bottom view mirrors it.
+        String mos = "BL:G TOP:D BR:S";
+        rule("^DMG2301L-(?:7|13)$", "mosfet", "PMOS", "SOT-23-3", "SOT23", 3, mos, "https://www.diodes.com/assets/Datasheets/DMG2301L.pdf");
+        rule("^DMN3404L-7$", "mosfet", "NMOS", "SOT-23-3", "SOT23", 3, mos, "https://www.diodes.com/assets/Datasheets/DMN3404L.pdf");
+        rule("^AO3400A$", "mosfet", "NMOS", "SOT-23-3", "SOT23", 3, mos, "https://aosmd.com/res/data_sheets/AO3400A.pdf");
+        // TO-220 power MOSFETs. Infineon (IRF540N, IRLZ44N): first page "Gate Pin 1, Drain Pin 2, Tab, Source Pin 3", tab
+        // drain. Vishay (IRF540, IRFZ44, IRLZ44): the TO-220AB figure labels the leads G, D, S in the same drawing orientation
+        // as the numbered Infineon photograph (pin 1 nearest), and the thermal table names the case "(drain)": 1 G 2 D 3 S,
+        // tab D. The Vishay sheets print no pin numbers; the numbering here follows the lead order of the figure.
+        String to220 = "1:G 2:D 3:S TAB:D";
+        rule("^IRF540(?:PBF)?$", "mosfet", "NMOS", "TO-220", "TO-220AB", 3, to220, "https://www.vishay.com/docs/91021/irf540.pdf");
+        rule("^IRF540N(?:PBF)?$", "mosfet", "NMOS", "TO-220", "TO-220", 3, to220, "https://www.infineon.com/dgdl/irf540npbf.pdf");
+        rule("^IRFZ44(?:PBF)?$", "mosfet", "NMOS", "TO-220", "TO-220AB", 3, to220, "https://www.vishay.com/docs/91291/irfz44.pdf");
+        rule("^IRLZ44(?:PBF)?$", "mosfet", "NMOS", "TO-220", "TO-220AB", 3, to220, "https://www.vishay.com/docs/91328/irlz44.pdf");
+        rule("^IRLZ44N(?:PBF)?$", "mosfet", "NMOS", "TO-220", "TO-220", 3, to220, "https://www.infineon.com/dgdl/irlz44npbf.pdf");
+
         // =========================== discretes with numbered pins ===========================
         // 2N3904 (onsemi 2N3904-D): TO-92, 1 Emitter 2 Base 3 Collector.
         rule("^2N3904$", "bjt", "NPN", "TO-92", "TO-92", 3, "1:E 2:B 3:C", "https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf");
