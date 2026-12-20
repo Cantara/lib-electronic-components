@@ -63,6 +63,8 @@ public class LogicICSimilarityCalculator implements ComponentSimilarityCalculato
     @Override
     public double calculateSimilarity(String mpn1, String mpn2, PatternRegistry registry) {
         if (mpn1 == null || mpn2 == null) return 0.0;
+        mpn1 = PackagingSuffix.base(mpn1);
+        mpn2 = PackagingSuffix.base(mpn2);
         logger.debug("Comparing logic ICs: {} vs {}", mpn1, mpn2);
 
         if (GatedSpecScore.sameText(mpn1, mpn2)) {

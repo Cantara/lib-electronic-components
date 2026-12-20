@@ -47,11 +47,11 @@ Not decoded (unknown, documents not read or not readable): bare `7805`/`7812`/`7
 ## Packaging suffix
 
 `PackagingSuffix` drops only codes of a read table: onsemi `G`/`R4G`/`RKG` on MC78, MC79, LM317; ST `-TR` on L78
-DPAK/D2PAK; ST L78L `-TR`/`TR`/`-AP`; Diodes `TRG1`. TI `X` (reel size) and `/NOPB` are part of the TI grammar.
+DPAK/D2PAK; ST L78L `-TR`/`TR`/`-AP`; Diodes `TRG1`; since 2026-12 also onsemi MC78M `RKG`/`G`, MC78L `R2G`/`RAG`/`REG`/`RMG`/`RPG`, LM2931 `R2G`/`RAG`/`RPG`, and TI `X` (large reel) on LM2576/LM2937/LM2940/LM1117, TLV755P `R`/`T`, TPS5430/31 `R` (`PackagingRules`). ST L79 `-DG` (dual gauge lead frame) is NOT dropped: it is a lead-frame variant, not packaging.
 
 ## Routing gap
 
-The type detector gives no type to `LM340`, `LM1117`, `AMS1117`, `LD1117`, `LM2596`, `LM2940`, `LM2937`, and `LM337` is
+`MPNUtils.calculateSimilarity` now answers 1.0 before type detection for a pair that differs only in a documented packaging suffix. The type detector gives no type to `LM340`, `LM1117`, `AMS1117`, `LD1117`, `LM2596`, `LM2940`, `LM2937`, and `LM337` is
 an op amp, so `MPNUtils.calculateSimilarity` answers 0.0 for pairs of these even when the calculator scores them high.
 
 ## Adding a part

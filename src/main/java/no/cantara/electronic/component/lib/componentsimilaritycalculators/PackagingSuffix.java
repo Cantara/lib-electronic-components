@@ -1,5 +1,10 @@
 package no.cantara.electronic.component.lib.componentsimilaritycalculators;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -19,15 +24,37 @@ import java.util.regex.Pattern;
  * <p>To add a code, read the manufacturer's ordering table, add the code to the rule of the device it belongs to
  * (or add a rule) with the URL of the document, and add a test. Do not add a code from memory.</p>
  */
-final class PackagingSuffix {
+public final class PackagingSuffix {
 
     /** Packaging codes of one device family, as a manufacturer document lists them. */
-    private record Rule(String family, String device, List<String> codes, String source) {
+    record Rule(String family, String device, List<String> codes, String tail, String replacement, String source) {
+        /** A rule whose code is the last thing in the part number and is dropped. */
+        Rule(String family, String device, List<String> codes, String source) {
+            this(family, device, codes, "", "", source);
+        }
+
+        /** A rule whose code sits before a fixed ending that is kept, and is dropped. */
+        Rule(String family, String device, List<String> codes, String tail, String source) {
+            this(family, device, codes, tail, "", source);
+        }
+
+        /**
+         * A rule whose codes are all replaced by one of them, so that the result is still a part number the
+         * decoders read (onsemi {@code LT3G} 10,000 reel becomes {@code LT1G} 3,000 reel).
+         */
+        static Rule normalise(String family, String device, List<String> codes, String replacement, String source) {
+            return new Rule(family, device, codes, "", replacement, source);
+        }
+
+        /**
+         * With a {@code tail}, the code sits inside the part number, before a fixed ending that is kept (the
+         * Microchip {@code T} of {@code MCP6002T-I/SN}): the base is the device plus the tail.
+         */
         Pattern pattern() {
             String alternatives = String.join("|", codes.stream()
                     .sorted(Comparator.comparingInt(String::length).reversed().thenComparing(Comparator.naturalOrder()))
                     .map(Pattern::quote).toList());
-            return Pattern.compile("^(" + device + ")(" + alternatives + ")$", Pattern.CASE_INSENSITIVE);
+            return Pattern.compile("^(?<d>" + device + ")(?<c>" + alternatives + ")(?<t>" + tail + ")$", Pattern.CASE_INSENSITIVE);
         }
     }
 
@@ -176,7 +203,43 @@ final class PackagingSuffix {
             // ===== END passive vendors ====================================================================
     );
 
-    private static final List<Pattern> PATTERNS = RULES.stream().map(Rule::pattern).toList();
+    private record Compiled(Pattern pattern, String replacement) {
+    }
+
+    private static final List<Compiled> PATTERNS = allPatterns();
+
+    private static List<Compiled> allPatterns() {
+        List<Rule> all = new ArrayList<>(RULES);
+        all.addAll(PackagingRules.RULES);
+        all.addAll(tiOrderableRules());
+        return all.stream().map(r -> new Compiled(r.pattern(), r.replacement())).toList();
+    }
+
+    /**
+     * The TI logic and op-amp orderables of {@code ti-orderable-packaging.tsv}: each line is one datasheet and one
+     * code, with the base orderables the datasheet's Package Option Addendum shows with and without that code.
+     */
+    private static List<Rule> tiOrderableRules() {
+        List<Rule> rules = new ArrayList<>();
+        try (var in = PackagingSuffix.class.getResourceAsStream("/ti-orderable-packaging.tsv")) {
+            if (in == null) {
+                throw new IllegalStateException("ti-orderable-packaging.tsv is missing from the class path");
+            }
+            var reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            for (String line = reader.readLine(); line != null; line = reader.readLine()) {
+                if (line.isBlank() || line.startsWith("#")) {
+                    continue;
+                }
+                String[] f = line.split("\t");
+                String device = String.join("|", java.util.Arrays.stream(f[3].split(","))
+                        .map(Pattern::quote).toList());
+                rules.add(new Rule("TI " + f[0] + " orderables", device, List.of(f[2]), f[1]));
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return rules;
+    }
 
     private PackagingSuffix() {
     }
@@ -185,15 +248,15 @@ final class PackagingSuffix {
      * The part number without a packaging suffix from {@link #RULES}, or the part number unchanged when it has no
      * such suffix (an unknown suffix is never dropped).
      */
-    static String base(String mpn) {
+    public static String base(String mpn) {
         if (mpn == null) {
             return null;
         }
         String s = mpn.trim().toUpperCase(Locale.ROOT);
-        for (Pattern p : PATTERNS) {
-            var m = p.matcher(s);
+        for (Compiled c : PATTERNS) {
+            var m = c.pattern().matcher(s);
             if (m.matches()) {
-                return m.group(1);
+                return m.group("d") + c.replacement() + m.group("t");
             }
         }
         return mpn;
