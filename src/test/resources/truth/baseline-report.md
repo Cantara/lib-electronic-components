@@ -14,7 +14,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | connector | 32 | 1 | 31 | 8/31 | 1/1 | 8/31 | 1/1 | 1/31 | 1/1 | 1/31 | 1/1 |
 | diode | 211 | 49 | 162 | 51/162 | 43/49 | 51/162 | 43/49 | 45/162 | 43/49 | 36/162 | 43/49 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
-| led | 215 | 38 | 177 | 26/177 | 33/38 | 25/177 | 33/38 | 18/177 | 33/38 | 18/177 | 33/38 |
+| led | 315 | 47 | 268 | 47/268 | 42/47 | 46/268 | 42/47 | 18/268 | 42/47 | 18/268 | 42/47 |
 | logic | 276 | 112 | 164 | 125/164 | 102/112 | 125/164 | 102/112 | 0/164 | 96/112 | 0/164 | 96/112 |
 | memory | 198 | 47 | 151 | 57/151 | 38/47 | 57/151 | 38/47 | 43/151 | 38/47 | 43/151 | 38/47 |
 | mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
@@ -29,12 +29,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3281 | 898 | 2383 | 532/2383 | 627/898 | 518/2383 | 627/898 | 152/2383 | 599/898 | 143/2383 | 599/898 |
-| **ALL excluding easy-* and xvendor-*** | 2674 | 782 | 1892 | 518/1892 | 588/782 | 506/1892 | 588/782 | 151/1892 | 582/782 | 142/1892 | 582/782 |
+| **ALL** | 3381 | 907 | 2474 | 553/2474 | 636/907 | 539/2474 | 636/907 | 152/2474 | 608/907 | 143/2474 | 608/907 |
+| **ALL excluding easy-* and xvendor-*** | 2774 | 791 | 1983 | 539/1983 | 597/791 | 527/1983 | 597/791 | 151/1983 | 591/791 | 142/1983 | 591/791 |
 
 ## Misclassified at t=0.75
 
-451 of 3281 pairs.
+451 of 3381 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -492,7 +492,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-200/3281 pairs.
+218/3381 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -545,6 +545,24 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | led | `C503B-RBS-CW0Z0AA2` | `C503B-RBS-CW0X0AA2` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
 | led | `C503B-RBN-CW0Z0AA1` | `C503B-RBN-CW0X0AA1` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
 | led | `C503B-RBS-CW0Z0AA1` | `C503B-RBS-CX0Y0AA1` | NOT_EQUIVALENT | 0.9918 | 0.7400 |
+| led | `HSMZ-A100-T70J1` | `HSMC-A100-Q00J1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `HSML-A100-Q00J1` | `HSMD-A100-J00J1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `HSMJ-A100-R40J1` | `HSMJ-A100-Q00J1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `ASMT-URB4-YV302` | `ASMT-URB4-YU802` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPEBWT-P1-0000-008Z7` | `XPEBWT-P1-0000-007Z7` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPEBWT-P1-0000-008Z7` | `XPEBWT-P1-0000-007E7` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPEBWT-L1-0000-00FE1` | `XPEBWT-L1-0000-00EE1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPEBWT-L1-0000-00FE1` | `XPEBWT-L1-0000-00CE1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPEBWT-L1-0000-00FE1` | `XPEBWT-L1-0000-00DE1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPEBWT-01-0000-00HF4` | `XPEBWT-01-0000-00GF4` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPGDWT-B1-0000-00K8E` | `XPGDWT-B1-0000-00J8E` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPGDWT-B1-0000-00K8E` | `XPGDWT-B1-0000-00JE8` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPGDWT-BS-0000-00NDV` | `XPGDWT-BS-0000-00K50` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPGDWT-BS-0000-00NDV` | `XPGDWT-BS-0000-00M50` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XPGDWT-BS-0000-00NDV` | `XPGDWT-BS-0000-00MDV` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XMLBWT-00-0000-000PT3050` | `XMLBWT-00-0000-000PT2051` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XMLBWT-00-0000-000PT3050` | `XMLBWT-00-0000-000PT2050` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
+| led | `XMLBWT-00-0000-0000U30E2` | `XMLBWT-00-0000-0000U20E2` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | memory | `24AA02` | `24LC02B` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
 | memory | `24AA02T` | `24LC02BT` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
 | memory | `24AA02-I/SN` | `24LC02B-I/SN` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
@@ -705,7 +723,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | connector | 1/31 | 1-16% | 1/1 | 21-100% |
 | diode | 45/162 | 21-35% | 43/49 | 76-94% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
-| led | 18/177 | 7-16% | 33/38 | 73-94% |
+| led | 18/268 | 4-10% | 42/47 | 77-95% |
 | logic | 0/164 | 0-2% | 96/112 | 78-91% |
 | memory | 43/151 | 22-36% | 38/47 | 67-90% |
 | mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
@@ -720,8 +738,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 152/2383 | 5-7% | 599/898 | 64-70% |
-| **ALL excluding easy-* and xvendor-*** | 151/1892 | 7-9% | 582/782 | 71-77% |
+| **ALL** | 152/2474 | 5-7% | 608/907 | 64-70% |
+| **ALL excluding easy-* and xvendor-*** | 151/1983 | 7-9% | 591/791 | 72-78% |
 
 ## Exceptions thrown by the library
 

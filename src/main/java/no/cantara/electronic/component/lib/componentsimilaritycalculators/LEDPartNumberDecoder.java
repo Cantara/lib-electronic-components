@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
 public final class LEDPartNumberDecoder {
 
     /** Colour words of the documents. */
-    public enum ColourClass { RED, ORANGE, AMBER, YELLOW, YELLOW_GREEN, GREEN, PURE_GREEN, BLUE }
+    public enum ColourClass { RED, RED_ORANGE, ORANGE, AMBER, YELLOW, YELLOW_GREEN, GREEN, PURE_GREEN, BLUE, ROYAL_BLUE, WHITE }
 
     /**
      * Decoded fields. A part is either an entry of a document (device present) or empty. Optional fields are empty
@@ -38,10 +38,19 @@ public final class LEDPartNumberDecoder {
     public record Decoded(Optional<String> device, Optional<ColourClass> colour, OptionalDouble dominantNm,
                           Optional<String> packageName, OptionalDouble viewingAngleDeg, OptionalDouble minIvMcd,
                           OptionalDouble maxIvMcd, Optional<String> forwardVoltageGroup, Optional<String> variant,
-                          Optional<String> vendor) {
+                          Optional<String> vendor, OptionalDouble cctK, OptionalDouble criMin) {
         static final Decoded EMPTY = new Decoded(Optional.empty(), Optional.empty(), OptionalDouble.empty(),
                 Optional.empty(), OptionalDouble.empty(), OptionalDouble.empty(), OptionalDouble.empty(),
                 Optional.empty(), Optional.empty(), Optional.empty());
+
+        /** A part without a stated correlated colour temperature or colour rendering minimum. */
+        public Decoded(Optional<String> device, Optional<ColourClass> colour, OptionalDouble dominantNm,
+                       Optional<String> packageName, OptionalDouble viewingAngleDeg, OptionalDouble minIvMcd,
+                       OptionalDouble maxIvMcd, Optional<String> forwardVoltageGroup, Optional<String> variant,
+                       Optional<String> vendor) {
+            this(device, colour, dominantNm, packageName, viewingAngleDeg, minIvMcd, maxIvMcd, forwardVoltageGroup,
+                    variant, vendor, OptionalDouble.empty(), OptionalDouble.empty());
+        }
 
         /** True when the part number is not in a listed document. */
         public boolean isEmpty() {
@@ -162,6 +171,12 @@ public final class LEDPartNumberDecoder {
         // 581), Iv min 16 mcd; FW green 563-566 nm (typ. 564.5), Iv min 14 mcd; 1608 (1.6x0.8, t=0.55 mm).
         put("Rohm", "SML-D12Y3W", ColourClass.YELLOW, 581, "1.6x0.8x0.55", NA, 16, NA, null, null);
         put("Rohm", "SML-D12FW", ColourClass.GREEN, 564.5, "1.6x0.8x0.55", NA, 14, NA, null, null);
+
+        // ---- Everlight 17-21SYGC/S530-E2/TR8 ----------------------------------------------------------------------
+        // https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/559/17-21SYGC%2CS530-E2%2CTR8.pdf (DSE-0008955
+        // Rev.2): AlGaInP, brilliant yellow green, water clear; Iv min 17 mcd at 20 mA; 2theta1/2 140; dominant 573 nm.
+        put("Everlight", "17-21SYGC/S530-E2/TR8", ColourClass.YELLOW_GREEN, 573, "17-21 SMD", 140, 17, NA, null,
+                "AlGaInP, water clear");
 
         // ---- Everlight 19-217/BHC-ZL1M2RY/3T --------------------------------------------------------------------
         // https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/19-217-BHC-ZL1M2RY-3T.pdf
@@ -388,6 +403,15 @@ public final class LEDPartNumberDecoder {
         }
         if (s.startsWith("LG M676") || s.startsWith("LP M676")) {
             return decodeOsram(s);
+        }
+        if (s.startsWith("HSM") || s.startsWith("ASMT-U")) {
+            Decoded b = BroadcomPlcc2.decode(s);
+            if (!b.isEmpty()) {
+                return b;
+            }
+        }
+        if (s.startsWith("XP") || s.startsWith("XML")) {
+            return CreeXLamp.decode(s);
         }
         if (s.startsWith("C503B-")) {
             // a kit number is a base plus the package digit 1 (bulk) or 2 (ammo); the base is the same part

@@ -211,6 +211,19 @@ public final class PartFamilyTypes {
             // Broadcom HSMx-C170 chip LEDs (AV02-0551EN; HSMS-2820 style Schottky diodes have a digit after the dash)
             part("^HSM[ACDEGHMNSY]-[A-Z][0-9]{3}", ComponentType.LED,
                     "https://docs.broadcom.com/doc/AV02-0551EN"),
+            // Broadcom HSMx-A10x PLCC-2 indicator LEDs, part numbering system of AV02-0198EN: HSMC-A100-Q00J1
+            part("^HSM[A-Z]-A10[01]-[G-X][02-9][0-9A-Z]J[12]$", ComponentType.LED,
+                    "https://docs.broadcom.com/doc/HSMx-A10x-xxxxx-PLCC-2-SMT-LED-Indicator-DS"),
+            // Broadcom ASMT-UxB4 PLCC-2 indicator LEDs, part numbering system of DS101: ASMT-URB4-YU802
+            part("^ASMT-U[RAH]B4-Y[U-Z][0-9][0-9A-Z]2$", ComponentType.LED,
+                    "https://docs.broadcom.com/doc/ASMT-UxB4-Yxxxx-DS"),
+            // Cree XLamp XP-E2, XP-G3 and XM-L2 order codes (Bin and Order Code Formats of CLD-DS56, CLD-DS139, CLD-DS61)
+            part("^XPEB[A-Z]{2}-[A-Z0-9]{2}-[0-9A-Z]{4}-[0-9A-Z]{5}$", ComponentType.LED,
+                    "https://downloads.cree-led.com/files/ds/x/XLamp-XPE2.pdf"),
+            part("^XPGD[A-Z]{2}-[A-Z0-9]{2}-[0-9A-Z]{4}-[0-9A-Z]{5}$", ComponentType.LED,
+                    "https://downloads.cree-led.com/files/ds/x/XLamp-XPG3.pdf"),
+            part("^XMLB[A-Z]{2}-[A-Z0-9]{2}-[0-9A-Z]{4}-[0-9A-Z]{9}$", ComponentType.LED,
+                    "https://downloads.cree-led.com/files/ds/x/XLamp-XML2.pdf"),
             // Vishay VLMx SMD LEDs (colour letter, 4 digits): VLMS3100, VLMB1300
             part("^VLM[A-Z][0-9]{4}", ComponentType.LED, "https://www.vishay.com/docs/81709/vlma3100.pdf"),
             // Vishay TLC 5 mm and TLH 3 mm lamps (colour letter, 4 digits): TLCR5800, TLHR5400
