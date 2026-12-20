@@ -14,7 +14,14 @@ Use this skill when you're about to start a task and need to decide:
 2. Should I delegate this to Haiku?
 3. What's the cost-benefit tradeoff?
 
-## Model Cost Comparison (January 2026)
+## Repository rules that override the delegation matrix
+
+- **Document-sourced work is not routine**: reading a manufacturer numbering or ordering document, writing a decoder table, or labelling a truth-set row needs the document read and the URL recorded. Delegate only with the URL and a way to check the result; an agent's summary of a datasheet is not evidence.
+- **Never hand the held-out files** (`src/test/resources/truth/heldout-*.tsv`) to an agent that is changing a calculator or a decoder, and never ask an agent to "make the held-out numbers better". Never tune a label to the model.
+- **Never delegate golden-master updates blindly**: regenerate (`GOLDEN_UPDATE=1`, `make-pairs.py`), then read the diff yourself and name the cause of every changed row.
+- Creating a new decoder or calculator is "creating new handlers or calculators": Sonnet directly (see below), not Haiku.
+
+## Model Cost Comparison (January 2026; prices change, check the current price list before quoting)
 
 | Model | Input | Output | Speed | Best For |
 |-------|-------|--------|-------|----------|

@@ -2,6 +2,12 @@
 
 Use this skill when converting existing similarity calculators to the metadata-driven approach with configurable, type-specific rules.
 
+> **Status (26.12.20).** The conversion described below is done for 12 of the 13 registered calculators, and the steps that follow are the January 2026 form
+> (metadata first, legacy fallback, equivalent-group boost, `0.95-0.99` scores). Today a converted calculator decodes from documented tables, scores through
+> `GatedSpecScore` (unreadable spec = mismatch, CRITICAL mismatch = 0.0, `holdBelowMinimumIf`), answers `UndecodedPartScore` when nothing decodes, is
+> directional (first argument original, second replacement) and has no equivalent-group boost. For a new or changed calculator follow root `CLAUDE.md`,
+> "How scoring works now" and "Adding or extending a family", and `/similarity`. Use the steps below only for the metadata plumbing (imports, spec lookup, `SpecValue`).
+
 ## 5-Step Conversion Process
 
 ### Step 1: Add Imports
@@ -9,10 +15,10 @@ Use this skill when converting existing similarity calculators to the metadata-d
 Add these imports to your calculator class:
 
 ```java
-import no.cantara.electronic.component.lib.metadata.ComponentTypeMetadata;
-import no.cantara.electronic.component.lib.metadata.ComponentTypeMetadataRegistry;
-import no.cantara.electronic.component.lib.metadata.SimilarityProfile;
-import no.cantara.electronic.component.lib.metadata.ToleranceRule;
+import no.cantara.electronic.component.lib.similarity.config.ComponentTypeMetadata;
+import no.cantara.electronic.component.lib.similarity.config.ComponentTypeMetadataRegistry;
+import no.cantara.electronic.component.lib.similarity.config.SimilarityProfile;
+import no.cantara.electronic.component.lib.similarity.config.ToleranceRule;
 import no.cantara.electronic.component.lib.specs.base.SpecUnit;
 import no.cantara.electronic.component.lib.specs.base.SpecValue;
 
@@ -287,79 +293,44 @@ private static final double LOW_SIMILARITY = 0.3;
 
 ---
 
-## 5 Remaining Calculators
+## Calculators not on the gated scoring
 
-| Calculator | Complexity | Priority | Notes |
-|-----------|------------|----------|-------|
-| **PassiveComponentCalculator** | Medium | HIGH | Generic passive handler, needs multi-type metadata |
-| **MicrocontrollerSimilarityCalculator** | High | HIGH | Complex specs (flash, RAM, peripherals) |
-| **MCUSimilarityCalculator** | High | HIGH | Similar to Microcontroller, may merge |
-| **LevenshteinCalculator** | Low | LOW | String-based, may not need metadata |
-| **DefaultSimilarityCalculator** | Low | LOW | Fallback, intentionally simple |
-
-**Recommendation:** Start with PassiveComponentCalculator (straightforward, high impact).
+`MicrocontrollerSimilarityCalculator` (registered) and the unregistered `MCUSimilarityCalculator`, `PassiveComponentCalculator`, `LevenshteinCalculator`,
+`DefaultSimilarityCalculator`. Any new conversion must have documented tables for the family first (see root `CLAUDE.md`); without a document, leave it unread.
 
 ---
 
 ## Behavior Improvements
 
-### OpAmp Example
-
-**BEFORE (pattern-based):**
-- LM358 vs MC1458: 0.9 (equivalent group boost)
-- LM358 vs LM324: 0.7 (same manufacturer, different config)
-
-**AFTER (metadata-driven):**
-- LM358 vs MC1458: **1.0** (exact configuration + family match)
-- LM358 vs LM324: **0.3** (short-circuit on configuration: dual vs quad)
-
-### Memory Example
-
-**BEFORE:**
-- 24LC256 vs AT24C256: 0.7+ (equivalent EEPROM)
-- 24LC256 vs 24LC512: 0.3 (different capacity)
-
-**AFTER:**
-- 24LC256 vs AT24C256: **0.85** (exact match on type, capacity, interface)
-- 24LC256 vs 24LC512: **0.3** (short-circuit on capacity)
-
-### Sensor Example
-
-**BEFORE:**
-- ADXL345 vs ADXL346: 0.3 (different suffix)
-- DS18B20 vs DS18B20+: 0.9 (known equivalent boost)
-
-**AFTER:**
-- ADXL345 vs ADXL346: **0.703** (same type + interface = MEDIUM)
-- DS18B20 vs DS18B20+: **1.0** (equivalent variants boost)
+The January 2026 before/after examples (LM358 vs MC1458 1.0, 24LC256 vs AT24C256 0.85, ADXL345 vs ADXL346 0.703) described that conversion and are no
+longer true. Current behaviour, measured on this tree (26.12.21-SNAPSHOT) with `MPNUtils.calculateSimilarity`: LM358 vs MC1458 0.0, LM358 vs LM324 0.0,
+24LC256 vs AT24C256 0.0 (the Microchip and Atmel tables are separate documents), ADXL345 vs ADXL346 0.34, DS18B20 vs DS18B20+ 1.0, LM7805 vs LM7812 0.0,
+74HC00 vs 74LS00 0.74, BME280 vs BMP280 0.0. Re-measure before quoting any score; `CHANGELOG.md` lists the behaviour changes of 26.12.20.
 
 ---
 
 ## Migration Checklist
 
-- [ ] Add imports (Step 1)
-- [ ] Get metadata in calculateSimilarity() (Step 2)
-- [ ] Implement calculateMetadataDrivenSimilarity() (Step 3)
-- [ ] Add spec extraction helpers (Step 4)
-- [ ] Implement short-circuit CRITICAL checks
-- [ ] Implement weighted scoring loop
-- [ ] Apply equivalent group boosts
-- [ ] Update tests to threshold assertions (Step 5)
-- [ ] Run full test suite (verify backward compatibility)
-- [ ] Check metadata configuration (SpecImportance, ToleranceRule)
+- [ ] Read the manufacturer document; write the decoder tables with the URL beside each; unknown returns empty
+- [ ] Spec lookup through `ComponentTypeMetadata` (imports, Step 1)
+- [ ] Same text first (`GatedSpecScore.sameText`), `UndecodedPartScore` when nothing decodes
+- [ ] Score through `GatedSpecScore`: `add` per spec (null when unreadable), `holdBelowMinimumIf` for "not a drop-in"
+- [ ] Decide the direction of each spec (first argument original, second replacement)
+- [ ] `PartFamilyTypes` rule if the family is not typed; truth rows (dev and held-out); golden regeneration
+- [ ] Run the full test suite and read every changed golden row
 
 ---
 
 ## Learnings & Quirks
 
-### Metadata is Optional
-If no metadata exists for a type, calculator falls back to legacy behavior. This enables gradual migration.
+### Metadata is Optional (Resistor and Capacitor only)
+If no metadata exists for the type, `Resistor` and `Capacitor` fall back to legacy scoring. The other gated calculators require metadata.
 
 ### Spec Extraction is Manufacturer-Specific
 Each manufacturer encodes specs differently in MPNs. Extraction logic must handle multiple formats.
 
 ### Threshold Assertions are More Robust
-Exact equality (assertEquals(0.9, ...)) breaks when metadata produces 0.95 or 0.99. Use threshold assertions (>= HIGH_SIMILARITY).
+Where a score is a weighted average, `assertEquals(0.9, ...)` breaks when the value is 0.95 or 0.99: use a threshold. Where the rule is a gate, pin the exact value (0.0, 0.74, 1.0): that is what the rule says.
 
 ### Short-Circuit Saves Computation
 Checking CRITICAL specs early avoids unnecessary extraction and comparison of other specs.
@@ -370,6 +341,6 @@ Checking CRITICAL specs early avoids unnecessary extraction and comparison of ot
 
 - `/similarity-metadata` - Complete metadata framework documentation
 - `/component-spec-extraction` - Spec extraction patterns
-- 12 converted calculators - Use as migration templates
+- `TransistorSimilarityCalculator`, `OpAmpSimilarityCalculator` - Templates for the current shape
 - `ComponentTypeMetadata.java` - Metadata configuration
 - `SimilarityProfile.java` - Context-aware profiles

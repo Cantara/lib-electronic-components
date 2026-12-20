@@ -4,7 +4,7 @@ Use this skill when working with similarity calculators, understanding calculato
 
 ## Calculator Registration Order
 
-### Registration List (MPNUtils.java lines 37-51)
+### Registration List (`calculators` in MPNUtils.java)
 
 Calculators are registered in specific order. **First applicable calculator wins and returns immediately** - no fallthrough.
 
@@ -28,6 +28,10 @@ private static final List<ComponentSimilarityCalculator> calculators = Arrays.as
 
 ### Execution Flow
 
+Before any calculator is chosen, `MPNUtils.calculateSimilarity` answers: null gives 0.0; `equals` gives 1.0; two parts that reduce to the same
+`PackagingSuffix.base` (and at least one changed) give 1.0, whether or not the type is detected; a `null` detected type on either side gives 0.0.
+Only then:
+
 ```java
 for (ComponentSimilarityCalculator calculator : calculators) {
     if (calculator.isApplicable(type1) || calculator.isApplicable(type2)) {
@@ -39,6 +43,10 @@ for (ComponentSimilarityCalculator calculator : calculators) {
 // Only reaches here if NO calculator claimed the types
 return calculateDefaultSimilarity(mpn1, mpn2, type1, type2);
 ```
+
+The calculators themselves repeat the same-text rule (`GatedSpecScore.sameText`) and, for most families, decode both parts, fall back to
+`UndecodedPartScore` when nothing decodes, and score through `GatedSpecScore`. Their result is directional: argument 1 is the original,
+argument 2 the replacement.
 
 **Critical properties:**
 1. **First-applicable wins:** No fallthrough to other calculators
@@ -52,7 +60,7 @@ return calculateDefaultSimilarity(mpn1, mpn2, type1, type2);
 
 ### Overview
 - **Discovered:** January 14, 2026
-- **Impact:** Logic ICs (CD4001, 74HC00) returned 0.0 similarity instead of 0.9
+- **Impact:** Logic ICs (CD4001, 74HC00) returned 0.0 similarity instead of a high score (historical figures: since 26.12.20 the logic calculator scores through documented rules, e.g. 74HC00 to 74LS00 is 0.74)
 - **Root cause:** OpAmpSimilarityCalculator claimed ALL ICs but only handled op-amps
 - **Severity:** CRITICAL - LogicICSimilarityCalculator never executed for logic ICs
 
@@ -308,33 +316,17 @@ public interface ComponentSimilarityCalculator {
 **Use when:**
 - Need component-specific comparison logic
 - Electrical specs matter (voltage, capacitance, resistance, etc.)
-- Type-specific equivalent groups (e.g., 2N2222 ≈ PN2222)
+- Type-specific decoded tables (documented ratings), not equivalent groups
 
 ---
 
 ## Metadata-Driven Migration Status
 
-**14 of 17 calculator classes converted**
-
-| Calculator | Status | PR | Conversion Date | Specs | Critical Specs |
-|-----------|--------|-----|-----------------|-------|----------------|
-| ResistorSimilarityCalculator | ✅ | Pre-existing | - | resistance, package, tolerance | resistance |
-| CapacitorSimilarityCalculator | ✅ | Pre-existing | - | capacitance, voltage, dielectric, package | capacitance, voltage |
-| TransistorSimilarityCalculator | ✅ | Pre-existing | - | polarity, voltageRating, currentRating, hfe, package | polarity, voltageRating, currentRating |
-| DiodeSimilarityCalculator | ✅ | Pre-existing | - | type, voltageRating, currentRating, package | type, voltageRating, currentRating |
-| MosfetSimilarityCalculator | ✅ | Pre-existing | - | channel, voltageRating, currentRating, rdsOn, package | channel, voltageRating, currentRating |
-| VoltageRegulatorSimilarityCalculator | ✅ | Pre-existing | - | regulatorType, outputVoltage, polarity, currentRating, package | regulatorType, outputVoltage, polarity |
-| OpAmpSimilarityCalculator | ✅ | #116 | 2026-01-08 | configuration, family, package | configuration |
-| MemorySimilarityCalculator | ✅ | #117 | 2026-01-09 | memoryType, capacity, interface, package | memoryType, capacity |
-| LEDSimilarityCalculator | ✅ | #118 | 2026-01-10 | color, family, brightness, package | color |
-| ConnectorSimilarityCalculator | ✅ | Pre-existing | - | pinCount, pitch, family, mountingType | pinCount, pitch |
-| LogicICSimilarityCalculator | ✅ | #119 | 2026-01-11 | function, series, technology, package | function |
-| SensorSimilarityCalculator | ✅ | #120 | 2026-01-12 | sensorType, family, interface, package | sensorType |
-| MCUSimilarityCalculator | ⏳ | - | - | family, series, features | - |
-| MicrocontrollerSimilarityCalculator | ⏳ | - | - | manufacturer, series, package | - |
-| PassiveComponentCalculator | ⏳ | - | - | value, sizeCode, tolerance | - |
-| DefaultSimilarityCalculator | ⏳ | - | - | - | - |
-| LevenshteinCalculator | ⏳ | - | - | - | - |
+12 of the 13 registered calculators score through `GatedSpecScore` with metadata from `ComponentTypeMetadataRegistry`: voltage regulator, LED, op-amp,
+logic IC, memory, diode, sensor, MOSFET, transistor, resistor, capacitor, connector. `MicrocontrollerSimilarityCalculator` is registered and not
+gated; `MCUSimilarityCalculator`, `PassiveComponentCalculator`, `LevenshteinCalculator` and `DefaultSimilarityCalculator` are not registered.
+The earlier per-calculator table (PR numbers, January 2026 dates, spec names such as "family" and "brightness") was removed because the specs
+changed with the decoders; the Javadoc of each calculator lists the current specs and importance levels.
 
 **For metadata-driven migration details, see:** `/similarity-metadata` and `/metadata-driven-similarity-conversion` skills.
 
@@ -433,6 +425,7 @@ if (calculator.isApplicable(type) && similarity == 0.0) {
 - `/similarity-metadata` - Metadata-driven similarity framework
 - `/metadata-driven-similarity-conversion` - Migration guide for converting calculators
 - `.docs/history/BUG_FIX_ANALYSIS.md` - Detailed bug analysis
-- `MPNUtils.java` (lines 37-51) - Calculator registration
+- `MPNUtils.java` (`calculators` list) - Calculator registration
+- `GatedSpecScore.java`, `UndecodedPartScore.java` - The shared scoring rules
 - `OpAmpSimilarityCalculator.java` - Example of fixed isApplicable()
 - `LogicICSimilarityCalculator.java` - Handles logic ICs correctly
