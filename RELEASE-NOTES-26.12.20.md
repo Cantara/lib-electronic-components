@@ -23,9 +23,14 @@ Everything else is additive. Scores and detected types changed a lot for the aff
 main is 26.12.1-SNAPSHOT, so the release plugin will propose release version 26.12.1. You want 26.12.20: set the release version in the Jenkins job parameters if the job offers one. I could not see the job or its parameters, so I have not verified that it does. Also set the next development version (for example 26.12.21-SNAPSHOT) if asked. I did not touch the pom.
 
 ## Open caveats
-- All accuracy numbers are on the repo's own document-sourced truth set, not on real BOMs. Most rows were written by the same agents that built the decoders; for sensors and connectors the held-out documents also fed the decoder tables.
-- Held-out recall is about 51% (173/338 at threshold 0.75, hard rows, after #209); held-out false equivalences 48/865. Held-out LED recall is 0/29.
+- All accuracy numbers are on the repo's own document-sourced truth set, not on real BOMs. Most rows were written by the same agents that built the decoders; for sensors and connectors the held-out documents also fed the decoder tables, and 332 of 1,203 hard held-out rows cite a document that `src/main` also cites (next item).
+- Held-out recall is 173/338 pooled (hard rows, threshold 0.75, after #209); held-out false equivalences 48/865; held-out LED recall is 0/29. The pooled recall is not a generalisation figure (corrected 2026-12-20, see CHANGELOG [Unreleased] "Corrections"):
+  - 332 of the 1,203 hard held-out rows cite a document that `src/main` also cites; recall is 94/114 on those and 79/224 (35%) on the rest.
+  - About 93% of the EQUIVALENT hard rows are packaging-only, so recall measures recognition of packaging and finish suffixes. Cross-vendor recall is 9/64 held-out.
+  - False equivalences are counted at 0.75 only; scores are held at 0.74 by construction. At 0.70 they are 170/865 held-out and 528/1,988 development.
+  - Counts depend on row order (52 held-out pairs score differently in the two orders), and 63 hard held-out pairs have committed golden-master scores.
+  - The pin-compatibility figure 141 of 164 is an in-sample fit, not a measurement.
 - Manufacturers are not decoded for most vendors; unknown is scored as a mismatch (0.0), which lowers recall for unread vendors. Molex and Amphenol connectors decode nothing (#209).
-- Several datasheets were read from third-party mirrors (#209: SparkFun, components101; AMS1117 over http). Treat the cited URLs as evidence to re-check.
+- Third-party mirrors (distributor, university and hobby-shop hosts) supply 472 of the 1,203 hard held-out rows (39%) and about 30% of the hard development rows; #209 added SparkFun and components101 pages, and AMS1117 is read over http. Treat the cited URLs as evidence to re-check.
 - Maven and module-mode compile were not run in the PRs; CI is the check.
 - The API comparison does not cover behaviour, annotations or resources.
