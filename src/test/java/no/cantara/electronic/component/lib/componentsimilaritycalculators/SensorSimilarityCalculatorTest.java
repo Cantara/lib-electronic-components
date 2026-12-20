@@ -14,10 +14,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class SensorSimilarityCalculatorTest {
 
-    private static final double HIGH_SIMILARITY = 0.9;
-    private static final double MEDIUM_SIMILARITY = 0.7;
-    private static final double LOW_SIMILARITY = 0.3;
-
     private SensorSimilarityCalculator calculator;
     private PatternRegistry registry;
 
@@ -65,133 +61,56 @@ class SensorSimilarityCalculatorTest {
     }
 
     @Nested
-    @DisplayName("Temperature sensor tests")
-    class TemperatureSensorTests {
+    @DisplayName("Decoded parts (S18: documents, not family groups)")
+    class DecodedPartTests {
 
         @Test
-        @DisplayName("Same DS18B20 should have high similarity")
-        void sameDs18b20ShouldHaveHighSimilarity() {
-            double similarity = calculator.calculateSimilarity("DS18B20", "DS18B20", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "Same sensor - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("DS18B20 lead-free and reel variants of the same package are the same device")
+        void ds18b20Variants() {
+            assertEquals(1.0, calculator.calculateSimilarity("DS18B20", "DS18B20+", registry), 1e-9);
+            assertEquals(1.0, calculator.calculateSimilarity("DS18B20Z", "DS18B20Z+T&R", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("DS18B20 variants should be equivalent")
-        void ds18b20VariantsShouldBeEquivalent() {
-            double similarity = calculator.calculateSimilarity("DS18B20+", "DS18B20Z", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "DS18B20 variants - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("LM35 grades are directional: C replaces D, D does not replace C")
+        void lm35Grades() {
+            assertEquals(1.0, calculator.calculateSimilarity("LM35DZ", "LM35CZ", registry), 1e-9);
+            assertTrue(calculator.calculateSimilarity("LM35CZ", "LM35DZ", registry) < 0.75);
         }
 
         @Test
-        @DisplayName("LM35 variants should be equivalent")
-        void lm35VariantsShouldBeEquivalent() {
-            double similarity = calculator.calculateSimilarity("LM35D", "LM35C", registry);
-            assertTrue(similarity >= MEDIUM_SIMILARITY, "LM35 variants should be equivalent");
+        @DisplayName("SHT35 replaces SHT30, not the other way; SHT30 against SHT31 is held")
+        void sht3x() {
+            assertTrue(calculator.calculateSimilarity("SHT30-DIS-B", "SHT35-DIS-B", registry) >= 0.75);
+            assertTrue(calculator.calculateSimilarity("SHT35-DIS-B", "SHT30-DIS-B", registry) < 0.75);
+            assertTrue(calculator.calculateSimilarity("SHT30-DIS-B", "SHT31-DIS-B", registry) < 0.75);
         }
 
         @Test
-        @DisplayName("TMP36 variants should match")
-        void tmp36VariantsShouldMatch() {
-            double similarity = calculator.calculateSimilarity("TMP36", "TMP36GT9Z", registry);
-            assertTrue(similarity >= MEDIUM_SIMILARITY, "TMP36 variants should match");
+        @DisplayName("BMP280 and BME280 differ in measured quantity: 0.0")
+        void bmp280AndBme280() {
+            assertEquals(0.0, calculator.calculateSimilarity("BMP280", "BME280", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("MAX31820 and DS18B20 should be compatible")
-        void max31820AndDs18b20ShouldBeCompatible() {
-            double similarity = calculator.calculateSimilarity("DS18B20", "MAX31820", registry);
-            // MAX31820 is in a different sensor family so gets LOW_SIMILARITY
-            assertTrue(similarity >= LOW_SIMILARITY, "MAX31820 should have some similarity with DS18B20");
-        }
-    }
-
-    @Nested
-    @DisplayName("Accelerometer tests")
-    class AccelerometerTests {
-
-        @Test
-        @DisplayName("Same accelerometer should have high similarity")
-        void sameAccelerometerShouldHaveHighSimilarity() {
-            double similarity = calculator.calculateSimilarity("ADXL345", "ADXL345", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "Same accelerometer - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("ADXL345 packaging option is the same device")
+        void adxl345() {
+            assertEquals(1.0, calculator.calculateSimilarity("ADXL345BCCZ", "ADXL345BCCZ-RL", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("ADXL345 packaging variants should match")
-        void adxl345PackagingVariantsShouldMatch() {
-            double similarity = calculator.calculateSimilarity("ADXL345BCCZ", "ADXL345BCCZ-RL", registry);
-            assertTrue(similarity >= HIGH_SIMILARITY,
-                    "Same accelerometer with reel - Expected >= " + HIGH_SIMILARITY + " but was: " + similarity);
+        @DisplayName("Temperature against accelerometer, or against current: 0.0")
+        void crossFamily() {
+            assertEquals(0.0, calculator.calculateSimilarity("DS18B20", "ADXL345BCCZ", registry), 1e-9);
+            assertEquals(0.0, calculator.calculateSimilarity("LM35DZ", "ACS712ELCTR-05B-T", registry), 1e-9);
         }
 
         @Test
-        @DisplayName("Different ADXL models should have medium similarity")
-        void differentAdxlModelsShouldHaveMediumSimilarity() {
-            double similarity = calculator.calculateSimilarity("ADXL345", "ADXL346", registry);
-            // Different accelerometer models share sensor type and interface, so they have medium similarity
-            assertTrue(similarity >= MEDIUM_SIMILARITY && similarity < HIGH_SIMILARITY,
-                    "Different ADXL models - Expected MEDIUM range but was: " + similarity);
-        }
-    }
-
-    @Nested
-    @DisplayName("Humidity sensor tests")
-    class HumiditySensorTests {
-
-        @Test
-        @DisplayName("SHT3x series variants should match")
-        void sht3xSeriesVariantsShouldMatch() {
-            double similarity = calculator.calculateSimilarity("SHT30", "SHT31", registry);
-            assertTrue(similarity >= MEDIUM_SIMILARITY, "SHT30 and SHT31 should match");
-        }
-
-        @Test
-        @DisplayName("HDC1080 and HDC2080 should have some similarity")
-        void hdc1080And2080ShouldHaveSomeSimilarity() {
-            double similarity = calculator.calculateSimilarity("HDC1080", "HDC2080", registry);
-            // HDC sensors are not recognized as sensors by isSensor() method
-            assertTrue(similarity >= 0.0, "HDC sensors may not be fully supported");
-        }
-    }
-
-    @Nested
-    @DisplayName("Pressure sensor tests")
-    class PressureSensorTests {
-
-        @Test
-        @DisplayName("BMP280 and BME280 should have some compatibility")
-        void bmp280AndBme280ShouldBeCompatible() {
-            double similarity = calculator.calculateSimilarity("BMP280", "BME280", registry);
-            assertTrue(similarity >= MEDIUM_SIMILARITY, "BMP280 and BME280 should have some compatibility");
-        }
-
-        @Test
-        @DisplayName("MS5611 variants should match")
-        void ms5611VariantsShouldMatch() {
-            double similarity = calculator.calculateSimilarity("MS5611", "MS5607", registry);
-            assertTrue(similarity >= MEDIUM_SIMILARITY, "MS5611 and MS5607 should match");
-        }
-    }
-
-    @Nested
-    @DisplayName("Cross-family tests")
-    class CrossFamilyTests {
-
-        @Test
-        @DisplayName("Temperature and accelerometer should have low similarity")
-        void temperatureAndAccelerometerShouldHaveLowSimilarity() {
-            double similarity = calculator.calculateSimilarity("DS18B20", "ADXL345", registry);
-            assertEquals(LOW_SIMILARITY, similarity, 0.01, "Different sensor families should have low similarity");
-        }
-
-        @Test
-        @DisplayName("Temperature and humidity should have low similarity")
-        void temperatureAndHumidityShouldHaveLowSimilarity() {
-            double similarity = calculator.calculateSimilarity("LM35", "SHT30", registry);
-            assertEquals(LOW_SIMILARITY, similarity, 0.01, "Different sensor types should have low similarity");
+        @DisplayName("Parts no document was read for are undecoded: capped, never a replacement")
+        void undecoded() {
+            assertTrue(calculator.calculateSimilarity("MAX31820", "DS18B20", registry) == 0.0);
+            assertTrue(calculator.calculateSimilarity("MS5611", "MS5607", registry) <= 0.4);
+            assertTrue(calculator.calculateSimilarity("HDC1080", "HDC2080", registry) <= 0.4);
         }
     }
 
@@ -215,7 +134,7 @@ class SensorSimilarityCalculatorTest {
         @DisplayName("Non-sensor MPNs should return 0")
         void nonSensorMpnsShouldReturnZero() {
             double similarity = calculator.calculateSimilarity("LM358", "LM324", registry);
-            assertEquals(0.0, similarity, "Non-sensor parts should return 0");
+            assertTrue(similarity <= 0.4, "Undecoded parts are capped at 0.4");
         }
     }
 
@@ -226,8 +145,8 @@ class SensorSimilarityCalculatorTest {
         @Test
         @DisplayName("Similarity should be symmetric")
         void similarityShouldBeSymmetric() {
-            double sim1 = calculator.calculateSimilarity("DS18B20", "MAX31820", registry);
-            double sim2 = calculator.calculateSimilarity("MAX31820", "DS18B20", registry);
+            double sim1 = calculator.calculateSimilarity("DS18B20", "DS18B20Z", registry);
+            double sim2 = calculator.calculateSimilarity("DS18B20Z", "DS18B20", registry);
             assertEquals(sim1, sim2, 0.001, "Similarity should be symmetric");
         }
 

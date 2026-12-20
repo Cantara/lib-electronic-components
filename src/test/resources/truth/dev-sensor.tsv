@@ -1,0 +1,38 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+sensor	LM35CZ	LM35DZ	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 electrical characteristics: D grade is +-1.5 C max at 25 C and 0 to 100 C, looser and narrower than C grade +-1 C and -40 to 110 C
+sensor	LM35CAZ	LM35CZ	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 electrical characteristics: CA grade +-0.5 C max at 25 C, C grade +-1 C: C is looser (same TO-92, same -40 to 110 C range)
+sensor	LM35AH	LM35CAH	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 electrical characteristics: A grade is rated -55 to 150 C, CA grade only -40 to 110 C (same +-0.5 C accuracy, same TO-46): narrower range
+sensor	LM35DZ	LM35DT	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 orderable table: TO-92 (LP) against TO-220 (NEB); the datasheet states the LM35DT pinout is different
+sensor	LM35DZ	LM35DH	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 orderable table: TO-92 (LP) against TO-46 (NDV) metal can
+sensor	LM35DMX	LM35DZ	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 orderable table: SOIC-8 (D) against TO-92 (LP)
+sensor	LM35CH	LM35CH/NOPB	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 orderable table: same LM35CH in TO-46 (NDV), RoHS column No against Yes (lead-free finish only)
+sensor	LM35AH	LM35AH/NOPB	EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 orderable table: same LM35AH in TO-46 (NDV), lead-free finish only
+sensor	LM35DZ/NOPB	LM35DZ/LFT1	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 orderable table: /NOPB (bulk) and /LFT1 are separate orderable lead-form options of the TO-92 (the table lists different carriers and quantities): not stated interchangeable
+sensor	LM35DZ	DS18B20	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 is an analog output 10 mV/C sensor (4 to 30 V); DS18B20 (other document https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf) is a 1-Wire digital sensor
+sensor	LM35DZ	TMP117AIDRVR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/lm35.pdf	LM35 analog TO-92, +-1.5 C (D grade); TMP117 I2C WSON-6 (other document https://www.ti.com/lit/ds/symlink/tmp117.pdf)
+sensor	DS18B20	DS18B20+	EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information: both 3-pin TO-92, -55 to +125 C; '+' denotes a lead-free package
+sensor	DS18B20Z	DS18B20Z+	EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information: both 8-pin SO; '+' denotes a lead-free package
+sensor	DS18B20U	DS18B20U+	EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information: both 8-pin uSOP; '+' denotes a lead-free package
+sensor	DS18B20Z	DS18B20Z/T&R	EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information: same 8-pin SO part, /T&R tape and reel (2500 piece) only
+sensor	DS18B20U+	DS18B20U+T&R	EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information: same lead-free 8-pin uSOP, +T&R tape and reel (3000 piece) only
+sensor	DS18B20	DS18B20Z	NOT_EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information: 3-pin TO-92 against 8-pin SO
+sensor	DS18B20	DS18B20U	NOT_EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information: 3-pin TO-92 against 8-pin uSOP
+sensor	DS18B20Z	DS18B20U	NOT_EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information: 8-pin SO against 8-pin uSOP
+sensor	DS18B20	DS18B20-SL/T&R	EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information footnote: bulk TO-92 is straight leads only; -SL on a TO-92 reel is straight leads, so the two are the same straight-lead TO-92
+sensor	DS18B20/T&R	DS18B20-SL/T&R	NOT_EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information footnote: TO-92 tape and reel can be ordered with straight or formed leads, SL selects straight; /T&R without SL is not stated straight
+sensor	DS18B20+T&R	DS18B20-SL+T&R	NOT_EQUIVALENT	https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf	DS18B20 ordering information footnote: lead-free TO-92 reel without SL is not stated straight leads, with SL it is
+sensor	TMP117AIDRVR	TMP117MAIDRVR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tmp117.pdf	TMP117 accuracy table: TMP117 +-0.1 C (-20 to 50 C), TMP117M +-0.15 C (0 to 70 C): M grade is looser
+sensor	TMP117MAIDRVR	TMP117NAIDRVR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tmp117.pdf	TMP117 accuracy table: N grade +-0.25 C is looser than M +-0.15 C
+sensor	TMP117AIDRVR	TMP117AIYBGR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tmp117.pdf	TMP117 orderable table: WSON (DRV) 6 pins against DSBGA (YBG) 6 pins
+sensor	TMP117AIDRVR	TMP117AIDRVRG4	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tmp117.pdf	TMP117 orderable table: both TMP117 WSON (DRV) 6 pins, 3000 large reel, NIPDAU, Level-1-260C, marking T11; G4 listing only
+sensor	TMP117AIYBGR	TMP117AIYBGT	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tmp117.pdf	TMP117 orderable table: same TMP117 DSBGA (YBG) 6 pins, T is the small reel carrier against the R large reel
+sensor	TMP117AIDRVR	LM75BIM-3/NOPB	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tmp117.pdf	TMP117 +-0.1 C 1.7 to 5.5 V WSON-6 against LM75B +-2 C 3 to 5.5 V SOIC-8 (other document https://www.ti.com/lit/ds/symlink/lm75b.pdf)
+sensor	SHT30-DIS-B2.5kS	SHT30-DIS-B10kS	EQUIVALENT	https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf	SHT3x-DIS Table 23 ordering options: same SHT30-DIS-B, 2500 against 10000 reel quantity
+sensor	SHT31-DIS-B2.5kS	SHT31-DIS-B10kS	EQUIVALENT	https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf	SHT3x-DIS Table 23 ordering options: same SHT31-DIS-B, 2500 against 10000 reel quantity
+sensor	SHT35-DIS-B2.5kS	SHT35-DIS-B10kS	EQUIVALENT	https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf	SHT3x-DIS Table 23 ordering options: same SHT35-DIS-B, 2500 against 10000 reel quantity
+sensor	SHT35-DIS-B2.5kS	SHT30-DIS-B2.5kS	NOT_EQUIVALENT	https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf	SHT3x-DIS Table 1 and 2: SHT30 typ +-2 %RH and +-0.2 C is looser than SHT35 typ +-1.5 %RH and +-0.1 C
+sensor	SHT31-DIS-B	BME280	NOT_EQUIVALENT	https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf	SHT3x-DIS measures humidity and temperature (DFN-8 2.5 x 2.5, 2.15 to 5.5 V); BME280 (other document https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf) adds pressure in an LGA, 1.71 to 3.6 V
+sensor	ACS712ELCTR-05B-T	ACS712ELCTR-20A-T	NOT_EQUIVALENT	https://www.sparkfun.com/datasheets/BreakoutBoards/0712.pdf	ACS712 selection guide: optimized range +-5 A at 185 mV/A against +-20 A at 100 mV/A
+sensor	ACS712ELCTR-20A-T	ACS712ELCTR-30A-T	NOT_EQUIVALENT	https://www.sparkfun.com/datasheets/BreakoutBoards/0712.pdf	ACS712 selection guide: +-20 A at 100 mV/A against +-30 A at 66 mV/A
+sensor	ACS712ELCTR-05B-T	ACS712ELCTR-30A-T	NOT_EQUIVALENT	https://www.sparkfun.com/datasheets/BreakoutBoards/0712.pdf	ACS712 selection guide: +-5 A at 185 mV/A against +-30 A at 66 mV/A
+sensor	ACS712ELCTR-20A-T	LM35DZ	NOT_EQUIVALENT	https://www.sparkfun.com/datasheets/BreakoutBoards/0712.pdf	ACS712 is an analog Hall current sensor (SOIC-8, 5 V); LM35 is a temperature sensor (other document https://www.ti.com/lit/ds/symlink/lm35.pdf)

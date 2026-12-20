@@ -186,9 +186,9 @@ The similarity system uses a **metadata-driven architecture** with configurable,
 - ✅ **OpAmpSimilarityCalculator** (PR #116) - Configuration, family, package comparison
 - ✅ **MemorySimilarityCalculator** (PR #117) - Memory type, capacity, interface, package
 - ✅ **LEDSimilarityCalculator** (PR #118, S17) - Colour family, package, viewing angle, minimum intensity, read from cited datasheets
-- ✅ **ConnectorSimilarityCalculator** (pre-existing) - Pin count, pitch, family, mounting
+- ✅ **ConnectorSimilarityCalculator** (S19) - Pitch, pin count, rows, gender, mounting, orientation, plating, read from cited documents
 - ✅ **LogicICSimilarityCalculator** (PR #119) - Function, series, technology, package
-- ✅ **SensorSimilarityCalculator** (PR #120) - Sensor type, family, interface, package
+- ✅ **SensorSimilarityCalculator** (PR #120, S18) - Measured quantity, interface, package, accuracy grade, supply range, read from cited ordering tables
 - ✅ **MCUSimilarityCalculator** (PR #123) - Family, series, features weighted comparison
 - ✅ **MicrocontrollerSimilarityCalculator** (PR #123) - Manufacturer registry with metadata weights
 
@@ -236,9 +236,9 @@ The library includes 17 similarity calculator classes. MPNUtils.calculateSimilar
 | OpAmpSimilarityCalculator | Op-Amps | Channel count (single/dual/quad), input stage, supply range, temperature grade, package; decoded from TI, onsemi and Microchip documents |
 | MicrocontrollerSimilarityCalculator | Microcontrollers | Series, package |
 | MemorySimilarityCalculator | Memory ICs | Interface (I2C/SPI), density, package |
-| SensorSimilarityCalculator | Sensors | Sensor type, interface, measurement range |
+| SensorSimilarityCalculator | Sensors | Measured quantity, interface, package (gated); accuracy, supply, range (directional) |
 | LEDSimilarityCalculator | LEDs | Colour family, package, viewing angle, intensity bin (directional) |
-| ConnectorSimilarityCalculator | Connectors | Pin count (must match), pitch, mounting type |
+| ConnectorSimilarityCalculator | Connectors | Pitch, pin count, rows, gender, mounting type (gated); orientation, plating |
 | VoltageRegulatorSimilarityCalculator | Regulators | Fixed (78xx) vs adjustable (LM317), voltage |
 | LogicICSimilarityCalculator | Logic ICs | Function (NAND/NOR), technology (LS/HC/HCT) |
 

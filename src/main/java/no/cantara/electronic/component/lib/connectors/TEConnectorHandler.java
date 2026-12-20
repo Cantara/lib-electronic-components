@@ -23,18 +23,20 @@ public class TEConnectorHandler implements ConnectorHandler {
     private static final Map<String, String> SERIES_FAMILIES = Map.ofEntries(
             new SimpleEntry<>("282836", "Terminal Block 5.0mm"),
             new SimpleEntry<>("282837", "Terminal Block 5.08mm"),
-            new SimpleEntry<>("282838", "Terminal Block 7.5mm"),
+            new SimpleEntry<>("282838", "Terminal Block 10.0mm"),
             new SimpleEntry<>("282842", "Terminal Block 10.0mm"),
-            new SimpleEntry<>("284392", "Standard Edge Header")
+            new SimpleEntry<>("284392", "Terminal Block 3.81mm"),
+            new SimpleEntry<>("292161", "AMP CT Header 2.0mm")
     );
 
     // Series to pitch mapping (in mm)
     private static final Map<String, String> SERIES_PITCH = Map.ofEntries(
             new SimpleEntry<>("282836", "5.00"),
             new SimpleEntry<>("282837", "5.08"),
-            new SimpleEntry<>("282838", "7.50"),
+            new SimpleEntry<>("282838", "10.00"),
             new SimpleEntry<>("282842", "10.00"),
-            new SimpleEntry<>("284392", "2.54")
+            new SimpleEntry<>("284392", "3.81"),
+            new SimpleEntry<>("292161", "2.00")
     );
 
     private record ParsedMPN(String prefix, String series, String variant) {
@@ -70,7 +72,10 @@ public class TEConnectorHandler implements ConnectorHandler {
         if (parsed == null) return 0;
 
         try {
-            return Integer.parseInt(parsed.variant());
+            // TE product pages: the number after the last dash is the position count, a prefix "1-" adds ten
+            // (1-284392-0 is 10 positions, 1-284392-2 is 12)
+            int prefix = parsed.prefix().isEmpty() ? 0 : Integer.parseInt(parsed.prefix());
+            return prefix * 10 + Integer.parseInt(parsed.variant());
         } catch (NumberFormatException e) {
             return 0;
         }

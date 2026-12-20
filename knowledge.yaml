@@ -132,6 +132,20 @@ units:
     intent: "How are colour family, package, viewing angle, minimum luminous intensity and forward-voltage group read from an LED part number, which families are decoded from which datasheet, which packaging codes are dropped, and what comes back for anything else?"
     description: "Per-part tables (Kingbright, Broadcom HSMx, Vishay VLM and TLC, Rohm SML-D12, Everlight 19-217) and documented keys (Broadcom HLMP, Cree C503B, Osram M676) with the cited document URLs; the Javadoc lists what is not decoded."
     audience: [developer, agent]
+  - id: sensor-part-number-decoding
+    name: Sensor part number decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/SensorPartNumberDecoder.java
+    intent: "How are measured quantity, interface, package, accuracy grade, supply range and full-scale range read from a sensor part number, which families are decoded from which datasheet, and what comes back for anything else?"
+    description: "Regular expressions per ordering table with the cited document URLs (TI LM35, TMP117, LM75B, Maxim DS18B20, Bosch BME280/BMP280/BMP180, Sensirion SHT3x-DIS, ADI ADXL345, ST LIS3DH, Allegro ACS712); the Javadoc lists what is not decoded."
+    audience: [developer, agent]
+  - id: connector-part-number-decoding
+    name: Connector part number decoding
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/ConnectorPartNumberDecoder.java
+    intent: "How are pitch, pin count, rows, mounting type, gender, orientation and plating read from a connector part number, which series are decoded from which document, and what comes back for anything else?"
+    description: "TE Buchanan and AMP CT (position rule from the TE product pages), Samtec TSW/SSW key, JST XH/PH/SH/GH/ZH series tables, Harwin M20-999, with the cited document URLs; the Javadoc lists what is not decoded (Molex, Amphenol, Wuerth)."
+    audience: [developer, agent]
   - id: similarity-scoring
     name: Gated similarity scoring
     type: knowledge

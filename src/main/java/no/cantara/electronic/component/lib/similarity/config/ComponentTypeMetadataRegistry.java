@@ -235,10 +235,15 @@ public class ComponentTypeMetadataRegistry {
 
     private void registerConnectorMetadata() {
         ComponentTypeMetadata metadata = ComponentTypeMetadata.builder(ComponentType.CONNECTOR)
+                // pitch, pin count, row count, mounting type and gender are mandatory (S19): a pin that does not fit
+                // the footprint or the mate is not a replacement
                 .addSpec("pinCount", SpecImportance.CRITICAL, ToleranceRule.exactMatch())
                 .addSpec("pitch", SpecImportance.CRITICAL, ToleranceRule.exactMatch())
+                .addSpec("rows", SpecImportance.CRITICAL, ToleranceRule.exactMatch())
                 .addSpec("gender", SpecImportance.CRITICAL, ToleranceRule.exactMatch()) // male, female
-                .addSpec("mountingType", SpecImportance.HIGH, ToleranceRule.exactMatch()) // SMD, THT
+                .addSpec("mountingType", SpecImportance.CRITICAL, ToleranceRule.exactMatch()) // SMD, THT
+                .addSpec("orientation", SpecImportance.HIGH, ToleranceRule.exactMatch()) // straight, right angle
+                .addSpec("plating", SpecImportance.LOW, ToleranceRule.exactMatch()) // contact finish as the document names it
                 .addSpec("currentRating", SpecImportance.MEDIUM, ToleranceRule.minimumRequired())
                 .addSpec("voltageRating", SpecImportance.MEDIUM, ToleranceRule.minimumRequired())
                 .defaultProfile(SimilarityProfile.REPLACEMENT)
@@ -276,12 +281,17 @@ public class ComponentTypeMetadataRegistry {
 
     private void registerSensorMetadata() {
         ComponentTypeMetadata metadata = ComponentTypeMetadata.builder(ComponentType.SENSOR)
-                .addSpec("sensorType", SpecImportance.CRITICAL, ToleranceRule.exactMatch()) // temperature, accelerometer, gyroscope, humidity, pressure
-                .addSpec("family", SpecImportance.HIGH, ToleranceRule.exactMatch()) // LM35, DS18, TMP, ADXL, MMA, etc.
-                .addSpec("interface", SpecImportance.MEDIUM, ToleranceRule.exactMatch()) // I2C, SPI, 1-Wire, analog
-                .addSpec("package", SpecImportance.LOW, ToleranceRule.exactMatch())
-                .addSpec("accuracy", SpecImportance.MEDIUM, ToleranceRule.maximumAllowed(1.5))
-                .addSpec("range", SpecImportance.LOW, ToleranceRule.rangeTolerance(0.8, 1.2))
+                // measured quantity, interface and package are mandatory (S18): a BME280 is not a BMP280, an analog
+                // LM35 is not an I2C TMP117, SOIC-8 is not TO-92
+                .addSpec("sensorType", SpecImportance.CRITICAL, ToleranceRule.exactMatch()) // temperature, humidity+pressure, acceleration, current
+                .addSpec("interface", SpecImportance.CRITICAL, ToleranceRule.exactMatch()) // I2C, SPI, 1-Wire, analog
+                .addSpec("package", SpecImportance.CRITICAL, ToleranceRule.exactMatch())
+                // accuracy class, supply range, temperature range and full-scale range are directional in
+                // SensorSimilarityCalculator: the calculator feeds equal values when the replacement is at least as good
+                .addSpec("accuracy", SpecImportance.HIGH, ToleranceRule.exactMatch())
+                .addSpec("supplyVoltage", SpecImportance.HIGH, ToleranceRule.exactMatch())
+                .addSpec("temperatureRange", SpecImportance.HIGH, ToleranceRule.exactMatch())
+                .addSpec("range", SpecImportance.HIGH, ToleranceRule.exactMatch()) // full scale, e.g. ACS712 +-5 A
                 .defaultProfile(SimilarityProfile.REPLACEMENT)
                 .build();
 

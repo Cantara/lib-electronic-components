@@ -11,6 +11,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | capacitor | 215 | 70 | 145 | 53/145 | 54/70 | 53/145 | 54/70 | 16/145 | 54/70 | 16/145 | 54/70 |
+| connector | 32 | 1 | 31 | 8/31 | 1/1 | 8/31 | 1/1 | 1/31 | 1/1 | 1/31 | 1/1 |
 | diode | 211 | 49 | 162 | 51/162 | 43/49 | 51/162 | 43/49 | 45/162 | 43/49 | 36/162 | 43/49 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
 | led | 215 | 38 | 177 | 26/177 | 33/38 | 25/177 | 33/38 | 18/177 | 33/38 | 18/177 | 33/38 |
@@ -19,6 +20,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
 | opamp | 354 | 148 | 206 | 54/206 | 72/148 | 43/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
 | resistor | 299 | 93 | 206 | 38/206 | 56/93 | 38/206 | 56/93 | 13/206 | 56/93 | 13/206 | 56/93 |
+| sensor | 37 | 13 | 24 | 12/24 | 13/13 | 12/24 | 13/13 | 0/24 | 13/13 | 0/24 | 13/13 |
 | transistor | 299 | 82 | 217 | 42/217 | 67/82 | 42/217 | 67/82 | 10/217 | 67/82 | 10/217 | 67/82 |
 | voltage_regulator | 325 | 87 | 238 | 47/238 | 71/87 | 47/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
@@ -27,12 +29,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3212 | 884 | 2328 | 512/2328 | 613/884 | 498/2328 | 613/884 | 151/2328 | 585/884 | 142/2328 | 585/884 |
-| **ALL excluding easy-* and xvendor-*** | 2605 | 768 | 1837 | 498/1837 | 574/768 | 486/1837 | 574/768 | 150/1837 | 568/768 | 141/1837 | 568/768 |
+| **ALL** | 3281 | 898 | 2383 | 532/2383 | 627/898 | 518/2383 | 627/898 | 152/2383 | 599/898 | 143/2383 | 599/898 |
+| **ALL excluding easy-* and xvendor-*** | 2674 | 782 | 1892 | 518/1892 | 588/782 | 506/1892 | 588/782 | 151/1892 | 582/782 | 142/1892 | 582/782 |
 
 ## Misclassified at t=0.75
 
-450 of 3212 pairs.
+451 of 3281 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -67,6 +69,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | capacitor | `UHE1C102MHD6` | `UHE1E102MHD6` | NOT_EQUIVALENT | 0.9874 | 144 | Nichicon UHE: rated voltage code 1C=16V vs 1E=25V |
 | false equivalence | capacitor | `UHE0J102MPD` | `UHE1A102MPD` | NOT_EQUIVALENT | 0.9874 | 148 | Nichicon UHE: rated voltage code 0J=6.3V vs 1A=10V |
 | false equivalence | capacitor | `UHE1C471MPD6` | `UHE1E471MPD6` | NOT_EQUIVALENT | 0.9874 | 151 | Nichicon UHE: rated voltage code 1C=16V vs 1E=25V |
+| false equivalence | connector | `TSW-105-07-L-S` | `TSW-105-07-T-S` | NOT_EQUIVALENT | 0.9928 | 30 | Samtec TSW page: plating -L gold on post against -T matte tin: the page gives different operating temperature ranges for gold and tin |
 | false equivalence | diode | `1N4001` | `1N4002` | NOT_EQUIVALENT | 0.9857 | 3 | VRRM 50 V vs 100 V (Vishay 1N4001 maximum ratings) |
 | false equivalence | diode | `1N4003` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 4 | VRRM 200 V vs 400 V (Vishay 1N4001 maximum ratings) |
 | false equivalence | diode | `1N4004` | `1N4005` | NOT_EQUIVALENT | 0.9857 | 5 | VRRM 400 V vs 600 V (Vishay 1N4001 maximum ratings) |
@@ -489,7 +492,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-194/3212 pairs.
+200/3281 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -597,6 +600,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | transistor | `BC857B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC856B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC857C` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.7400 |
+| sensor | `LM35CZ` | `LM35DZ` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
+| sensor | `LM35CAZ` | `LM35CZ` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
+| sensor | `LM35AH` | `LM35CAH` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
+| sensor | `TMP117AIDRVR` | `TMP117MAIDRVR` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
+| sensor | `TMP117MAIDRVR` | `TMP117NAIDRVR` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
+| sensor | `SHT35-DIS-B2.5kS` | `SHT30-DIS-B2.5kS` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
 | transistor | `BD135` | `BD139` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | transistor | `BD135` | `BD135-16` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
@@ -693,6 +702,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | type | false-equivalence | interval | recall | interval |
 |---|---|---|---|---|
 | capacitor | 16/145 | 7-17% | 54/70 | 66-85% |
+| connector | 1/31 | 1-16% | 1/1 | 21-100% |
 | diode | 45/162 | 21-35% | 43/49 | 76-94% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
 | led | 18/177 | 7-16% | 33/38 | 73-94% |
@@ -701,6 +711,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
 | opamp | 0/206 | 0-2% | 72/148 | 41-57% |
 | resistor | 13/206 | 4-10% | 56/93 | 50-70% |
+| sensor | 0/24 | 0-14% | 13/13 | 77-100% |
 | transistor | 10/217 | 3-8% | 67/82 | 72-89% |
 | voltage_regulator | 0/238 | 0-2% | 71/87 | 72-88% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
@@ -709,8 +720,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 151/2328 | 6-8% | 585/884 | 63-69% |
-| **ALL excluding easy-* and xvendor-*** | 150/1837 | 7-10% | 568/768 | 71-77% |
+| **ALL** | 152/2383 | 5-7% | 599/898 | 64-70% |
+| **ALL excluding easy-* and xvendor-*** | 151/1892 | 7-9% | 582/782 | 71-77% |
 
 ## Exceptions thrown by the library
 
