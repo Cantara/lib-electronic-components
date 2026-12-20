@@ -6,6 +6,7 @@ module lib.electronic.components {
     exports no.cantara.electronic.component.lib.componentsimilaritycalculators;
     exports no.cantara.electronic.component.lib.connectors;
     exports no.cantara.electronic.component.lib.manufacturers;
+    exports no.cantara.electronic.component.lib.netcheck;
 
     // Export new specification packages
     exports no.cantara.electronic.component.lib.specs.base;
@@ -24,6 +25,7 @@ module lib.electronic.components {
     opens no.cantara.electronic.component.lib.componentsimilaritycalculators to tools.jackson.databind;
     opens no.cantara.electronic.component.lib.connectors to tools.jackson.databind;
     opens no.cantara.electronic.component.lib.manufacturers to tools.jackson.databind;
+    opens no.cantara.electronic.component.lib.netcheck to tools.jackson.databind;
 
     // Open new specification packages to Jackson
     opens no.cantara.electronic.component.lib.specs.base to tools.jackson.databind;

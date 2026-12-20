@@ -76,7 +76,7 @@ public abstract class AbstractManufacturerHandler implements ManufacturerHandler
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try hyphen-separated suffix first (e.g., "ATMEGA328P-PU" -> "PU")
         String suffix = extractSuffixAfterHyphen(upperMpn);
@@ -136,7 +136,7 @@ public abstract class AbstractManufacturerHandler implements ManufacturerHandler
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Default: extract prefix + first numeric sequence
         int firstDigit = findFirstDigitIndex(upperMpn, 0);
@@ -214,7 +214,7 @@ public abstract class AbstractManufacturerHandler implements ManufacturerHandler
      * @return the numeric string or empty string if not found
      */
     protected String extractNumericAfterPrefix(String mpn, String afterPrefix) {
-        int prefixIndex = mpn.toUpperCase().indexOf(afterPrefix.toUpperCase());
+        int prefixIndex = mpn.toUpperCase(java.util.Locale.ROOT).indexOf(afterPrefix.toUpperCase(java.util.Locale.ROOT));
         if (prefixIndex < 0) {
             return "";
         }
@@ -240,9 +240,9 @@ public abstract class AbstractManufacturerHandler implements ManufacturerHandler
      */
     protected boolean startsWithAny(String mpn, String... prefixes) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         for (String prefix : prefixes) {
-            if (upperMpn.startsWith(prefix.toUpperCase())) {
+            if (upperMpn.startsWith(prefix.toUpperCase(java.util.Locale.ROOT))) {
                 return true;
             }
         }
@@ -258,7 +258,7 @@ public abstract class AbstractManufacturerHandler implements ManufacturerHandler
      */
     protected boolean matchesAny(String mpn, String... patterns) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         for (String pattern : patterns) {
             if (upperMpn.matches(pattern)) {
                 return true;

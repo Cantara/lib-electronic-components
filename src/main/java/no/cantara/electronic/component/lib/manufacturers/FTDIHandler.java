@@ -95,7 +95,7 @@ public class FTDIHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only support IC type for FTDI parts
         if (type != ComponentType.IC) {
@@ -175,7 +175,7 @@ public class FTDIHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove -REEL, -TUBE, -TRAY suffixes
         String cleanMpn = upperMpn.replaceAll("-?(REEL|TUBE|TRAY)$", "");
@@ -254,7 +254,7 @@ public class FTDIHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // FT232 series
         if (upperMpn.matches("^FT232[A-Z]{0,2}.*")) {

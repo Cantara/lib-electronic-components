@@ -130,7 +130,7 @@ public class OnSemiHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct matching for diodes
         if (type == ComponentType.DIODE || type == ComponentType.DIODE_ON) {
@@ -193,7 +193,7 @@ public class OnSemiHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Diode packages
         if (upperMpn.startsWith("RL")) {
@@ -272,7 +272,7 @@ public class OnSemiHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MOSFETs - CHECK SPECIFIC PREFIXES FIRST
         if (upperMpn.startsWith("NTD")) return "NTD";        // N-channel MOSFETs

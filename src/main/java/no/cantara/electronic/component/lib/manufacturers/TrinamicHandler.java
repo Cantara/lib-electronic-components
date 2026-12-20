@@ -87,7 +87,7 @@ public class TrinamicHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // All Trinamic parts start with TMC
         if (!upperMpn.startsWith("TMC")) {
@@ -143,7 +143,7 @@ public class TrinamicHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for breakout board first (longer suffix)
         if (upperMpn.contains("-BOB") || upperMpn.endsWith("BOB")) {
@@ -184,7 +184,7 @@ public class TrinamicHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // All Trinamic parts start with TMC
         if (!upperMpn.startsWith("TMC")) {

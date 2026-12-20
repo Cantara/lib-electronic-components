@@ -77,7 +77,7 @@ public class InfineonHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Special case for MOSFETs (all series)
         if (type == ComponentType.MOSFET_INFINEON || type == ComponentType.MOSFET) {
@@ -105,7 +105,7 @@ public class InfineonHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Legacy IRF/IRL MOSFETs - package code is last letter
         if (upperMpn.startsWith("IRF") || upperMpn.startsWith("IRL")) {
@@ -193,7 +193,7 @@ public class InfineonHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MOSFETs - check longer prefixes first to avoid matching "IRF" on "IRFP"
         if (upperMpn.startsWith("IRFZ")) return "IRFZ";

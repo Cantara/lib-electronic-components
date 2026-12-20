@@ -66,7 +66,7 @@ public class LevenshteinCalculator {
      */
     public double calculateCaseInsensitiveSimilarity(String s1, String s2) {
         if (s1 == null || s2 == null) return 0.0;
-        return calculateSimilarity(s1.toLowerCase(), s2.toLowerCase());
+        return calculateSimilarity(s1.toLowerCase(java.util.Locale.ROOT), s2.toLowerCase(java.util.Locale.ROOT));
     }
 
     /**

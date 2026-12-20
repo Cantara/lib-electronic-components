@@ -384,7 +384,7 @@ public class ComponentQualityAnalyzer {
         String name = SOURCE_PREFIX.matcher(specName).replaceFirst("");
 
         // Convert to lowercase for lookup
-        String lowerName = name.toLowerCase();
+        String lowerName = name.toLowerCase(java.util.Locale.ROOT);
 
         // Check mapping table first
         String mapped = SPEC_NAME_MAPPINGS.get(lowerName);
@@ -430,9 +430,9 @@ public class ComponentQualityAnalyzer {
         }
 
         // Try lowercase match
-        String lowerSpec = specName.toLowerCase();
+        String lowerSpec = specName.toLowerCase(java.util.Locale.ROOT);
         for (Map.Entry<String, Object> entry : specs.entrySet()) {
-            if (entry.getKey().toLowerCase().equals(lowerSpec)) {
+            if (entry.getKey().toLowerCase(java.util.Locale.ROOT).equals(lowerSpec)) {
                 Object value = entry.getValue();
                 return value != null && !value.toString().isBlank();
             }

@@ -156,7 +156,7 @@ public final class NetlistCheck {
             return new PinVerdict(key, net, fo, fs, State.UNKNOWN,
                     "only one document describes the tab; a silent document compares as not connected");
         }
-        String named = p.pinName() == null ? "" : p.pinName().trim().toUpperCase();
+        String named = p.pinName() == null ? "" : p.pinName().trim().toUpperCase(java.util.Locale.ROOT);
         if (!named.isEmpty() && !named.equals(fo) && o.connectedFunctions().contains(named)) {
             return new PinVerdict(key, net, fo, fs, State.UNKNOWN,
                     "design names pin " + key + " " + named + ", the original's table says " + fo);
@@ -209,7 +209,7 @@ public final class NetlistCheck {
 
     /** Trim, upper-case, strip leading zeros of pure numbers, map tab and exposed-pad names to TAB. */
     static String normalisePin(String pin) {
-        String k = pin.trim().toUpperCase();
+        String k = pin.trim().toUpperCase(java.util.Locale.ROOT);
         if (TAB_ALIASES.contains(k)) {
             return TAB;
         }

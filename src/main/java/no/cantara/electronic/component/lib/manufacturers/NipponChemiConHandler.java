@@ -107,7 +107,7 @@ public class NipponChemiConHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Look for case size code in the MPN
         // Nippon Chemi-Con uses suffixes like MJC5S, MHD, etc.
@@ -146,7 +146,7 @@ public class NipponChemiConHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // KY series - Low impedance
         if (upperMpn.startsWith("EKYE") || upperMpn.startsWith("EKY")) {
@@ -259,7 +259,7 @@ public class NipponChemiConHandler implements ManufacturerHandler {
      */
     private String extractVoltage(String mpn) {
         if (mpn == null || mpn.length() < 7) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Find the voltage code position (after series prefix)
         int startIdx = -1;

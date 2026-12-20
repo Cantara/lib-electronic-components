@@ -95,7 +95,7 @@ public class PuyaHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct checks for flash memory types
         if (type == ComponentType.MEMORY ||
@@ -124,7 +124,7 @@ public class PuyaHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check if it's a Puya flash part
         if (!upperMpn.matches("^P(?:Y)?25[QD]\\d+.*")) {
@@ -178,7 +178,7 @@ public class PuyaHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // PY25Q series - Automotive Grade (check first as it's more specific)
         if (upperMpn.startsWith("PY25Q")) return "PY25Q";
@@ -211,7 +211,7 @@ public class PuyaHandler implements ManufacturerHandler {
     public String extractDensity(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         Matcher matcher = DENSITY_PATTERN.matcher(upperMpn);
         if (matcher.find()) {
@@ -243,7 +243,7 @@ public class PuyaHandler implements ManufacturerHandler {
     public String extractGrade(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.startsWith("PY25Q")) return "Automotive";
         if (upperMpn.startsWith("P25D")) return "Low Power";

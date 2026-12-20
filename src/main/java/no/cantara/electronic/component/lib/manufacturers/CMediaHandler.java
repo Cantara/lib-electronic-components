@@ -60,7 +60,7 @@ public class CMediaHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle hyphenated suffixes (e.g., CM108AH-QFP48)
         int dashIndex = upperMpn.indexOf('-');
@@ -130,7 +130,7 @@ public class CMediaHandler implements ManufacturerHandler {
     private String decodePackageCode(String suffix) {
         if (suffix == null || suffix.isEmpty()) return "";
 
-        String cleanSuffix = suffix.toUpperCase().replaceAll("[-/].*$", "");
+        String cleanSuffix = suffix.toUpperCase(java.util.Locale.ROOT).replaceAll("[-/].*$", "");
 
         // Remove pin count digits to get pure package type
         String packageType = cleanSuffix.replaceAll("[0-9]+$", "");
@@ -157,7 +157,7 @@ public class CMediaHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CM108 series
         if (upperMpn.matches("^CM108.*")) {
@@ -217,7 +217,7 @@ public class CMediaHandler implements ManufacturerHandler {
     }
 
     private String extractBasePartNumber(String mpn) {
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove package suffix after hyphen
         int dashIndex = upper.indexOf('-');
@@ -279,7 +279,7 @@ public class CMediaHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct check for IC type - the main type for C-Media audio ICs
         if (type == ComponentType.IC) {

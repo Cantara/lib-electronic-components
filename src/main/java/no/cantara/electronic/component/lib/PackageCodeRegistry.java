@@ -259,7 +259,7 @@ public final class PackageCodeRegistry {
         if (code == null || code.isEmpty()) {
             return "";
         }
-        String upperCode = code.toUpperCase().trim();
+        String upperCode = code.toUpperCase(java.util.Locale.ROOT).trim();
         return STANDARD.getOrDefault(upperCode, upperCode);
     }
 
@@ -273,7 +273,7 @@ public final class PackageCodeRegistry {
         if (code == null || code.isEmpty()) {
             return false;
         }
-        return STANDARD.containsKey(code.toUpperCase().trim());
+        return STANDARD.containsKey(code.toUpperCase(java.util.Locale.ROOT).trim());
     }
 
     /**
@@ -286,7 +286,7 @@ public final class PackageCodeRegistry {
         if (packageName == null || packageName.isEmpty()) {
             return false;
         }
-        return POWER_PACKAGES.contains(packageName.toUpperCase().trim());
+        return POWER_PACKAGES.contains(packageName.toUpperCase(java.util.Locale.ROOT).trim());
     }
 
     /**
@@ -299,7 +299,7 @@ public final class PackageCodeRegistry {
         if (packageName == null || packageName.isEmpty()) {
             return false;
         }
-        return THROUGH_HOLE_PACKAGES.contains(packageName.toUpperCase().trim());
+        return THROUGH_HOLE_PACKAGES.contains(packageName.toUpperCase(java.util.Locale.ROOT).trim());
     }
 
     /**
@@ -312,7 +312,7 @@ public final class PackageCodeRegistry {
         if (packageName == null || packageName.isEmpty()) {
             return false;
         }
-        return SMD_PACKAGES.contains(packageName.toUpperCase().trim());
+        return SMD_PACKAGES.contains(packageName.toUpperCase(java.util.Locale.ROOT).trim());
     }
 
     /**
@@ -328,8 +328,8 @@ public final class PackageCodeRegistry {
             return false;
         }
 
-        String p1 = pkg1.toUpperCase().trim();
-        String p2 = pkg2.toUpperCase().trim();
+        String p1 = pkg1.toUpperCase(java.util.Locale.ROOT).trim();
+        String p2 = pkg2.toUpperCase(java.util.Locale.ROOT).trim();
 
         // Same package is always compatible
         if (p1.equals(p2)) {

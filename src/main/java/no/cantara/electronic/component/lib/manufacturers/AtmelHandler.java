@@ -87,7 +87,7 @@ public class AtmelHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check if this is an Atmel MCU by prefix
         boolean isAtmelMcu = upperMpn.startsWith("ATMEGA") || upperMpn.startsWith("ATTINY") ||
@@ -114,7 +114,7 @@ public class AtmelHandler implements ManufacturerHandler {
         // Extract suffix after the last hyphen
         String[] parts = mpn.split("-");
         if (parts.length > 1) {
-            String suffix = parts[parts.length - 1].toUpperCase();
+            String suffix = parts[parts.length - 1].toUpperCase(java.util.Locale.ROOT);
 
             // Handle speed grade + package (e.g., "20PU", "16AU")
             // Extract just the letter portion (package code)
@@ -187,8 +187,8 @@ public class AtmelHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String series1 = extractSeries(mpn1.toUpperCase());
-        String series2 = extractSeries(mpn2.toUpperCase());
+        String series1 = extractSeries(mpn1.toUpperCase(java.util.Locale.ROOT));
+        String series2 = extractSeries(mpn2.toUpperCase(java.util.Locale.ROOT));
 
         // Must be same series - different packages of the same series ARE replacements
         // (e.g., ATMEGA328P-PU and ATMEGA328P-AU are pin-compatible just different footprints)

@@ -177,7 +177,7 @@ public class GoodArkHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct matching for diodes
         if (type == ComponentType.DIODE) {
@@ -266,7 +266,7 @@ public class GoodArkHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MMBT series - typically SOT-23
         if (upperMpn.startsWith("MMBT")) {
@@ -381,7 +381,7 @@ public class GoodArkHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Signal diodes - check specific types before generic 1Nxxxx
         if (upperMpn.matches("^1N4148.*")) return "1N4148";
@@ -499,8 +499,8 @@ public class GoodArkHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Same series requirement
         String series1 = extractSeries(upper1);

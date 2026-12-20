@@ -152,7 +152,7 @@ public class SeoulSemiHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (type == ComponentType.LED || type == ComponentType.IC) {
             // Z-Power series
@@ -210,7 +210,7 @@ public class SeoulSemiHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Z-Power series - typically high-power with custom packages
         // Check this BEFORE embedded size codes
@@ -299,7 +299,7 @@ public class SeoulSemiHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Z-Power series - extract Z5, etc.
         if (Z_POWER_PATTERN.matcher(upperMpn).matches()) {
@@ -461,7 +461,7 @@ public class SeoulSemiHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // UV - check first as CUD pattern is specific
         if (upperMpn.startsWith("CUD") || upperMpn.contains("UV")) {
@@ -542,7 +542,7 @@ public class SeoulSemiHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (ACRICH_PATTERN.matcher(upperMpn).matches()) {
             return "AC-Driven";

@@ -188,7 +188,7 @@ public class NuvotonHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for MCU types
         boolean isMCU = upperMpn.matches("^NUC[12]\\d{2}[A-Z]+.*") ||
@@ -217,7 +217,7 @@ public class NuvotonHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle NUC series MCUs
         if (upperMpn.startsWith("NUC")) {
@@ -339,7 +339,7 @@ public class NuvotonHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // NUC1xx series
         if (upperMpn.matches("^NUC1\\d{2}.*")) return "NUC1xx";
@@ -407,7 +407,7 @@ public class NuvotonHandler implements ManufacturerHandler {
     public int extractMCUFlashSizeKB(String mpn) {
         if (mpn == null) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // NUC series: flash code is position after pin code
         // NUC123LD4AN0 -> 4 = 64KB (varies by series)
@@ -465,7 +465,7 @@ public class NuvotonHandler implements ManufacturerHandler {
     public int extractMCUPinCount(String mpn) {
         if (mpn == null) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // NUC series
         Matcher nucMatcher = NUC_MCU_PATTERN.matcher(upperMpn);
@@ -500,8 +500,8 @@ public class NuvotonHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Must be same series
         String series1 = extractSeries(upper1);

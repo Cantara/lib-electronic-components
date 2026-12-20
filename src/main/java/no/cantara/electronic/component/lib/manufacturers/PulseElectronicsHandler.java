@@ -166,7 +166,7 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry registry) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for transformer types (H, T, PA, PE series)
         if (type == ComponentType.TRANSFORMER_BOURNS || type == ComponentType.IC) {
@@ -204,7 +204,7 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         String suffix = extractSuffix(upperMpn);
 
         // Map the suffix to a package description
@@ -226,7 +226,7 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher m;
 
         // JXD series (check first - more specific)
@@ -318,7 +318,7 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
     private String extractSuffix(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher m;
 
         // Try each pattern and extract the suffix group
@@ -347,7 +347,7 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
     private String extractBasePartNumber(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher m;
 
         // H series
@@ -421,7 +421,7 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
      */
     public boolean isLeadFree(String mpn) {
         if (mpn == null || mpn.isEmpty()) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.contains("NL") || upperMpn.contains("G");
     }
 
@@ -430,7 +430,7 @@ public class PulseElectronicsHandler implements ManufacturerHandler {
      */
     public boolean isTapeAndReel(String mpn) {
         if (mpn == null || mpn.isEmpty()) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.endsWith("NLT") || upperMpn.endsWith("T") || upperMpn.endsWith("TL");
     }
 

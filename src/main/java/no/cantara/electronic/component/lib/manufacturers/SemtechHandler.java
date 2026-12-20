@@ -87,7 +87,7 @@ public class SemtechHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract package from suffix after hyphen
         int dashIndex = upperMpn.lastIndexOf('-');
@@ -155,7 +155,7 @@ public class SemtechHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // LoRa transceivers - extract full series
         if (upperMpn.startsWith("SX127")) {
@@ -261,7 +261,7 @@ public class SemtechHandler implements ManufacturerHandler {
     }
 
     private boolean isLoRaPart(String mpn) {
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.startsWith("SX127") || upper.startsWith("SX126") ||
                upper.startsWith("SX130") || upper.startsWith("LR11") ||
                upper.startsWith("LLCC");
@@ -281,7 +281,7 @@ public class SemtechHandler implements ManufacturerHandler {
     }
 
     private String extractFrequencyBand(String mpn) {
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         // SX1278 is 433MHz/868MHz, SX1276 is 868MHz/915MHz
         // Extract numeric suffix for frequency indication
         if (upper.contains("433")) return "433";
@@ -338,7 +338,7 @@ public class SemtechHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // LoRa and RF parts
         if (type == ComponentType.IC || type == ComponentType.RF_IC_SKYWORKS) {

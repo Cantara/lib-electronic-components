@@ -54,7 +54,7 @@ public class UnknownHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try to extract common package codes
         if (upperMpn.contains("-")) {
@@ -88,7 +88,7 @@ public class UnknownHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try to identify common series
         if (upperMpn.startsWith("74")) return "74-SERIES";
@@ -114,8 +114,8 @@ public class UnknownHandler implements ManufacturerHandler {
     @Override
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         // For unknown components, check some common industry-standard replacements
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Common transistor replacements
         if (upper1.equals("2N2222") && upper2.equals("PN2222")) return true;
@@ -143,7 +143,7 @@ public class UnknownHandler implements ManufacturerHandler {
      */
     public ComponentType guessComponentType(String mpn) {
         if (mpn == null || mpn.isEmpty()) return ComponentType.GENERIC;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check first character(s) for common component indicators
         if (upperMpn.startsWith("R") && Character.isDigit(getCharAt(upperMpn, 1)))
@@ -188,7 +188,7 @@ public class UnknownHandler implements ManufacturerHandler {
 
         StringBuilder description = new StringBuilder();
         description.append("Unknown ");
-        description.append(guessedType.name().toLowerCase());
+        description.append(guessedType.name().toLowerCase(java.util.Locale.ROOT));
 
         if (!series.isEmpty()) {
             description.append(" (").append(series).append(" series)");

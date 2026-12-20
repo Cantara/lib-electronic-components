@@ -75,7 +75,7 @@ public class RaydiumHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle Raydium MPNs (start with RM)
         if (!upperMpn.startsWith("RM")) {
@@ -103,7 +103,7 @@ public class RaydiumHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for hyphenated package code: RM69091-COG
         int hyphenIndex = upperMpn.indexOf('-');
@@ -133,7 +133,7 @@ public class RaydiumHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract series: RM68, RM69, RM31, or RM35
         if (upperMpn.matches("^RM(68|69|31|35)[0-9]{3}.*")) {
@@ -171,7 +171,7 @@ public class RaydiumHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match RMxyyyy - the core part number (2 letters + 5 digits)
         Pattern basePattern = Pattern.compile("^(RM[0-9]{5}).*$");

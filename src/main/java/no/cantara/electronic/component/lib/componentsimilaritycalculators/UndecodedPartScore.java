@@ -41,8 +41,8 @@ final class UndecodedPartScore {
         if (familiesConflict(a, b)) {
             return 0.0;
         }
-        String x = a.toUpperCase();
-        String y = b.toUpperCase();
+        String x = a.toUpperCase(java.util.Locale.ROOT);
+        String y = b.toUpperCase(java.util.Locale.ROOT);
         int[] prev = new int[y.length() + 1];
         int[] cur = new int[y.length() + 1];
         for (int j = 0; j <= y.length(); j++) {

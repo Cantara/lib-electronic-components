@@ -114,7 +114,7 @@ public class CUIHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct pattern checks for performance
         switch (type) {
@@ -157,7 +157,7 @@ public class CUIHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // SJ series: suffix after dash and number (e.g., SJ1-3523N -> N)
         Matcher sjMatcher = SJ_AUDIO_PATTERN.matcher(upperMpn);
@@ -198,7 +198,7 @@ public class CUIHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // SJ series (SJ1, SJ2, etc.)
         if (upperMpn.matches("^SJ[0-9].*")) {
@@ -304,8 +304,8 @@ public class CUIHandler implements ManufacturerHandler {
 
     private boolean areCompatibleAudioJacks(String mpn1, String mpn2) {
         // Extract the part number (middle section)
-        Matcher m1 = SJ_AUDIO_PATTERN.matcher(mpn1.toUpperCase());
-        Matcher m2 = SJ_AUDIO_PATTERN.matcher(mpn2.toUpperCase());
+        Matcher m1 = SJ_AUDIO_PATTERN.matcher(mpn1.toUpperCase(java.util.Locale.ROOT));
+        Matcher m2 = SJ_AUDIO_PATTERN.matcher(mpn2.toUpperCase(java.util.Locale.ROOT));
 
         if (m1.matches() && m2.matches()) {
             // Same connector number means same physical type
@@ -326,8 +326,8 @@ public class CUIHandler implements ManufacturerHandler {
 
     private boolean areCompatibleTransducers(String mpn1, String mpn2) {
         // For buzzers/speakers, extract size and impedance codes
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // CMI and CMS format: PREFIX-SIZE-IMPEDANCE
         if ((upper1.startsWith("CMI-") || upper1.startsWith("CMS-")) &&
@@ -378,14 +378,14 @@ public class CUIHandler implements ManufacturerHandler {
      * Returns true if this is an audio connector (SJ series).
      */
     public boolean isAudioConnector(String mpn) {
-        return mpn != null && mpn.toUpperCase().matches("^SJ[0-9].*");
+        return mpn != null && mpn.toUpperCase(java.util.Locale.ROOT).matches("^SJ[0-9].*");
     }
 
     /**
      * Returns true if this is a power connector (PJ series).
      */
     public boolean isPowerConnector(String mpn) {
-        return mpn != null && mpn.toUpperCase().matches("^PJ-.*");
+        return mpn != null && mpn.toUpperCase(java.util.Locale.ROOT).matches("^PJ-.*");
     }
 
     /**
@@ -393,7 +393,7 @@ public class CUIHandler implements ManufacturerHandler {
      */
     public boolean isBuzzer(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^CMI-.*") || upper.matches("^CPE-.*") || upper.matches("^CPT-.*");
     }
 
@@ -401,7 +401,7 @@ public class CUIHandler implements ManufacturerHandler {
      * Returns true if this is a speaker (CMS series).
      */
     public boolean isSpeaker(String mpn) {
-        return mpn != null && mpn.toUpperCase().matches("^CMS-.*");
+        return mpn != null && mpn.toUpperCase(java.util.Locale.ROOT).matches("^CMS-.*");
     }
 
     /**
@@ -409,7 +409,7 @@ public class CUIHandler implements ManufacturerHandler {
      */
     public boolean isEncoder(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^AMT[0-9].*") || upper.matches("^ACZ[0-9].*");
     }
 
@@ -419,7 +419,7 @@ public class CUIHandler implements ManufacturerHandler {
      */
     public int getTransducerSizeMm(String mpn) {
         if (mpn == null) return -1;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CMI-SIZE-IMPEDANCE format (e.g., CMI-1295-85T = 12mm)
         Matcher cmiMatcher = CMI_BUZZER_PATTERN.matcher(upper);
@@ -456,7 +456,7 @@ public class CUIHandler implements ManufacturerHandler {
      */
     public int getImpedanceOhms(String mpn) {
         if (mpn == null) return -1;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CMI-SIZE-IMPEDANCE format
         Matcher cmiMatcher = CMI_BUZZER_PATTERN.matcher(upper);

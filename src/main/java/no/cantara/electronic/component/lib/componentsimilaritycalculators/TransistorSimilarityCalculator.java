@@ -128,7 +128,7 @@ public class TransistorSimilarityCalculator implements ComponentSimilarityCalcul
 
     private boolean isTransistor(String mpn) {
         if (mpn == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return upperMpn.matches("^(2N|PN|BC|BD|TIP|2SC|2SA|2SB|2SD|MPS|MPSA|MPSH)[0-9].*");
     }
 }

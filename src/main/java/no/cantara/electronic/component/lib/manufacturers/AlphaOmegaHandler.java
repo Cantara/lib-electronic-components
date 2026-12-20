@@ -119,7 +119,7 @@ public class AlphaOmegaHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MOSFET patterns - AOS specializes in MOSFETs
         if (type == ComponentType.MOSFET) {
@@ -200,7 +200,7 @@ public class AlphaOmegaHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check longer prefixes FIRST (before shorter ones that are substrings)
 
@@ -283,7 +283,7 @@ public class AlphaOmegaHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove any suffix after hyphen for series extraction
         int hyphenIndex = upperMpn.indexOf('-');

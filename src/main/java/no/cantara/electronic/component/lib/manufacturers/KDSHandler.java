@@ -62,7 +62,7 @@ public class KDSHandler implements ManufacturerHandler {
     @Override
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Explicit check for KDS patterns
         if (type == ComponentType.CRYSTAL) {
@@ -94,7 +94,7 @@ public class KDSHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // DSX series - extract size code and package suffix
         if (upperMpn.startsWith("DSX")) {
@@ -178,7 +178,7 @@ public class KDSHandler implements ManufacturerHandler {
     }
 
     private String decodePackageSuffix(String suffix) {
-        return switch (suffix.toUpperCase()) {
+        return switch (suffix.toUpperCase(java.util.Locale.ROOT)) {
             case "G" -> "(SMD ceramic)";
             case "GA" -> "(SMD ceramic AEC-Q200)";
             case "S" -> "(SMD)";
@@ -223,7 +223,7 @@ public class KDSHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // DSX series - SMD crystals
         if (upperMpn.startsWith("DSX")) {
@@ -320,7 +320,7 @@ public class KDSHandler implements ManufacturerHandler {
 
     private String extractFrequencyCode(String mpn) {
         if (mpn == null) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // 1N series has explicit frequency: 1N-26.000 = 26 MHz
         if (upperMpn.startsWith("1N-")) {

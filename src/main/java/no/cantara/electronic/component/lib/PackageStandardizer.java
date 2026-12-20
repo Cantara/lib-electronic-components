@@ -96,7 +96,7 @@ public class PackageStandardizer {
 
         public static PackageType fromString(String value) {
             try {
-                return valueOf(value.toUpperCase());
+                return valueOf(value.toUpperCase(java.util.Locale.ROOT));
             } catch (IllegalArgumentException e) {
                 return OTHER;
             }
@@ -234,7 +234,7 @@ public class PackageStandardizer {
         }
 
         // Remove spaces and convert to uppercase
-        String stdPackage = packageName.trim().toUpperCase().replaceAll("\\s+", "");
+        String stdPackage = packageName.trim().toUpperCase(java.util.Locale.ROOT).replaceAll("\\s+", "");
 
         // Check aliases first
         String aliased = PACKAGE_ALIASES.get(stdPackage);
@@ -394,7 +394,7 @@ public class PackageStandardizer {
             return PackageType.OTHER;
         }
 
-        String stdPackage = standardizePackageName(packageName).toUpperCase();
+        String stdPackage = standardizePackageName(packageName).toUpperCase(java.util.Locale.ROOT);
 
         // Through-hole packages
         if (stdPackage.startsWith("DIP-")) return PackageType.DIP;

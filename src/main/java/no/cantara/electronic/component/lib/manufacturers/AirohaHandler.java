@@ -62,7 +62,7 @@ public class AirohaHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         String[] parts = upperMpn.split("-");
 
         if (parts.length > 1) {
@@ -95,7 +95,7 @@ public class AirohaHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract base series (AB15xx)
         StringBuilder series = new StringBuilder();
@@ -212,7 +212,7 @@ public class AirohaHandler implements ManufacturerHandler {
 
     private String extractBluetoothVersion(String mpn) {
         if (mpn == null) return "";
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Common Bluetooth version indicators
         if (upper.contains("BT5.3")) return "5.3";
@@ -245,8 +245,8 @@ public class AirohaHandler implements ManufacturerHandler {
     }
 
     private boolean isCompatibleFeatures(String mpn1, String mpn2) {
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // ANC (Active Noise Cancellation) feature check
         boolean hasAnc1 = upper1.contains("ANC") || upper1.startsWith("AB156");

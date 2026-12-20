@@ -130,7 +130,7 @@ public class KingbrightHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Through-hole LEDs (WP series)
         if (type == ComponentType.LED || type == ComponentType.LED_STANDARD_KINGBRIGHT) {
@@ -166,7 +166,7 @@ public class KingbrightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Through-hole LEDs (WP series)
         Matcher thMatcher = THROUGH_HOLE_PATTERN.matcher(upperMpn);
@@ -219,7 +219,7 @@ public class KingbrightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Through-hole LEDs (WP series) - return WP + size code
         Matcher thMatcher = THROUGH_HOLE_PATTERN.matcher(upperMpn);
@@ -311,7 +311,7 @@ public class KingbrightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Common color code patterns
         if (upperMpn.contains("SRC") || upperMpn.contains("SURSK") ||
@@ -350,7 +350,7 @@ public class KingbrightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.startsWith("WP")) {
             return "Through-hole";

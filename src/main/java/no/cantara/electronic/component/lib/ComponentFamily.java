@@ -33,7 +33,7 @@ public enum ComponentFamily {
     MICROCONTROLLER {
         @Override
         public boolean matches(String mpn) {
-            String upperMpn = mpn.toUpperCase();
+            String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
             return upperMpn.matches("^PIC[0-9]+.*")        // Microchip PIC
                     || upperMpn.matches("^DSPIC[0-9]+.*")      // Microchip dsPIC  // Changed to uppercase
                     || upperMpn.matches("^ATMEGA.*")           // Atmel ATMega
@@ -53,7 +53,7 @@ public enum ComponentFamily {
 
     public static ComponentFamily fromMPN(String mpn) {
         if (mpn == null || mpn.isEmpty()) return null;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         return Arrays.stream(values())
                 .filter(family -> family.matches(upperMpn))
                 .findFirst()

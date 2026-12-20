@@ -386,7 +386,7 @@ public class TIHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // A family from a published numbering scheme (PartFamilyTypes) is that type and no other; the broad
         // fallback patterns below (LM + three digits = op-amp) must not claim a regulator such as LM337 or LM1117.
@@ -457,7 +457,7 @@ public class TIHandler implements ManufacturerHandler {
         }
 
         // Generic package code extraction
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract the suffix after the base part number
         String suffix = extractSuffix(upperMpn);
@@ -490,7 +490,7 @@ public class TIHandler implements ManufacturerHandler {
     }
 
     private String extractPackageCodeForSeries(String mpn, ComponentSeriesInfo series) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle voltage regulators
         // Check longer suffixes first to avoid false matches (e.g., "DT" ends with "T")
@@ -537,14 +537,14 @@ public class TIHandler implements ManufacturerHandler {
         if (matchingSeries != null) {
             // Extract series based on the series-specific base pattern
             Pattern seriesPattern = Pattern.compile(matchingSeries.baseSeriesPattern);
-            java.util.regex.Matcher matcher = seriesPattern.matcher(mpn.toUpperCase());
+            java.util.regex.Matcher matcher = seriesPattern.matcher(mpn.toUpperCase(java.util.Locale.ROOT));
             if (matcher.find()) {
                 return matcher.group(0);
             }
         }
 
         // Generic series extraction
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // LED series
         if (mpn.matches("(?i)^TLH[RGB][0-9]{4}.*")) {
@@ -621,7 +621,7 @@ public class TIHandler implements ManufacturerHandler {
 
     private ComponentSeriesInfo findMatchingSeries(String mpn) {
         if (mpn == null) return null;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         return COMPONENT_SERIES.values().stream()
                 .filter(info -> upperMpn.matches(info.pattern))
@@ -631,7 +631,7 @@ public class TIHandler implements ManufacturerHandler {
 
     private String getBasePart(String mpn) {
         if (mpn == null) return "";
-        return mpn.toUpperCase().replaceAll("([A-Z0-9]+)[A-Z].*$", "$1");
+        return mpn.toUpperCase(java.util.Locale.ROOT).replaceAll("([A-Z0-9]+)[A-Z].*$", "$1");
     }
 
     @Override

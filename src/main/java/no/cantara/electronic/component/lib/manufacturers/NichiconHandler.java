@@ -72,7 +72,7 @@ public class NichiconHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Standard aluminum electrolytic cases
         if (upperMpn.startsWith("U") || upperMpn.startsWith("PC")) {
@@ -118,7 +118,7 @@ public class NichiconHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Standard series
         if (upperMpn.startsWith("UUD")) return "Standard Grade";

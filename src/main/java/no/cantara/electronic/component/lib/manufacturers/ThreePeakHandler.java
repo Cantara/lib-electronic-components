@@ -116,7 +116,7 @@ public class ThreePeakHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle 3PEAK MPNs (start with TP)
         if (!upperMpn.startsWith("TP")) {
@@ -179,7 +179,7 @@ public class ThreePeakHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove trailing suffixes like -5, -33 (voltage options)
         String baseMpn = upperMpn.replaceAll("-[0-9]+$", "");
@@ -207,7 +207,7 @@ public class ThreePeakHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Current sense amps: TP18x series
         if (upperMpn.matches("^TP18[0-9].*")) {
@@ -250,7 +250,7 @@ public class ThreePeakHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match TP[0-9]{3,4} - the core part number
         java.util.regex.Matcher matcher = Pattern.compile("^(TP[0-9]{3,4}).*$").matcher(upperMpn);
@@ -284,7 +284,7 @@ public class ThreePeakHandler implements ManufacturerHandler {
      */
     public String getComponentCategory(String mpn) {
         if (mpn == null) return "Unknown";
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (OPAMP_PATTERN.matcher(upper).matches()) return "Op-Amp";
         if (COMPARATOR_PATTERN.matcher(upper).matches()) return "Comparator";

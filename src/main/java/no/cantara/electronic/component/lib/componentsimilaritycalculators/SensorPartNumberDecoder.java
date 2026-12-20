@@ -118,7 +118,7 @@ public final class SensorPartNumberDecoder {
         if (mpn == null) {
             return Decoded.EMPTY;
         }
-        String p = mpn.trim().toUpperCase();
+        String p = mpn.trim().toUpperCase(java.util.Locale.ROOT);
         if (p.isEmpty()) {
             return Decoded.EMPTY;
         }

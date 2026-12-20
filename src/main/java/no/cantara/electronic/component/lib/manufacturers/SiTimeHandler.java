@@ -126,7 +126,7 @@ public class SiTimeHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Try to extract package code from format: SiTxxxxYY-ZZ-AA-freq
         // The package code is typically the third segment (AA)
@@ -153,7 +153,7 @@ public class SiTimeHandler implements ManufacturerHandler {
     private String mapPackageCode(String code) {
         if (code == null || code.isEmpty()) return "";
 
-        String upperCode = code.toUpperCase();
+        String upperCode = code.toUpperCase(java.util.Locale.ROOT);
 
         // Size codes with letter suffix (e.g., 18E, 25E)
         return switch (upperCode) {
@@ -177,7 +177,7 @@ public class SiTimeHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle SiT5xxx series (Super-TCXO) first - single digit series (SiT5)
         // This must be checked before the general 4-digit pattern
@@ -265,7 +265,7 @@ public class SiTimeHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for SiTime prefix
         if (!upperMpn.startsWith("SIT")) {

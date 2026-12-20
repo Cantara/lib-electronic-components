@@ -124,7 +124,7 @@ public class WIMAHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for WIMA film capacitor patterns
         if (type == ComponentType.CAPACITOR || type == ComponentType.CAPACITOR_FILM_WIMA) {
@@ -147,7 +147,7 @@ public class WIMAHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher matcher = WIMA_PATTERN.matcher(upperMpn);
 
         if (matcher.matches()) {
@@ -173,7 +173,7 @@ public class WIMAHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher matcher = WIMA_PATTERN.matcher(upperMpn);
 
         if (matcher.matches()) {
@@ -229,7 +229,7 @@ public class WIMAHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher matcher = WIMA_PATTERN.matcher(upperMpn);
 
         if (matcher.matches()) {
@@ -259,7 +259,7 @@ public class WIMAHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.startsWith("MK")) {
             return "Metallized";

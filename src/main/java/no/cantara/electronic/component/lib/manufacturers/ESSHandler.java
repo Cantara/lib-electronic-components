@@ -68,7 +68,7 @@ public class ESSHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for hyphenated suffix with package info
         // Format: ESxxxx-PACKAGE or ESxxxx-PACKAGE-pincount
@@ -118,7 +118,7 @@ public class ESSHandler implements ManufacturerHandler {
     private String decodePackageCode(String suffix) {
         if (suffix == null || suffix.isEmpty()) return "";
 
-        String upperSuffix = suffix.toUpperCase();
+        String upperSuffix = suffix.toUpperCase(java.util.Locale.ROOT);
 
         // Remove trailing reel/packaging indicators
         String cleanSuffix = upperSuffix.replaceAll("[-/].*$", "");
@@ -144,7 +144,7 @@ public class ESSHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Must start with ES
         if (!upperMpn.startsWith("ES")) return "";
@@ -196,7 +196,7 @@ public class ESSHandler implements ManufacturerHandler {
     }
 
     private String extractBasePartNumber(String mpn) {
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove hyphenated suffix
         int dashIndex = upper.indexOf('-');
@@ -230,7 +230,7 @@ public class ESSHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct check for IC type - the main type for ESS audio DACs
         if (type == ComponentType.IC) {

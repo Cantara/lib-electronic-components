@@ -91,7 +91,7 @@ public class HoneywellHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle hyphenated MPNs (e.g., HIH6130-021-001)
         String[] parts = upperMpn.split("-");
@@ -168,7 +168,7 @@ public class HoneywellHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Humidity sensors - extract HIH + 4 digits
         if (upperMpn.startsWith("HIH")) {
@@ -253,8 +253,8 @@ public class HoneywellHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String series1 = extractSeries(mpn1.toUpperCase());
-        String series2 = extractSeries(mpn2.toUpperCase());
+        String series1 = extractSeries(mpn1.toUpperCase(java.util.Locale.ROOT));
+        String series2 = extractSeries(mpn2.toUpperCase(java.util.Locale.ROOT));
 
         if (series1.isEmpty() || series2.isEmpty()) return false;
 
@@ -277,7 +277,7 @@ public class HoneywellHandler implements ManufacturerHandler {
     }
 
     private boolean isPressureSensor(String mpn) {
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.startsWith("HSC") || upper.startsWith("SSC") ||
                upper.startsWith("ABP") || upper.startsWith("MPR");
     }
@@ -287,7 +287,7 @@ public class HoneywellHandler implements ManufacturerHandler {
      * E.g., HSCDRRN060MD -> "060" (60 mbar differential)
      */
     private String extractPressureRange(String mpn) {
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // For HSC/SSC/ABP sensors, range is typically 3 digits after the configuration letters
         // Pattern: HSC + D/M/S (differential/mems/standard) + output type + address + range
@@ -361,7 +361,7 @@ public class HoneywellHandler implements ManufacturerHandler {
     @Override
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Explicit checks for better performance and accuracy
         switch (type) {

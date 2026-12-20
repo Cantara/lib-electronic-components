@@ -85,7 +85,7 @@ public class IsocomHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (type == ComponentType.IC) {
             // Isocom-specific series (ISP, ISQ, ISD)
@@ -142,7 +142,7 @@ public class IsocomHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for hyphen-based package code (e.g., ISP817-1, ISP817-2, ISP817-4)
         int hyphenIndex = upperMpn.indexOf('-');
@@ -188,7 +188,7 @@ public class IsocomHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Isocom ISP/ISQ/ISD series
         if (upperMpn.matches("^ISP[0-9]{3}.*")) return "ISP";
@@ -250,8 +250,8 @@ public class IsocomHandler implements ManufacturerHandler {
         if (mpn1 == null || mpn2 == null) return false;
         if (mpn1.isEmpty() || mpn2.isEmpty()) return false;
 
-        String upperMpn1 = mpn1.toUpperCase();
-        String upperMpn2 = mpn2.toUpperCase();
+        String upperMpn1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upperMpn2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Check package compatibility first
         String pkg1 = extractPackageCode(mpn1);
@@ -353,7 +353,7 @@ public class IsocomHandler implements ManufacturerHandler {
     private char extractCtrGrade(String mpn) {
         if (mpn == null || mpn.isEmpty()) return '\0';
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Look for grade letter after the numeric part
         // e.g., ISP817A, ISP817B, ISP817C, ISP817D
@@ -409,7 +409,7 @@ public class IsocomHandler implements ManufacturerHandler {
     }
 
     private String extractPartNumber(String mpn, String prefix) {
-        if (mpn == null || !mpn.toUpperCase().startsWith(prefix.toUpperCase())) {
+        if (mpn == null || !mpn.toUpperCase(java.util.Locale.ROOT).startsWith(prefix.toUpperCase(java.util.Locale.ROOT))) {
             return "";
         }
 
@@ -428,7 +428,7 @@ public class IsocomHandler implements ManufacturerHandler {
     private String extractMOCPrefix(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.matches("^MOC30[0-9]{2}.*")) return "MOC30";
         if (upperMpn.matches("^MOC31[0-9]{2}.*")) return "MOC31";

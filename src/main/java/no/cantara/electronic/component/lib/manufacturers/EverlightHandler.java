@@ -187,7 +187,7 @@ public class EverlightHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // LED types
         if (type == ComponentType.LED) {
@@ -265,7 +265,7 @@ public class EverlightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Standard SMD LEDs (17-21, 19-21, 26-21)
         Matcher smdMatcher = SMD_LED_PATTERN.matcher(upperMpn);
@@ -379,7 +379,7 @@ public class EverlightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Standard SMD LEDs - return size code as series (e.g., 17-21)
         Matcher smdMatcher = SMD_LED_PATTERN.matcher(upperMpn);
@@ -510,7 +510,7 @@ public class EverlightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for RGB first
         if (upperMpn.contains("RGB")) {
@@ -557,7 +557,7 @@ public class EverlightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Through-hole types
         if (upperMpn.matches("^333-?\\d?[A-Z].*") ||
@@ -602,7 +602,7 @@ public class EverlightHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.matches("^\\d{2}-\\d{3}.*RGB.*")) {
             return "RGB LED";

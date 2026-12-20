@@ -63,7 +63,7 @@ public class LogicICHandler implements ManufacturerHandler {
         if (mpn == null || type == null) return false;
 
         // Direct check for logic ICs
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         boolean isLogicIC = upperMpn.matches("^(?:74|54)[LSAHCTTF]{0,4}[0-9]{2,4}.*") ||
                 upperMpn.matches("^CD4[0-9]{3}.*");
 

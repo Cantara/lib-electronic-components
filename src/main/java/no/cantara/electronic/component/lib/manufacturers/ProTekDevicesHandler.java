@@ -76,7 +76,7 @@ public class ProTekDevicesHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (type == ComponentType.DIODE) {
             // TVS series - Standard TVS Diodes
@@ -124,7 +124,7 @@ public class ProTekDevicesHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for lead-free suffix
         if (upperMpn.contains("-LF")) {
@@ -196,7 +196,7 @@ public class ProTekDevicesHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // TVS series
         if (upperMpn.startsWith("TVS")) {
@@ -284,7 +284,7 @@ public class ProTekDevicesHandler implements ManufacturerHandler {
             return "";
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // TVS series: TVS03500 -> 03.5V (first 3 digits are voltage * 10)
         if (upperMpn.startsWith("TVS")) {
@@ -388,7 +388,7 @@ public class ProTekDevicesHandler implements ManufacturerHandler {
             return false;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // GBLC series with C suffix is bidirectional
         if (upperMpn.matches("^GBLC[0-9]{2}C.*")) {
@@ -418,7 +418,7 @@ public class ProTekDevicesHandler implements ManufacturerHandler {
         if (mpn == null || mpn.isEmpty()) {
             return false;
         }
-        return mpn.toUpperCase().contains("-LF");
+        return mpn.toUpperCase(java.util.Locale.ROOT).contains("-LF");
     }
 
     /**
@@ -432,7 +432,7 @@ public class ProTekDevicesHandler implements ManufacturerHandler {
             return 0;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // TVS series - extract power from last 2 digits
         if (upperMpn.startsWith("TVS")) {
@@ -483,7 +483,7 @@ public class ProTekDevicesHandler implements ManufacturerHandler {
             return 1;
         }
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ULC series: ULC0512 -> 12 lines, ULC0524 -> 24 lines
         if (upperMpn.startsWith("ULC")) {

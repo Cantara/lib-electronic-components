@@ -389,7 +389,7 @@ public final class ResistorValueExtractor {
         if (trimmed.matches(".*\\dm.*")) {
             return null; // lower-case m after a digit is milli, not mega; upper-casing it would give mega
         }
-        String s = trimmed.toUpperCase().replace("Ω", "").replace("OHMS", "").replace("OHM", "").replaceAll("\\s+", "");
+        String s = trimmed.toUpperCase(java.util.Locale.ROOT).replace("Ω", "").replace("OHMS", "").replace("OHM", "").replaceAll("\\s+", "");
         return s.isEmpty() ? null : s;
     }
 

@@ -102,7 +102,7 @@ public class EspressifHandler implements ManufacturerHandler {
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Module package types
         if (upperMpn.contains("WROOM")) return "WROOM";
@@ -131,7 +131,7 @@ public class EspressifHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Base series
         if (upperMpn.startsWith("ESP8266")) return "ESP8266";
@@ -203,7 +203,7 @@ public class EspressifHandler implements ManufacturerHandler {
         // Extract base module type without revision
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (upperMpn.contains("WROOM")) {
             int index = upperMpn.indexOf("WROOM");
             if (index >= 0) {

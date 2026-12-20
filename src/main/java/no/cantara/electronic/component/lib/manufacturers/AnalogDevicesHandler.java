@@ -43,7 +43,7 @@ public class AnalogDevicesHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Analog Devices format examples:
         // AD8065ARZ = AD8065 + A (grade) + RZ (package)

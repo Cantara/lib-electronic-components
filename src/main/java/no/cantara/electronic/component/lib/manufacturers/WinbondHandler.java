@@ -50,7 +50,7 @@ public class WinbondHandler implements ManufacturerHandler {
                 lastLetter--;
             }
             String suffix = mpn.substring(lastLetter + 1);
-            return switch (suffix.toUpperCase()) {
+            return switch (suffix.toUpperCase(java.util.Locale.ROOT)) {
                 case "S", "SS" -> "SOIC";
                 case "F" -> "QFN";
                 case "W" -> "WSON";
@@ -83,7 +83,7 @@ public class WinbondHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct flash memory check first
         if (type == ComponentType.MEMORY ||

@@ -65,7 +65,7 @@ public class ASMediaHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only support IC type for ASMedia parts
         if (type != ComponentType.IC) {
@@ -100,7 +100,7 @@ public class ASMediaHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove common suffixes like -REEL, -TRAY, -TR
         String cleanMpn = upperMpn.replaceAll("-?(REEL|TRAY|TR)$", "");
@@ -141,7 +141,7 @@ public class ASMediaHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ASM1xxx series - USB 3.x controllers
         if (upperMpn.matches("^ASM10[0-9]{2}.*")) {

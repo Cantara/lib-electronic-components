@@ -127,7 +127,7 @@ public class SumidaHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry registry) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only match INDUCTOR type
         if (type != ComponentType.INDUCTOR) {
@@ -150,7 +150,7 @@ public class SumidaHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // CDRH series: extract size code like 6D28 (6x6x2.8mm), 4D28 (4x4x2.8mm), 8D43 (8x8x4.3mm)
         if (upperMpn.startsWith("CDRH")) {
@@ -325,7 +325,7 @@ public class SumidaHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check each series prefix
         if (upperMpn.startsWith("CDRH")) return "CDRH";
@@ -359,7 +359,7 @@ public class SumidaHandler implements ManufacturerHandler {
     public String extractInductanceValue(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Find the value portion after the hyphen
         Matcher matcher = VALUE_PATTERN.matcher(upperMpn);
@@ -467,7 +467,7 @@ public class SumidaHandler implements ManufacturerHandler {
      */
     public boolean isSumidaInductor(String mpn) {
         if (mpn == null || mpn.isEmpty()) return false;
-        return SUMIDA_INDUCTOR_PATTERN.matcher(mpn.toUpperCase()).matches();
+        return SUMIDA_INDUCTOR_PATTERN.matcher(mpn.toUpperCase(java.util.Locale.ROOT)).matches();
     }
 
     /**

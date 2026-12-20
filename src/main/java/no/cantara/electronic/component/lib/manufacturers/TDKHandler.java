@@ -106,19 +106,19 @@ public class TDKHandler implements ManufacturerHandler {
         if (mpn == null || type == null) return false;
         // Direct check for MLF series inductors
         if ((type == ComponentType.INDUCTOR || type == ComponentType.INDUCTOR_CHIP_TDK)
-                && mpn.toUpperCase().matches("^MLF[0-9]{4}[A-Z0-9]*")) {
+                && mpn.toUpperCase(java.util.Locale.ROOT).matches("^MLF[0-9]{4}[A-Z0-9]*")) {
             return true;
         }
         Pattern pattern = registry.getPattern(type);
         if (pattern == null) return false;
 
-        return pattern.matcher(mpn.toUpperCase()).matches();
+        return pattern.matcher(mpn.toUpperCase(java.util.Locale.ROOT)).matches();
     }
 
     @Override
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MLCC size codes
         if (upperMpn.startsWith("C") || upperMpn.startsWith("CGA")) {
@@ -174,7 +174,7 @@ public class TDKHandler implements ManufacturerHandler {
     @Override
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Capacitors
         if (upperMpn.startsWith("CGA")) return "CGA Series";

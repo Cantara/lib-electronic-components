@@ -299,7 +299,7 @@ public final class PartFamilyTypes {
         if (mpn == null || mpn.isEmpty()) {
             return null;
         }
-        String upper = mpn.trim().toUpperCase();
+        String upper = mpn.trim().toUpperCase(java.util.Locale.ROOT);
         for (Rule rule : RULES) {
             if (rule.pattern.matcher(upper).find()) {
                 return rule;

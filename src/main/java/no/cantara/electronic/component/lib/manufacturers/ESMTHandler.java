@@ -101,7 +101,7 @@ public class ESMTHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct checks for memory and IC types
         if (type == ComponentType.MEMORY || type == ComponentType.IC) {
@@ -143,7 +143,7 @@ public class ESMTHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove any leading/trailing whitespace
         upperMpn = upperMpn.trim();
@@ -193,7 +193,7 @@ public class ESMTHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // SDRAM - M12L series
         if (upperMpn.startsWith("M12L")) return "M12L";
@@ -230,7 +230,7 @@ public class ESMTHandler implements ManufacturerHandler {
     public String extractDensity(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // SDRAM (M12L series)
         // Format: M12L128168A = 128Mb (128 x 16 bits x 8 banks)
@@ -353,7 +353,7 @@ public class ESMTHandler implements ManufacturerHandler {
     public String extractConfiguration(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // SDRAM configuration encoded in part number
         // M12L128168A = 128Mb (8M x 16 bits x 8 banks)

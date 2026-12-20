@@ -81,7 +81,7 @@ public class MacroblockHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle Macroblock MPNs (start with MBI)
         if (!upperMpn.startsWith("MBI")) {
@@ -118,7 +118,7 @@ public class MacroblockHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove common suffixes: -TR (tape and reel), etc.
         String baseMpn = upperMpn.replaceAll("-TR$", "");
@@ -140,7 +140,7 @@ public class MacroblockHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // MBI5xxx series
         if (upperMpn.matches("^MBI5[0-9]{3}.*")) {
@@ -183,7 +183,7 @@ public class MacroblockHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match MBI[156]xxx - the core part number
         Pattern basePattern = Pattern.compile("^(MBI[156][0-9]{3}).*$");
@@ -220,7 +220,7 @@ public class MacroblockHandler implements ManufacturerHandler {
     public int getChannelCount(String mpn) {
         if (mpn == null) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Well-known parts with specific channel counts
         if (upperMpn.startsWith("MBI5024")) return 16;
@@ -245,7 +245,7 @@ public class MacroblockHandler implements ManufacturerHandler {
      */
     public boolean isConstantCurrentDriver(String mpn) {
         if (mpn == null) return false;
-        return mpn.toUpperCase().matches("^MBI5[0-9]{3}.*");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^MBI5[0-9]{3}.*");
     }
 
     /**
@@ -256,7 +256,7 @@ public class MacroblockHandler implements ManufacturerHandler {
      */
     public boolean isDCDCDriver(String mpn) {
         if (mpn == null) return false;
-        return mpn.toUpperCase().matches("^MBI6[0-9]{3}.*");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^MBI6[0-9]{3}.*");
     }
 
     /**
@@ -267,6 +267,6 @@ public class MacroblockHandler implements ManufacturerHandler {
      */
     public boolean isScanDriver(String mpn) {
         if (mpn == null) return false;
-        return mpn.toUpperCase().matches("^MBI1[0-9]{3}.*");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^MBI1[0-9]{3}.*");
     }
 }

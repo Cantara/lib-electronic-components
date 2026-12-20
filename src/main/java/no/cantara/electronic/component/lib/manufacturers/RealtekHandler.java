@@ -84,7 +84,7 @@ public class RealtekHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle hyphen-separated suffixes (most common format)
         // Examples: ALC892-GR, ALC1220-VB, RTL8111H-CG, RTL8211E-VL-CG
@@ -122,7 +122,7 @@ public class RealtekHandler implements ManufacturerHandler {
         if (suffix == null || suffix.isEmpty()) return "";
 
         // Realtek package code mappings
-        return switch (suffix.toUpperCase()) {
+        return switch (suffix.toUpperCase(java.util.Locale.ROOT)) {
             case "GR" -> "QFP";           // Quad Flat Package
             case "VB" -> "QFN";           // Quad Flat No-lead
             case "CG" -> "QFN";           // QFN variant (common for Ethernet ICs)
@@ -150,7 +150,7 @@ public class RealtekHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // ALC series - Audio Codecs
         if (upperMpn.startsWith("ALC")) {
@@ -228,7 +228,7 @@ public class RealtekHandler implements ManufacturerHandler {
     }
 
     private String extractBasePartNumber(String mpn) {
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove package suffix (after hyphen)
         int dashIndex = upper.indexOf('-');
@@ -309,7 +309,7 @@ public class RealtekHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct check for IC type - the main type for Realtek ICs
         if (type == ComponentType.IC) {
@@ -351,7 +351,7 @@ public class RealtekHandler implements ManufacturerHandler {
      */
     public boolean isAudioCodec(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.startsWith("ALC");
     }
 
@@ -360,7 +360,7 @@ public class RealtekHandler implements ManufacturerHandler {
      */
     public boolean isNetworkController(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         // Exclude RTL8188 and RTL8192 which are WiFi, not Ethernet
         if (upper.startsWith("RTL8188") || upper.startsWith("RTL8192")) {
             return false;
@@ -373,7 +373,7 @@ public class RealtekHandler implements ManufacturerHandler {
      */
     public boolean isWiFiController(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         // RTL8188 and RTL8192 are WiFi, even though they start with RTL81
         return upper.startsWith("RTL88") ||
                upper.startsWith("RTL8188") ||
@@ -385,7 +385,7 @@ public class RealtekHandler implements ManufacturerHandler {
      */
     public boolean isDisplayController(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.startsWith("RTD");
     }
 
@@ -395,7 +395,7 @@ public class RealtekHandler implements ManufacturerHandler {
      */
     public String getAudioCodecGeneration(String mpn) {
         if (mpn == null) return "";
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upper.startsWith("ALC1")) {
             return "HD";  // High Definition Audio
@@ -415,7 +415,7 @@ public class RealtekHandler implements ManufacturerHandler {
      */
     public String getNetworkInterfaceType(String mpn) {
         if (mpn == null) return "";
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check WiFi FIRST (RTL8188 and RTL8192 start with RTL81 but are WiFi)
         if (upper.startsWith("RTL8188") || upper.startsWith("RTL8192") || upper.startsWith("RTL88")) {

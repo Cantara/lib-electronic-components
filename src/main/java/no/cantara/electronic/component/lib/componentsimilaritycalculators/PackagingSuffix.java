@@ -10,6 +10,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * The one rule for ordering and packaging suffixes: a suffix that only says how a part is delivered (bulk bag,
  * fan-fold, tape and reel, ammo box, lead-free finish) is not part of the device, so two part numbers that differ
@@ -27,6 +30,8 @@ import java.util.regex.Pattern;
 public final class PackagingSuffix {
 
     /** Packaging codes of one device family, as a manufacturer document lists them. */
+    private static final Logger logger = LoggerFactory.getLogger(PackagingSuffix.class);
+
     record Rule(String family, String device, List<String> codes, String tail, String replacement, String source) {
         /** A rule whose code is the last thing in the part number and is dropped. */
         Rule(String family, String device, List<String> codes, String source) {
@@ -242,28 +247,56 @@ public final class PackagingSuffix {
      * code, with the base orderables the datasheet's Package Option Addendum shows with and without that code.
      */
     private static List<Rule> tiOrderableRules() {
-        List<Rule> rules = new ArrayList<>();
         try (var in = PackagingSuffix.class.getResourceAsStream("/ti-orderable-packaging.tsv")) {
             if (in == null) {
-                throw new IllegalStateException("ti-orderable-packaging.tsv is missing from the class path");
+                // Degrade to "no TI rules": every TI base stays unchanged (unknown stays unknown), the rest of the
+                // library keeps working. Never fail the static initialiser: that kills PackagingSuffix for good.
+                logger.error("ti-orderable-packaging.tsv is missing from the class path; "
+                        + "the TI orderable packaging rules are disabled");
+                return new ArrayList<>();
             }
-            var reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
-            for (String line = reader.readLine(); line != null; line = reader.readLine()) {
-                if (line.isBlank() || line.startsWith("#")) {
-                    continue;
-                }
-                String[] f = line.split("\t");
-                String device = String.join("|", java.util.Arrays.stream(f[3].split(","))
-                        .map(Pattern::quote).toList());
-                rules.add(new Rule("TI " + f[0] + " orderables", device, List.of(f[2]), f[1]));
-            }
-        } catch (IOException e) {
-            throw new IllegalStateException(e);
+            return parseTiOrderableRules(new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8)));
+        } catch (IOException | RuntimeException e) {
+            logger.error("Could not read ti-orderable-packaging.tsv; the TI orderable packaging rules are disabled", e);
+            return new ArrayList<>();
         }
-        return rules;
     }
 
-    private PackagingSuffix() {
+    /**
+     * Parses the table. A row that does not have exactly four non-empty fields, whose datasheet is not a URL, or
+     * whose rule does not compile is logged with its line number and skipped: it is never accepted as a rule.
+     */
+    static List<Rule> parseTiOrderableRules(BufferedReader reader) throws IOException {
+        List<Rule> rules = new ArrayList<>();
+        int lineNo = 0;
+        for (String line = reader.readLine(); line != null; line = reader.readLine()) {
+            lineNo++;
+            if (line.isBlank() || line.startsWith("#")) {
+                continue;
+            }
+            String[] f = line.split("\t", -1);
+            if (f.length != 4 || f[0].isBlank() || f[1].isBlank() || f[2].isBlank() || f[3].isBlank()
+                    || !f[1].startsWith("http")) {
+                logger.warn("ti-orderable-packaging.tsv line {}: malformed row skipped (expected 4 tab separated "
+                        + "fields: slug, datasheet URL, code, base orderables)", lineNo);
+                continue;
+            }
+            String[] devices = f[3].split(",", -1);
+            if (java.util.Arrays.stream(devices).anyMatch(String::isBlank)) {
+                logger.warn("ti-orderable-packaging.tsv line {}: empty base orderable, row skipped", lineNo);
+                continue;
+            }
+            try {
+                String device = String.join("|", java.util.Arrays.stream(devices).map(Pattern::quote).toList());
+                Rule rule = new Rule("TI " + f[0] + " orderables", device, List.of(f[2]), f[1]);
+                rule.pattern();
+                rules.add(rule);
+            } catch (RuntimeException e) {
+                logger.warn("ti-orderable-packaging.tsv line {}: row does not compile, skipped: {}", lineNo,
+                        e.getMessage());
+            }
+        }
+        return rules;
     }
 
     /**
@@ -273,6 +306,9 @@ public final class PackagingSuffix {
     public static String base(String mpn) {
         if (mpn == null) {
             return null;
+        }
+        if (mpn.length() > no.cantara.electronic.component.lib.MPNUtils.MAX_MPN_LENGTH) {
+            return mpn; // not decoded, see MPNUtils.MAX_MPN_LENGTH
         }
         String s = mpn.trim().toUpperCase(Locale.ROOT);
         for (Compiled c : PATTERNS) {

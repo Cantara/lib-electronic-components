@@ -71,7 +71,7 @@ public class YangjieHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct matching for diodes
         if (type == ComponentType.DIODE) {
@@ -111,7 +111,7 @@ public class YangjieHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // YJ rectifier diodes - extract package suffix
         if (upperMpn.matches("^YJ1N[0-9]{4}.*")) {
@@ -172,7 +172,7 @@ public class YangjieHandler implements ManufacturerHandler {
     private String decodePackageSuffix(String suffix) {
         if (suffix == null || suffix.isEmpty()) return "DO-41";
 
-        return switch (suffix.toUpperCase()) {
+        return switch (suffix.toUpperCase(java.util.Locale.ROOT)) {
             case "G" -> "DO-41";
             case "S" -> "SMD";
             case "FL" -> "SOD-123FL";
@@ -184,7 +184,7 @@ public class YangjieHandler implements ManufacturerHandler {
     private String decodeMBRPackage(String suffix) {
         if (suffix == null || suffix.isEmpty()) return "TO-220";
 
-        return switch (suffix.toUpperCase()) {
+        return switch (suffix.toUpperCase(java.util.Locale.ROOT)) {
             case "CT" -> "TO-220";
             case "PT" -> "TO-247";
             case "FCT" -> "TO-220F";
@@ -216,7 +216,7 @@ public class YangjieHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // YJ rectifier diodes
         if (upperMpn.startsWith("YJ1N")) return "YJ";
@@ -293,8 +293,8 @@ public class YangjieHandler implements ManufacturerHandler {
             if (!voltage1.equals(voltage2)) return false;
 
             // CA (bidirectional) can replace A (unidirectional) in some applications
-            boolean isBi1 = mpn1.toUpperCase().endsWith("CA");
-            boolean isBi2 = mpn2.toUpperCase().endsWith("CA");
+            boolean isBi1 = mpn1.toUpperCase(java.util.Locale.ROOT).endsWith("CA");
+            boolean isBi2 = mpn2.toUpperCase(java.util.Locale.ROOT).endsWith("CA");
             return isBi1 || (!isBi1 && !isBi2);  // Same type or CA can replace A
         }
 
@@ -316,7 +316,7 @@ public class YangjieHandler implements ManufacturerHandler {
     }
 
     private int extractRectifierVoltage(String mpn) {
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // YJ1N4001-1N4007 voltage ratings
         if (upperMpn.matches(".*1N400[1-7].*")) {
@@ -355,7 +355,7 @@ public class YangjieHandler implements ManufacturerHandler {
     private String extractMBRBase(String mpn) {
         // Extract the numeric part (current/voltage rating) from MBR parts
         // e.g., MBR1045CT -> 1045 (10A, 45V)
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (upperMpn.startsWith("MBR")) {
             StringBuilder base = new StringBuilder("MBR");
             for (int i = 3; i < upperMpn.length(); i++) {
@@ -373,7 +373,7 @@ public class YangjieHandler implements ManufacturerHandler {
 
     private String extractTVSVoltage(String mpn) {
         // Extract voltage from TVS diode (e.g., SMBJ5.0A -> 5.0)
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         String prefix = upperMpn.startsWith("SMBJ") ? "SMBJ" :
                        upperMpn.startsWith("SMAJ") ? "SMAJ" : "";
         if (!prefix.isEmpty()) {
@@ -393,7 +393,7 @@ public class YangjieHandler implements ManufacturerHandler {
 
     private String extractSchottkyRating(String mpn) {
         // Extract current rating from SS/SK Schottky (e.g., SS14 -> 1A, SS34 -> 3A)
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (upperMpn.matches("^(SS|SK)[0-9]{2}.*")) {
             return upperMpn.substring(2, 4);  // Return the rating digits
         }
@@ -403,7 +403,7 @@ public class YangjieHandler implements ManufacturerHandler {
     private String extractTransistorBase(String mpn) {
         // Extract base transistor number without suffix
         // e.g., MMBT2222A -> MMBT2222, 2N3904 -> 2N3904
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         if (upperMpn.startsWith("MMBT")) {
             // MMBT followed by 4 digits is the base

@@ -102,7 +102,7 @@ public class SGMicroHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Only handle SG Micro MPNs (start with SGM)
         if (!upperMpn.startsWith("SGM")) {
@@ -153,7 +153,7 @@ public class SGMicroHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Remove common suffixes: G, /TR, G/TR (tape and reel), etc.
         String baseMpn = upperMpn.replaceAll("G?(/TR)?$", "");
@@ -187,7 +187,7 @@ public class SGMicroHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract series - SGMxx where xx determines the product family
         // SGM2xxx, SGM4xxx, SGM58xxx, SGM6xxx, SGM8xxx
@@ -226,7 +226,7 @@ public class SGMicroHandler implements ManufacturerHandler {
     private String extractBasePart(String mpn) {
         if (mpn == null) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Match SGM[0-9]{4,5} - the core part number
         // Stop at hyphen/dot (voltage indicator) or letter (package code)
@@ -263,7 +263,7 @@ public class SGMicroHandler implements ManufacturerHandler {
      */
     public boolean isOpAmpPart(String mpn) {
         if (mpn == null) return false;
-        return isOpAmp(mpn.toUpperCase());
+        return isOpAmp(mpn.toUpperCase(java.util.Locale.ROOT));
     }
 
     /**
@@ -274,7 +274,7 @@ public class SGMicroHandler implements ManufacturerHandler {
      */
     public boolean isComparatorPart(String mpn) {
         if (mpn == null) return false;
-        return isComparator(mpn.toUpperCase());
+        return isComparator(mpn.toUpperCase(java.util.Locale.ROOT));
     }
 
     /**
@@ -285,7 +285,7 @@ public class SGMicroHandler implements ManufacturerHandler {
      */
     public boolean isLDOPart(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^SGM2[0-9]{3}[A-Z0-9./-]*$");
     }
 
@@ -297,7 +297,7 @@ public class SGMicroHandler implements ManufacturerHandler {
      */
     public boolean isDCDCPart(String mpn) {
         if (mpn == null) return false;
-        String upper = mpn.toUpperCase();
+        String upper = mpn.toUpperCase(java.util.Locale.ROOT);
         return upper.matches("^SGM6[0-9]{3}[A-Z0-9./-]*$");
     }
 }

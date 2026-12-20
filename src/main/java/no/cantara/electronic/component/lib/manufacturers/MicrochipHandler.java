@@ -156,7 +156,7 @@ public class MicrochipHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Special case for memory devices
         if (type == ComponentType.MEMORY || type == ComponentType.MEMORY_MICROCHIP) {
@@ -185,7 +185,7 @@ public class MicrochipHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Standard format: PIC16F877A-I/P
         // -I/P = Industrial temp grade / PDIP package

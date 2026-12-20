@@ -164,7 +164,7 @@ public class GigaDeviceHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for Flash memory types
         boolean isFlash = upperMpn.matches("^GD25[QBLWT]Q?\\d+.*") ||
@@ -193,7 +193,7 @@ public class GigaDeviceHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle Flash memory MPNs
         if (upperMpn.startsWith("GD25") || upperMpn.startsWith("GD5F")) {
@@ -277,7 +277,7 @@ public class GigaDeviceHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Serial NOR Flash series
         if (upperMpn.startsWith("GD25Q")) return "GD25Q";
@@ -319,7 +319,7 @@ public class GigaDeviceHandler implements ManufacturerHandler {
     public String extractDensity(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Serial NOR Flash (GD25Q, GD25B, GD25LQ, GD25WQ, GD25T)
         Matcher serialMatcher = SERIAL_NOR_DENSITY_PATTERN.matcher(upperMpn);
@@ -363,9 +363,9 @@ public class GigaDeviceHandler implements ManufacturerHandler {
      * @return the flash size in KB, or -1 if not extractable
      */
     public int extractMCUFlashSizeKB(String mpn) {
-        if (mpn == null || !mpn.toUpperCase().startsWith("GD32")) return -1;
+        if (mpn == null || !mpn.toUpperCase(java.util.Locale.ROOT).startsWith("GD32")) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher matcher = MCU_FLASH_PATTERN.matcher(upperMpn);
         if (matcher.matches()) {
             // group(1) is family (VF or F/E/L), group(2) is flash code
@@ -394,9 +394,9 @@ public class GigaDeviceHandler implements ManufacturerHandler {
      * @return the pin count, or -1 if not extractable
      */
     public int extractMCUPinCount(String mpn) {
-        if (mpn == null || !mpn.toUpperCase().startsWith("GD32")) return -1;
+        if (mpn == null || !mpn.toUpperCase(java.util.Locale.ROOT).startsWith("GD32")) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         Matcher matcher = MCU_PIN_PATTERN.matcher(upperMpn);
         if (matcher.matches()) {
             // group(1) is family (VF or F/E/L), group(2) is pin code
@@ -412,8 +412,8 @@ public class GigaDeviceHandler implements ManufacturerHandler {
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Must be same series
         String series1 = extractSeries(upper1);

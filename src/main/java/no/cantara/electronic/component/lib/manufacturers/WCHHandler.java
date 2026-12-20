@@ -163,7 +163,7 @@ public class WCHHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Check for MCU types (CH32Vxxx RISC-V and CH32Fxxx ARM)
         boolean isMCU = upperMpn.matches("^CH32[VF]\\d{3}[A-Z].*");
@@ -201,7 +201,7 @@ public class WCHHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Handle MCU MPNs (CH32Vxxx, CH32Fxxx)
         if (upperMpn.matches("^CH32[VF]\\d{3}[A-Z][0-9A-Z][A-Z]\\d.*")) {
@@ -288,7 +288,7 @@ public class WCHHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // RISC-V MCU series
         if (upperMpn.startsWith("CH32V003")) return "CH32V003";
@@ -357,9 +357,9 @@ public class WCHHandler implements ManufacturerHandler {
      * @return the flash size in KB, or -1 if not extractable
      */
     public int extractMCUFlashSizeKB(String mpn) {
-        if (mpn == null || !mpn.toUpperCase().startsWith("CH32")) return -1;
+        if (mpn == null || !mpn.toUpperCase(java.util.Locale.ROOT).startsWith("CH32")) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (!upperMpn.matches("^CH32[VF]\\d{3}[A-Z][0-9A-Z][A-Z]\\d.*")) return -1;
 
         // Flash size code is at position 9 (0-indexed)
@@ -390,9 +390,9 @@ public class WCHHandler implements ManufacturerHandler {
      * @return the pin count, or -1 if not extractable
      */
     public int extractMCUPinCount(String mpn) {
-        if (mpn == null || !mpn.toUpperCase().startsWith("CH32")) return -1;
+        if (mpn == null || !mpn.toUpperCase(java.util.Locale.ROOT).startsWith("CH32")) return -1;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
         if (!upperMpn.matches("^CH32[VF]\\d{3}[A-Z][0-9A-Z][A-Z]\\d.*")) return -1;
 
         // Pin code is at position 8 (0-indexed)
@@ -459,7 +459,7 @@ public class WCHHandler implements ManufacturerHandler {
      */
     public boolean isRiscV(String mpn) {
         if (mpn == null || mpn.isEmpty()) return false;
-        return mpn.toUpperCase().matches("^CH32V\\d{3}.*");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^CH32V\\d{3}.*");
     }
 
     /**
@@ -470,15 +470,15 @@ public class WCHHandler implements ManufacturerHandler {
      */
     public boolean isArm(String mpn) {
         if (mpn == null || mpn.isEmpty()) return false;
-        return mpn.toUpperCase().matches("^CH32F\\d{3}.*");
+        return mpn.toUpperCase(java.util.Locale.ROOT).matches("^CH32F\\d{3}.*");
     }
 
     @Override
     public boolean isOfficialReplacement(String mpn1, String mpn2) {
         if (mpn1 == null || mpn2 == null) return false;
 
-        String upper1 = mpn1.toUpperCase();
-        String upper2 = mpn2.toUpperCase();
+        String upper1 = mpn1.toUpperCase(java.util.Locale.ROOT);
+        String upper2 = mpn2.toUpperCase(java.util.Locale.ROOT);
 
         // Must be same series
         String series1 = extractSeries(upper1);

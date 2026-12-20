@@ -69,7 +69,7 @@ public class FairchildHandler implements ManufacturerHandler {
     public boolean matches(String mpn, ComponentType type, PatternRegistry patterns) {
         if (mpn == null || type == null) return false;
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Direct matching for MOSFETs
         if (type == ComponentType.MOSFET) {
@@ -107,7 +107,7 @@ public class FairchildHandler implements ManufacturerHandler {
     public String extractPackageCode(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // STM32 specific package codes
         if (upperMpn.matches("STM32[F|L|H|G|W|U].*")) {
@@ -143,7 +143,7 @@ public class FairchildHandler implements ManufacturerHandler {
     public String extractSeries(String mpn) {
         if (mpn == null || mpn.isEmpty()) return "";
 
-        String upperMpn = mpn.toUpperCase();
+        String upperMpn = mpn.toUpperCase(java.util.Locale.ROOT);
 
         // Extract series based on prefix and type
         if (upperMpn.startsWith("FQP")) {
