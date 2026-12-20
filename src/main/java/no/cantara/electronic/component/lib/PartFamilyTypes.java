@@ -231,6 +231,29 @@ public final class PartFamilyTypes {
             // Cree C503B 5 mm round LEDs: C503B-RAN-CZ0Z0AA1, C503B-WAN-...
             part("^C503[BC]-[A-Z]{3}", ComponentType.LED,
                     "https://www.alldatasheet.com/datasheet-pdf/pdf/330266/CREE/C503B-RAN.html"),
+            // --- sensors (S18): families the decoder reads, typed when the detector gave them no type ---
+            // TI LM35 orderable names with a "/" suffix (/NOPB, /LFT1, /LFT4); the names without one are typed already
+            part("^LM35(?:CA|A|C|D)?(?:H|Z|T|MX)/(?:NOPB|LFT1|LFT4)$", ComponentType.TEMPERATURE_SENSOR_TI,
+                    "https://www.ti.com/lit/ds/symlink/lm35.pdf"),
+            // TI LM75B orderable table: LM75BIM-3/NOPB, LM75BIMMX-5/NOPB
+            part("^LM75BI(?:MM|M)X?-[35](?:/NOPB)?$", ComponentType.TEMPERATURE_SENSOR_TI,
+                    "https://www.ti.com/lit/ds/symlink/lm75b.pdf"),
+            // Maxim DS18B20 ordering information: +, /T&R, +T&R, -SL/T&R, -SL+T&R after DS18B20, DS18B20U, DS18B20Z
+            part("^DS18B20[UZ]?(?:\\+|/T&R|\\+T&R|-SL/T&R|-SL\\+T&R)$", ComponentType.TEMPERATURE_SENSOR_MAXIM,
+                    "https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf"),
+            // ST LIS3DH device summary: order code LIS3DHTR
+            part("^LIS3DH(?:TR)?$", ComponentType.ACCELEROMETER, "https://www.st.com/resource/en/datasheet/lis3dh.pdf"),
+            // --- connectors (S19) ---
+            // JST XH, PH, SH, GH and ZH series pages: part number tables by circuit count
+            // (https://www.jst-mfg.com/product/detail_e.php?series=277 XH, 199 PH, 231 SH, 105 GH, 287 ZH)
+            part("^(?:XHP-\\d{1,2}|PHR-\\d{1,2}|ZHR-\\d{1,2}|SHR-\\d{2}V-S(?:-B)?|GHR-\\d{2}V-S"
+                            + "|B\\d{1,2}B-(?:XH-(?:A|2|AM)|PH-(?:K-S|SM4-TB)|ZR(?:-3\\.4|-SM4-TF)?)"
+                            + "|S\\d{1,2}B-(?:XH-(?:A|A-1)|PH-(?:K-S|SM4-TB)|ZR(?:-3\\.4|-SM2-TF|-SM4A-TF)?)"
+                            + "|BM\\d{2}B-(?:SRSS-TB|GHS-TBT)|SM\\d{2}B-(?:SRSS-TB|GHS-TB))$",
+                    ComponentType.CONNECTOR_JST, "https://www.jst-mfg.com/product/detail_e.php?series=277"),
+            // Harwin M20-999 technical drawing / datasheet: M20-999 + positions + size/finish
+            part("^M20-999\\d{4}$", ComponentType.CONNECTOR_HARWIN,
+                    "https://content.harwin.com/asset/640f59f4-1860-40fe-82ef-f2a104ffa7d8/DRG-00479-Technical-Drawing-Datasheet-M20-999-pdf.pdf"),
             // --- logic with a vendor prefix ---
             // TI: SN74/SN54 + optional family + function digits (SN7404N, SN74LS04N, SN74HC00DR, SN74LVC1G08DBVR)
             logic("^SN(?:74|54)(?:" + TI_LOGIC_FAMILIES + ")?[0-9]",

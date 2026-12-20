@@ -1,0 +1,33 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+connector	282836-2	282836-4	NOT_EQUIVALENT	https://www.te.com/en/product-282836-2.html	TE page 282836-2: 2 positions, 5 mm; 282836-4 page: 4 positions, 5 mm (Buchanan terminal block, through hole)
+connector	282836-4	282837-2	NOT_EQUIVALENT	https://www.te.com/en/product-282836-4.html	TE page 282836-4: 4 positions at 5 mm; 282837-2 page: 2 positions at 5.08 mm
+connector	282837-2	282838-2	NOT_EQUIVALENT	https://www.te.com/en/product-282837-2.html	TE page 282837-2: 2 positions at 5.08 mm; 282838-2 page: 2 positions at 10 mm
+connector	1-284392-0	1-292161-0	NOT_EQUIVALENT	https://www.te.com/en/product-1-284392-0.html	TE page 1-284392-0: 10 positions at 3.81 mm Buchanan terminal block; 1-292161-0 page: 10 positions at 2 mm AMP CT vertical header
+connector	1-284392-0	1-284392-2	NOT_EQUIVALENT	https://www.te.com/en/product-1-284392-0.html	TE page 1-284392-0: 10 positions at 3.81 mm; 1-284392-2 page: 12 positions at 3.81 mm
+connector	284392-2	1-284392-2	NOT_EQUIVALENT	https://www.te.com/en/product-284392-2.html	TE page 284392-2: 2 positions at 3.81 mm; 1-284392-2 page: 12 positions at 3.81 mm
+connector	1-282836-0	282836-8	NOT_EQUIVALENT	https://www.te.com/en/product-1-282836-0.html	TE page 1-282836-0: 10 positions at 5 mm; 282836-8 page: 8 positions at 5 mm
+connector	292161-2	1-292161-0	NOT_EQUIVALENT	https://www.te.com/en/product-292161-2.html	TE page 292161-2: 2 positions at 2 mm AMP CT; 1-292161-0 page: 10 positions at 2 mm
+connector	1-282837-0	1-282836-0	NOT_EQUIVALENT	https://www.te.com/en/product-1-282837-0.html	TE page 1-282837-0: 10 positions at 5.08 mm; 1-282836-0 page: 10 positions at 5 mm
+connector	282842-2	282838-2	NOT_EQUIVALENT	https://www.te.com/en/product-282842-2.html	TE page 282842-2 and 282838-2: both 2 positions at 10 mm Buchanan side entry, different series numbers; the documents do not state them interchangeable
+connector	1-292161-0	282836-2	NOT_EQUIVALENT	https://www.te.com/en/product-1-292161-0.html	TE page 1-292161-0: 10 positions at 2 mm AMP CT header; 282836-2 page: 2 positions at 5 mm terminal block
+connector	B4B-XH-A	B5B-XH-A	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=277	JST XH series page: 2.5 mm pitch; table lists B4B-XH-A under 4 circuits and B5B-XH-A under 5 circuits
+connector	B4B-XH-A	B6B-XH-A	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=277	JST XH series page: 4 circuits against 6 circuits, both 2.5 mm pitch
+connector	S3B-XH-A	S4B-XH-A	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=277	JST XH series page: 3 circuits against 4 circuits
+connector	XHP-2	XHP-3	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=277	JST XH series page: XHP-2 under 2 circuits, XHP-3 under 3 circuits
+connector	XHP-4	XHP-6	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=277	JST XH series page: 4 circuits against 6 circuits
+connector	XHP-4	B4B-XH-A	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=277	JST XH series page: XHP-4 and B4B-XH-A are different listed parts (housing against header form) of the 4 circuit row
+connector	B4B-XH-A	S4B-XH-A	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=277	JST XH series page: B4B-XH-A and S4B-XH-A are separate 4 circuit parts of the table (the page lists top entry and side entry)
+connector	B4B-XH-A	B4B-PH-K-S	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=277	JST XH series page: 2.5 mm pitch; PH series page (https://www.jst-mfg.com/product/detail_e.php?series=199): 2 mm pitch
+connector	PHR-4	PHR-5	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=199	JST PH series page: PHR-4 under 4 circuits, PHR-5 under 5 circuits (2 mm pitch)
+connector	B4B-PH-K-S	B5B-PH-K-S	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=199	JST PH series page: 4 circuits against 5 circuits
+connector	B4B-PH-K-S	B8B-PH-K-S	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=199	JST PH series page: 4 circuits against 8 circuits
+connector	PHR-4	B4B-PH-K-S	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=199	JST PH series page: PHR-4 and B4B-PH-K-S are different listed parts of the 4 circuit row (housing against header form)
+connector	S4B-PH-K-S	B4B-PH-K-S	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=199	JST PH series page: S4B-PH-K-S and B4B-PH-K-S are separate parts of the 4 circuit row (side entry and top entry are both listed for the series)
+connector	TSW-105-07-L-S	TSW-105-07-L-D	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/tsw_th.pdf	Samtec TSW page: row option -S single row against -D double row: 5 pins against 10
+connector	TSW-105-07-L-S	TSW-106-07-L-S	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/tsw_th.pdf	Samtec TSW page: pins per row 05 against 06
+connector	TSW-105-07-L-S	TSW-205-07-L-S	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/tsw_th.pdf	Samtec TSW page: pin centers -1 = 2.54 mm against -2 = 5.08 mm
+connector	TSW-105-07-L-S	TSW-105-07-F-S	EQUIVALENT	https://suddendocs.samtec.com/catalog_english/tsw_th.pdf	Samtec TSW page: same series, pin centers, pin count, lead style 07 and row option; plating option L (10 u-inch Au on post, matte Sn tail) against F (Au flash on post, matte Sn tail): contact finish only
+connector	TSW-105-07-L-S	TSW-105-07-T-S	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/tsw_th.pdf	Samtec TSW page: plating -L gold on post against -T matte tin: the page gives different operating temperature ranges for gold and tin
+connector	TSW-105-07-L-S	TSW-105-08-L-S	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/tsw_th.pdf	Samtec TSW page: lead style -07 against -08 (A 10.92 mm against 13.46 mm): different post length
+connector	TSW-105-07-L-S	TSW-105-07-L-S-RA	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/tsw_th.pdf	Samtec TSW page: -RA is the right-angle option, the straight pin version has no other option
+connector	TSW-105-07-L-S	TSW-105-07-L-Q	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/tsw_th.pdf	Samtec TSW page: -S single row against -Q double row at 5.08 mm row space

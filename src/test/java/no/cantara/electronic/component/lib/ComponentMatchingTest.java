@@ -146,12 +146,14 @@ public class ComponentMatchingTest {
     @Test
     void testConnectorAlternatives() {
         // Headers
-        assertHighSimilarity("61300211121", "61300211021", "Compatible header variants");
+        // Wuerth WR-PHD: no document read, undecoded (S19): capped string similarity, never a replacement
+        assertLowSimilarity("61300211121", "61300211021", "Undecoded Wuerth header: capped score");
         assertLowSimilarity("61300211121", "61300411121", "Different pin counts");
 
-        // Terminal blocks
-        assertHighSimilarity("282836-2", "282836-5", "Same series different positions");
-        assertHighSimilarity("1-284392-0", "1-284392-1", "Same series different variants");
+        // Terminal blocks (TE product pages: the number after the last dash is the position count, 1- adds ten)
+        assertLowSimilarity("282836-2", "282836-5", "Same series, 2 against 5 positions");
+        assertLowSimilarity("1-284392-0", "1-284392-1", "Same series, 10 against 11 positions");
+        assertHighSimilarity("TSW-105-07-L-S", "TSW-105-07-F-S", "Same Samtec header, plating option only");
     }
 
     @Test
@@ -168,12 +170,13 @@ public class ComponentMatchingTest {
     @Test
     void testSensorAlternatives() {
         // Temperature sensors
-        assertHighSimilarity("LM35DZ", "LM35DT", "Same sensor different packages");
+        assertLowSimilarity("LM35DZ", "LM35DT", "TO-92 against TO-220: another package and pinout (S18)");
+        assertHighSimilarity("LM35DZ", "LM35CZ", "C grade is tighter and wider than D, same TO-92");
         assertHighSimilarity("DS18B20", "DS18B20+", "Same sensor with/without plus");
 
         // Accelerometers
         assertHighSimilarity("ADXL345BCCZ", "ADXL345BCCZ-RL", "Same accelerometer different packaging");
-        assertMediumSimilarity("ADXL345", "ADXL346", "Different accelerometer models (same family)");
+        assertLowSimilarity("ADXL345", "ADXL346", "Not in the ordering guide read: undecoded, capped score (S18)");
     }
 
     @Test

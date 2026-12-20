@@ -255,13 +255,16 @@ class ComponentTypeMetadataRegistryTest {
         }
 
         @Test
-        void connectorShouldHaveThreeCriticalSpecs() {
+        void connectorShouldHaveFiveCriticalSpecs() {
             ComponentTypeMetadata metadata = registry.getMetadata(ComponentType.CONNECTOR).orElseThrow();
 
-            assertEquals(3, metadata.getAllSpecs().stream().filter(metadata::isCritical).collect(Collectors.toSet()).size());
+            // S19: pitch, pin count, rows, gender and mounting type
+            assertEquals(5, metadata.getAllSpecs().stream().filter(metadata::isCritical).collect(Collectors.toSet()).size());
             assertTrue(metadata.isCritical("pinCount"));
             assertTrue(metadata.isCritical("pitch"));
+            assertTrue(metadata.isCritical("rows"));
             assertTrue(metadata.isCritical("gender"));
+            assertTrue(metadata.isCritical("mountingType"));
         }
     }
 

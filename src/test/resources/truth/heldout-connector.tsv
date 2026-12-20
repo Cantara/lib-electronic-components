@@ -1,0 +1,13 @@
+# type	mpnA	mpnB	label	source-URL	reason  (see README.md; every label comes from the cited document)
+connector	SHR-04V-S-B	SHR-05V-S-B	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=231	JST SH series page: 1 mm pitch; SHR-04V-S-B (4 circuits) against SHR-05V-S-B (5 circuits)
+connector	SM04B-SRSS-TB	BM04B-SRSS-TB	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=231	JST SH series page: SM04B-SRSS-TB and BM04B-SRSS-TB are separate 4 circuit parts of the table
+connector	SM04B-GHS-TB	SM05B-GHS-TB	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=105	JST GH series page: 1.25 mm pitch, 4 circuits against 5 circuits
+connector	SM04B-GHS-TB	SM04B-SRSS-TB	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=105	JST GH series page: 1.25 mm pitch; SH series page (https://www.jst-mfg.com/product/detail_e.php?series=231): 1 mm pitch
+connector	B4B-ZR	B5B-ZR	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=287	JST ZH series page: 1.5 mm pitch, 4 circuits against 5 circuits
+connector	ZHR-4	B4B-ZR	NOT_EQUIVALENT	https://www.jst-mfg.com/product/detail_e.php?series=287	JST ZH series page: ZHR-4 and B4B-ZR are different listed forms of the 4 circuit row
+connector	SSW-105-01-L-S	SSW-105-01-L-D	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/ssw_th.pdf	Samtec SSW page: row option -S single row against -D double row
+connector	SSW-105-01-L-S	TSW-105-07-L-S	NOT_EQUIVALENT	https://suddendocs.samtec.com/catalog_english/ssw_th.pdf	Samtec SSW page: SSW is the socket, TSW (https://suddendocs.samtec.com/catalog_english/tsw_th.pdf) is the post header: female against male
+connector	M20-9990345	M20-9990445	NOT_EQUIVALENT	https://content.harwin.com/asset/640f59f4-1860-40fe-82ef-f2a104ffa7d8/DRG-00479-Technical-Drawing-Datasheet-M20-999-pdf.pdf	Harwin M20-999 datasheet: positions 03 against 04 (3 against 4 contacts, 2.54 mm)
+connector	M20-9990345	M20-9990845	NOT_EQUIVALENT	https://content.harwin.com/asset/640f59f4-1860-40fe-82ef-f2a104ffa7d8/DRG-00479-Technical-Drawing-Datasheet-M20-999-pdf.pdf	Harwin M20-999 datasheet: positions 03 against 08
+connector	M20-9990345	TSW-103-07-L-S	NOT_EQUIVALENT	https://content.harwin.com/asset/640f59f4-1860-40fe-82ef-f2a104ffa7d8/DRG-00479-Technical-Drawing-Datasheet-M20-999-pdf.pdf	Harwin M20-999 is a Harwin 3 position male header; Samtec TSW-103-07-L-S (https://suddendocs.samtec.com/catalog_english/tsw_th.pdf) a different series of the same pitch and count: no document states them interchangeable
+connector	M20-9990845	M20-9992545	NOT_EQUIVALENT	https://content.harwin.com/asset/640f59f4-1860-40fe-82ef-f2a104ffa7d8/DRG-00479-Technical-Drawing-Datasheet-M20-999-pdf.pdf	Harwin M20-999 datasheet: positions 08 against 25

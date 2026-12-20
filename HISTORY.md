@@ -181,6 +181,57 @@ series is held at 0.74; unknown against known is 0.0. New `PackagingSuffix` rule
 - **Routing gap (not fixed here):** `ComponentTypeDetector` gives no type to `LM340`, `LM1117`, `AMS1117`, `LD1117`,
   `LM2596`, `LM2940`, `LM2937`, and `LM337*` is an op amp; `MPNUtils.calculateSimilarity` answers 0.0 for pairs of these
   although the calculator scores them correctly.
+### Sensor and connector similarity: documented decoding and gated scoring (S18 and S19, behaviour change)
+
+`SensorSimilarityCalculator` no longer uses a sensor-type short circuit (different type: 0.3), "equivalent sensor family"
+groups or a family boost. It scored `BME280` against `BMP280` 0.900, `LM35DT` against `LM35DZ` (TO-220 with another pinout
+against TO-92) 1.000, `DS18B20` against `DS18B20PAR` 1.000. `SensorPartNumberDecoder` reads measured quantity, interface,
+package, accuracy, supply range, temperature range and full scale only for parts of the cited documents: TI LM35 (SNIS159H
+orderable table, grades and package letters as listed), TMP117 (grades none, M, N; DRV, YBG), LM75B, Maxim DS18B20, Bosch
+BME280, BMP280, BMP180, Sensirion SHT30/31/35-DIS-B, ADI ADXL345BCCZ, ST LIS3DHTR, Allegro ACS712ELCTR. Measured quantity,
+interface and package are CRITICAL; accuracy, supply range, temperature range (the replacement's must contain the
+original's) and full scale are HIGH and directional (a tighter accuracy is accepted, a looser one is held at 0.74); another
+device, vendor or variant (LM35 `/LFT1`, LM75B `-3` against `-5`, DS18B20 formed against straight leads) is held at 0.74.
+`PartFamilyTypes` types LM35 names with a `/` suffix, LM75B, LIS3DH and the DS18B20 suffix forms.
+
+`ConnectorSimilarityCalculator` no longer asks the connector handlers (pitch and pin count of unknown series counted as
+"not scored", so only the mounting type was compared). The TE trace: `1-292161-0` against `1-284392-0` was 1.000 because
+the TE handler gave 292161 no pitch (skipped) and 284392 a pitch of 2.54 mm (an "edge header"); the TE product pages say
+2.00 mm AMP CT vertical header against 3.81 mm Buchanan terminal block, and that the number after the last dash is the
+position count with `1-` adding ten (1-284392-0 is 10 positions, 1-284392-2 is 12). The same handler had 282838 as 7.5 mm
+(TE page: 10 mm); both tables were corrected. `ConnectorPartNumberDecoder` reads pitch, positions, rows, gender, mounting,
+orientation and plating for TE Buchanan 282836/282837/282838/282842/284392 and AMP CT 292161, Samtec TSW/SSW (catalog key),
+JST XH, PH, SH, GH, ZH (series page tables: the pages state pitch and circuits but not mounting type or gender, so those
+stay empty and the prefix and tail are compared as a variant) and Harwin M20-999. Pitch, pin count, row count, gender and
+mounting type are CRITICAL, orientation HIGH, plating LOW. `PartFamilyTypes` types the JST forms of the tables and Harwin
+M20-999 (the detector gave `B4B-XH-A` no type; the lookup said diode).
+
+Not decoded: Molex Micro-Fit/KK/PicoBlade (molex.com did not answer), Amphenol, other TE series, Wuerth WR-PHD (no
+document read; the handler's guessed series pitches are no longer used), TMP36 (datasheet not readable), MPU-6050 (only a
+register map read), every other sensor. Wuerth, Hirose DF/FH/FI, Molex and other connector parts now score as undecoded
+(at most 0.4) where the handlers used to answer 0.0 or 0.3.
+
+Golden master (`pairs.txt`, 202 existing rows changed, 595 added: 182 sensor pairs and 186 connector pairs appended by
+`make-pairs.py`, and the 227 LED pairs of #201 whose `corpus-pairs.txt` had not been regenerated): 19 rows fall from 0.7 to 1.0 to below 0.75 (BME280/BMP280 0.900 to 0.0; 1-292161-0/1-284392-0 1.000 to 0.0;
+1-284392-0/1-284392-1 0.800 to 0.0; LM35DT/LM35DZ 1.000 to 0.0; DS18B20/DS18B20PAR 1.000 to 0.0; SHT31-DIS-B/SHT35 and
+SHT31-DIS-B/SHT35-DIS-F 0.900 to 0.0; LM35A/LM35AZ and LM35C/LM35CZ 0.976 to 0.33 and 0.0 (LM35AZ and LM35CZ are not in
+the orderable table; LM35C is not an orderable name); BMI270/BMI270-FL, BMI088/BMI270, TMP36/TMP36GT9Z, SHT85/SHT85-DIS,
+SHT30/SHT31, SHT40-AD1B-R2/SHT41, HIH6130-021-001/-022-001, HSCD.., MPRLS.., BME690/BME695 from 0.9 or 1.0 to 0.15 to
+0.38: undecoded families that the old boost called equivalent; no document was read for them, so these are not claims
+that the parts differ). 108 rows go from 0.0 to 0.07 to 0.38 (the capped string score of two undecoded parts) and 4
+`DS18S20`/`ADXL346` rows fall from 0.703 to 0.0 (one part decoded, the other not). One row rises to 1.0:
+`27310202AnSnSuT` against `27310202ansnsut` (the same text in another case is the same part). No row reaches 0.75.
+
+Truth set (hard rows at t=0.75, before on origin/main with the new rows, after on this branch): sensor dev (37 rows) false
+equivalences 13/24 to 0/24, recall 8/13 to 13/13; held-out (11 rows) 2/9 to 0/9, recall 1/2 to 2/2; connector dev (32 rows)
+false equivalences 5/31 to 1/31, recall 0/1 to 1/1; held-out (12 rows) 0/12 to 0/12 (3/12 at t=0.5 to 0.7 are the 0.74
+holds), no EQUIVALENT held-out connector row exists. The remaining dev false equivalence is `TSW-105-07-L-S` against
+`TSW-105-07-T-S` (gold against matte tin, 0.993): plating is LOW by design of this step. Six asymmetric rows (the looser
+part second, scored 0.74 forward and 1.0 backward) are the directional rules at work. The connector set has one EQUIVALENT
+row only: no manufacturer document states two connector part numbers interchangeable apart from a plating option.
+Tests: `SensorPartNumberDecoderTest`, `SensorHostilePairTest`, `ConnectorPartNumberDecoderTest` (decoder and hostile
+pairs), `ComponentMatchingTest` sensor and connector expectations rewritten (they asserted 0.8 or more for 2 against 5
+positions and for TO-92 against TO-220). 48 sensor and 44 connector truth rows added.
 ### LED similarity: documented decoding and gated scoring (S17, behaviour change)
 
 `LEDSimilarityCalculator` no longer uses equivalence groups that no document lists (TLHR5400/5401, LG R971, LM301B,

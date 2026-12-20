@@ -250,9 +250,9 @@ The similarity system has been significantly enhanced with a **metadata-driven a
 | OpAmpSimilarityCalculator | ✅ | #116 | configuration, family, package | configuration |
 | MemorySimilarityCalculator | ✅ | #117 | memoryType, capacity, interface, package | memoryType, capacity |
 | LEDSimilarityCalculator | ✅ | #118, S17 | colour family, package (critical); viewing angle, minimum intensity (high, directional); forward-voltage group; decoded by `LEDPartNumberDecoder` | colour, package |
-| ConnectorSimilarityCalculator | ✅ | pre-existing | pinCount, pitch, family, mountingType | pinCount, pitch |
+| ConnectorSimilarityCalculator | ✅ | pre-existing, S19 | pitch, pinCount, rows, gender, mountingType (critical); orientation; plating; decoded by `ConnectorPartNumberDecoder` | pitch, pinCount, rows, gender, mountingType |
 | LogicICSimilarityCalculator | ✅ | #119 | function, series, technology, package | function |
-| SensorSimilarityCalculator | ✅ | #120 | sensorType, family, interface, package | sensorType |
+| SensorSimilarityCalculator | ✅ | #120, S18 | sensorType, interface, package (critical); accuracy, supply, temperature range, full scale (high, directional); decoded by `SensorPartNumberDecoder` | sensorType, interface, package |
 | MCUSimilarityCalculator | ✅ | - | family, series, features | - |
 | MicrocontrollerSimilarityCalculator | ✅ | - | manufacturer, series, package | - |
 | PassiveComponentCalculator | ⏳ | - | value, sizeCode, tolerance | - |

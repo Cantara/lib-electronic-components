@@ -1034,6 +1034,85 @@ for a, b in led_pairs():
     add(a, b)
 n_led = len(pairs) - n_before_led
 
+def sensor_pairs():
+    """Sensor pairs (SensorPartNumberDecoder, S18): every table part against its neighbours, grades in both
+    directions, packages, reel and lead-free codes, measured quantity and interface mismatches, unknown against known.
+    Part numbers are not in corpus-mpns.txt (pair rows only)."""
+    P = []
+    lm35 = ["LM35H", "LM35AH", "LM35CH", "LM35CAH", "LM35DH", "LM35CAZ", "LM35CZ", "LM35DZ", "LM35DT", "LM35DMX",
+            "LM35CAZ/NOPB", "LM35CZ/NOPB", "LM35DZ/NOPB", "LM35DZ/LFT1", "LM35DZ/LFT4", "LM35CH/NOPB", "LM35AH/NOPB",
+            "LM35DMX/NOPB", "LM35DT/NOPB"]
+    ds = ["DS18B20", "DS18B20+", "DS18B20/T&R", "DS18B20+T&R", "DS18B20-SL/T&R", "DS18B20-SL+T&R", "DS18B20U",
+          "DS18B20U+", "DS18B20U/T&R", "DS18B20U+T&R", "DS18B20Z", "DS18B20Z+", "DS18B20Z/T&R", "DS18B20Z+T&R"]
+    tmp = ["TMP117AIDRVR", "TMP117AIDRVRG4", "TMP117AIYBGR", "TMP117AIYBGT", "TMP117MAIDRVR", "TMP117MAIYBGR",
+           "TMP117NAIDRVR", "TMP117NAIYBGR", "TMP117NAIYBGT", "TMP117MAIYBGT"]
+    lm75 = ["LM75BIM-3/NOPB", "LM75BIM-5/NOPB", "LM75BIMM-3", "LM75BIMM-3/NOPB", "LM75BIMM-5/NOPB",
+            "LM75BIMMX-3/NOPB", "LM75BIMMX-5/NOPB", "LM75BIMX-3", "LM75BIMX-3/NOPB", "LM75BIMX-5", "LM75BIMX-5/NOPB"]
+    sht = ["SHT30-DIS-B", "SHT31-DIS-B", "SHT35-DIS-B", "SHT30-DIS-B2.5kS", "SHT30-DIS-B10kS", "SHT31-DIS-B2.5kS",
+           "SHT31-DIS-B10kS", "SHT35-DIS-B2.5kS", "SHT35-DIS-B10kS"]
+    rest = ["BME280", "BMP280", "BMP180", "ADXL345BCCZ", "ADXL345BCCZ-RL", "ADXL345BCCZ-RL7", "LIS3DHTR", "LIS3DH",
+            "ACS712ELCTR-05B-T", "ACS712ELCTR-20A-T", "ACS712ELCTR-30A-T", "TMP36GRTZ", "MPU6050", "ADXL335",
+            "BME680", "SHT40-AD1B", "LM35DZ", "TMP117AIDRVR", "DS18B20", "SHT31-DIS-B", "LM75BIM-3/NOPB", "LM358"]
+    for grp in (lm35, ds, tmp, lm75, sht):
+        for i, x in enumerate(grp):
+            P.append((x, grp[(i + 1) % len(grp)]))
+            P.append((grp[(i + 1) % len(grp)], x))
+            P.append((x, grp[(i + 3) % len(grp)]))
+    for i, x in enumerate(rest):
+        P.append((x, rest[(i + 1) % len(rest)]))
+        P.append((x, rest[(i + 5) % len(rest)]))
+        P.append((x, rest[(i + 11) % len(rest)]))
+    P += [("BME280", "BMP280"), ("BMP280", "BME280"), ("LM35DZ", "LM35CZ"), ("LM35CZ", "LM35DZ"),
+          ("TMP117AIDRVR", "TMP117MAIDRVR"), ("TMP117MAIDRVR", "TMP117AIDRVR"), ("SHT30-DIS-B", "SHT35-DIS-B"),
+          ("SHT35-DIS-B", "SHT30-DIS-B"), ("ACS712ELCTR-05B-T", "ACS712ELCTR-30A-T"),
+          ("ACS712ELCTR-30A-T", "ACS712ELCTR-05B-T")]
+    return P
+
+
+n_before_sensor = len(pairs)
+for a, b in sensor_pairs():
+    add(a, b)
+n_sensor = len(pairs) - n_before_sensor
+
+
+def connector_pairs():
+    """Connector pairs (ConnectorPartNumberDecoder, S19): TE Buchanan and AMP CT, Samtec TSW and SSW, JST XH, PH, SH, GH
+    and ZH, Harwin M20-999, every table part against its neighbours, pin count, pitch, row, gender and form mismatches,
+    unknown (Molex, Wuerth) against known. Part numbers are not in corpus-mpns.txt (pair rows only)."""
+    P = []
+    te = ["282836-2", "282836-3", "282836-4", "282836-8", "1-282836-0", "282837-2", "282837-4", "1-282837-0", "282838-2",
+          "282838-4", "282842-2", "282842-4", "284392-2", "284392-3", "1-284392-0", "1-284392-2", "292161-2",
+          "292161-4", "1-292161-0", "1-292161-4"]
+    sam = ["TSW-102-07-L-S", "TSW-105-07-L-S", "TSW-105-07-L-D", "TSW-105-07-F-S", "TSW-105-07-T-S", "TSW-105-07-GF-S",
+           "TSW-105-08-L-S", "TSW-105-07-L-S-RA", "TSW-105-07-L-Q", "TSW-205-07-L-S", "TSW-110-07-L-S",
+           "TSW-110-07-L-D", "TSW-120-07-L-T", "SSW-105-01-L-S", "SSW-105-01-G-S", "SSW-105-01-L-D", "SSW-110-01-L-S",
+           "SSW-105-01-L-S-RA", "SSW-105-02-L-S"]
+    jst = ["B2B-XH-A", "B3B-XH-A", "B4B-XH-A", "B5B-XH-A", "B6B-XH-A", "S4B-XH-A", "S4B-XH-A-1", "XHP-2", "XHP-4",
+           "XHP-6", "PHR-2", "PHR-4", "PHR-5", "B4B-PH-K-S", "B5B-PH-K-S", "S4B-PH-K-S", "B4B-PH-SM4-TB", "S4B-PH-SM4-TB",
+           "SHR-04V-S", "SHR-04V-S-B", "SHR-05V-S-B", "BM04B-SRSS-TB", "SM04B-SRSS-TB", "GHR-04V-S", "BM04B-GHS-TBT",
+           "SM04B-GHS-TB", "SM05B-GHS-TB", "ZHR-4", "B4B-ZR", "B4B-ZR-3.4", "S4B-ZR", "S4B-ZR-SM4A-TF"]
+    hw = ["M20-9990245", "M20-9990345", "M20-9990346", "M20-9990445", "M20-9990845", "M20-9991046", "M20-9992545"]
+    rest = ["43045-0400", "43045-0600", "22-01-2047", "61300411121", "61300421121", "1-292161-0", "1-284392-0",
+            "TSW-105-07-L-S", "B4B-XH-A", "M20-9990345", "LM358", "PHR-4", "SM04B-SRSS-TB", "282836-2"]
+    for grp in (te, sam, jst, hw):
+        for i, x in enumerate(grp):
+            P.append((x, grp[(i + 1) % len(grp)]))
+            P.append((grp[(i + 1) % len(grp)], x))
+            P.append((x, grp[(i + 3) % len(grp)]))
+    for i, x in enumerate(rest):
+        P.append((x, rest[(i + 1) % len(rest)]))
+        P.append((x, rest[(i + 5) % len(rest)]))
+    P += [("1-292161-0", "1-284392-0"), ("1-284392-0", "1-292161-0"), ("TSW-105-07-L-S", "SSW-105-01-L-S"),
+          ("SSW-105-01-L-S", "TSW-105-07-L-S"), ("B4B-XH-A", "B4B-PH-K-S"), ("B4B-PH-K-S", "B4B-XH-A"),
+          ("TSW-105-07-L-S", "TSW-105-07-F-S"), ("TSW-105-07-F-S", "TSW-105-07-L-S")]
+    return P
+
+
+n_before_connector = len(pairs)
+for a, b in connector_pairs():
+    add(a, b)
+n_connector = len(pairs) - n_before_connector
+
 out = []
 out.append("# corpus-pairs.txt: part number pairs for the golden master (tab separated: A<TAB>B).")
 out.append("# Generated by make-pairs.py from corpus-mpns.txt (sorted, C locale), no randomness:")
@@ -1051,6 +1130,8 @@ out.append("#   %d op-amp pairs (OpAmpPartNumberDecoder: TI lm358, lm324, tl072,
 out.append("#   %d tolerance pairs (tolerance letters of the Vishay CRCW, Yageo RC, Panasonic ERJ, Murata GRM and KEMET C tables: every listed letter against every other, unlisted letters, bare value against part number, cross vendor; appended last, part numbers not in corpus-mpns.txt)" % n_tolerance)
 out.append("#   %d passive vendor pairs (the vendors added to ResistorValueExtractor and CapacitorPartNumberDecoder from fetched numbering documents: value, tolerance, size, voltage, dielectric and TCR differences, packaging-only pairs, against vendors already read, unreadable forms; appended last, part numbers not in corpus-mpns.txt)" % n_passive)
 out.append("#   %d LED pairs (LEDPartNumberDecoder: every table part against its neighbours in Kingbright, Broadcom HSM and HLMP, Vishay VLM and Cree C503B, colour and package mismatches, viewing angle, intensity bins in both directions, packaging codes of the cited documents, unknown against known, unknown against unknown; appended last, part numbers not in corpus-mpns.txt)" % n_led)
+out.append("#   %d sensor pairs (SensorPartNumberDecoder: LM35, DS18B20, TMP117, LM75B, SHT3x-DIS tables against their neighbours, grades in both directions, packages, reel and lead-free codes, measured quantity and interface mismatches, undecoded parts; appended last, part numbers not in corpus-mpns.txt)" % n_sensor)
+out.append("#   %d connector pairs (ConnectorPartNumberDecoder: TE Buchanan and AMP CT, Samtec TSW and SSW, JST XH PH SH GH ZH, Harwin M20-999 against their neighbours, pin count, pitch, row, gender and form mismatches, undecoded Molex and Wuerth parts; appended last, part numbers not in corpus-mpns.txt)" % n_connector)
 out.append("# Lines starting with # are ignored. Do not edit by hand: change make-pairs.py and regenerate.")
 for a, b in pairs:
     out.append(a + "\t" + b)
