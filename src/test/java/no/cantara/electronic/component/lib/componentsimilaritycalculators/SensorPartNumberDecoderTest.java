@@ -71,10 +71,29 @@ class SensorPartNumberDecoderTest {
 
     @Test
     void unknownIsEmpty() {
-        for (String p : new String[]{"TMP36GRTZ", "MPU-6050", "MPU6050", "ADXL335", "BME680", "SHT40-AD1B", "SHT31-ARP-B",
+        for (String p : new String[]{"TMP36GRTZ", "MPU6050", "ADXL335", "BME680", "SHT40-AD1B", "SHT31-ARP-B",
                 "ACS712ELC-05A", "ACS758LCB-050B-PFF-T", "", "  ", "LM358"}) {
             assertTrue(SensorPartNumberDecoder.decode(p).isEmpty(), p);
         }
         assertTrue(SensorPartNumberDecoder.decode(null).isEmpty());
+    }
+
+    @Test
+    void tmp36OrderingGuideRowsAndMpu60x0DeviceNames() {
+        Decoded f = SensorPartNumberDecoder.decode("TMP36FSZ-REEL");
+        assertEquals("Analog Devices", f.vendor().get());
+        assertEquals(2.0, f.accuracy().getAsDouble());
+        assertEquals("SOIC_N", f.packageName().get());
+        assertEquals(3.0, SensorPartNumberDecoder.decode("TMP36GT9").accuracy().getAsDouble());
+        assertEquals("TO-92", SensorPartNumberDecoder.decode("TMP36GT9Z").packageName().get());
+        assertEquals("SOT-23", SensorPartNumberDecoder.decode("TMP36GRTZ-REEL7").packageName().get());
+        // rows the Ordering Guide does not list
+        assertTrue(SensorPartNumberDecoder.decode("TMP36FT9").isEmpty());
+        assertTrue(SensorPartNumberDecoder.decode("TMP36GRT").isEmpty());
+        assertTrue(SensorPartNumberDecoder.decode("TMP36").isEmpty());
+        assertEquals(Interface.I2C, SensorPartNumberDecoder.decode("MPU-6050").iface().get());
+        assertEquals(Interface.I2C_SPI, SensorPartNumberDecoder.decode("MPU-6000").iface().get());
+        assertTrue(SensorPartNumberDecoder.decode("MPU6050").isEmpty());
+        assertTrue(SensorPartNumberDecoder.decode("MPU-6050C").isEmpty());
     }
 }

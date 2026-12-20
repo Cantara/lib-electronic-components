@@ -20,7 +20,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
 | opamp | 354 | 148 | 206 | 54/206 | 72/148 | 43/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
 | resistor | 299 | 93 | 206 | 38/206 | 56/93 | 38/206 | 56/93 | 13/206 | 56/93 | 13/206 | 56/93 |
-| sensor | 37 | 13 | 24 | 12/24 | 13/13 | 12/24 | 13/13 | 0/24 | 13/13 | 0/24 | 13/13 |
+| sensor | 45 | 16 | 29 | 13/29 | 16/16 | 13/29 | 16/16 | 0/29 | 16/16 | 0/29 | 16/16 |
 | transistor | 299 | 82 | 217 | 42/217 | 67/82 | 42/217 | 67/82 | 10/217 | 67/82 | 10/217 | 67/82 |
 | voltage_regulator | 325 | 87 | 238 | 47/238 | 71/87 | 47/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
@@ -29,12 +29,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3381 | 907 | 2474 | 553/2474 | 636/907 | 539/2474 | 636/907 | 152/2474 | 608/907 | 143/2474 | 608/907 |
-| **ALL excluding easy-* and xvendor-*** | 2774 | 791 | 1983 | 539/1983 | 597/791 | 527/1983 | 597/791 | 151/1983 | 591/791 | 142/1983 | 591/791 |
+| **ALL** | 3389 | 910 | 2479 | 554/2479 | 639/910 | 540/2479 | 639/910 | 152/2479 | 611/910 | 143/2479 | 611/910 |
+| **ALL excluding easy-* and xvendor-*** | 2782 | 794 | 1988 | 540/1988 | 600/794 | 528/1988 | 600/794 | 151/1988 | 594/794 | 142/1988 | 594/794 |
 
 ## Misclassified at t=0.75
 
-451 of 3381 pairs.
+451 of 3389 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -492,7 +492,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-218/3381 pairs.
+219/3389 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -624,6 +624,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | sensor | `TMP117AIDRVR` | `TMP117MAIDRVR` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `TMP117MAIDRVR` | `TMP117NAIDRVR` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `SHT35-DIS-B2.5kS` | `SHT30-DIS-B2.5kS` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
+| sensor | `TMP36FS` | `TMP36GS` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
 | transistor | `BD135` | `BD139` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | transistor | `BD135` | `BD135-16` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
@@ -729,7 +730,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
 | opamp | 0/206 | 0-2% | 72/148 | 41-57% |
 | resistor | 13/206 | 4-10% | 56/93 | 50-70% |
-| sensor | 0/24 | 0-14% | 13/13 | 77-100% |
+| sensor | 0/29 | 0-12% | 16/16 | 81-100% |
 | transistor | 10/217 | 3-8% | 67/82 | 72-89% |
 | voltage_regulator | 0/238 | 0-2% | 71/87 | 72-88% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
@@ -738,8 +739,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 152/2474 | 5-7% | 608/907 | 64-70% |
-| **ALL excluding easy-* and xvendor-*** | 151/1983 | 7-9% | 591/791 | 72-78% |
+| **ALL** | 152/2479 | 5-7% | 611/910 | 64-70% |
+| **ALL excluding easy-* and xvendor-*** | 151/1988 | 7-9% | 594/794 | 72-78% |
 
 ## Exceptions thrown by the library
 

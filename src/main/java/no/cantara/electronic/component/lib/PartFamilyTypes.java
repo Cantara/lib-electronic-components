@@ -122,10 +122,13 @@ public final class PartFamilyTypes {
             // LM3914 dot/bar display driver (no display driver type exists): LM3914N-1, LM3914V
             untyped("^LM3914(?![0-9])", "https://www.ti.com/lit/ds/symlink/lm3914.pdf"),
             // --- bipolar transistors ---
-            // BD135/BD136/BD139/BD140 complementary low voltage bipolar transistors, TO-126 (ST datasheet; ROHM's
-            // BD-prefixed parts are ICs with 4 or more digits): BD139, BD139-16, BD140-10
-            part("^BD1(?:35|36|39|40)(?![0-9])", ComponentType.TRANSISTOR,
+            // BD135/BD136/BD137/BD138/BD139/BD140 complementary low voltage bipolar transistors (ROHM's BD-prefixed
+            // parts are ICs with 4 or more digits): BD139, BD139-16, BD140-10 (ST), BD135G, BD137G, BD139G (onsemi
+            // NPN: VCEO 45/60/80 V), BD13610S, BD138, BD14016STU (onsemi PNP: VCEO -45/-60/-80 V)
+            part("^BD1(?:3[5-9]|40)(?:(?:10|16)S(?:TU)?(?![0-9A-Z])|(?![0-9]))", ComponentType.TRANSISTOR,
                     "https://www.st.com/resource/en/datasheet/bd135.pdf"),
+            // onsemi BD135G/BD137G/BD139G: https://www.onsemi.com/pdf/datasheet/bd135-d.pdf
+            // onsemi BD136/BD138/BD140: https://www.onsemi.com/pdf/datasheet/bd136-d.pdf
             // --- chip resistors ---
             // KOA RK73H/RK73B/RK73G/RN73H: series, size code, termination, packaging (TD, TE, TP, ...), value, tolerance
             part("^RK73H(?:1F|1H|1E|1J|2A|2B|2E|W3A2|W3A|W2H|2H|3A)[TG]T", ComponentType.RESISTOR,
@@ -256,6 +259,12 @@ public final class PartFamilyTypes {
                     "https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf"),
             // ST LIS3DH device summary: order code LIS3DHTR
             part("^LIS3DH(?:TR)?$", ComponentType.ACCELEROMETER, "https://www.st.com/resource/en/datasheet/lis3dh.pdf"),
+            // Analog Devices TMP36 Ordering Guide (TMP35/TMP36/TMP37 Rev. F): TMP36FS, TMP36GRT-REEL7, TMP36GT9Z, ...
+            part("^TMP36(?:FSZ?(?:-REEL)?|GRTZ?-REEL7|GSZ?(?:-REEL7|-REEL)?|GT9Z?)$", ComponentType.TEMPERATURE_SENSOR_AD,
+                    "https://cdn.sparkfun.com/datasheets/Sensors/Temp/TMP35_36_37.pdf"),
+            // InvenSense MPU-6000/MPU-6050 Product Specification PS-MPU-6000A-00 Rev. 3.4: the two device names
+            part("^MPU-60[05]0$", ComponentType.ACCELEROMETER,
+                    "https://components101.com/sites/default/files/component_datasheet/MPU6050-DataSheet.pdf"),
             // --- connectors (S19) ---
             // JST XH, PH, SH, GH and ZH series pages: part number tables by circuit count
             // (https://www.jst-mfg.com/product/detail_e.php?series=277 XH, 199 PH, 231 SH, 105 GH, 287 ZH)

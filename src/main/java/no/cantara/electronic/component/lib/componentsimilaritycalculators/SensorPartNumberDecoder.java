@@ -39,16 +39,24 @@ import java.util.regex.Pattern;
  *       https://www.st.com/resource/en/datasheet/lis3dh.pdf</li>
  *   <li>Allegro ACS712 selection guide (ACS712ELCTR-05B-T, -20A-T, -30A-T).
  *       https://www.sparkfun.com/datasheets/BreakoutBoards/0712.pdf</li>
+ *   <li>Analog Devices TMP35/TMP36/TMP37 (Rev. F), Ordering Guide: TMP36 is an Analog Devices part (not TI), grades F
+ *       and G, SOIC_N / SOT-23 / TO-92, the Z RoHS and REEL codes listed there. Read from a mirror of the
+ *       manufacturer's PDF because analog.com does not answer.
+ *       https://cdn.sparkfun.com/datasheets/Sensors/Temp/TMP35_36_37.pdf (original: analog.com TMP35_36_37.pdf)</li>
+ *   <li>InvenSense/TDK MPU-6000/MPU-6050 Product Specification PS-MPU-6000A-00 Rev. 3.4 (section 4.3 "Primary
+ *       differences between MPU-6000 and MPU-6050": VDD, VLOGIC, serial interfaces). The document has no ordering table:
+ *       only the device names "MPU-6000" and "MPU-6050" are decoded, not package or reel suffixes, and not the
+ *       spelling without a hyphen. Read from a mirror because invensense.tdk.com answers 503.
+ *       https://components101.com/sites/default/files/component_datasheet/MPU6050-DataSheet.pdf</li>
  * </ul>
- * <p>Not decoded: TMP36 (the document could not be read), MPU-6050 (the only document read is a register map with
- * no ordering table), every other sensor.</p>
+ * <p>Not decoded: every other sensor.</p>
  */
 public final class SensorPartNumberDecoder {
 
     /** What the part measures, as the document names it. */
     public enum Measurand {
         TEMPERATURE, PRESSURE_TEMPERATURE, HUMIDITY_PRESSURE_TEMPERATURE, HUMIDITY_TEMPERATURE,
-        ACCELERATION_3_AXIS, CURRENT
+        ACCELERATION_3_AXIS, GYRO_ACCELERATION_6_AXIS, CURRENT
     }
 
     /** Digital or analog output interface. */
@@ -100,6 +108,9 @@ public final class SensorPartNumberDecoder {
     private static final Pattern LM75B = Pattern.compile("^LM75BI(MM|M)(X)?-(3|5)(?:/NOPB)?$");
     private static final Pattern SHT3X = Pattern.compile("^SHT3([015])-DIS-B(2\\.5KS|10KS)?$");
     private static final Pattern ADXL345 = Pattern.compile("^ADXL345BCCZ(-RL7|-RL)?$");
+    // TMP35/36/37 Ordering Guide rows of the TMP36: F grade SOIC_N, G grade SOT-23 / SOIC_N / TO-92; Z = RoHS.
+    private static final Pattern TMP36 = Pattern.compile("^TMP36(?:FSZ?(?:-REEL)?|GRTZ?-REEL7"
+            + "|GSZ?(?:-REEL7|-REEL)?|GT9Z?)$");
     private static final Pattern ACS712 = Pattern.compile("^ACS712ELCTR-(05B|20A|30A)-T$");
 
     /** Decodes a part number; {@link Decoded#EMPTY} when no listed document has it. */
@@ -127,6 +138,24 @@ public final class SensorPartNumberDecoder {
             return d("Texas Instruments", "LM75B", Measurand.TEMPERATURE, Interface.I2C,
                     m.group(1).equals("MM") ? "VSSOP-8" : "SOIC-8", 2.0, "LM75B", 3.0, 5.5, -55, 125, null,
                     "-" + m.group(3));
+        }
+        if ((m = TMP36.matcher(p)).matches()) {
+            // maximum error at 25 deg C: F +-2, G +-3 (Ordering Guide); -40 to +125 deg C; supply 2.7 to 5.5 V; analog
+            // 10 mV per deg C; SOIC_N (R-8), SOT-23 (RJ-5), TO-92 (T-3)
+            String body = p.substring(5);
+            boolean f = body.startsWith("F");
+            String pkg = body.startsWith("GRT") ? "SOT-23" : body.contains("T9") ? "TO-92" : "SOIC_N";
+            return d("Analog Devices", "TMP36", Measurand.TEMPERATURE, Interface.ANALOG, pkg, f ? 2.0 : 3.0,
+                    "TMP36" + (f ? "F" : "G"), 2.7, 5.5, -40, 125, null, "");
+        }
+        if (p.equals("MPU-6050")) {
+            return d("InvenSense", "MPU-6050", Measurand.GYRO_ACCELERATION_6_AXIS, Interface.I2C, "QFN-24 4x4x0.9",
+                    NA, null, 2.375, 3.46, -40, 85, "gyro +-250/500/1000/2000 dps, accel +-2/4/8/16 g", "");
+        }
+        if (p.equals("MPU-6000")) {
+            return d("InvenSense", "MPU-6000", Measurand.GYRO_ACCELERATION_6_AXIS, Interface.I2C_SPI,
+                    "QFN-24 4x4x0.9", NA, null, 2.375, 3.46, -40, 85,
+                    "gyro +-250/500/1000/2000 dps, accel +-2/4/8/16 g", "");
         }
         if (p.equals("BME280")) {
             return d("Bosch Sensortec", "BME280", Measurand.HUMIDITY_PRESSURE_TEMPERATURE, Interface.I2C_SPI,

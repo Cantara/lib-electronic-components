@@ -104,7 +104,6 @@ class PartFamilyTypesTest {
         assertNull(PartFamilyTypes.ruleFor("MCP6003"));
         assertNull(PartFamilyTypes.ruleFor("MCP60010"));
         assertNull(PartFamilyTypes.ruleFor("TL431"));
-        assertNull(PartFamilyTypes.ruleFor("BD137"));
         assertNull(PartFamilyTypes.ruleFor("2N3904"));
         assertNull(PartFamilyTypes.ruleFor("BC547"));
         assertNull(PartFamilyTypes.ruleFor("SN75176"));
@@ -142,7 +141,10 @@ class PartFamilyTypesTest {
         detector(ComponentType.TRANSISTOR, "BD139", "BD140", "BD139-16", "BD140-10", "BD135", "BD136");
         lookup(ComponentType.TRANSISTOR, "BD139", "BD140");
         assertNull(PartFamilyTypes.ruleFor("BD1390"));
-        assertNull(PartFamilyTypes.ruleFor("BD137"));
+        // onsemi bd135-d (BD135G/BD137G/BD139G) and bd136-d (BD136/BD138/BD140, BD13610STU ...) cover BD137 and BD138
+        detector(ComponentType.TRANSISTOR, "BD137", "BD138", "BD137G", "BD139G", "BD13810STU", "BD14016S");
+        assertNull(PartFamilyTypes.ruleFor("BD13710"));
+        assertNull(PartFamilyTypes.ruleFor("BD13820S"));
         assertEquals(ComponentType.VOLTAGE_REGULATOR_ROHM, ComponentTypeDetector.determineComponentType("BD9001F"));
     }
 

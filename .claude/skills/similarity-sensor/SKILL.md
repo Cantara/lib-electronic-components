@@ -31,9 +31,11 @@ Another device (LM75B against TMP117), another vendor and another variant (LM35 
 TI LM35 (SNIS159H orderable table; only the grade and package combinations listed), Maxim DS18B20 (ordering
 information, `+` lead-free, `/T&R` and `+T&R` reel, `-SL` straight leads), TI TMP117 (grades none, M, N; DRV and YBG),
 TI LM75B (IM/IMM, X reel, -3/-5), Bosch BME280, BMP280, BMP180, Sensirion SHT30/31/35-DIS-B (Table 23), ADI ADXL345BCCZ
-(-RL, -RL7), ST LIS3DHTR, Allegro ACS712ELCTR-05B/20A/30A-T.
+(-RL, -RL7), ST LIS3DHTR, Allegro ACS712ELCTR-05B/20A/30A-T, Analog Devices TMP36 (Ordering Guide of
+TMP35/36/37 Rev. F, grades F +-2 C and G +-3 C; an ADI part, not TI), InvenSense MPU-6050 and MPU-6000 (Product Specification
+PS-MPU-6000A-00 Rev. 3.4; device names only, the document has no ordering table).
 
-Not decoded: TMP36 (document not readable), MPU-6050 (only a register map read), BME680, SHT4x, ADXL335, ACS758, every
+Not decoded: TMP35 and TMP37 (same document, not asked for), MPU-6050 package or reel suffixes and the spelling MPU6050 (the document has neither), BME680, SHT4x, ADXL335, ACS758, every
 other sensor. Add a family only after reading its ordering table; put the URL next to the pattern and add a decoder test.
 
 ## Gotchas

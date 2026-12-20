@@ -1050,10 +1050,14 @@ def sensor_pairs():
             "LM75BIMMX-3/NOPB", "LM75BIMMX-5/NOPB", "LM75BIMX-3", "LM75BIMX-3/NOPB", "LM75BIMX-5", "LM75BIMX-5/NOPB"]
     sht = ["SHT30-DIS-B", "SHT31-DIS-B", "SHT35-DIS-B", "SHT30-DIS-B2.5kS", "SHT30-DIS-B10kS", "SHT31-DIS-B2.5kS",
            "SHT31-DIS-B10kS", "SHT35-DIS-B2.5kS", "SHT35-DIS-B10kS"]
+    tmp36 = ["TMP36FS", "TMP36FS-REEL", "TMP36FSZ", "TMP36FSZ-REEL", "TMP36GRT-REEL7", "TMP36GRTZ-REEL7", "TMP36GS",
+             "TMP36GS-REEL", "TMP36GS-REEL7", "TMP36GSZ", "TMP36GSZ-REEL", "TMP36GSZ-REEL7", "TMP36GT9", "TMP36GT9Z",
+             "TMP35GT9", "TMP37GT9", "TMP36FT9", "TMP36"]
+    mpu = ["MPU-6050", "MPU-6000", "MPU6050", "MPU-6050C", "MPU-9250", "ICM-20600"]
     rest = ["BME280", "BMP280", "BMP180", "ADXL345BCCZ", "ADXL345BCCZ-RL", "ADXL345BCCZ-RL7", "LIS3DHTR", "LIS3DH",
-            "ACS712ELCTR-05B-T", "ACS712ELCTR-20A-T", "ACS712ELCTR-30A-T", "TMP36GRTZ", "MPU6050", "ADXL335",
+            "ACS712ELCTR-05B-T", "ACS712ELCTR-20A-T", "ACS712ELCTR-30A-T", "TMP36GRTZ", "MPU6050", "TMP36GS", "MPU-6050", "ADXL335",
             "BME680", "SHT40-AD1B", "LM35DZ", "TMP117AIDRVR", "DS18B20", "SHT31-DIS-B", "LM75BIM-3/NOPB", "LM358"]
-    for grp in (lm35, ds, tmp, lm75, sht):
+    for grp in (lm35, ds, tmp, lm75, sht, tmp36, mpu):
         for i, x in enumerate(grp):
             P.append((x, grp[(i + 1) % len(grp)]))
             P.append((grp[(i + 1) % len(grp)], x))
