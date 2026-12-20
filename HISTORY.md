@@ -11,6 +11,26 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Calculator fixes from the truth set: MRS values, PTN termination, hFE groups, C503B rows (behaviour change, step/fix-calc-errors)
+
+- **Resistor value is exact.** `ResistorSimilarityCalculator` returns 0.0 when both part numbers decode a value and the values differ.
+  The 1 % tolerance rule of the metadata is for measured values; Vishay MRS16 `5119` (51.1 ohm) and `5129` (51.2 ohm) (doc 28724,
+  3 digits plus multiplier 9 = 10^-1) scored 1.0 because 0.2 % is inside 1 %. This also separates `ERJ-3EKF1001V`/`ERJ-3EKF1011V` and
+  the `RC0603FR-0710K`/`10K1` pairs, which scored 1.0 or 0.61.
+- **PTN termination.** `ResistorValueExtractor.terminationCode` reads the termination letter of Vishay PTN (doc 60026, Global Part
+  Number table: B = Sn63 solder with nickel barrier, G = gold over Ni, S = matte tin). A different or unreadable termination is 0.0;
+  the reel codes T0/T1/T3/T5/TF stay a packaging-only difference.
+- **hFE groups.** `TransistorSimilarityCalculator` holds a replacement below 0.75 when the two gain groups of one scheme differ, or
+  an ungrouped part replaces a grouped one (ST BD135/136/139/140: -10 is 63-160, -16 is 100-250, ungrouped 40-250). A grouped part
+  replacing an ungrouped one is unchanged. The same rule applies to the other schemes (BC547 A/B/C, BC817/BC807/BC337 -16/-25/-40).
+  The `BD140` / `BD14016STU` row left `sameTypeOtherPackingDirect` because it expected the opposite.
+- **C503B rows.** No code change: `C503B-RBS-CW0Z0AA1` and `CX0Y0AA1` are both 23 degrees in the order code table; they differ in the
+  intensity bin (3000-12000 against 4180-8200 mcd). The calculator already accepts CW0Z -> CX0Y (higher minimum, lower maximum) and
+  rejects the reverse; the two dev-led truth rows (CW0Z/CX0Y and CW0Z/CW0X) had the wide bin as the original and a wrong reason, and
+  are now written in the direction they are NOT_EQUIVALENT.
+- Truth dev (t=0.75 false equivalence): resistor 17 to 13, transistor 40 to 10, led 18 to 16; recall unchanged. Held-out: resistor 7
+  to 6, transistor 12 to 4.
+
 ### Pin signatures and pin compatibility (no behaviour change, step/pin-signature)
 
 New `PinSignature`, `PinSignatures` and `PinCompatibility` (see `PIN-COMPAT.md`): for a family pattern and package code an ordered

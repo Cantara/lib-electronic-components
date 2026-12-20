@@ -208,7 +208,7 @@ public final class ResistorValueExtractor {
 
             // Vishay PTN (doc 60026, 05-Aug-2025): case, TCR, value (3 digits plus zeros, R = decimal point), tolerance,
             // termination B/G/S, packaging. https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/PTN_SMD-Resistor-High-Precision-Series_(VISHAY).pdf
-            Scheme.of("Vishay PTN", "^PTN(?<size>0402|0502|0505|0603|0805|1005|1010|1206|1505|2208|2010|2512)(?<tcr>[DEHKLY])(?<val>\\d{4}|\\d+R\\d*|R\\d+)(?<tol>[ABDFGJ])[BGS](?:BS|W0|WS|WI|WP|T0|T1|T3|T5|TF|TS|TI|TP)$",
+            Scheme.of("Vishay PTN", "^PTN(?<size>0402|0502|0505|0603|0805|1005|1010|1206|1505|2208|2010|2512)(?<tcr>[DEHKLY])(?<val>\\d{4}|\\d+R\\d*|R\\d+)(?<tol>[ABDFGJ])(?<term>[BGS])(?:BS|W0|WS|WI|WP|T0|T1|T3|T5|TF|TS|TI|TP)$",
                     SAME, Map.of("A", 0.05, "B", 0.1, "D", 0.5, "F", 1.0, "G", 2.0, "J", 5.0),
                     Map.of("D", 15.0, "E", 25.0, "H", 50.0, "K", 100.0, "L", 200.0, "Y", 10.0)),
 
@@ -330,6 +330,27 @@ public final class ResistorValueExtractor {
     private static OptionalDouble lookup(Map<String, Double> table, String letter) {
         Double v = table.get(letter);
         return v == null ? OptionalDouble.empty() : OptionalDouble.of(v);
+    }
+
+    /**
+     * Termination code of a Vishay PTN part number: B = wraparound Sn/Pb solder (Sn63) with nickel barrier,
+     * G = wraparound gold over nickel, S = wraparound electroplated 100 % pure matte tin. Different terminations are
+     * different parts (lead-bearing, gold, lead-free). Empty for every other part number: no other scheme here
+     * reads one. "Global Part Number Information", PTN datasheet (doc 60026):
+     * https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/PTN_SMD-Resistor-High-Precision-Series_(VISHAY).pdf
+     */
+    public static Optional<String> terminationCode(String input) {
+        String s = clean(input);
+        if (s == null) {
+            return Optional.empty();
+        }
+        for (Scheme scheme : SCHEMES) {
+            Matcher m = scheme.pattern().matcher(s);
+            if (m.matches()) {
+                return Scheme.has(m, "term") ? Optional.of(m.group("term")) : Optional.empty();
+            }
+        }
+        return Optional.empty();
     }
 
     /** Imperial case size (0402, 0603, ...) from a recognised part number, or empty. */

@@ -98,6 +98,22 @@ public class TransistorSimilarityCalculator implements ComponentSimilarityCalcul
         add(score, metadata, "hfe", original.map(Decoded::gainClass), candidate.map(Decoded::gainClass),
                 SpecUnit.NONE);
 
+        // Gain groups are separate guaranteed hFE ranges of the datasheet (ST BD135/136/139/140: -10 is 63-160,
+        // -16 is 100-250, ungrouped 40-250; https://www.st.com/resource/en/datasheet/bd135.pdf). A replacement of
+        // another group, or an ungrouped part replacing a grouped one, does not keep the guaranteed range: not a
+        // drop-in. A grouped part replacing an ungrouped one is left to the weighted score.
+        if (original.isPresent() && candidate.isPresent()) {
+            String g1 = original.get().gainClass();
+            String g2 = candidate.get().gainClass();
+            int c1 = g1 == null ? -1 : g1.indexOf(':');
+            int c2 = g2 == null ? -1 : g2.indexOf(':');
+            if (c1 > 0 && c2 > 0 && g1.substring(0, c1).equals(g2.substring(0, c2))) {
+                String group1 = g1.substring(c1 + 1);
+                String group2 = g2.substring(c2 + 1);
+                score.holdBelowMinimumIf(!group1.equals(group2) && !"any".equals(group1));
+            }
+        }
+
         double similarity = score.result();
         logger.debug("Final similarity: {}", similarity);
         return similarity;
