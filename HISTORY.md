@@ -11,6 +11,21 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### Sensors TMP36, MPU-6050/6000 and BD137/BD138 typing (step/decoders-4)
+
+- **TMP36 is an Analog Devices part, not TI.** Decoded from the Ordering Guide of TMP35/TMP36/TMP37 Rev. F (read from a
+  sparkfun mirror, analog.com does not answer): F grade +-2 C, G grade +-3 C, SOIC_N, SOT-23 and TO-92, Z (RoHS) and REEL
+  codes; names not in the table (TMP36FT9, TMP36GRT, bare TMP36) are unknown. `PartFamilyTypes` types them
+  TEMPERATURE_SENSOR_AD.
+- **MPU-6050 and MPU-6000** from PS-MPU-6000A-00 Rev. 3.4 (invensense.tdk.com answers 503; a components101 copy was read).
+  Only the two device names decode (the document has no ordering table): 6-axis, VDD 2.375 to 3.46 V, MPU-6050 I2C only,
+  MPU-6000 I2C and SPI. `MPU6050` and suffixed names are unknown.
+- **BD137 and BD138 were not typed** (the rule listed 135, 136, 139, 140), so BD137G scored 0.0 against everything. The rule now
+  covers BD135 to BD140; the transistor decoder already held Vceo 60 V for BD137 and -60 V for BD138 (onsemi bd135-d and
+  bd136-d, read again this step).
+- **Not decoded:** Molex (molex.com resets the connection, no mirror of a Molex document was readable) and Amphenol (403).
+  No connector change.
+
 ### LED decoder widened: Broadcom PLCC-2 keys and Cree XLamp order codes, cross-vendor LED scoring (behaviour change, step/led-2)
 
 - **New readable families.** Broadcom HSMx-A10x PLCC-2 (part numbering system of AV02-0198EN: chip colour, minimum intensity

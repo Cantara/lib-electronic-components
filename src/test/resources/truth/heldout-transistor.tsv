@@ -55,3 +55,6 @@ transistor	TIP142G	TIP147G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/t
 transistor	TIP140G	TIP147G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/tip140-d.pdf	Max ratings: Darlington NPN TIP140/141/142 and PNP TIP145/146/147; VCEO 60/80/100 V
 transistor	TIP41C	TIP42C	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/tip41c.pdf	ST TIP41C datasheet: TIP41C is NPN, complementary PNP type is TIP42C (VCEO 100 V both)
 transistor	2N3055	MJ2955	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/2n3055.pdf	ST 2N3055/MJ2955 datasheet: complementary pair, 2N3055 NPN and MJ2955 PNP, TO-3
+transistor	BD13810STU	BD13610STU	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd136-d.pdf	onsemi BD136/BD138/BD140 maximum ratings: VCEO -60 V (BD138) against -45 V (BD136), same PNP TO-126 and IC -1.5 A: the replacement has the lower voltage
+transistor	BD14016STU	BD13816STU	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd136-d.pdf	onsemi BD136/BD138/BD140 maximum ratings: VCEO -80 V (BD140) against -60 V (BD138): the replacement has the lower voltage
+transistor	BD13610S	BD13610STU	EQUIVALENT	https://www.onsemi.com/pdf/datasheet/bd136-d.pdf	onsemi BD136 ordering information: BD13610S (500 per bulk box) and BD13610STU (60 per tube) are the same BD136 hFE group 10 in TO-126
