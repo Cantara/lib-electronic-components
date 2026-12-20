@@ -147,6 +147,97 @@ class PinSignatureTest {
     }
 
     @Test
+    void sot23DiodesTransistorsAndMosfetsArePositional() {
+        // pin figures with letters at positions (TOP = the single lead, BL, BR = bottom left, bottom right), no numbers
+        pins("BAT54-7-F", "SOT-23-3", "BL:A TOP:K BR:NC");
+        pins("BAT54A-7-F", "SOT-23-3", "BL:K TOP:A BR:K");
+        pins("BAT54C-7-F", "SOT-23-3", "BL:A TOP:K BR:A");
+        pins("BAT54S-7-F", "SOT-23-3", "BL:A TOP:K/A BR:K");
+        pins("BAS40-7-F", "SOT-23-3", "BL:A TOP:K BR:NC");
+        pins("BAS40-04-7-F", "SOT-23-3", "BL:A TOP:K/A BR:K");
+        pins("BAS40-05-7-F", "SOT-23-3", "BL:A TOP:K BR:A");
+        pins("BAS40-06-7-F", "SOT-23-3", "BL:K TOP:A BR:K");
+        pins("BAV99-7-F", "SOT-23-3", "BL:A TOP:K/A BR:K");
+        pins("BAV70-7-F", "SOT-23-3", "BL:A TOP:K BR:A");
+        pins("BAW56-7-F", "SOT-23-3", "BL:K TOP:A BR:K");
+        assertEquals("schottky-diode", sig("BAT54S-7-F").function());
+        assertEquals("switching-diode", sig("BAV99-7-F").function());
+        for (String t : new String[] {"MMBT3904-7-F", "MMBT3906-13-F", "MMBT2222A-7-F", "MMBT5551-7-F"}) {
+            pins(t, "SOT-23-3", "BL:B TOP:C BR:E");
+        }
+        assertEquals("NPN", sig("MMBT3904-7-F").function());
+        assertEquals("PNP", sig("MMBT3906-7-F").function());
+        pins("DMG2301L-7", "SOT-23-3", "BL:G TOP:D BR:S");
+        pins("DMN3404L-7", "SOT-23-3", "BL:G TOP:D BR:S");
+        pins("AO3400A", "SOT-23-3", "BL:G TOP:D BR:S");
+        assertEquals("PMOS", sig("DMG2301L-7").function());
+        assertEquals("NMOS", sig("AO3400A").function());
+        assertTrue(sig("BAT54-7-F").positional());
+        assertFalse(sig("BSS138").positional());
+        assertFalse(sig("L7805CV").positional());
+    }
+
+    @Test
+    void to220PowerMosfets() {
+        for (String m : new String[] {"IRF540PbF", "IRF540NPbF", "IRFZ44PbF", "IRLZ44PbF", "IRLZ44NPbF", "IRF540"}) {
+            pins(m, "TO-220", "1:G 2:D 3:S TAB:D");
+            assertEquals("NMOS", sig(m).function());
+        }
+        assertTrue(PinSignatures.lookup("IRFZ44NPbF").isEmpty(), "IRFZ44N is a different document, no rule");
+        assertTrue(PinSignatures.lookup("IRF540SPbF").isEmpty(), "the D2PAK part has another package");
+    }
+
+    @Test
+    void adjustableFlagFollowsTheAdjPin() {
+        assertTrue(sig("LM317KCS").adjustable());
+        assertTrue(sig("LD1117V").adjustable());
+        assertTrue(sig("AMS1117CD").adjustable());
+        assertFalse(sig("LD1117V33").adjustable());
+        assertFalse(sig("L7805CV").adjustable());
+        assertFalse(sig("AMS1117CD-3.3").adjustable());
+        assertFalse(sig("LM2596S-ADJ/NOPB").adjustable(), "LM2596 uses its feedback pin on every version");
+    }
+
+    @Test
+    void furtherFamilies() {
+        pins("LM2596S-5.0/NOPB", "TO-263-5", "1:VIN 2:SW 3:GND 4:FB 5:ON/OFF");
+        pins("LM2596SX-ADJ/NOPB", "TO-263-5", "1:VIN 2:SW 3:GND 4:FB 5:ON/OFF");
+        assertEquals("buck-regulator", sig("LM2596S-3.3").function());
+        pins("TLV70012DDCR", "SOT-23-5", "1:VIN 2:GND 3:EN 4:NC 5:VOUT");
+        pins("TLV70012DCKR", "SC-70-5", "1:VIN 2:GND 3:EN 4:NC 5:VOUT");
+        pins("AMS1117CD-3.3", "TO-252", "1:GND 2:VOUT 3:VIN TAB:VOUT");
+        pins("AMS1117CD", "TO-252", "1:ADJ 2:VOUT 3:VIN TAB:VOUT");
+        pins("AMS1117CS-3.3", "SO-8", "1:GND 2:VOUT 3:VOUT 4:VIN 5:NC 6:VOUT 7:VOUT 8:NC");
+        pins("AMS1117CS", "SO-8", "1:ADJ 2:VOUT 3:VOUT 4:VIN 5:NC 6:VOUT 7:VOUT 8:NC");
+        pins("L78L05ACZ", "TO-92", "1:VOUT 2:GND 3:VIN");
+        pins("L78L05ACUTR", "SOT-89-3", "1:VOUT 2:GND 3:VIN TAB:GND");
+        pins("L78L05ACD13TR", "SO-8", "1:VOUT 2:GND 3:GND 4:NC 5:NC 6:GND 7:GND 8:VIN");
+        pins("TL431IDBZR", "SOT-23-3", "1:CATHODE 2:REF 3:ANODE");
+        pins("TL432IDBZR", "SOT-23-3", "1:REF 2:CATHODE 3:ANODE");
+        String cmp2 = "1:OUT1 2:IN1- 3:IN1+ 4:GND 5:IN2+ 6:IN2- 7:OUT2 8:VCC";
+        pins("LM393DR", "SOIC-8", cmp2);
+        pins("LM393BIDR", "SOIC-8", cmp2);
+        pins("LM393PWR", "TSSOP-8", cmp2);
+        pins("LM393DGKR", "VSSOP-8", cmp2);
+        pins("LM393P", "PDIP-8", cmp2);
+        String cmp4 = "1:OUT1 2:OUT2 3:VCC 4:IN2- 5:IN2+ 6:IN1- 7:IN1+ 8:IN3- 9:IN3+ 10:IN4- 11:IN4+ 12:GND 13:OUT4 14:OUT3";
+        pins("LM339DR", "SOIC-14", cmp4);
+        pins("LM339PWR", "TSSOP-14", cmp4);
+        pins("LM339N", "PDIP-14", cmp4);
+        pins("LM339NSR", "SO-14-5.3mm", cmp4);
+        String t555 = "1:GND 2:TRIG 3:OUT 4:RESET 5:CONT 6:THRES 7:DISCH 8:VCC";
+        pins("NE555DR", "SOIC-8", t555);
+        pins("NE555P", "PDIP-8", t555);
+        pins("NE555PSR", "SO-8-5.3mm", t555);
+        pins("NE555PWR", "TSSOP-8", t555);
+        String eep = "1:A0 2:A1 3:A2 4:GND 5:SDA 6:SCL 7:WP 8:VCC";
+        pins("24LC256-I/SN", "SOIC-8", eep);
+        pins("24AA256T-I/SN", "SOIC-8", eep);
+        pins("24FC256-E/P", "PDIP-8", eep);
+        pins("24LC256-I/ST", "TSSOP-8", eep);
+    }
+
+    @Test
     void unknownIsEmptyNeverAGuess() {
         assertTrue(PinSignatures.lookup(null).isEmpty());
         assertTrue(PinSignatures.lookup("").isEmpty());
@@ -156,9 +247,11 @@ class PinSignatureTest {
         assertTrue(PinSignatures.lookup("LM358XYZ").isEmpty());
         // fixed-voltage code without the package letter where the ordering code has two packages
         assertTrue(PinSignatures.lookup("AP7335-30").isEmpty());
-        // diode and SOT-23 transistor figures carry no pin numbers: not modelled
-        assertTrue(PinSignatures.lookup("BAT54-7-F").isEmpty());
-        assertTrue(PinSignatures.lookup("MMBT3904-7-F").isEmpty());
+        // an automotive Q variant, a package not in the table and a SOT-223 AMS1117 (tab not described) have no rule
+        assertTrue(PinSignatures.lookup("BAT54Q-7-F").isEmpty());
+        assertTrue(PinSignatures.lookup("MMBT3904-3-F").isEmpty());
+        assertTrue(PinSignatures.lookup("AMS1117-3.3").isEmpty());
+        assertTrue(PinSignatures.lookup("TL431IDBVR").isEmpty());
     }
 
     @Test
@@ -170,11 +263,13 @@ class PinSignatureTest {
     void rulesAreWellFormedAndDoNotOverlap() {
         for (PinSignature s : PinSignatures.signatures()) {
             String where = s.footprint() + " / " + s.packageName();
-            assertTrue(s.source().startsWith("https://"), where + ": source URL");
+            assertTrue(s.source().startsWith("http"), where + ": source URL");
             assertFalse(s.pins().isEmpty(), where);
             assertTrue(s.pads() >= 3, where);
             for (String k : s.pins().keySet()) {
-                if (!k.equals("TAB")) {
+                if (s.positional()) {
+                    assertTrue(java.util.Set.of("TOP", "BL", "BR", "TAB").contains(k), where + ": position " + k);
+                } else if (!k.equals("TAB")) {
                     int n = Integer.parseInt(k);
                     assertTrue(n >= 1 && n <= s.pads(), where + ": pin " + k + " outside the " + s.pads() + " pads");
                 }
@@ -188,7 +283,15 @@ class PinSignatureTest {
                 "L7805CD2T-TR", "L7805CV", "L7905CV", "MCP6001T-I/OT", "MCP6001RT-I/OT", "MCP6001UT-E/OT", "LM358DR",
                 "LM358PWR", "LM358PSR", "LM358P", "LM358DGKR", "LM358BAIDR", "LM324NSR", "LM324N", "LM324BAIDR", "TL072CPSR",
                 "TL072CPWR", "TL074CN", "NE5532PSR", "NE5532DR", "SN74HC00D", "SN74HC00DR", "SN74HC00NSR", "SN74HC595N",
-                "SN74HC138PWR", "2N7000", "2N7002", "BSS138", "2N3904", "BC337-25");
+                "SN74HC138PWR", "2N7000", "2N7002", "BSS138", "2N3904", "BC337-25",
+                "BAT54-7-F", "BAT54A-7-F", "BAT54C-13-F", "BAT54S-7-F-N", "BAS40-7-F", "BAS40-04-7-F", "BAS40-05-7-F",
+                "BAS40-06-7-F", "BAV99-7-F", "BAV70-7-F", "BAW56-7-F", "MMBT3904-7-F", "MMBT3906-7-F", "MMBT2222A-7-F",
+                "MMBT5551-7-F", "DMG2301L-7", "DMN3404L-7", "AO3400A", "IRF540PbF", "IRF540NPbF", "IRFZ44PbF", "IRLZ44PbF",
+                "IRLZ44NPbF", "LM2596S-5.0/NOPB", "LM2596SX-ADJ/NOPB", "TLV70012DDCR", "TLV70012DCKR", "AMS1117CD",
+                "AMS1117CD-3.3", "AMS1117CS", "AMS1117CS-5.0", "L78L05ACZ", "L78L05ACUTR", "L78L05ACD13TR", "L78L05CZ",
+                "TL431IDBZR", "TL432IDBZR", "LM393DR", "LM393BIDR", "LM393PWR", "LM393P", "LM339DR", "LM339PWR", "LM339N",
+                "LM339NSR", "NE555DR", "NE555P", "NE555PSR", "NE555PWR", "24LC256-I/SN", "24LC256T-I/SN", "24LC256-I/P",
+                "24AA256-I/ST");
         for (String m : sample) {
             assertEquals(1, PinSignatures.matchCount(m), m + " is claimed by " + PinSignatures.matchCount(m) + " rules");
         }

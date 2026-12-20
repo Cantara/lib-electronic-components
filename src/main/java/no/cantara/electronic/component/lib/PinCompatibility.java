@@ -28,8 +28,15 @@ import java.util.TreeSet;
  *       ...), but the signatures name another device function (NAND2 vs AND2, positive vs negative regulator) or another
  *       set of connected pin functions on another footprint (a pin such as EN or BYP is added or lost). A design review
  *       is needed.</li>
- *   <li><b>UNKNOWN</b>: either part has no pin signature, or the parts are in another domain. Nothing is said about them.</li>
+ *   <li><b>UNKNOWN</b>: either part has no pin signature, or the parts are in another domain, or both are on the same
+ *       footprint but one document labels the pins by drawing position and the other by pin number (the positions
+ *       cannot be mapped to numbers from the documents). Nothing is said about them.</li>
  * </ul>
+ * <h2>Rule: fixed versus adjustable output (class D)</h2>
+ * Two regulators in the same domain are class D, whatever their footprints and pin positions, when exactly one of them has
+ * an {@code ADJ} pin ({@link PinSignature#adjustable()}): an adjustable regulator needs a feedback divider, a fixed one
+ * must not get one, so swapping them changes the circuit, not only the pins. Both fixed or both adjustable is judged by
+ * the footprint and pin rules above. Output voltage, current and the other ratings are not modelled.
  * Footprint identity is decided by the outline name the signature carries (for example the 5-pin SOT-23 that Diodes
  * calls SOT25, TI calls DBV and Microchip calls OT is {@code SOT-23-5}); land patterns are not overlaid.
  */
@@ -80,6 +87,10 @@ public final class PinCompatibility {
             return new Result(PinClass.A, diff, a, b);
         }
         boolean sameFootprint = x.footprint().equals(y.footprint()) && x.pads() == y.pads();
+        if (sameFootprint && x.positional() != y.positional()) {
+            diff.add("pins of one part are given by drawing position, of the other by pin number: not comparable");
+            return new Result(PinClass.UNKNOWN, diff, a, b);
+        }
         if (!x.packageName().equals(y.packageName())) {
             diff.add("package " + x.packageName() + " vs " + y.packageName());
         }
@@ -92,6 +103,10 @@ public final class PinCompatibility {
         if (!x.function().equals(y.function())) {
             diff.add("function " + x.function() + " vs " + y.function());
         }
+        boolean adjustableVsFixed = "regulator".equals(x.domain()) && x.adjustable() != y.adjustable();
+        if (adjustableVsFixed) {
+            diff.add(x.adjustable() ? "adjustable output vs fixed output" : "fixed output vs adjustable output");
+        }
         if (sameFootprint) {
             boolean pinsDiffer = false;
             Set<String> keys = new LinkedHashSet<>(x.allPinKeys());
@@ -101,10 +116,11 @@ public final class PinCompatibility {
                 String fy = y.functionAt(k);
                 if (!fx.equals(fy)) {
                     pinsDiffer = true;
-                    diff.add(("TAB".equals(k) ? "tab: " : "pin " + k + ": ") + fx + " vs " + fy);
+                    diff.add(("TAB".equals(k) ? "tab: " : x.positional() ? "position " + k + ": " : "pin " + k + ": ")
+                            + fx + " vs " + fy);
                 }
             }
-            if (!x.function().equals(y.function())) {
+            if (!x.function().equals(y.function()) || adjustableVsFixed) {
                 return new Result(PinClass.D, diff, a, b);
             }
             return new Result(pinsDiffer ? PinClass.B : PinClass.A, diff, a, b);
@@ -128,7 +144,7 @@ public final class PinCompatibility {
                 diff.add("function " + f + " added");
             }
         }
-        boolean sameFunctions = fa.equals(fb) && x.function().equals(y.function());
+        boolean sameFunctions = fa.equals(fb) && x.function().equals(y.function()) && !adjustableVsFixed;
         return new Result(sameFunctions ? PinClass.C : PinClass.D, diff, a, b);
     }
 

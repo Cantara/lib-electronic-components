@@ -22,6 +22,16 @@ score changed: nothing else reads the table, and the golden master and the truth
 listed in `PinCompatibilityTest` with the reason. 30 rows are not covered (unnumbered datasheet figures for diodes, SOT-23
 transistors and some MOSFETs, and two AP7335 codes without a package letter).
 
+### Pin signatures, step 2 (no behaviour change, step/pin-signature-2)
+
+The 28 `compat-pairs.tsv` rows without a signature are covered (Diodes SOT-23 Schottky and switching diodes, MMBT transistors,
+DMG2301L, DMN3404L, AO3400A, IRF540/IRFZ44/IRLZ44 and the N variants); the Diodes SOT-23 figures print no pin numbers, so those
+signatures are keyed by position (`TOP`, `BL`, `BR`) and are never compared with numbered ones. New rule: a regulator with an
+`ADJ` pin against a fixed one is class D (LM317KCS vs L7805CV now agrees with the human label). Ten more families have signatures
+and tests but no compat rows: LM2596, TLV700, AMS1117, L78L, TL431/TL432, LM393, LM339, NE555, 24xx256. Of the 166 rows, 164 have a
+signature on both sides and the model equals the human class on 141; the 23 differences are all pin-identical parts labelled D for
+ratings, gate drive or speed class (listed in `PinCompatibilityTest`). No similarity score changed.
+
 ### Part families, step 2: passives, BD139/BD140 and the broad TI fallback (behaviour change, step/detect-2)
 
 `PartFamilyTypes` gained rules (URL beside each) for: KOA RK73H/B/G and RN73H (RN73H was TRANSISTOR), ROHM MCR01/03/10/18/25,
