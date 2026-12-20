@@ -10,29 +10,29 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| capacitor | 215 | 70 | 145 | 50/145 | 49/70 | 50/145 | 49/70 | 17/145 | 49/70 | 17/145 | 49/70 |
-| diode | 211 | 49 | 162 | 51/162 | 18/49 | 51/162 | 18/49 | 45/162 | 18/49 | 36/162 | 18/49 |
+| capacitor | 215 | 70 | 145 | 45/145 | 54/70 | 45/145 | 54/70 | 13/145 | 54/70 | 13/145 | 54/70 |
+| diode | 211 | 49 | 162 | 51/162 | 43/49 | 51/162 | 43/49 | 45/162 | 43/49 | 36/162 | 43/49 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
 | led | 194 | 26 | 168 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 | 0/168 | 0/26 |
-| logic | 276 | 112 | 164 | 125/164 | 92/112 | 125/164 | 92/112 | 0/164 | 86/112 | 0/164 | 86/112 |
-| memory | 198 | 47 | 151 | 57/151 | 23/47 | 57/151 | 23/47 | 43/151 | 23/47 | 43/151 | 23/47 |
-| mosfet | 213 | 42 | 171 | 5/171 | 7/42 | 5/171 | 7/42 | 5/171 | 7/42 | 5/171 | 7/42 |
-| opamp | 354 | 148 | 206 | 54/206 | 39/148 | 43/206 | 39/148 | 0/206 | 39/148 | 0/206 | 39/148 |
-| resistor | 299 | 93 | 206 | 16/206 | 30/93 | 16/206 | 30/93 | 6/206 | 30/93 | 6/206 | 30/93 |
-| transistor | 299 | 82 | 217 | 36/217 | 59/82 | 36/217 | 59/82 | 34/217 | 59/82 | 34/217 | 59/82 |
-| voltage_regulator | 325 | 87 | 238 | 40/238 | 36/87 | 40/238 | 36/87 | 0/238 | 36/87 | 0/238 | 36/87 |
+| logic | 276 | 112 | 164 | 125/164 | 102/112 | 125/164 | 102/112 | 0/164 | 96/112 | 0/164 | 96/112 |
+| memory | 198 | 47 | 151 | 57/151 | 38/47 | 57/151 | 38/47 | 43/151 | 38/47 | 43/151 | 38/47 |
+| mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
+| opamp | 354 | 148 | 206 | 54/206 | 72/148 | 43/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
+| resistor | 299 | 93 | 206 | 16/206 | 50/93 | 16/206 | 50/93 | 6/206 | 50/93 | 6/206 | 50/93 |
+| transistor | 299 | 82 | 217 | 36/217 | 67/82 | 36/217 | 67/82 | 34/217 | 67/82 | 34/217 | 67/82 |
+| voltage_regulator | 325 | 87 | 238 | 40/238 | 71/87 | 40/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
 | xvendor-logic | 36 | 32 | 4 | 3/4 | 29/32 | 3/4 | 29/32 | 0/4 | 11/32 | 0/4 | 11/32 |
 | xvendor-mosfet | 1 | 1 | 0 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 |
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3191 | 872 | 2319 | 448/2319 | 392/872 | 435/2319 | 392/872 | 151/2319 | 364/872 | 142/2319 | 364/872 |
-| **ALL excluding easy-* and xvendor-*** | 2584 | 756 | 1828 | 434/1828 | 353/756 | 423/1828 | 353/756 | 150/1828 | 347/756 | 141/1828 | 347/756 |
+| **ALL** | 3191 | 872 | 2319 | 443/2319 | 574/872 | 430/2319 | 574/872 | 147/2319 | 546/872 | 138/2319 | 546/872 |
+| **ALL excluding easy-* and xvendor-*** | 2584 | 756 | 1828 | 429/1828 | 535/756 | 418/1828 | 535/756 | 146/1828 | 529/756 | 137/1828 | 529/756 |
 
 ## Misclassified at t=0.75
 
-659 of 3191 pairs.
+473 of 3191 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -48,15 +48,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | capacitor | `T491D226K025AT` | `T491D226K035AT` | NOT_EQUIVALENT | 0.9874 | 66 | KEMET T491: rated voltage 025=25V vs 035=35V |
 | false equivalence | capacitor | `T491D106K020AT` | `T491D106K025AT` | NOT_EQUIVALENT | 0.9874 | 67 | KEMET T491: rated voltage 020=20V vs 025=25V |
 | false equivalence | capacitor | `T491A226K006AT` | `T491A226K010AT` | NOT_EQUIVALENT | 0.9874 | 69 | KEMET T491: rated voltage 006=6.3V vs 010=10V |
-| missed equivalent | capacitor | `TPSB107M004R0200` | `TPSB107M004S0200` | EQUIVALENT | 0.0000 | 72 | AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
-| missed equivalent | capacitor | `TPSB476M006R0250` | `TPSB476M006S0250` | EQUIVALENT | 0.0000 | 73 | AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
-| missed equivalent | capacitor | `TPSA106M006R1500` | `TPSA106M006S1500` | EQUIVALENT | 0.0000 | 74 | AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
-| missed equivalent | capacitor | `TPSB107M004R0500` | `TPSB107M004S0500` | EQUIVALENT | 0.0000 | 75 | AVX TPS ordering: only packaging code differs (R = pure tin 7in reel vs S = 13in reel); same case, capacitance, voltage, ESR |
-| missed equivalent | capacitor | `06033C104KAT2A` | `06033C104KAT4A` | EQUIVALENT | 0.0000 | 85 | AVX X7R ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
-| false equivalence | capacitor | `08055C103MAT2A` | `08055C103KAT2A` | NOT_EQUIVALENT | 0.9975 | 90 | AVX X7R: tolerance M=20% vs K=10% |
-| false equivalence | capacitor | `08055C103KAT2A` | `08055C103JAT2A` | NOT_EQUIVALENT | 0.9975 | 91 | AVX X7R: tolerance K=10% vs J=5% |
-| false equivalence | capacitor | `08055C103MAT2A` | `08051C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 93 | AVX X7R: voltage code 5=50V vs 1=100V |
-| false equivalence | capacitor | `08055C103MAT2A` | `08057C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 98 | AVX X7R: voltage code 5=50V vs 7=500V |
 | missed equivalent | capacitor | `08053G104ZAT2A` | `08053G104ZAT4A` | EQUIVALENT | 0.3714 | 99 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
 | missed equivalent | capacitor | `06033G104ZAT2A` | `06033G104ZAT4A` | EQUIVALENT | 0.0000 | 100 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
 | missed equivalent | capacitor | `08055G104ZAT2A` | `08055G104ZAT4A` | EQUIVALENT | 0.3714 | 101 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
@@ -88,15 +79,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | diode | `1N5817` | `1N5818` | NOT_EQUIVALENT | 0.9857 | 16 | VRRM 20 V vs 30 V (Vishay 1N5817 maximum ratings) |
 | false equivalence | diode | `1N5817-E3/54` | `1N5819-E3/54` | NOT_EQUIVALENT | 0.9857 | 17 | VRRM 20 V vs 40 V; same package code 54 |
 | false equivalence | diode | `1N5818-E3/73` | `1N5819-E3/73` | NOT_EQUIVALENT | 0.9857 | 18 | VRRM 30 V vs 40 V; same package code 73 |
-| missed equivalent | diode | `MMSZ4690T1G` | `MMSZ4690T3G` | EQUIVALENT | 0.0000 | 19 | onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123 |
-| missed equivalent | diode | `MMSZ4678T1G` | `MMSZ4678T3G` | EQUIVALENT | 0.0000 | 20 | onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123 |
-| missed equivalent | diode | `MMSZ4682T1G` | `MMSZ4682T3G` | EQUIVALENT | 0.0000 | 21 | onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123 |
-| missed equivalent | diode | `MMSZ4695T1G` | `MMSZ4695T3G` | EQUIVALENT | 0.0000 | 22 | onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123 |
-| missed equivalent | diode | `MMSZ4699T1G` | `MMSZ4699T3G` | EQUIVALENT | 0.0000 | 23 | onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123 |
-| missed equivalent | diode | `MMSZ4705T1G` | `MMSZ4705T3G` | EQUIVALENT | 0.0000 | 24 | onsemi MMSZ4xxx ordering table: T1G 3000 vs T3G 10000 tape and reel only; same Vz and SOD-123 |
-| missed equivalent | diode | `SZMMSZ4687T1G` | `SZMMSZ4687T3G` | EQUIVALENT | 0.0000 | 25 | onsemi ordering table: SZ T1G 3000 vs T3G 10000 reel only; same Vz 4.3 V |
-| missed equivalent | diode | `1N4148-A` | `1N4148-T` | EQUIVALENT | 0.3500 | 36 | Diodes Inc 1N4148/1N4448 ordering table: -A ammo pack vs -T 13in tape and reel, 10K each; same DO-35 part |
-| missed equivalent | diode | `1N4448-A` | `1N4448-T` | EQUIVALENT | 0.3500 | 37 | Diodes Inc ordering table: -A ammo pack vs -T tape and reel, 10K each; same part |
 | false equivalence | diode | `P6KE10A` | `P6KE12A` | NOT_EQUIVALENT | 0.9000 | 64 | VWM 8.55 V vs 10.2 V (Vishay P6KE electrical table) |
 | false equivalence | diode | `P6KE15A` | `P6KE18A` | NOT_EQUIVALENT | 0.9000 | 65 | VWM 12.8 V vs 15.3 V (Vishay P6KE electrical table) |
 | false equivalence | diode | `P6KE20A` | `P6KE24A` | NOT_EQUIVALENT | 0.9000 | 66 | VWM 17.1 V vs 20.5 V (Vishay P6KE electrical table) |
@@ -105,25 +87,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | diode | `P6KE12A` | `P6KE12CA` | NOT_EQUIVALENT | 0.9000 | 69 | Unidirectional vs bidirectional: CA suffix = bidirectional (Vishay P6KE note) |
 | false equivalence | diode | `P6KE15A` | `P6KE15CA` | NOT_EQUIVALENT | 0.9000 | 70 | Unidirectional vs bidirectional: CA suffix = bidirectional (Vishay P6KE note) |
 | false equivalence | diode | `P6KE20A` | `P6KE20CA` | NOT_EQUIVALENT | 0.9000 | 71 | Unidirectional vs bidirectional: CA suffix = bidirectional (Vishay P6KE note) |
-| missed equivalent | diode | `BAS16LT1G` | `BAS16LT3G` | EQUIVALENT | 0.0000 | 88 | onsemi BAS16L ordering table: 3000 vs 10000 tape and reel only; same part, SOT-23, A6 |
-| missed equivalent | diode | `SBAS16LT1G` | `SBAS16LT3G` | EQUIVALENT | 0.0000 | 89 | onsemi BAS16L ordering table: 3000 vs 10000 tape and reel only; same S-prefix part |
-| missed equivalent | diode | `BZX84C4V7LT1G` | `BZX84C4V7LT3G` | EQUIVALENT | 0.0000 | 90 | onsemi BZX84C ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz |
-| missed equivalent | diode | `BZX84C5V1LT1G` | `BZX84C5V1LT3G` | EQUIVALENT | 0.0000 | 91 | onsemi BZX84C ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz |
-| missed equivalent | diode | `BZX84C5V6LT1G` | `BZX84C5V6LT3G` | EQUIVALENT | 0.0000 | 92 | onsemi BZX84C ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz |
-| missed equivalent | diode | `BZX84C12LT1G` | `BZX84C12LT3G` | EQUIVALENT | 0.0000 | 93 | onsemi BZX84C ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz |
 | false equivalence | diode | `BZX84C5V1LT1G` | `BZX84B5V1LT1G` | NOT_EQUIVALENT | 1.0000 | 94 | Tolerance class differs: C Vz 4.8-5.4 V vs B Vz 5.00-5.20 V (onsemi BZX84 electrical table) |
 | false equivalence | diode | `BZX84C4V7LT1G` | `BZX84B4V7LT1G` | NOT_EQUIVALENT | 1.0000 | 95 | Tolerance class differs: C Vz 4.4-5.0 V vs B Vz 4.61-4.79 V (onsemi BZX84 electrical table) |
 | false equivalence | diode | `BZX84C3V3LT1G` | `BZX84B3V3LT1G` | NOT_EQUIVALENT | 1.0000 | 96 | Tolerance class differs: C Vz 3.1-3.5 V vs B Vz 3.23-3.37 V (onsemi BZX84 electrical table) |
 | false equivalence | diode | `BZX84C12LT1G` | `BZX84B12LT1G` | NOT_EQUIVALENT | 1.0000 | 97 | Tolerance class differs: C Vz 11.4-12.7 V vs B Vz 11.8-12.2 V (onsemi BZX84 electrical table) |
-| missed equivalent | diode | `MMBZ5231BLT1G` | `MMBZ5231BLT3G` | EQUIVALENT | 0.0000 | 102 | onsemi MMBZ52xxB ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz |
-| missed equivalent | diode | `MMBZ5232BLT1G` | `MMBZ5232BLT3G` | EQUIVALENT | 0.0000 | 103 | onsemi MMBZ52xxB ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz |
-| missed equivalent | diode | `MMBZ5234BLT1G` | `MMBZ5234BLT3G` | EQUIVALENT | 0.0000 | 104 | onsemi MMBZ52xxB ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz |
-| missed equivalent | diode | `MMBZ5221BLT1G` | `MMBZ5221BLT3G` | EQUIVALENT | 0.0000 | 105 | onsemi MMBZ52xxB ordering table: LT1G 3000 vs LT3G 10000 tape and reel only; same Vz |
-| missed equivalent | diode | `1N5338BG` | `1N5338BRLG` | EQUIVALENT | 0.3200 | 112 | onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener |
-| missed equivalent | diode | `1N5340BG` | `1N5340BRLG` | EQUIVALENT | 0.3200 | 113 | onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener |
-| missed equivalent | diode | `1N5342BG` | `1N5342BRLG` | EQUIVALENT | 0.3200 | 114 | onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener |
-| missed equivalent | diode | `1N5334BG` | `1N5334BRLG` | EQUIVALENT | 0.3200 | 115 | onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener |
-| missed equivalent | diode | `1N5336BG` | `1N5336BRLG` | EQUIVALENT | 0.3200 | 116 | onsemi 1N53xx ordering table: 1N53xxB,G 1000/box vs 1N53xxBRL,G 4000 tape and reel; same 5 W zener |
 | false equivalence | diode | `B120-13-F` | `B120B-13-F` | NOT_EQUIVALENT | 1.0000 | 122 | Same 20 V 1 A part but package SMA vs SMB (Diodes Inc B120 ordering table) |
 | false equivalence | diode | `B140-13-F-N` | `B140B-13-F-N` | NOT_EQUIVALENT | 1.0000 | 123 | Same 40 V 1 A part but package SMA vs SMB (Diodes Inc ordering table) |
 | false equivalence | diode | `B120-13-F` | `B140-13-F` | NOT_EQUIVALENT | 1.0000 | 124 | VRRM 20 V vs 40 V (Diodes Inc B120-B160 product summary) |
@@ -131,7 +98,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | diode | `B140-13-F` | `B150-13-F` | NOT_EQUIVALENT | 1.0000 | 126 | VRRM 40 V vs 50 V; VF max 0.5 V vs 0.7 V (Diodes Inc product summary) |
 | false equivalence | diode | `B150-13-F` | `B160-13-F` | NOT_EQUIVALENT | 1.0000 | 127 | VRRM 50 V vs 60 V (Diodes Inc product summary) |
 | false equivalence | diode | `B120B-13-F` | `B140B-13-F` | NOT_EQUIVALENT | 1.0000 | 128 | VRRM 20 V vs 40 V (Diodes Inc product summary) |
-| missed equivalent | diode | `STTH1L06` | `STTH1L06RL` | EQUIVALENT | 0.0000 | 129 | ST STTH1L06 ordering table: DO-41 ammopack 2000 vs DO-41 tape and reel 5000; same part |
 | missed equivalent | led | `HLMP-4700-C0000` | `HLMP-4700-C0001` | EQUIVALENT | 0.0000 | 79 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (00 bulk vs 01 tape-and-reel crimped leads); same Iv bins, color bin, die and T-1 package outline |
 | missed equivalent | led | `HLMP-4700-C0000` | `HLMP-4700-C0002` | EQUIVALENT | 0.0000 | 80 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (00 bulk vs 02 tape-and-reel straight leads); same Iv bins, color bin, die and T-1 package outline |
 | missed equivalent | led | `HLMP-4700-C0001` | `HLMP-4700-C0002` | EQUIVALENT | 0.0000 | 81 | Broadcom HLMP datasheet Part Numbering System / Mechanical Option Matrix: only the mechanical option suffix differs (01 crimped vs 02 straight leads tape-and-reel); same Iv bins, color bin, die and T-1 package outline |
@@ -158,41 +124,16 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | led | `C503B-AAN-CZ0A0341` | `C503B-AAN-CZ0A0342` | EQUIVALENT | 0.3778 | 136 | Cree C503B order code table: identical color, Iv 8200-16800 mcd, angle 15, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
 | missed equivalent | led | `C503B-ABN-CX0Y0341` | `C503B-ABN-CX0Y0342` | EQUIVALENT | 0.3778 | 137 | Cree C503B order code table: identical color, Iv 4180-8200 mcd, angle 23, wavelength bins, standoff No; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
 | missed equivalent | led | `C503B-ABS-CW0Z0251` | `C503B-ABS-CW0Z0252` | EQUIVALENT | 0.3778 | 138 | Cree C503B order code table: identical color, Iv 3000-12000 mcd, angle 23, wavelength bins, standoff Yes; only Package Bulk vs Ammo (order-code suffix 1 vs 2) differs |
-| missed equivalent | logic | `MC14017BDG` | `MC14017BDR2G` | EQUIVALENT | 0.0000 | 204 | onsemi Decade Counter ordering table: same SOIC-16 package and part code, only shipping differs (48 Units / Rail vs 2500 Units / Tape & Reel) |
 | missed equivalent | logic | `MC14017B` | `CD4017B` | EQUIVALENT | 0.0000 | 205 | onsemi MC14017B feature list states "Pin-for-Pin Replacement for CD4017B" (cross-vendor, same function and pinout) |
-| missed equivalent | logic | `MC14040BDG` | `MC14040BDR2G` | EQUIVALENT | 0.0000 | 206 | onsemi 12-bit Binary Counter ordering table: same SOIC-16 package and part code, only shipping differs (48 Units / Rail vs 2500 Units / Tape & Reel) |
 | missed equivalent | logic | `MC14040B` | `CD4040B` | EQUIVALENT | 0.0000 | 208 | onsemi MC14040B feature list states "Pin-for-Pin Replacement for CD4040B" (cross-vendor, same function and pinout) |
-| missed equivalent | logic | `MC14051BDG` | `MC14051BDR2G` | EQUIVALENT | 0.0000 | 209 | onsemi Analog Mux ordering table: same SOIC-16 package and part code, only shipping differs (48 Units / Rail vs 2500 / Tape & Reel) |
-| missed equivalent | logic | `MC14052BDG` | `MC14052BDR2G` | EQUIVALENT | 0.0000 | 210 | onsemi Analog Mux ordering table: same SOIC-16 package and part code, only shipping differs (48 Units / Rail vs 2500 / Tape & Reel) |
 | missed equivalent | logic | `MC14051B` | `CD4051B` | EQUIVALENT | 0.0000 | 212 | onsemi MC14051B feature list states "Pin-for-Pin Replacement for CD4051, CD4052, and CD4053" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14052B` | `CD4052B` | EQUIVALENT | 0.0000 | 213 | onsemi MC14051B feature list states "Pin-for-Pin Replacement for CD4051, CD4052, and CD4053" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14053B` | `CD4053B` | EQUIVALENT | 0.0000 | 214 | onsemi MC14051B feature list states "Pin-for-Pin Replacement for CD4051, CD4052, and CD4053" (cross-vendor, same function and pinout) |
-| missed equivalent | logic | `MC14066BDG` | `MC14066BDR2G` | EQUIVALENT | 0.0000 | 218 | onsemi Quad Analog Switch ordering table: same SOIC-14 package and part code, only shipping differs (55 Units / Rail vs 2500 / Tape & Reel) |
-| missed equivalent | logic | `MC14070BDG` | `MC14070BDR2G` | EQUIVALENT | 0.0000 | 220 | onsemi Quad XOR ordering table: same SOIC-14 package and part code, only shipping differs (55 Units / Rail vs 2500 / Tape & Reel) |
-| missed equivalent | logic | `MC14077BDG` | `MC14077BDR2G` | EQUIVALENT | 0.0000 | 221 | onsemi Quad XOR ordering table: same SOIC-14 package and part code, only shipping differs (55 Units / Rail vs 2500 / Tape & Reel) |
 | missed equivalent | logic | `MC14070B` | `CD4070B` | EQUIVALENT | 0.0000 | 222 | onsemi MC14070B feature list states "MC14070B - Replacement for CD4030B and CD4070B Types" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14077B` | `CD4077B` | EQUIVALENT | 0.0000 | 223 | onsemi MC14070B feature list states "MC14077B - Replacement for CD4077B Type" (cross-vendor, same function and pinout) |
-| missed equivalent | logic | `MC14093BDG` | `MC14093BDR2G` | EQUIVALENT | 0.0000 | 226 | onsemi Quad Schmitt NAND ordering table: same SOIC-14 package and part code, only shipping differs (55 Units / Rail vs 2500 Units / Tape & Reel) |
 | missed equivalent | logic | `MC14093B` | `CD4093B` | EQUIVALENT | 0.0000 | 228 | onsemi MC14093B feature list states "Pin-for-Pin Compatible with CD4093" (cross-vendor, same function and pinout) |
-| missed equivalent | logic | `MC14538BDG` | `MC14538BDR2G` | EQUIVALENT | 0.0000 | 229 | onsemi Dual Monostable ordering table: same SOIC-16 package and part code, only shipping differs (48 Units / Rail vs 2500 Units / Tape & Reel) |
-| missed equivalent | logic | `MC14538BDWG` | `MC14538BDWR2G` | EQUIVALENT | 0.0000 | 230 | onsemi Dual Monostable ordering table: same SOIC-16 WB package and part code, only shipping differs (47 Units / Rail vs 1000 Units / Tape & Reel) |
 | missed equivalent | logic | `M74HC245M1R` | `M74HC245RM13TR` | EQUIVALENT | 0.3143 | 247 | ST M74HC245 order codes: same SOP package, M1R tube vs RM13TR tape and reel |
 | missed equivalent | logic | `M74HC373M1R` | `M74HC373RM13TR` | EQUIVALENT | 0.3143 | 249 | ST M74HC373 order codes: same SOP package, M1R tube vs RM13TR tape and reel |
-| missed equivalent | memory | `93AA46B-I/SN` | `93AA46BT-I/SN` | EQUIVALENT | 0.0000 | 19 | Microchip 93XX46 Product Identification System: T = Tape & Reel (Tape & Reel field: Blank = standard packaging); device, temperature, package identical |
-| missed equivalent | memory | `93C46C-I/MS` | `93C46CT-I/MS` | EQUIVALENT | 0.0000 | 20 | Microchip 93XX46 Product Identification System: T = Tape & Reel (Tape & Reel field: Blank = standard packaging); device, temperature, package identical |
-| missed equivalent | memory | `M24C64-RMN6P` | `M24C64-RMN6TP` | EQUIVALENT | 0.0000 | 27 | ST M24C64 Table 28 ordering scheme: Option T = tape and reel packing, blank = tube packing; device, voltage, package, grade identical |
-| missed equivalent | memory | `M24C64-WMN6P` | `M24C64-WMN6TP` | EQUIVALENT | 0.0000 | 28 | ST M24C64 Table 28 ordering scheme: Option T = tape and reel packing, blank = tube packing; device, voltage, package, grade identical |
-| missed equivalent | memory | `M24C64-RDW6P` | `M24C64-RDW6TP` | EQUIVALENT | 0.0000 | 29 | ST M24C64 Table 28 ordering scheme: Option T = tape and reel packing, blank = tube packing; device, voltage, package, grade identical |
-| missed equivalent | memory | `M24C64-RMN6TP` | `M24C64-RMN6TG` | EQUIVALENT | 0.0000 | 30 | ST M24C64 Table 28 ordering scheme: Plating technology P or G both = ECOPACK2 RoHS halogen-free; all else identical |
-| missed equivalent | memory | `M24256-BWMN6P` | `M24256-BWMN6TP` | EQUIVALENT | 0.0000 | 31 | ST M24256 Table 24 ordering scheme: Option T = tape and reel packing, blank = tube packing; device, voltage, package, grade identical |
-| missed equivalent | memory | `M24256-BRMN6P` | `M24256-BRMN6TP` | EQUIVALENT | 0.0000 | 32 | ST M24256 Table 24 ordering scheme: Option T = tape and reel packing, blank = tube packing; device, voltage, package, grade identical |
-| missed equivalent | memory | `M24256-BWMN6TP` | `M24256-BWMN6TG` | EQUIVALENT | 0.0000 | 33 | ST M24256 Table 24 ordering scheme: Plating technology P or G both = ECOPACK2; all else identical |
-| missed equivalent | memory | `GD25Q64CSIG` | `GD25Q64CSIGR` | EQUIVALENT | 0.3667 | 34 | GigaDevice GD25Q64C sec.9 ordering information: Packing letter only (T or no mark = Tube, R = Tape and Reel); same GD25Q64C, package, temperature, green code |
-| missed equivalent | memory | `GD25Q64CSIG` | `GD25Q64CSIGT` | EQUIVALENT | 0.3667 | 35 | GigaDevice GD25Q64C sec.9 ordering information: Packing letter only (T or no mark = Tube, R = Tape and Reel); same GD25Q64C, package, temperature, green code |
-| missed equivalent | memory | `GD25Q64CSIGR` | `GD25Q64CSIGT` | EQUIVALENT | 0.3667 | 36 | GigaDevice GD25Q64C sec.9 ordering information: Packing letter only (T or no mark = Tube, R = Tape and Reel); same GD25Q64C, package, temperature, green code |
-| missed equivalent | memory | `GD25Q64CWIG` | `GD25Q64CWIGR` | EQUIVALENT | 0.3667 | 37 | GigaDevice GD25Q64C sec.9 ordering information: Packing letter only (T or no mark = Tube, R = Tape and Reel); same GD25Q64C, package, temperature, green code |
-| missed equivalent | memory | `GD25Q64CFIG` | `GD25Q64CFIGR` | EQUIVALENT | 0.3667 | 38 | GigaDevice GD25Q64C sec.9 ordering information: Packing letter only (T or no mark = Tube, R = Tape and Reel); same GD25Q64C, package, temperature, green code |
-| missed equivalent | memory | `GD25Q64CSJG` | `GD25Q64CSJGR` | EQUIVALENT | 0.3667 | 39 | GigaDevice GD25Q64C sec.9 ordering information: Packing letter only (T or no mark = Tube, R = Tape and Reel); same GD25Q64C, package, temperature, green code |
 | false equivalence | memory | `W25Q128JVSIQ` | `W25Q128JVFIQ` | NOT_EQUIVALENT | 0.9562 | 40 | Winbond W25Q128JV sec.11 ordering: Package differs: SOIC-8 208-mil vs SOIC-16 300-mil |
 | false equivalence | memory | `W25Q128JVSIQ` | `W25Q128JVPIQ` | NOT_EQUIVALENT | 0.9562 | 41 | Winbond W25Q128JV sec.11 ordering: Package differs: SOIC-8 208-mil vs WSON-8 6x5 |
 | false equivalence | memory | `W25Q128JVPIQ` | `W25Q128JVEIQ` | NOT_EQUIVALENT | 0.9562 | 42 | Winbond W25Q128JV sec.11 ordering: Package differs: WSON-8 6x5 vs WSON-8 8x6 |
@@ -231,79 +172,15 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | memory | `25LC010A-I/SN` | `25LC010A-I/MS` | NOT_EQUIVALENT | 0.9562 | 96 | Microchip 25AA010A/25LC010A Product Identification System: Package SOIC vs MSOP |
 | false equivalence | memory | `25LC010A-I/ST` | `25LC010A-I/MNY` | NOT_EQUIVALENT | 0.9562 | 97 | Microchip 25AA010A/25LC010A Product Identification System: Package TSSOP vs TDFN 2x3 |
 | false equivalence | memory | `25LC010A-I/P` | `25LC010A-I/SN` | NOT_EQUIVALENT | 0.9562 | 98 | Microchip 25AA010A/25LC010A Product Identification System: Package PDIP vs SOIC |
-| missed equivalent | mosfet | `IRL540PbF` | `IRL540PbF-BE3` | EQUIVALENT | 0.2769 | 113 | ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device |
-| missed equivalent | mosfet | `IRFZ44PbF` | `IRFZ44PbF-BE3` | EQUIVALENT | 0.2769 | 114 | ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device |
-| missed equivalent | mosfet | `IRLZ44PbF` | `IRLZ44PbF-BE3` | EQUIVALENT | 0.2769 | 115 | ordering table: Pb-free vs Pb-free and halogen-free version of the same TO-220AB device |
-| missed equivalent | mosfet | `IRLML2502PbF` | `IRLML2502TRPbF` | EQUIVALENT | 0.3429 | 116 | ordering table: base part IRLML2502PbF is orderable as TRPbF, tape and reel 3000, same Micro3 SOT-23 device |
-| missed equivalent | mosfet | `CSD25402Q3A` | `CSD25402Q3AT` | EQUIVALENT | 0.0000 | 117 | ordering table: same SON 3.3x3.3 device, 2500 13-inch reel vs 250 7-inch reel |
-| missed equivalent | mosfet | `Si2301CDS-T1-E3` | `Si2301CDS-T1-GE3` | EQUIVALENT | 0.3750 | 118 | ordering line: Pb-free vs Pb-free and halogen-free version of the same SOT-23 device |
-| missed equivalent | mosfet | `2N7002K-7` | `2N7002K-13` | EQUIVALENT | 0.3200 | 119 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `BSS123-7-F` | `BSS123-13-F` | EQUIVALENT | 0.0000 | 120 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `BSS84-7-F` | `BSS84-13-F` | EQUIVALENT | 0.0000 | 121 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMG2305UX-7` | `DMG2305UX-13` | EQUIVALENT | 0.0000 | 122 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN10H220L-7` | `DMN10H220L-13` | EQUIVALENT | 0.3385 | 123 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMP3099L-7` | `DMP3099L-13` | EQUIVALENT | 0.3273 | 124 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN2310U-7` | `DMN2310U-13` | EQUIVALENT | 0.3273 | 125 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN2400UV-7` | `DMN2400UV-13` | EQUIVALENT | 0.3333 | 126 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN3115UDM-7` | `DMN3115UDM-13` | EQUIVALENT | 0.3385 | 127 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN6075S-7` | `DMN6075S-13` | EQUIVALENT | 0.3273 | 128 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN6140L-7` | `DMN6140L-13` | EQUIVALENT | 0.3273 | 129 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN63D8L-7` | `DMN63D8L-13` | EQUIVALENT | 0.3273 | 130 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN65D8L-7` | `DMN65D8L-13` | EQUIVALENT | 0.3273 | 131 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMP2035U-7` | `DMP2035U-13` | EQUIVALENT | 0.3273 | 132 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMP6350S-7` | `DMP6350S-13` | EQUIVALENT | 0.3273 | 133 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `2N7002-7-F` | `2N7002-13-F` | EQUIVALENT | 0.3273 | 134 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `2N7002DW-7-F` | `2N7002DW-13-F` | EQUIVALENT | 0.3385 | 135 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMG3402L-7` | `DMG3402L-13` | EQUIVALENT | 0.0000 | 136 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMG3406L-7` | `DMG3406L-13` | EQUIVALENT | 0.0000 | 137 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN2004VK-7` | `DMN2004VK-13` | EQUIVALENT | 0.3333 | 138 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN2058U-7` | `DMN2058U-13` | EQUIVALENT | 0.3273 | 139 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN2230UQ-7` | `DMN2230UQ-13` | EQUIVALENT | 0.3333 | 140 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMN3060L-7` | `DMN3060L-13` | EQUIVALENT | 0.3273 | 141 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
-| missed equivalent | mosfet | `DMP2008UFG-7` | `DMP2008UFG-13` | EQUIVALENT | 0.3385 | 142 | ordering table: same device and package, -7 vs -13 reel packaging code only |
-| missed equivalent | mosfet | `DMP3099LQ-7` | `DMP3099LQ-13` | EQUIVALENT | 0.3333 | 143 | ordering table: same device and package, 7-inch reel (3000) vs 13-inch reel (10000) packaging code only |
 | missed equivalent | opamp | `TL084HIDYYR` | `TL084HIDYYRG4` | EQUIVALENT | 0.3385 | 36 | TI SLOS081 orderable addendum: both SOT-23-THIN 14, 3000 T&R, -40 to 125C, marking T084HDYY; only the G4 suffix differs |
-| missed equivalent | opamp | `LM139ADR` | `LM139ADRG4` | EQUIVALENT | 0.3200 | 55 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -55 to 125C, marking LM139A; only the G4 suffix differs |
-| missed equivalent | opamp | `LM139DR` | `LM139DRG4` | EQUIVALENT | 0.3111 | 56 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -55 to 125C, marking LM139; only the G4 suffix differs |
-| missed equivalent | opamp | `LM239ADR` | `LM239ADRG4` | EQUIVALENT | 0.3200 | 57 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -25 to 85C, marking LM239A; only the G4 suffix differs |
-| missed equivalent | opamp | `LM339DR` | `LM339DRG4` | EQUIVALENT | 0.3111 | 58 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, 0 to 70C, marking LM339; only the G4 suffix differs |
-| missed equivalent | opamp | `LM339APWR` | `LM339APWRG4` | EQUIVALENT | 0.3273 | 59 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, 0 to 70C, marking L339A; only the G4 suffix differs |
-| missed equivalent | opamp | `LM339PWR` | `LM339PWRG4` | EQUIVALENT | 0.3200 | 60 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, 0 to 70C, marking L339; only the G4 suffix differs |
-| missed equivalent | opamp | `LM339N` | `LM339NE4` | EQUIVALENT | 0.3000 | 61 | TI SLCS006 orderable addendum: both PDIP(N) 14, tube of 25, 0 to 70C, marking LM339N; only the E4 suffix differs |
-| missed equivalent | opamp | `LM2901PWR` | `LM2901PWRG4` | EQUIVALENT | 0.3273 | 62 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2901DR` | `LM2901DRG4` | EQUIVALENT | 0.3200 | 63 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C, marking LM2901; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2901AVQDR` | `LM2901AVQDRG4` | EQUIVALENT | 0.3385 | 64 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -40 to 125C; only the G4 suffix differs |
-| missed equivalent | opamp | `LM2901VQPWR` | `LM2901VQPWRG4` | EQUIVALENT | 0.3385 | 65 | TI SLCS006 orderable addendum: both TSSOP(PW) 14, 2000 T&R, -40 to 125C, marking L2901V; only the G4 suffix differs |
-| missed equivalent | opamp | `LM211DR` | `LM211DRG4` | EQUIVALENT | 0.3111 | 81 | TI SLCS007 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 85C, marking LM211; only the G4 suffix differs |
-| missed equivalent | opamp | `LM211QDR` | `LM211QDRG4` | EQUIVALENT | 0.3200 | 82 | TI SLCS007 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking LM211Q; only the G4 suffix differs |
-| missed equivalent | opamp | `LM311PWR` | `LM311PWRG4` | EQUIVALENT | 0.3200 | 83 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, 2000 T&R, 0 to 70C, marking L311; only the G4 suffix differs |
-| missed equivalent | opamp | `LM311PW` | `LM311PWG4` | EQUIVALENT | 0.3111 | 84 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, tube of 150, 0 to 70C; only the G4 suffix differs |
+| missed equivalent | opamp | `LM239ADR` | `LM239ADRG4` | EQUIVALENT | 0.3500 | 57 | TI SLCS006 orderable addendum: both SOIC(D) 14, 2500 T&R, -25 to 85C, marking LM239A; only the G4 suffix differs |
 | missed equivalent | opamp | `LM311P` | `LM311PE4` | EQUIVALENT | 0.3000 | 85 | TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C; only the E4 suffix differs |
 | missed equivalent | opamp | `LM211P` | `LM211PE4` | EQUIVALENT | 0.3000 | 86 | TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, -40 to 85C; only the E4 suffix differs |
-| missed equivalent | opamp | `LM311D` | `LM311DR` | EQUIVALENT | 0.3429 | 87 | TI SLCS007 orderable addendum: both SOIC(D) 8, 0 to 70C, marking LM311; tube of 75 vs 2500 T&R is the only difference |
-| missed equivalent | opamp | `LM211D` | `LM211DR` | EQUIVALENT | 0.3429 | 88 | TI SLCS007 orderable addendum: both SOIC(D) 8, -40 to 85C, marking LM211; tube of 75 vs 2500 T&R is the only difference |
-| missed equivalent | opamp | `LM211PW` | `LM211PWR` | EQUIVALENT | 0.3500 | 89 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, -40 to 85C, marking L211; tube of 150 vs 2000 T&R is the only difference |
-| missed equivalent | opamp | `LM311PW` | `LM311PWR` | EQUIVALENT | 0.3500 | 90 | TI SLCS007 orderable addendum: both TSSOP(PW) 8, 0 to 70C, marking L311; tube of 150 vs 2000 T&R is the only difference |
 | missed equivalent | opamp | `OP07DP` | `OP07DPE4` | EQUIVALENT | 0.0000 | 99 | TI SLOS099 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C, marking OP07DP; only the E4 suffix differs |
 | missed equivalent | opamp | `OP-07DPS` | `OP-07DPSR` | EQUIVALENT | 0.0000 | 101 | TI SLOS099 orderable addendum: both SO(PS) 8, 0 to 70C, marking OP-07D; tube of 80 vs 2000 T&R is the only difference |
 | missed equivalent | opamp | `LM2904D` | `LM2904DT` | EQUIVALENT | 0.3500 | 143 | ST LM2904 order codes: both SO8, -40 to 125C, marking 2904; tube vs tape and reel is the only difference |
 | missed equivalent | opamp | `LM393D` | `LM393DT` | EQUIVALENT | 0.3429 | 149 | ST LM193/LM293/LM393 ordering table: both SO8, 0 to 70C, marking 393; tube vs tape and reel is the only difference |
 | missed equivalent | opamp | `LM293D` | `LM293DT` | EQUIVALENT | 0.3429 | 150 | ST LM193/LM293/LM393 ordering table: both SO8, -40 to 105C, marking 293; tube vs tape and reel is the only difference |
-| missed equivalent | opamp | `MC33078DG` | `MC33078DR2G` | EQUIVALENT | 0.0000 | 158 | onsemi MC33078/D ordering information: both SOIC-8 Pb-free; 98 units per rail vs 2500 tape and reel is the only difference |
-| missed equivalent | opamp | `MC33079DG` | `MC33079DR2G` | EQUIVALENT | 0.0000 | 159 | onsemi MC33078/D ordering information: both SOIC-14 Pb-free; 55 units per rail vs 2500 tape and reel is the only difference |
-| missed equivalent | opamp | `MC33078P` | `MC33078PG` | EQUIVALENT | 0.0000 | 160 | onsemi MC33078/D ordering information: both PDIP-8, 50 units per rail; PG is the Pb-free version of P |
-| missed equivalent | opamp | `MC33079P` | `MC33079PG` | EQUIVALENT | 0.0000 | 161 | onsemi MC33078/D ordering information: both PDIP-14, 25 units per rail; PG is the Pb-free version of P |
-| missed equivalent | opamp | `LM393DG` | `LM393DR2G` | EQUIVALENT | 0.3111 | 167 | onsemi LM393/D ordering information: both SOIC-8, 0 to +70C; 98 units per rail vs 2500 tape and reel is the only difference |
-| missed equivalent | opamp | `LM293DG` | `LM293DR2G` | EQUIVALENT | 0.3111 | 168 | onsemi LM393/D ordering information: both SOIC-8, -25 to +85C; rail vs tape and reel is the only difference |
-| missed equivalent | opamp | `LM2903DG` | `LM2903DR2G` | EQUIVALENT | 0.3200 | 169 | onsemi LM393/D ordering information: both SOIC-8, -40 to +105C; rail vs tape and reel is the only difference |
-| missed equivalent | opamp | `LM2903VDG` | `LM2903VDR2G` | EQUIVALENT | 0.3273 | 170 | onsemi LM393/D ordering information: both SOIC-8, -40 to +125C; rail vs tape and reel is the only difference |
-| missed equivalent | opamp | `TLV9062IDGKR` | `TLV9062IDGKRG4` | EQUIVALENT | 0.0000 | 177 | TI SBOS839 orderable addendum: both VSSOP(DGK) 8, 2500 T&R, -40 to 125C, marking T062; only the G4 suffix differs |
-| missed equivalent | opamp | `TLV9062IDR` | `TLV9062IDRG4` | EQUIVALENT | 0.0000 | 178 | TI SBOS839 orderable addendum: both SOIC(D) 8, 2500 T&R, -40 to 125C, marking TL9062; only the G4 suffix differs |
-| missed equivalent | opamp | `TLV9061IDBVR` | `TLV9061IDBVRG4` | EQUIVALENT | 0.0000 | 179 | TI SBOS839 orderable addendum: both SOT-23(DBV) 5, 3000 T&R, -40 to 125C, marking 1OAF; only the G4 suffix differs |
-| missed equivalent | opamp | `TLV9062IDGKR` | `TLV9062IDGKT` | EQUIVALENT | 0.0000 | 180 | TI SBOS839 orderable addendum: both VSSOP(DGK) 8, -40 to 125C, marking T062; large (2500) vs small (250) reel is the only difference |
-| missed equivalent | opamp | `TLV9062IDSGR` | `TLV9062IDSGT` | EQUIVALENT | 0.0000 | 181 | TI SBOS839 orderable addendum: both WSON(DSG) 8, -40 to 125C, marking T062; large (3000) vs small (250) reel is the only difference |
-| missed equivalent | opamp | `TLV9064IPWR` | `TLV9064IPWT` | EQUIVALENT | 0.0000 | 182 | TI SBOS839 orderable addendum: both TSSOP(PW) 14, -40 to 125C, marking TLV9064; large (2000) vs small (250) reel is the only difference |
-| missed equivalent | opamp | `TLV9064IRUCR` | `TLV9064IRUCRG4` | EQUIVALENT | 0.0000 | 183 | TI SBOS839 orderable addendum: both QFN(RUC) 14, 3000 T&R, -40 to 125C; only the G4 suffix differs |
 | missed equivalent | resistor | `AC0402FR-07100KL` | `AC0402FR-13100KL` | EQUIVALENT | 0.0000 | 2 | Yageo AC V.11 ordering code: only reel code differs (07 = 7 inch vs 13 = 13 inch reel); size, tolerance, value same |
 | missed equivalent | resistor | `AC0402FR-0710KL` | `AC0402FR-1310KL` | EQUIVALENT | 0.0000 | 3 | Yageo AC V.11 ordering code: only reel code differs (07 = 7 inch vs 13 = 13 inch reel); size, tolerance, value same |
 | missed equivalent | resistor | `AC0603FR-07100KL` | `AC0603FR-13100KL` | EQUIVALENT | 0.0000 | 4 | Yageo AC V.11 ordering code: only reel code differs (07 = 7 inch vs 13 = 13 inch reel); size, tolerance, value same |
@@ -326,25 +203,13 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | resistor | `RMC1/8K103FTP` | `RMC1/8K103FBA` | EQUIVALENT | 0.0000 | 74 | Kamaya RMC part number description (mirror copy at tvsat.com.pl): only packaging code differs (TP paper tape vs BA bulk case); style, K=100ppm, 103, F=1% same |
 | missed equivalent | resistor | `RMC1/10K103JTP` | `RMC1/10K103JB` | EQUIVALENT | 0.0000 | 75 | Kamaya RMC part number description (mirror copy at tvsat.com.pl): only packaging code differs (TP paper tape vs B bulk); J=5%, 103 same |
 | missed equivalent | resistor | `RMC1/16K103JTP` | `RMC1/16K103JB` | EQUIVALENT | 0.0000 | 76 | Kamaya RMC part number description (mirror copy at tvsat.com.pl): only packaging code differs (TP paper tape vs B bulk); J=5%, 103 same |
-| missed equivalent | resistor | `WR06X1002FTL` | `WR06X1002FQL` | EQUIVALENT | 0.0000 | 101 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs Q = 10 inch reel) |
-| missed equivalent | resistor | `WR06X1002FTL` | `WR06X1002FGL` | EQUIVALENT | 0.0000 | 102 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs G = 13 inch reel) |
 | missed equivalent | resistor | `WR06X1002FTL` | `WR06X1002FBL` | EQUIVALENT | 0.0000 | 103 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs B = bulk) |
-| missed equivalent | resistor | `WR06X1003FTL` | `WR06X1003FQL` | EQUIVALENT | 0.0000 | 104 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs Q = 10 inch reel) |
-| missed equivalent | resistor | `WR06X1003FTL` | `WR06X1003FGL` | EQUIVALENT | 0.0000 | 105 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs G = 13 inch reel) |
 | missed equivalent | resistor | `WR06X1003FTL` | `WR06X1003FBL` | EQUIVALENT | 0.0000 | 106 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs B = bulk) |
 | missed equivalent | resistor | `WR06X1001FTL` | `WR06X1001FT` | EQUIVALENT | 0.0000 | 107 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only termination code differs (L = Sn base lead free vs blank = SnPb base); size, 1001, F=1% same |
-| missed equivalent | resistor | `WR08X1002FTL` | `WR08X1002FQL` | EQUIVALENT | 0.0000 | 108 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs Q = 10 inch reel) |
-| missed equivalent | resistor | `WR08X1002FTL` | `WR08X1002FGL` | EQUIVALENT | 0.0000 | 109 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs G = 13 inch reel) |
 | missed equivalent | resistor | `WR08X1002FTL` | `WR08X1002FBL` | EQUIVALENT | 0.0000 | 110 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs B = bulk) |
-| missed equivalent | resistor | `WR08X1003FTL` | `WR08X1003FQL` | EQUIVALENT | 0.0000 | 111 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs Q = 10 inch reel) |
-| missed equivalent | resistor | `WR08X1003FTL` | `WR08X1003FGL` | EQUIVALENT | 0.0000 | 112 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs G = 13 inch reel) |
 | missed equivalent | resistor | `WR08X1003FTL` | `WR08X1003FBL` | EQUIVALENT | 0.0000 | 113 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs B = bulk) |
 | missed equivalent | resistor | `WR08X1001FTL` | `WR08X1001FT` | EQUIVALENT | 0.0000 | 114 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only termination code differs (L = Sn base lead free vs blank = SnPb base); size, 1001, F=1% same |
-| missed equivalent | resistor | `WR12X1002FTL` | `WR12X1002FQL` | EQUIVALENT | 0.0000 | 115 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs Q = 10 inch reel) |
-| missed equivalent | resistor | `WR12X1002FTL` | `WR12X1002FGL` | EQUIVALENT | 0.0000 | 116 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs G = 13 inch reel) |
 | missed equivalent | resistor | `WR12X1002FTL` | `WR12X1002FBL` | EQUIVALENT | 0.0000 | 117 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs B = bulk) |
-| missed equivalent | resistor | `WR12X1003FTL` | `WR12X1003FQL` | EQUIVALENT | 0.0000 | 118 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs Q = 10 inch reel) |
-| missed equivalent | resistor | `WR12X1003FTL` | `WR12X1003FGL` | EQUIVALENT | 0.0000 | 119 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs G = 13 inch reel) |
 | missed equivalent | resistor | `WR12X1003FTL` | `WR12X1003FBL` | EQUIVALENT | 0.0000 | 120 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only packaging code differs (T = 7 inch reel vs B = bulk) |
 | missed equivalent | resistor | `WR12X1001FTL` | `WR12X1001FT` | EQUIVALENT | 0.0000 | 121 | Walsin WR12X/WR08X/WR06X v17 catalogue numbers (mirror copy at pccomponents.com): only termination code differs (L = Sn base lead free vs blank = SnPb base); size, 1001, F=1% same |
 | false equivalence | capacitor | `GRM185R61A475KE11` | `GRM185R61C475KE11` | NOT_EQUIVALENT | 0.9874 | 156 | Murata GRM/GJM/GQM catalogue part number list (Farnell copy): 4.7uF X5R +/-10%: 10Vdc (1A) vs 16Vdc (1C) |
@@ -362,14 +227,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | resistor | `MRS25000C5119FCT00` | `MRS25000C5119FRP00` | EQUIVALENT | 0.3556 | 54 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
 | missed equivalent | resistor | `MRS25000C5119FRP00` | `MRS25000C5119FC100` | EQUIVALENT | 0.3556 | 55 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
 | missed equivalent | resistor | `MRS25000C1001FCT00` | `MRS25000C1001FC100` | EQUIVALENT | 0.3778 | 56 | Vishay MRS16/MRS25: only packaging code differs (CT/RP/C1 per packaging table); type, TCR C=50ppm/K, F=1%, value same |
-| missed equivalent | resistor | `PTN1206E1002BBT1` | `PTN1206E1002BBT5` | EQUIVALENT | 0.0000 | 62 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
-| missed equivalent | resistor | `PTN1206E1002BBT1` | `PTN1206E1002BBT3` | EQUIVALENT | 0.0000 | 63 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
-| missed equivalent | resistor | `PTN1206E1002BBT0` | `PTN1206E1002BBT1` | EQUIVALENT | 0.0000 | 64 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
-| missed equivalent | resistor | `PTN0805H4991DBT1` | `PTN0805H4991DBT5` | EQUIVALENT | 0.0000 | 65 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
-| missed equivalent | resistor | `PTN0603E1001BBT1` | `PTN0603E1001BBT3` | EQUIVALENT | 0.0000 | 66 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
-| missed equivalent | resistor | `PTN0603E1001BST1` | `PTN0603E1001BST5` | EQUIVALENT | 0.0000 | 67 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
-| missed equivalent | resistor | `PTN0402H1002FBT1` | `PTN0402H1002FBT5` | EQUIVALENT | 0.0000 | 68 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
-| missed equivalent | resistor | `PTN1206E1002BBTF` | `PTN1206E1002BBT1` | EQUIVALENT | 0.0000 | 69 | Vishay PTN: only tape-and-reel packaging code differs (T0/T1/T3/T5/TF = reel quantities per Global Part Number table); size, TCR, value, tolerance, termination same |
 | missed equivalent | diode | `STPS3150` | `STPS3150RL` | EQUIVALENT | 0.3200 | 20 | STMicroelectronics STPS3150 ordering information (150 V 3 A Schottky): both DO-201AD, only delivery mode differs (ammopack vs tape and reel) |
 | false equivalence | diode | `1N5820` | `1N5821` | NOT_EQUIVALENT | 0.9857 | 33 | STMicroelectronics 1N5820/1N5821/1N5822 (3 A DO-201AD): VRRM 20 V vs 30 V |
 | false equivalence | diode | `1N5821` | `1N5822` | NOT_EQUIVALENT | 0.9857 | 34 | STMicroelectronics 1N5820/1N5821/1N5822 (3 A DO-201AD): VRRM 30 V vs 40 V |
@@ -496,12 +353,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | voltage_regulator | `LM317S` | `LM317SX` | EQUIVALENT | 0.3429 | 453 | National Semiconductor LM117/LM317 ordering information: TO-263: 45 units/rail vs 500 units tape and reel, same part |
 | missed equivalent | voltage_regulator | `LM317EMP` | `LM317EMPX` | EQUIVALENT | 0.3556 | 454 | National Semiconductor LM117/LM317 ordering information: SOT-223: 1k vs 2k units tape and reel, same part |
 | missed equivalent | voltage_regulator | `LM317AEMP` | `LM317AEMPX` | EQUIVALENT | 0.3600 | 455 | National Semiconductor LM117/LM317 ordering information: SOT-223 A grade: 1k vs 2k units reel |
-| missed equivalent | transistor | `TIP120` | `TIP120G` | EQUIVALENT | 0.0000 | 9 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
-| missed equivalent | transistor | `TIP121` | `TIP121G` | EQUIVALENT | 0.0000 | 10 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
-| missed equivalent | transistor | `TIP122` | `TIP122G` | EQUIVALENT | 0.0000 | 11 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
-| missed equivalent | transistor | `TIP125` | `TIP125G` | EQUIVALENT | 0.0000 | 12 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
-| missed equivalent | transistor | `TIP126` | `TIP126G` | EQUIVALENT | 0.0000 | 13 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
-| missed equivalent | transistor | `TIP127` | `TIP127G` | EQUIVALENT | 0.0000 | 14 | onsemi TIP120 ordering table: G suffix = Pb-Free, same TO-220 package and 50/rail |
 | false equivalence | transistor | `BC817-16LT1G` | `BC817-25LT1G` | NOT_EQUIVALENT | 0.9562 | 49 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
 | false equivalence | transistor | `BC817-25LT1G` | `BC817-40LT1G` | NOT_EQUIVALENT | 0.9562 | 50 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
 | false equivalence | transistor | `BC817-16LT1G` | `BC817-40LT1G` | NOT_EQUIVALENT | 0.9562 | 51 | Electrical table: hFE groups -16 100-250, -25 160-400, -40 250-600 (marking 6A/6B/6C) |
@@ -523,8 +374,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | transistor | `BC547CBU` | `BC550CBU` | NOT_EQUIVALENT | 1.0000 | 115 | BC549/BC550 are low-noise types (noise figure spec) with VEBO 5 V; BC547 has VEBO 6 V and no noise figure limit; BC548 vs BC549 same VCEO 30 V |
 | false equivalence | transistor | `BC548CTA` | `BC549CTA` | NOT_EQUIVALENT | 1.0000 | 116 | BC549/BC550 are low-noise types (noise figure spec) with VEBO 5 V; BC547 has VEBO 6 V and no noise figure limit; BC548 vs BC549 same VCEO 30 V |
 | missed equivalent | transistor | `TIP42C` | `TIP42CTU` | EQUIVALENT | 0.0000 | 123 | onsemi/Fairchild TIP42C ordering table: same TO-220 PNP device, bulk vs rail only |
-| missed equivalent | transistor | `MMBT2222A-7-F` | `MMBT2222A-13-F` | EQUIVALENT | 0.0000 | 126 | Diodes MMBT2222A ordering table: same SOT23 part, reel size 7 in (3000) vs 13 in (10000) only |
-| missed equivalent | transistor | `MMBT3904-7-F` | `MMBT3904-13-F` | EQUIVALENT | 0.0000 | 128 | Diodes MMBT3904 ordering table: same SOT23 part, reel size 7 in (3000) vs 13 in (10000) only |
 | missed equivalent | voltage_regulator | `L7905CV` | `L7905CV-DG` | EQUIVALENT | 0.2800 | 28 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
 | missed equivalent | voltage_regulator | `L7912CV` | `L7912CV-DG` | EQUIVALENT | 0.2800 | 29 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
 | missed equivalent | voltage_regulator | `L7915CV` | `L7915CV-DG` | EQUIVALENT | 0.2800 | 30 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
@@ -532,41 +381,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | voltage_regulator | `L7905ACV` | `L7905ACV-DG` | EQUIVALENT | 0.2909 | 32 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
 | missed equivalent | voltage_regulator | `L7912ACV` | `L7912ACV-DG` | EQUIVALENT | 0.2909 | 33 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
 | missed equivalent | voltage_regulator | `L7915ACV` | `L7915ACV-DG` | EQUIVALENT | 0.2909 | 34 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
-| missed equivalent | voltage_regulator | `LM2576HVS-12/NOPB` | `LM2576HVSX-12/NOPB` | EQUIVALENT | 0.0000 | 62 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576HVS-3.3/NOPB` | `LM2576HVSX-3.3/NOPB` | EQUIVALENT | 0.0000 | 63 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576HVS-5.0/NOPB` | `LM2576HVSX-5.0/NOPB` | EQUIVALENT | 0.0000 | 64 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576HVS-ADJ/NOPB` | `LM2576HVSX-ADJ/NOPB` | EQUIVALENT | 0.0000 | 65 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576S-3.3/NOPB` | `LM2576SX-3.3/NOPB` | EQUIVALENT | 0.0000 | 66 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `LM2576S-5.0/NOPB` | `LM2576SX-5.0/NOPB` | EQUIVALENT | 0.0000 | 67 | TI LM2576 package option addendum: same DDPAK/TO-263 (KTT) 5-pin, output and -40 to 125 C; only carrier differs (tube 45 vs large T&R 500) |
-| missed equivalent | voltage_regulator | `TLV75507PDQNR` | `TLV75507PDQNT` | EQUIVALENT | 0.0000 | 135 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75509PDQNR` | `TLV75509PDQNT` | EQUIVALENT | 0.0000 | 136 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75510PDQNR` | `TLV75510PDQNT` | EQUIVALENT | 0.0000 | 137 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75512PDQNR` | `TLV75512PDQNT` | EQUIVALENT | 0.0000 | 138 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75515PDQNR` | `TLV75515PDQNT` | EQUIVALENT | 0.0000 | 139 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75518PDQNR` | `TLV75518PDQNT` | EQUIVALENT | 0.0000 | 140 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75525PDQNR` | `TLV75525PDQNT` | EQUIVALENT | 0.0000 | 141 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75528PDQNR` | `TLV75528PDQNT` | EQUIVALENT | 0.0000 | 142 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75530PDQNR` | `TLV75530PDQNT` | EQUIVALENT | 0.0000 | 143 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TLV75533PDQNR` | `TLV75533PDQNT` | EQUIVALENT | 0.0000 | 144 | TI TLV755P device nomenclature and addendum: last letter is package quantity (R reel 3000, T tape 250); same X2SON DQN package, voltage and -40 to 125 C |
-| missed equivalent | voltage_regulator | `TPS5430DDA` | `TPS5430DDAR` | EQUIVALENT | 0.0000 | 160 | TI TPS5430/31 package option addendum: same SO PowerPAD (DDA) 8-pin and -40 to 125 C; only carrier differs (tube 75 vs large T&R 2500) |
-| missed equivalent | voltage_regulator | `TPS5431DDA` | `TPS5431DDAR` | EQUIVALENT | 0.0000 | 161 | TI TPS5430/31 package option addendum: same SO PowerPAD (DDA) 8-pin and -40 to 125 C; only carrier differs (tube 75 vs large T&R 2500) |
-| missed equivalent | voltage_regulator | `MC78M05CDTG` | `MC78M05CDTRKG` | EQUIVALENT | 0.0000 | 165 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M05ABDTG` | `MC78M05ABDTRKG` | EQUIVALENT | 0.0000 | 166 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M05BDTG` | `MC78M05BDTRKG` | EQUIVALENT | 0.0000 | 167 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M12CDTG` | `MC78M12CDTRKG` | EQUIVALENT | 0.0000 | 168 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M12BDTG` | `MC78M12BDTRKG` | EQUIVALENT | 0.0000 | 169 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78M15CDTG` | `MC78M15CDTRKG` | EQUIVALENT | 0.0000 | 170 | onsemi MC78M00 ordering information: same DPAK-3, voltage and temperature range; only shipping differs (75 units/rail vs 2500 tape and reel) |
-| missed equivalent | voltage_regulator | `MC78L05ABDG` | `MC78L05ABDR2G` | EQUIVALENT | 0.0000 | 186 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L05ACDG` | `MC78L05ACDR2G` | EQUIVALENT | 0.0000 | 187 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L05ABPG` | `MC78L05ABPRAG` | EQUIVALENT | 0.0000 | 188 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L05ACPG` | `MC78L05ACPRAG` | EQUIVALENT | 0.0000 | 189 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L05ABPG` | `MC78L05ABPRMG` | EQUIVALENT | 0.0000 | 190 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `MC78L08ABDG` | `MC78L08ABDR2G` | EQUIVALENT | 0.0000 | 191 | onsemi MC78L00A ordering information: same package, voltage and temperature range; only shipping differs (rail/bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931AD-5.0G` | `LM2931AD-5.0R2G` | EQUIVALENT | 0.0000 | 199 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931AZ-5.0G` | `LM2931AZ-5.0RAG` | EQUIVALENT | 0.0000 | 200 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931AZ-5.0G` | `LM2931AZ-5.0RPG` | EQUIVALENT | 0.0000 | 201 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931Z-5.0G` | `LM2931Z-5.0RAG` | EQUIVALENT | 0.0000 | 202 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
-| missed equivalent | voltage_regulator | `LM2931Z-5.0G` | `LM2931Z-5.0RPG` | EQUIVALENT | 0.0000 | 203 | onsemi LM2931 ordering information: same package, 5.0 V and tolerance; only shipping differs (rail/inner bag vs tape and reel/ammo pack) |
 | missed equivalent | xvendor-opamp | `LM358ADRE4` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 2 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358ADRE4 listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM358ADE4` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 3 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358ADE4 listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM358ADG4` | `LM358ADR2G` | EQUIVALENT | 0.0000 | 4 | onsemi cross-reference tool, search "LM358" (page https://www.onsemi.com/products/product-services/cross-references?search=LM358): TI LM358ADG4 listed as Direct replacement for onsemi LM358ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
@@ -657,7 +471,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-transistor | `BC817-40,235` | `BC817-40LT1G` | EQUIVALENT | 0.0000 | 145 | onsemi cross-reference tool, search "BC817" (page https://www.onsemi.com/products/product-services/cross-references?search=BC817): Nexperia BC817-40,235 listed as Direct replacement for onsemi BC817-40LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `SS14-M3/61T` | `SS14` | EQUIVALENT | 0.1455 | 152 | onsemi cross-reference tool, search "SS14" (page https://www.onsemi.com/products/product-services/cross-references?search=SS14): Vishay SS14-M3/61T listed as Direct replacement for onsemi SS14 with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-diode | `SS14A` | `SS14` | EQUIVALENT | 0.3200 | 153 | onsemi cross-reference tool, search "SS14" (page https://www.onsemi.com/products/product-services/cross-references?search=SS14): Yangzhou Yangjie SS14A listed as Direct replacement for onsemi SS14 with Pinout=Yes, Package=Yes, Electrical=Direct |
-| missed equivalent | xvendor-opamp | `LM2903DR` | `LM2903DR2G` | EQUIVALENT | 0.3200 | 155 | onsemi cross-reference tool, search "LM2903" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2903): ST LM2903DR listed as Direct replacement for onsemi LM2903DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM2903DR` | `LM2903DR2G` | EQUIVALENT | 0.3500 | 155 | onsemi cross-reference tool, search "LM2903" (page https://www.onsemi.com/products/product-services/cross-references?search=LM2903): ST LM2903DR listed as Direct replacement for onsemi LM2903DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM833DR` | `LM833DR2G` | EQUIVALENT | 0.3111 | 157 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): TI LM833DR listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM833MM/NOPB` | `LM833DR2G` | EQUIVALENT | 0.0000 | 158 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): TI LM833MM/NOPB listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-opamp | `LM833DT` | `LM833DR2G` | EQUIVALENT | 0.2667 | 159 | onsemi cross-reference tool, search "LM833" (page https://www.onsemi.com/products/product-services/cross-references?search=LM833): ST LM833DT listed as Direct replacement for onsemi LM833DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
@@ -698,7 +512,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-162/3191 pairs.
+156/3191 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -722,12 +536,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | capacitor | `T491D106K020AT` | `T491D106K025AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | capacitor | `T491C475K050AT` | `T491C475K025AT` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
 | capacitor | `T491A226K006AT` | `T491A226K010AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
-| capacitor | `08055C103MAT2A` | `08055C103KAT2A` | NOT_EQUIVALENT | 0.9975 | 0.7400 |
-| capacitor | `08055C103KAT2A` | `08055C103JAT2A` | NOT_EQUIVALENT | 0.9975 | 0.7400 |
-| capacitor | `08055C103MAT2A` | `08053C103MAT2A` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
-| capacitor | `08055C103MAT2A` | `08051C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
-| capacitor | `08053C104KAT2A` | `0805YC104KAT2A` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
-| capacitor | `08055C103MAT2A` | `08057C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | diode | `1N4001` | `1N4002` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4003` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4004` | `1N4005` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
@@ -869,25 +677,25 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | false-equivalence | interval | recall | interval |
 |---|---|---|---|---|
-| capacitor | 17/145 | 7-18% | 49/70 | 58-79% |
-| diode | 45/162 | 21-35% | 18/49 | 25-51% |
+| capacitor | 13/145 | 5-15% | 54/70 | 66-85% |
+| diode | 45/162 | 21-35% | 43/49 | 76-94% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
 | led | 0/168 | 0-2% | 0/26 | 0-13% |
-| logic | 0/164 | 0-2% | 86/112 | 68-84% |
-| memory | 43/151 | 22-36% | 23/47 | 35-63% |
-| mosfet | 5/171 | 1-7% | 7/42 | 8-31% |
-| opamp | 0/206 | 0-2% | 39/148 | 20-34% |
-| resistor | 6/206 | 1-6% | 30/93 | 24-42% |
-| transistor | 34/217 | 11-21% | 59/82 | 61-81% |
-| voltage_regulator | 0/238 | 0-2% | 36/87 | 32-52% |
+| logic | 0/164 | 0-2% | 96/112 | 78-91% |
+| memory | 43/151 | 22-36% | 38/47 | 67-90% |
+| mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
+| opamp | 0/206 | 0-2% | 72/148 | 41-57% |
+| resistor | 6/206 | 1-6% | 50/93 | 44-64% |
+| transistor | 34/217 | 11-21% | 67/82 | 72-89% |
+| voltage_regulator | 0/238 | 0-2% | 71/87 | 72-88% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
 | xvendor-logic | 0/4 | 0-49% | 11/32 | 20-52% |
 | xvendor-mosfet | 0/0 | n/a | 0/1 | 0-79% |
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 151/2319 | 6-8% | 364/872 | 39-45% |
-| **ALL excluding easy-* and xvendor-*** | 150/1828 | 7-10% | 347/756 | 42-49% |
+| **ALL** | 147/2319 | 5-7% | 546/872 | 59-66% |
+| **ALL excluding easy-* and xvendor-*** | 146/1828 | 7-9% | 529/756 | 67-73% |
 
 ## Exceptions thrown by the library
 

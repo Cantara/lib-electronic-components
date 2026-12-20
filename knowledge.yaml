@@ -48,6 +48,13 @@ units:
     intent: "How is a part number normalised, stripped of package suffixes, and compared for equivalence?"
     description: "MPNUtils: normalize, stripPackageSuffix, getSearchVariations, isEquivalentMPN, type detection entry points."
     audience: [developer, agent]
+  - id: packaging-suffix-rules
+    name: Packaging suffix rules
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/PackagingRules.java
+    intent: "Which packaging, reel-size and lead-finish suffixes are dropped before two part numbers are compared, which manufacturer document lists each code, and how is a rule bound to its own device family?"
+    description: "PackagingSuffix.base applies PackagingSuffix.RULES (the original onsemi, ST, Vishay, TI tables), PackagingRules (onsemi, Diodes Inc, ST, Microchip, GigaDevice, Vishay, Infineon, TI, KEMET, AVX, one rule per vendor family and device pattern, URL beside each) and the generated ti-orderable-packaging.tsv (TI Package Option Addendum rows). MPNUtils.calculateSimilarity answers 1.0 for a pair that differs only in such a suffix."
+    audience: [developer, agent]
   - id: type-detection-tie-break
     name: Type detection tie-break
     type: knowledge

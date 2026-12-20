@@ -42,7 +42,9 @@ public class ResistorSimilarityCalculator implements ComponentSimilarityCalculat
 
         logger.debug("Comparing resistors: {} and {}", mpn1, mpn2);
 
-        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+        // The same part number after documented packaging suffixes is the same part. The decoder still reads the
+        // full strings, because several vendors put the packaging code inside the number it decodes.
+        if (GatedSpecScore.sameText(PackagingSuffix.base(mpn1), PackagingSuffix.base(mpn2))) {
             return GatedSpecScore.SAME_PART;
         }
 

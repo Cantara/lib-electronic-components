@@ -21,7 +21,7 @@ Guidance for working with `OpAmpSimilarityCalculator` and `OpAmpPartNumberDecode
   function (channel count) CRITICAL, inputType HIGH, supplyRange HIGH (candidate covers original), temperature HIGH
   (same range), package MEDIUM. Held at 0.74: different package, series, version letters, qualification letter, or
   gain-bandwidth more than a factor 2 apart. Two undecoded op-amps: `UndecodedPartScore` (at most 0.4).
-- `PackagingSuffix` drops TI `E4`/`G4` only for orderables whose two table rows are identical (rules cite the document).
+- `PackagingSuffix` drops TI `E4`/`G4` only for orderables whose two table rows are identical (rules cite the document). Op-amps outside the decoder tables (LM339, LM2901, LM311, TLV906x, MC33078/9, LM393 family, MCP600x `T`) are covered by `PackagingRules` and the generated `ti-orderable-packaging.tsv`; the op-amp families the decoder already carries (LM358/324, TL07x/08x, NE553x, LMV3xx, OP07) are deliberately NOT in the generated table, because dropping R/T would leave an orderable the decoder does not know.
 - `OpAmpCharacteristics` is deprecated; it only delegates.
 
 ## Results to expect

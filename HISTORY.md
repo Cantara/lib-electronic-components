@@ -65,6 +65,32 @@ read from (several are distributor mirrors of the vendor document; the class say
 - Open: the type detector returns null for many of these part numbers (RK73H, MCR, RMCF, WR, RMC, TNPW, PTN, RG, TDK C1608, AVX
   0603, 293D, 592D, Nichicon UWT/UHE, Chemi-con EMVE, Rubycon ZLH) and TRANSISTOR/CAPACITOR for RN73H and MRS, so
   `MPNUtils.calculateSimilarity` still answers 0.0 for them; the decoders work when called through the calculators.
+### Packaging suffix tables from manufacturers' ordering documents (behaviour change, step/pkg-tables)
+
+`PackagingSuffix` had a few dozen rules, so most documented packaging-only pairs (reel, tube, ammo, Pb-free, lead
+finish, tape width) scored as mismatches after "unknown is a mismatch". New `PackagingRules` (one `Rule` per vendor
+family and device pattern, URL beside each, no capturing groups) and a generated `ti-orderable-packaging.tsv` (TI Package
+Option Addendum rows: same package, pins, RoHS and temperature, only carrier or lead finish differ). Documents were fetched
+as PDF from the manufacturer sites (onsemi, Diodes Inc, ST, Microchip, TI, Vishay, Infineon, KEMET, Kyocera AVX; GigaDevice
+through the espruino.com mirror; Vishay PTN through the CERN component archive). Vendors covered: onsemi (TIP12x, MMSZ4xxx,
+BZX84, BAS16L, MMBZ52xxB, 1N53xxB, MC74 logic, MC14xxxB, MC33078/9, LM393 family, MC78M/L, LM2931), Diodes Inc (-7/-13 reel
+size with optional -F on DM*, BSS, 2N7002, MMBT; 1N4148/1N4448 -A/-T), ST (STTH1L06 RL, M24C64/M24256 T and P/G),
+Microchip (T before the temperature range: MCP600x, 93xx46), GigaDevice GD25Q64C (R/T/Y), Vishay (PbF-BE3, T1-E3/GE3, PTN
+T0..TF), Infineon IRLML2502, TI (CSD25402Q3A T, TLV755P R/T, TPS5430/31 R, X on LM2576/LM2937/LM2940/LM1117, generated
+E4/G4/R/T/96 for the logic and op-amp datasheets), KEMET T491 7280, AVX TPS R/S and X7R 2/4. `PackagingSuffix.base` gets an
+optional `tail` (a code inside the part number, before a fixed ending), is public, and `MPNUtils.calculateSimilarity`
+answers 1.0 before type detection for a pair whose documented bases are equal (TIP120, SN74*, TLV755 and others have no
+detected type, so every such pair scored 0.0). The logic, resistor and capacitor calculators now apply `base` like the others.
+
+- **Left out on purpose:** ST L79 `-DG` (dual-gauge lead frame, a package variant), onsemi BS170 `-D26Z/-D27Z/-D74Z/-D75Z`
+  (straight bulk against formed leads, and the table does not say how D74Z differs from D75Z), ST M74HC `M1R`/`RM13TR`
+  (two unrelated schemes), the op-amp families already in the decoder tables (LM358/324, TL07x/08x, NE553x, LMV3xx, OP07), TI
+  rows that are Obsolete, Vishay SiHF530-GE3 against IRF530PbF (two part families), passives with packaging in the middle
+  of the code that were not read (Yageo AC/RL, Kamaya RMC, Walsin WR, Vishay MRS), Cree/Broadcom/Vishay LED mechanical options.
+- **Ambiguity:** `-7`/`-13` (Diodes reel size, Diotec voltage code), `-A`/`-T` (Diodes 1N4148, not Vishay), `T` (Microchip
+  tape and reel, TI small reel, but ST M24 `T` only after the temperature digit) and `R` (TI large reel, Microchip pinout
+  variant `MCP6001RT`, GigaDevice reel): every rule is bound to its device pattern and a hostile guard in
+  `PackagingSuffixTableTest` covers each.
 
 ### Voltage regulator decoder and calculator on GatedSpecScore (behaviour change, S14)
 

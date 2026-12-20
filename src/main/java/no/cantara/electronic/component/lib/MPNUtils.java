@@ -108,6 +108,14 @@ public class MPNUtils {
             return 1.0;
         }
 
+        // Two part numbers that differ only in a packaging suffix a manufacturer ordering document lists (see
+        // PackagingSuffix) are one device, whether or not the library can detect the type of the family.
+        String base1 = PackagingSuffix.base(mpn1);
+        String base2 = PackagingSuffix.base(mpn2);
+        if ((!base1.equals(mpn1) || !base2.equals(mpn2)) && base1.equalsIgnoreCase(base2)) {
+            return 1.0;
+        }
+
         ComponentType type1 = ComponentTypeDetector.determineComponentType(mpn1);
         ComponentType type2 = ComponentTypeDetector.determineComponentType(mpn2);
 

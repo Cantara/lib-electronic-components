@@ -22,8 +22,8 @@ Guidance for working with `DiodeSimilarityCalculator` in the lib-electronic-comp
 `DiodeSimilarityCalculator.calculateSimilarity(original, candidate, registry)` answers "can the candidate replace the
 original". It is not symmetric.
 
-0. Shared rules first: a packaging suffix listed in `PackagingSuffix` (cited ordering tables only) is dropped from both
-   part numbers; the same text (ignoring case and blanks) is 1.0 (`GatedSpecScore.sameText`).
+0. Shared rules first: a packaging suffix listed in `PackagingSuffix` / `PackagingRules` (cited ordering tables only; onsemi `T1G`/`T3G`, `LT1G`/`LT3G`, `BRLG`, Diodes `-A`/`-T`, ST `RL`) is dropped from both
+   part numbers (`MPNUtils.calculateSimilarity` also answers 1.0 for a pair that differs only in such a suffix, even when no type is detected); the same text (ignoring case and blanks) is 1.0 (`GatedSpecScore.sameText`).
 1. `DiodePartNumberDecoder.decode` reads function, voltage, current (zener: power) and package from each part number.
    It only knows type numbers and ordering suffixes that a manufacturer document lists; each table in the class cites
    its document. Anything else is `Decoded.EMPTY`: no guess, no default.

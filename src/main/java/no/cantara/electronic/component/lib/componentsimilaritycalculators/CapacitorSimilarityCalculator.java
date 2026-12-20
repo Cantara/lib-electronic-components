@@ -39,6 +39,9 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
             return 0.0;
         }
 
+        mpn1 = PackagingSuffix.base(mpn1);
+        mpn2 = PackagingSuffix.base(mpn2);
+
         logger.debug("Comparing capacitors: {} and {}", mpn1, mpn2);
 
         if (GatedSpecScore.sameText(mpn1, mpn2)) {
