@@ -228,6 +228,9 @@ class PartFamilyTypesTest {
         detector(ComponentType.LED_SMD_KINGBRIGHT, "APT2012SURCK", "APT1608SYCK", "APT3216SECK");
         detector(ComponentType.LED, "HLMP-1700", "HLMP-4700", "HLMP-K150", "HSMH-C170", "HSMS-C170", "HSMG-C170",
                 "VLMS3100", "VLMB1300", "VLMW1300", "TLCR5800", "TLHR5400", "TLHG5400", "19-217/GHC-YR1S2/3T");
+        // Broadcom HSMx-A10x and ASMT-UxB4 (numbering systems), Cree XLamp XP-E2 / XP-G3 / XM-L2 order codes
+        detector(ComponentType.LED, "HSMC-A100-Q00J1", "HSMJ-A100-T40J1", "HSMN-A100-S4YJ1", "ASMT-UAB4-YU4C2",
+                "XPEBWT-L1-0000-00K51", "XPEBRD-L1-0000-00502", "XPGDWT-B1-0000-00NDT", "XMLBWT-00-0000-0000U4051");
         detector(ComponentType.LED_SMD_OSRAM, "LG M676-N2Q1-24", "LP M676-K2M1-25", "LGM676");
         detector(ComponentType.LED_SMD_LITEON, "LTST-C150KGKT", "LTST-S270KGKT", "LTST-C190KRKT");
         detector(ComponentType.LED_ROHM, "SML-D12U1WT86", "SML-D12Y1WT86", "SML-D12M8WT86");
@@ -244,7 +247,7 @@ class PartFamilyTypesTest {
         // HSMS-2820 / HSMP-3820 are Schottky and PIN diodes: a digit after the dash, not claimed as LEDs
         for (String mpn : new String[]{"HSMS-2820", "HSMP-3820", "HSMZ-C170", "HLMP", "HLMP-17", "VLM", "VLM3100",
                 "VLMS31", "TLC555", "TLC2272", "TLCR58", "TLH", "TLV431", "LM M676", "LGX M676", "LG M677", "LTST",
-                "LTST-", "19-216/GHC", "SML-D", "SML-D13U1WT86", "C503", "WP7113", "WP", "APT", "APT9999SURCK"}) {
+                "LTST-", "ASMT-URB4", "XPEBWT-L1", "XPEBWT-L1-0000", "XMLBWT-00-0000-0000U", "19-216/GHC", "SML-D", "SML-D13U1WT86", "C503", "WP7113", "WP", "APT", "APT9999SURCK"}) {
             assertNull(PartFamilyTypes.ruleFor(mpn), mpn);
         }
         assertNotEquals(ComponentType.LED, ComponentTypeDetector.determineComponentType("HSMS-2820"));

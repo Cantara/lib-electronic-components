@@ -79,9 +79,15 @@ public class LEDSimilarityCalculator implements ComponentSimilarityCalculator {
         boolean both = !a.isEmpty() && !b.isEmpty();
 
         GatedSpecScore score = new GatedSpecScore(metadata.getDefaultProfile());
-        // Colour family: the colour word plus the dominant wavelength window.
-        boolean sameColour = both && a.colour().get() == b.colour().get()
-                && Math.abs(a.dominantNm().getAsDouble() - b.dominantNm().getAsDouble()) <= WAVELENGTH_WINDOW_NM;
+        // Colour family: the colour word, the dominant wavelength window when both parts state one (a part that states
+        // one while the other does not is a mismatch) and, for white, the same nominal CCT.
+        boolean nmBoth = both && a.dominantNm().isPresent() && b.dominantNm().isPresent();
+        boolean nmOne = both && a.dominantNm().isPresent() != b.dominantNm().isPresent();
+        boolean cctBoth = both && a.cctK().isPresent() && b.cctK().isPresent();
+        boolean cctOne = both && a.cctK().isPresent() != b.cctK().isPresent();
+        boolean sameColour = both && a.colour().get() == b.colour().get() && !nmOne && !cctOne
+                && (!nmBoth || Math.abs(a.dominantNm().getAsDouble() - b.dominantNm().getAsDouble()) <= WAVELENGTH_WINDOW_NM)
+                && (!cctBoth || a.cctK().getAsDouble() == b.cctK().getAsDouble());
         score.add(metadata.getSpecConfig("color"),
                 both ? new SpecValue<>(a.colour().get().name(), SpecUnit.NONE) : null,
                 both ? new SpecValue<>(sameColour ? a.colour().get().name() : b.colour().get().name() + "/other",
@@ -118,9 +124,15 @@ public class LEDSimilarityCalculator implements ComponentSimilarityCalculator {
         }
         // Not stated interchangeable by any document: another manufacturer, lens / chip material / bin selection,
         // another reverse-voltage behaviour. The metadata rules alone would let these through.
-        score.holdBelowMinimumIf(intensityDirectionFails);
-        score.holdBelowMinimumIf(both && !a.vendor().equals(b.vendor()));
-        score.holdBelowMinimumIf(both && !a.variant().equals(b.variant()));
+        // colour rendering: the replacement must guarantee at least the original's minimum CRI
+        boolean criFails = both && (a.criMin().isPresent() != b.criMin().isPresent()
+                || (a.criMin().isPresent() && b.criMin().getAsDouble() < a.criMin().getAsDouble()));
+        score.holdBelowMinimumIf(intensityDirectionFails || criFails);
+        // Parts of different manufacturers are accepted only when both are fully described by the specs compared above
+        // (no lens, chip-material or bin-selection variant on either side); within one manufacturer variants must agree.
+        boolean sameVendor = both && a.vendor().equals(b.vendor());
+        score.holdBelowMinimumIf(both && !sameVendor && (a.variant().isPresent() || b.variant().isPresent()));
+        score.holdBelowMinimumIf(sameVendor && !a.variant().equals(b.variant()));
         double similarity = score.result();
         logger.debug("Final similarity: {}", similarity);
         return similarity;

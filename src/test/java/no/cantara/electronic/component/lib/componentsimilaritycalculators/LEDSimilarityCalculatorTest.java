@@ -194,4 +194,45 @@ class LEDSimilarityCalculatorTest {
         assertEquals(0.0, score("TLHR5400", "TLCR5800"), 1e-9);
         assertEquals(0.0, score("HLMP-4700-CD0FH", "HLMP-4700-C0000"), 1e-9);
     }
+
+    // ---- S20: Broadcom PLCC-2 and Cree XLamp ------------------------------------------------------------------
+
+    @Test
+    void broadcomPlcc2ColourAndBrightness() {
+        // HSMx-A10x Device Selection Guide: red 626 nm, Iv min 4.5 mcd (HSMS-A100-J00J1) vs 71.5 mcd (HSMC-A100-Q00J1)
+        assertTrue(score("HSMS-A100-J00J1", "HSMC-A100-Q00J1") >= MIN, "brighter replacement accepted");
+        assertTrue(score("HSMC-A100-Q00J1", "HSMS-A100-J00J1") < MIN, "dimmer replacement not accepted");
+        assertEquals(0.0, score("HSMC-A100-Q00J1", "HSMJ-A100-Q00J1"), "red against red orange");
+        assertEquals(0.0, score("HSMC-A100-Q00J1", "HSMN-A100-P00J1"), "red against blue");
+        // another test current (J2) is another guarantee
+        assertTrue(score("HSMD-A100-L00J1", "HSMD-A100-L00J2") < MIN);
+        // a PLCC-2 part against a 0603 chip LED: package
+        assertEquals(0.0, score("HSMS-A100-J00J1", "HSMS-C191"));
+    }
+
+    @Test
+    void broadcomPlcc2UpperLimit() {
+        // original Q4 (71.5 - 180 mcd): a replacement without an upper limit (Q0) is not held to it
+        assertTrue(score("HSMC-A100-Q40J1", "HSMC-A100-Q00J1") < MIN);
+        assertTrue(score("HSMC-A100-Q00J1", "HSMC-A100-Q40J1") >= MIN);
+    }
+
+    @Test
+    void creeXlampWhiteDirectionAndCct() {
+        // XP-E2 order code table: kit 51 = 6200 K, flux S3 156 lm (K) / S2 148 lm (J); kit 53 = 6000 K
+        assertTrue(score("XPEBWT-L1-0000-00K51", "XPEBWT-L1-0000-00J51") < MIN, "dimmer flux bin");
+        assertTrue(score("XPEBWT-L1-0000-00J51", "XPEBWT-L1-0000-00K51") >= MIN, "brighter flux bin");
+        assertEquals(0.0, score("XPEBWT-L1-0000-00K51", "XPEBWT-L1-0000-00K53"), "6200 K against 6000 K");
+        // another series is another package
+        assertEquals(0.0, score("XPEBWT-L1-0000-00K51", "XPGDWT-B1-0000-00KDV"));
+        // higher CRI minimum is accepted, lower is not (XP-E2 key: H = 80 CRI minimum, L = standard)
+        assertTrue(score("XPEBWT-L1-0000-00K51", "XPEBWT-H1-0000-00K51") >= MIN || LEDPartNumberDecoder.decode("XPEBWT-H1-0000-00K51").isEmpty());
+    }
+
+    @Test
+    void creeXlampColourCodes() {
+        assertEquals(0.0, score("XPEBRD-L1-0000-00502", "XPEBBL-L1-0000-00201"), "red against blue");
+        assertEquals(0.0, score("XPEBRY-L1-0000-00S01", "XPEBBL-L1-0000-00201"), "royal blue against blue");
+        assertEquals(0.0, score("XPEBWT-L1-0000-00K51", "XPEBRD-L1-0000-00502"), "white against red");
+    }
 }

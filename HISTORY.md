@@ -11,6 +11,21 @@ Chronological timeline of major milestones, PRs, and learnings for the lib-elect
 
 ## December 2026
 
+### LED decoder widened: Broadcom PLCC-2 keys and Cree XLamp order codes, cross-vendor LED scoring (behaviour change, step/led-2)
+
+- **New readable families.** Broadcom HSMx-A10x PLCC-2 (part numbering system of AV02-0198EN: chip colour, minimum intensity
+  bin, number of bins, colour bin selection, test current), Broadcom ASMT-UxB4 PLCC-2 (DS101 numbering), Cree XLamp XP-E2, XP-G3
+  and XM-L2 white order codes (CCT, minimum flux, CRI minimum from the order-code tables and format keys of CLD-DS56, CLD-DS139,
+  CLD-DS61), Cree XP-E2 colour order codes, Everlight 17-21SYGC/S530-E2/TR8. Not read: Wurth WL-S*, Lite-On LTST (host refuses
+  automated requests), Osram LS/LO/LY, Lumileds, Samsung, Nichia, Seoul (no reachable numbering document), Kingbright beyond the old tables.
+- **Calculator.** Wavelength window only when both parts state a wavelength (one stating, one not: mismatch); white parts need the
+  same nominal CCT and the replacement must guarantee at least the original's CRI minimum; parts of different manufacturers are no
+  longer blocked by the vendor, only by a lens, chip-material or bin-selection variant on either side.
+- **Detection.** `PartFamilyTypes` rules for HSMx-A10x, ASMT-UxB4, XPEB, XPGD and XMLB order codes, each citing its document.
+- **Truth set.** 100 dev rows (Broadcom and Cree data sheets, labels from the documents) and 43 held-out rows from the Broadcom LED
+  Selection Guide (AV00-0244EN), a document no decoder table was built from. Held-out EQUIVALENT rows: none new, no document states
+  two of these parts interchangeable; Cree same-CCT, same-flux pairs are marked spec-derived in the dev set.
+
 ### Calculator fixes from the truth set: MRS values, PTN termination, hFE groups, C503B rows (behaviour change, step/fix-calc-errors)
 
 - **Resistor value is exact.** `ResistorSimilarityCalculator` returns 0.0 when both part numbers decode a value and the values differ.

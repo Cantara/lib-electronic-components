@@ -106,4 +106,93 @@ class LEDPartNumberDecoderTest {
     void unknownIsEmpty(String mpn) {
         assertTrue(LEDPartNumberDecoder.decode(mpn).isEmpty(), mpn);
     }
+
+    // ---- LED widening (S20): Broadcom PLCC-2 keys and Cree XLamp order codes --------------------------------------
+
+    @Test
+    void broadcomHsmA10x() {
+        // https://docs.broadcom.com/doc/HSMx-A10x-xxxxx-PLCC-2-SMT-LED-Indicator-DS : Device Selection Guide
+        Decoded d = LEDPartNumberDecoder.decode("HSMC-A100-Q00J1");
+        assertEquals(ColourClass.RED, d.colour().get());
+        assertEquals(626, d.dominantNm().getAsDouble());
+        assertEquals(120, d.viewingAngleDeg().getAsDouble());
+        assertEquals(71.5, d.minIvMcd().getAsDouble());
+        assertTrue(d.maxIvMcd().isEmpty(), "x6 = 0 is the full distribution");
+        assertEquals("PLCC-2", d.packageName().get());
+        // x6 = 4: 4 half bins from Q1 (71.5 - 180 mcd in the guide)
+        d = LEDPartNumberDecoder.decode("HSMC-A100-Q40J1");
+        assertEquals(71.5, d.minIvMcd().getAsDouble());
+        assertEquals(180, d.maxIvMcd().getAsDouble());
+        // x6 = 8: 4 half bins from R2, x7 = W colour bins C and D only (guide: 140 - 355 mcd)
+        d = LEDPartNumberDecoder.decode("HSMA-A101-R8WJ1");
+        assertEquals(ColourClass.AMBER, d.colour().get());
+        assertEquals(140, d.minIvMcd().getAsDouble());
+        assertEquals(355, d.maxIvMcd().getAsDouble());
+        assertTrue(d.variant().isPresent());
+        // J2 = 10 mA test current is a different guarantee
+        assertEquals("10 mA test current", LEDPartNumberDecoder.decode("HSMD-A100-L00J2").variant().get());
+        assertEquals(ColourClass.BLUE, LEDPartNumberDecoder.decode("HSMN-A100-S4YJ1").colour().get());
+        assertEquals(ColourClass.RED_ORANGE, LEDPartNumberDecoder.decode("HSMJ-A100-T40J1").colour().get());
+    }
+
+    @Test
+    void broadcomHsmGreenLettersNeedAColourBinSelection() {
+        // the sheet lists HSMG/HSME as yellow green (bins E-H) and as emerald green (bins A-D): only x7 tells
+        assertEquals(ColourClass.PURE_GREEN, LEDPartNumberDecoder.decode("HSMG-A100-H01J1").colour().get());
+        assertEquals(ColourClass.YELLOW_GREEN, LEDPartNumberDecoder.decode("HSMG-A100-J02J1").colour().get());
+        assertTrue(LEDPartNumberDecoder.decode("HSMG-A100-J00J1").isEmpty());
+        assertTrue(LEDPartNumberDecoder.decode("HSME-A100-L03J1").isEmpty(), "x7 = 3 spans bins B-E");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"HSMC-A100-Q10J1", "HSMC-A100-A00J1", "HSMC-A200-Q00J1", "HSMC-A100-Q00J3", "HSMX-A100-Q00J1",
+            "HSMC-A100-Q00", "ASMT-URB4-PU802", "ASMT-URB4-YU102", "ASMT-UXB4-YU802", "ASMT-URB4-YA802"})
+    void broadcomPlcc2UnknownKeys(String mpn) {
+        assertTrue(LEDPartNumberDecoder.decode(mpn).isEmpty(), mpn);
+    }
+
+    @Test
+    void broadcomAsmtUxB4() {
+        // https://docs.broadcom.com/doc/ASMT-UxB4-Yxxxx-DS : Device Selection Guide
+        Decoded d = LEDPartNumberDecoder.decode("ASMT-UAB4-YU4C2");
+        assertEquals(ColourClass.AMBER, d.colour().get());
+        assertEquals(450, d.minIvMcd().getAsDouble());
+        assertEquals(1125, d.maxIvMcd().getAsDouble());
+        d = LEDPartNumberDecoder.decode("ASMT-URB4-YV302");
+        assertEquals(715, d.minIvMcd().getAsDouble());
+        assertEquals(1400, d.maxIvMcd().getAsDouble());
+        assertTrue(d.dominantNm().isEmpty(), "the sheet gives no red colour bins");
+        assertEquals(ColourClass.RED_ORANGE, LEDPartNumberDecoder.decode("ASMT-UHB4-YU802").colour().get());
+    }
+
+    @Test
+    void creeXlampWhite() {
+        // https://downloads.cree-led.com/files/ds/x/XLamp-XPE2.pdf : order code XPEBWT-L1-0000-00K51, flux code S3, 156 lm, kit 51 = 6200 K
+        Decoded d = LEDPartNumberDecoder.decode("XPEBWT-L1-0000-00K51");
+        assertEquals(ColourClass.WHITE, d.colour().get());
+        assertEquals(6200, d.cctK().getAsDouble());
+        assertEquals(156, d.minIvMcd().getAsDouble());
+        assertEquals(110, d.viewingAngleDeg().getAsDouble());
+        assertEquals(0, d.criMin().getAsDouble());
+        // https://downloads.cree-led.com/files/ds/x/XLamp-XML2.pdf : XMLBWT-00-0000-0000U4051, U4 = 340 lm, kit 051 = 6200 K
+        d = LEDPartNumberDecoder.decode("XMLBWT-00-0000-0000U4051");
+        assertEquals(6200, d.cctK().getAsDouble());
+        assertEquals(340, d.minIvMcd().getAsDouble());
+        assertEquals(120, d.viewingAngleDeg().getAsDouble());
+        // https://downloads.cree-led.com/files/ds/x/XLamp-XPG3.pdf : XPGDWT-B1-0000-00NDT, 70 CRI minimum, kit DT = 7000 K
+        d = LEDPartNumberDecoder.decode("XPGDWT-B1-0000-00NDT");
+        assertEquals(7000, d.cctK().getAsDouble());
+        assertEquals(70, d.criMin().getAsDouble());
+        assertEquals(125, d.viewingAngleDeg().getAsDouble());
+        // XP-E2 colour order codes decode to the colour of the BBL / BRD / BRY code
+        assertEquals(ColourClass.RED, LEDPartNumberDecoder.decode("XPEBRD-L1-0000-00502").colour().get());
+        assertEquals(ColourClass.ROYAL_BLUE, LEDPartNumberDecoder.decode("XPEBRY-L1-0000-00S01").colour().get());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"XPEBWT-L1-0000-00K99", "XPEBWT-X1-0000-00K51", "XPEBWT-L1-0000-00ZZZ", "XPEBBL-L1-0000-00ZZ9",
+            "XPEWT-L1-0000-00K51", "XMLBWT-00-0000-0000U4999", "XPGDWT-B1-0000-00NDT1", "XPEBWT-L1-0000"})
+    void creeXlampUnlistedCodes(String mpn) {
+        assertTrue(LEDPartNumberDecoder.decode(mpn).isEmpty(), mpn);
+    }
 }

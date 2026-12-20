@@ -36,8 +36,16 @@ intensity bin tables); Vishay VLMx1300 and TLCR5800/TLCY5800 (parts tables); Cre
 bases, last digit 1 bulk / 2 ammo); Osram LG M676 and LP M676 (ordering information, brightness groups); Rohm
 SML-D12Y3W/FW; Everlight 19-217/BHC-ZL1M2RY/3T.
 
-Not decoded (score as undecoded): Lite-On LTST-C150/170/190, Vishay TLH.54 (TLHR5400 ...), Osram LS/LT/LW T676,
-Kingbright APTL3216, WP7113 parts not in a read datasheet, Cree XP/CLV, Lumileds, Samsung, Nichia.
+Widened (S20, step/led-2), key based: Broadcom HSMx-A10x PLCC-2 (AV02-0198EN numbering: x1 colour, x5 min bin, x6 number of
+bins, x7 colour bins, x8x9 test current J1 20 mA / J2 10 mA; HSMG/HSME only with a colour-bin selection that separates yellow
+green from emerald green), Broadcom ASMT-UxB4-Y (DS101), Cree XLamp XP-E2 / XP-G3 / XM-L2 white (order-code tables: CCT from the
+chromaticity kit, minimum flux in lm carried in the min-intensity field, CRI minimum from the format key) and XP-E2 colour codes,
+Everlight 17-21SYGC/S530-E2/TR8. White parts need the same nominal CCT; CRI minimum is directional; wavelength window only when
+both parts state one. Parts of different manufacturers can match when neither has a variant.
+
+Not decoded (score as undecoded): Lite-On LTST (host refuses automated requests), Wurth WL-S* (data sheets are per part, no key),
+Vishay TLH.54 (TLHR5400 ...), Osram LS/LT/LW T676, Kingbright APTL3216, WP7113 parts not in a read datasheet, Cree CLV and XP
+colour codes other than XP-E2, Lumileds, Samsung, Nichia, Seoul, ASMT-U..-P... (selection guide prints P where the data sheet key has Y).
 Add a family only after reading its document; put the URL next to the table and add a decoder test.
 
 ## Packaging codes (`PackagingSuffix`)
@@ -48,9 +56,7 @@ angle options stay part of the part number (lead form).
 
 ## Gotchas
 
-- The detector gives a type only to the Kingbright WP7113 and WP710A10 families; the other families are decoded and
-  scored by the calculator but `MPNUtils.calculateSimilarity` answers 0.0 for them until detection patterns exist.
-  C503B is detected as a TDK capacitor.
+- Every decoded family has a `PartFamilyTypes` rule citing its document; a family without a document gets no rule.
 - The old equivalence groups (TLHR5400/5401, LG R971, LM301B, LW E67C, NCSW170, L130, XPERED) and the old 0.9 boost
   for "same family" are gone: no document lists them as interchangeable.
 - Truth labels are symmetric, the library is directional: put the dimmer part second in a NOT_EQUIVALENT intensity row.

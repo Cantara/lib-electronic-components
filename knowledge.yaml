@@ -146,6 +146,13 @@ units:
     intent: "How are pitch, pin count, rows, mounting type, gender, orientation and plating read from a connector part number, which series are decoded from which document, and what comes back for anything else?"
     description: "TE Buchanan and AMP CT (position rule from the TE product pages), Samtec TSW/SSW key, JST XH/PH/SH/GH/ZH series tables, Harwin M20-999, with the cited document URLs; the Javadoc lists what is not decoded (Molex, Amphenol, Wuerth)."
     audience: [developer, agent]
+  - id: led-decoder-broadcom-plcc2-cree-xlamp
+    name: LED decoder keys (Broadcom PLCC-2, Cree XLamp)
+    type: knowledge
+    path: src/main/java/no/cantara/electronic/component/lib/componentsimilaritycalculators/BroadcomPlcc2.java
+    intent: "How are Broadcom HSMx-A10x and ASMT-UxB4 part numbers and Cree XP-E2, XP-G3 and XM-L2 order codes read into colour, CCT, CRI minimum, flux or intensity bins, and why are unlisted codes unknown?"
+    description: "Key-based decoders from the Broadcom part numbering systems and the Cree order-code tables (CreeXLampCodes.java is generated from the data-sheet tables); the cited document URLs are in the Javadoc."
+    audience: [developer, agent]
   - id: similarity-scoring
     name: Gated similarity scoring
     type: knowledge

@@ -286,11 +286,11 @@ Corpus: `golden/corpus-mpns.txt`, 6733 part numbers. This counts what the librar
 
 ## Detected type: `ComponentTypeDetector.determineComponentType`
 
-No type: 1558/6733 (23.1%).
+No type: 1554/6733 (23.1%).
 
 | type | MPNs | share |
 |---|---|---|
-| (none) | 1558 | 23.1% |
+| (none) | 1554 | 23.1% |
 | IC | 621 | 9.2% |
 | CAPACITOR_CERAMIC_MURATA | 266 | 4.0% |
 | VOLTAGE_REGULATOR | 250 | 3.7% |
@@ -328,13 +328,13 @@ No type: 1558/6733 (23.1%).
 | CONNECTOR_JAE | 33 | 0.5% |
 | LED_HIGHPOWER_LUMILEDS | 33 | 0.5% |
 | MEMORY | 32 | 0.5% |
+| CONNECTOR_JST | 31 | 0.5% |
 | OPTOCOUPLER_TOSHIBA | 29 | 0.4% |
 | TRANSISTOR_VISHAY | 28 | 0.4% |
 | VOLTAGE_REGULATOR_LINEAR_TI | 28 | 0.4% |
 | ACCELEROMETER | 27 | 0.4% |
 | CAPACITOR_TANTALUM_KEMET | 27 | 0.4% |
 | CONNECTOR_JINLING | 27 | 0.4% |
-| CONNECTOR_JST | 27 | 0.4% |
 | OPAMP_TI | 26 | 0.4% |
 | POWER_SUPPLY_AC_DC_MEANWELL | 26 | 0.4% |
 | MICROCONTROLLER_ATMEL | 25 | 0.4% |
