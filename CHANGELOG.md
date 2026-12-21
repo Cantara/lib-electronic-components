@@ -8,6 +8,42 @@ For detailed technical notes, implementation patterns, bug analyses, and learnin
 
 ## [Unreleased]
 
+Fixes from the independent review of the 26.12.20 tag (PRs #217 to #221). Every fix has a test and, where scores changed, the changed golden-master rows were inspected one by one; the PR bodies list them. Maven was not run by the author; the CI result of each PR is the check. Several fixes make scores lower or stricter, so consumer tests that pin the old scores can fail (see Migration).
+
+### Fixed
+
+- **Capacitors (#221).** Two different decoded capacitances are different parts (0.0, as for resistors). A replacement rated below the original's voltage is held at 0.74 (500 V to 450 V scored 0.95). Samsung CL, Kyocera AVX MLCC (including X7R with packaging digits) and Vishay 293D are now decoded in the similarity path; before, the packaging base was stripped before decoding, so GRM188R71H104KA01D vs CL10B104KB8NNNC scored 0.0 and now scores 1.0 (same 100 nF, 50 V, X7R, 0603 part).
+- **Logic, regulators, op-amps (#220).** The logic decoder no longer truncates long function numbers (SN74ABT162244 vs 162245 and MC74HC4051 vs 4053 scored 0.74). LM2940IMP and LM2937IMP (SOT-223) decode -40..85 C as TI states. Regulator families with an ordering table decode only the names the table prints; unlisted grade/package/voltage combinations are unknown. LM1117, AMS1117 and LD1117 are separate series (cross-vendor pairs scored 1.000, now held at 0.74). The LM158/258/358 and LM124/224/324 input stage is no longer taken from ST datasheets. An op-amp bare device name against an orderable is held below the minimum (was 0.939).
+- **Resistors, diodes, transistors, entry point (#219).** Zener tolerance grade is compared directionally (looser does not replace tighter); the bare 1N52xx number no longer decodes. BAT42 and BAT43 are held at 0.74 both ways. TO-92 lead order, hFE scheme across type numbers and the low-noise class gate transistor replacement (held at 0.74); TIP29 to TIP42 are typed as transistors. Vishay CRCW decodes the TCR letter and only the tails of doc 20035; Panasonic ERJ decodes only the series the two cited documents explain; EIA multiplier digits above 6 decode empty; 0 ohm has no tolerance. Walsin WR J (AEC-Q200) is no longer a packaging code. `MPNUtils.calculateSimilarity` trims, scores the same text ignoring case 1.0, scores blank input 0.0 and caps pairs reduced to a base by packaging rules of two different manufacturers at 0.74. The 78xx/79xx, LM317 and 74xx type special cases claim only documented shapes.
+- **Sensors, LEDs, connectors (#218).** TMP117M (0..85 C) no longer replaces TMP117N or the plain part. Cree XLamp white parts carry the chromaticity kit and must agree; XM-L2 CRI is read from the kit number. C503B amber wavelength-bin kits and Broadcom PLCC-2 chip devices must agree. Samtec TSW: tin no longer replaces gold; -LA decodes as right angle. MPU6050/MPU6000 are no longer typed as capacitors; JST names with (LF)(SN) and LM35H/Z/T/MX are typed. The C503B rule no longer cites alldatasheet.com. `CreeXLampCodes` documents that it is a subset (588 of 816 white codes) and that its generating script is not in the repository.
+- **Pin signatures and netlist check (#217).** LM2596 fixed vs adjustable output is pin class D and NOT_PIN_COMPATIBLE. `NetlistCheck` returns UNKNOWN on the tab when the design has no tab pad and the tab functions differ. AP7311 codes without the W package letter have no pin signature. Pin rules for AP7333, MCP1700, LM1117, L78 and LM2596 accept only the voltage codes the cited documents list. SN74HC138NS and SN74HC595NS (SO-16) have signatures. Pin-compatibility rows covered by a signature went from 164 to 163 (141 to 140 agree).
+
+### Migration
+
+- Expect lower scores, not higher: unlisted regulator names, different capacitances, lower-voltage capacitors, looser zener grades, cross-vendor 1117 pairs and several transistor pairs now score 0.0 or are held at 0.74. Held-out recall for regulators may fall; it was not measured.
+- Typing TIP29 to TIP42 as transistors adds one-way "false equivalences" in the development set (transistor false equivalence at 0.75: 10/217 to 26/217, recall unchanged 67/82): a higher-voltage part replacing a lower one scores 0.986 while the symmetric labels say not equivalent, the same artefact as BD135 to BD139. On the held-out set transistor false equivalence at 0.75 went 7/82 to 11/82 with recall unchanged (aggregates only; measured against baselines taken in other worktrees, not a clean main run).
+
+### Not fixed
+
+- MCP600x accepted forms are still too broad: narrowing needs a `PackagingSuffix` change (it strips the T before decoding).
+- Wuerth/Molex 74-prefix strings (744043100 and similar) still reach the logic handler and type as IC.
+- Different Panasonic ERJ series that share size, tolerance and power rating compare equal.
+- Seven "part numbers no document lists still decode" sub-items (ASMT, HSMN colour bins, TMP117 RG4, TSW 99/201, SSW RE, Harwin finish, LG M676) and the JST circuit counts (pages return 403).
+- Molex and Amphenol are not decoded (hosts unreachable).
+
+## [26.12.21] - 2026-12-21
+
+Release 26.12.21 (tag `lib-electronics-components-26.12.21`) contains #214, #215 and #216. Published to https://mvnrepo.cantara.no/content/repositories/releases/ (not Maven Central). 26.12.20 has a concurrency bug on first use; use 26.12.21 or later.
+
+### Fixed
+
+- First concurrent use no longer throws (`ComponentManufacturer` publishes one immutable state with a single volatile write; `ManufacturerHandlerFactory.initialized` is volatile). Covered by `FreshJvmStateConcurrencyTest` (a race test: it failed on the old code on its one run, not on every run).
+- Case conversions use `Locale.ROOT` (632 calls in 143 files); under a Turkish default locale `I`/`i` no longer change meaning. `RobustnessTest` runs under tr-TR; it has not been shown to fail on the old code.
+- `MPNUtils` guards inputs longer than 128 characters (longest in the corpus is 39): similarity is 0.0, or 1.0 for identical strings. This avoids the stack overflow; the regex recursion itself is not removed.
+- A malformed row in `ti-orderable-packaging.tsv` is skipped and logged, and a missing file disables only the TI rules.
+- `module-info`: `lib.netcheck` is exported and opened to `tools.jackson.databind` (compiled with plain `javac`; Maven and jlink images were not built by the author).
+- `ManufacturerHandlerFactory` lists all 137 handler classes explicitly (no class path scan), and a test guards drift.
+
 ### Corrections (2026-12-20)
 
 Corrections to what the 26.12.20 entry and release notes say about the evaluation, from an independent review of the 26.12.20 tag. The 26.12.20 entry below is left as published; where it conflicts with this section, this section applies. The "about 51% held out" headline in the 26.12.20 entry is withdrawn as a generalisation figure: see the first two bullets. Counts were re-run on the 26.12.20 tree (hard rows, threshold 0.75, development / held-out) unless marked.
@@ -29,7 +65,7 @@ Corrections to what the 26.12.20 entry and release notes say about the evaluatio
 - The deprecated `OpAmpCharacteristics.calculateSimilarity` and `areEquivalent` no longer check that the inputs are op-amps: identical non-op-amp strings (`LM7805`/`LM7805`, `10K`/`10K`) now give 1.0 (0.0 in 26.12.0); `areEquivalent(null, null)` and `areEquivalent("LM3914", "LM3914N")` went from true to false.
 - Six consumer-pinned pairs changed between 10.7.3 and 26.12.0, not between 26.12.0 and 26.12.20, so the 26.12.20 entry does not cover them (score 10.7.3 / 26.12.0 / 26.12.20): IRF530 vs STF530 1.000 / 0.000 / 0.000; 2N2222 vs PN2222 0.900 / 0.333 / 0.333; 1N4733A vs 1N4733 1.000 / 0.000 / 0.000; W25Q32 vs W25Q64 0.934 / 0.267 / 0.267; GRM188R71H104KA93D vs C0603C104K5RACTU 0.598 / 1.000 / 1.000; CRCW060310K0FKEA vs CRCW06031K00FKEA 0.329 / 0.000 / 0.000. MOSFET, small-signal BJT, diode, memory and capacitor-cross-vendor scores changed with them.
 - Consumer tests that pin old equivalences will fail. Measured on 26.12.0 / 26.12.20: LM358N vs LM358 0.977 / 0.000 and LM358 vs MC1458 0.977 / 0.000 (both 0.977 in 10.7.3). Decide per pinned pair whether the consumer (for example elprint-commons) still wants it treated as an alternative before bumping.
-- The `netcheck` package is not exported in `module-info.java`, so modular consumers cannot compile against `NetlistCheck`, `NetlistResult`, `PadRecord` or `PinVerdict`; classpath consumers are not affected. Not yet fixed (no fix on origin/main as of 2026-12-20).
+- The `netcheck` package is not exported in `module-info.java`, so modular consumers cannot compile against `NetlistCheck`, `NetlistResult`, `PadRecord` or `PinVerdict`; classpath consumers are not affected. Fixed in 26.12.21 (`lib.netcheck` is exported and opened to `tools.jackson.databind`).
 
 ## [26.12.20] - 2026-12-20
 
