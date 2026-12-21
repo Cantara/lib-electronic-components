@@ -84,15 +84,28 @@ final class CreeXLamp {
                     }
                 }
                 default -> {
-                    // XM-L2: the colour specification position is 0 (cool white) in every listed code
+                    // XM-L2 (CLD-DS61 REV 15B, Bin and Order Code Formats SSSSCC-BD-HHHH-NNNGFFWWW): position B is 0
+                    // (cool white) in every listed code; G, the character six from the end, is the CRI specification
+                    // (0 and L none; B 70, H 80, U 90 minimum as the format section says; P is listed in the table
+                    // column headed "85 CRI Minimum").
                     if (spec != '0') {
                         return Decoded.EMPTY;
                     }
-                    if (mpn.charAt(mpn.length() - 6) != '0' && mpn.length() > 6) {
-                        variant = join(variant, "order code group " + mpn.charAt(mpn.length() - 6));
+                    switch (mpn.charAt(mpn.length() - 6)) {
+                        case '0', 'L' -> cri = 0;
+                        case 'B' -> cri = 70;
+                        case 'H' -> cri = 80;
+                        case 'P' -> cri = 85;
+                        case 'U' -> cri = 90;
+                        default -> { return Decoded.EMPTY; }
                     }
                 }
             }
+            // The chromaticity kit (the last two characters, three on the XM-L2 where they are WWW) fixes which
+            // chromaticity bins are shipped ("Shipments will always adhere to the chromaticity bin restrictions
+            // specified by the order code", Standard Chromaticity Kits tables of the three documents). Kits of
+            // different bin sets are not interchangeable, so the kit is part of the variant and must agree.
+            variant = join(variant, "chromaticity kit " + mpn.substring(mpn.length() - (xml ? 3 : 2)));
             double angle = switch (series) { case "XPE" -> 110; case "XPG" -> 125; default -> 120; };
             String pkg = switch (series) { case "XPE" -> "XLamp XP-E2"; case "XPG" -> "XLamp XP-G3"; default -> "XLamp XM-L2"; };
             return new Decoded(Optional.of(mpn), Optional.of(ColourClass.WHITE), OptionalDouble.empty(),

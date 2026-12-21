@@ -247,10 +247,15 @@ public final class LEDPartNumberDecoder {
             String[] f = row.split("\\|");
             boolean red = f[1].equals("R");
             String standoff = f[5].equals("Y") ? "with standoff" : "without standoff";
+            // The amber kits differ in their dominant-wavelength bins (the table lists A2 584 nm .. A5 596 nm for
+            // kit 025 and A3 587 nm .. A4 593 nm for kit 034 with the same angle and intensity), so the three
+            // digits of the wavelength kit are kept in the variant and must agree; the red kits all end in 0AA.
+            Optional<String> kit = red ? Optional.empty()
+                    : Optional.of("wavelength bin kit " + f[0].substring(f[0].length() - 3));
             Decoded d = new Decoded(Optional.of("C503B-" + f[0]), Optional.of(red ? ColourClass.RED : ColourClass.AMBER),
                     OptionalDouble.of(red ? 624 : 591), Optional.of("5 mm round " + standoff),
                     OptionalDouble.of(Double.parseDouble(f[2])), OptionalDouble.of(Double.parseDouble(f[3])),
-                    OptionalDouble.of(Double.parseDouble(f[4])), Optional.empty(), Optional.empty(),
+                    OptionalDouble.of(Double.parseDouble(f[4])), Optional.empty(), kit,
                     Optional.of("Cree"));
             C503B.put("C503B-" + f[0], d);
             if (alt.length() > 0) {
@@ -281,6 +286,10 @@ public final class LEDPartNumberDecoder {
             + "|G 19.1 30.7|H 30.7 49.1|I 49.1 78.5|J 78.5 125.7|K 125.7 201.1|L 201.1 289.0|M 289.0 417.0"
             + "|N 417.0 680.0|O 680.0 1100.0|P 1100.0 1800.0|Q 1800.0 2700.0|R 2700.0 4300.0|S 4300.0 6800.0"
             + "|T 6800.0 10800.0|U 10800.0 16000.0|V 16000.0 25000.0|W 25000.0 40000.0";
+
+    // Selection Guide rows of the same document that print a maximum: 4740-AB000 3.2 and 1719-ABB00 2.8 (the other
+    // two, 4700-CD0FH 4.2 and 1790-AB0FH 3.2, carry the FH option, which is not decoded).
+    private static final Map<String, Double> GUIDE_MAX = Map.of("HLMP-4740-AB000", 3.2, "HLMP-1719-ABB00", 2.8);
 
     private static double[] bin(String table, String letter) {
         for (String row : table.split("\\|")) {
@@ -327,6 +336,12 @@ public final class LEDPartNumberDecoder {
                     return Decoded.EMPTY;
                 }
                 max = hi[1];
+                // The selection guide prints a maximum for two decoded ordering rows (above the bin's upper limit, as
+                // its minimum is below the bin's lower limit); use it as the minimum already does.
+                Double guideMax = GUIDE_MAX.get(mpn);
+                if (guideMax != null) {
+                    max = guideMax;
+                }
             }
             if (m.group(4).equals("B")) {
                 variant = "colour bins 2 and 3 only";

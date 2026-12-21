@@ -10,6 +10,12 @@ package no.cantara.electronic.component.lib.componentsimilaritycalculators;
  *   <li>XP-G3: https://downloads.cree-led.com/files/ds/x/XLamp-XPG3.pdf, CLD-DS139 REV 21B</li>
  *   <li>XM-L2: https://downloads.cree-led.com/files/ds/x/XLamp-XML2.pdf, CLD-DS61 REV 15B</li>
  * </ul>
+ * <p>Completeness: the script that produced these rows is not in this repository, so the table cannot be regenerated
+ * from the tree. A later review parsed the three documents again (pdftotext -layout) and found 816 distinct white order
+ * codes against the 588 rows here (XP-G3 403, XP-E2 145, XM-L2 40); every row here was found in the documents, 228
+ * documented codes are missing, among them XM-L2 codes the PDF prints wrapped over two lines. A missing code decodes
+ * to nothing (never a guess), so such a part scores 0.0 against known parts. The table is a subset of the documents.</p>
+ *
  * Colour order codes of the XP-E2 are listed without flux: the document gives the flux in a column the text of the
  * table does not tie to the order code reliably, so the flux letter is kept as a bin code and compared for equality only.
  */

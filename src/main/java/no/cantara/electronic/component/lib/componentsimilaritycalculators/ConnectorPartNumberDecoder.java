@@ -197,7 +197,8 @@ public final class ConnectorPartNumberDecoder {
         String orientation = "straight";
         String extra = "";
         if (option != null) {
-            if (option.equals("RA") || option.equals("RE") || option.equals("NA")) {
+            // TSW page, OTHER OPTION: "-LA = -RA Option with -LL Option", so LA is a right-angle option too
+            if (option.equals("RA") || option.equals("RE") || option.equals("NA") || option.equals("LA")) {
                 orientation = "right angle";
             } else if (!option.equals("LL") && !option.equals("LC") && !option.equals("LA")) {
                 return Decoded.EMPTY; // option not in the page's other-option list
