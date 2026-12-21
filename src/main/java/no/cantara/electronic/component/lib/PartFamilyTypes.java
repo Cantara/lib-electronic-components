@@ -244,12 +244,19 @@ public final class PartFamilyTypes {
             // ROHM SML-D12 mini-mold chip LEDs: SML-D12U1WT86, SML-D12Y1WT86
             part("^SML-D12[A-Z0-9]", ComponentType.LED_ROHM,
                     "https://fscdn.rohm.com/en/products/databook/datasheet/opto/led/chip_mono/sml-d12y1wt86-e.pdf"),
-            // Cree C503B 5 mm round LEDs: C503B-RAN-CZ0Z0AA1, C503B-WAN-...
+            // Cree C503B 5 mm round LEDs, order code table of the C503B-RxS/RxN/AxS/AxN document: C503B-RAN-CZ0Z0AA1,
+            // C503B-ACS-CX0Z0251. The C503C is the same 5 mm C503 name family; no C503C document was read, it is
+            // claimed only so that it is not typed as a TDK capacitor (it is typed LED, nothing about it is decoded).
             part("^C503[BC]-[A-Z]{3}", ComponentType.LED,
-                    "https://www.alldatasheet.com/datasheet-pdf/pdf/330266/CREE/C503B-RAN.html"),
+                    "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4176/C503B-RxS_RxN_AxS_AxN_2011.pdf"),
             // --- sensors (S18): families the decoder reads, typed when the detector gave them no type ---
-            // TI LM35 orderable names with a "/" suffix (/NOPB, /LFT1, /LFT4); the names without one are typed already
+            // TI LM35 orderable names with a "/" suffix (/NOPB, /LFT1, /LFT4); the graded names without one
+            // (LM35AH, LM35CAZ, ...) are typed by the TI handler, the grade-less ones are claimed by the next rule
             part("^LM35(?:CA|A|C|D)?(?:H|Z|T|MX)/(?:NOPB|LFT1|LFT4)$", ComponentType.TEMPERATURE_SENSOR_TI,
+                    "https://www.ti.com/lit/ds/symlink/lm35.pdf"),
+            // TI LM35 orderable table (SNIS159H), grade-less rows without a suffix: LM35H, LM35Z, LM35T, LM35MX
+            // (the graded rows are typed by the TI handler: detector TEMPERATURE_SENSOR_TI, lookup TEMPERATURE_SENSOR)
+            new Rule("^LM35(?:H|Z|T|MX)$", ComponentType.TEMPERATURE_SENSOR_TI, ComponentType.TEMPERATURE_SENSOR, false,
                     "https://www.ti.com/lit/ds/symlink/lm35.pdf"),
             // TI LM75B orderable table: LM75BIM-3/NOPB, LM75BIMMX-5/NOPB
             part("^LM75BI(?:MM|M)X?-[35](?:/NOPB)?$", ComponentType.TEMPERATURE_SENSOR_TI,
@@ -265,13 +272,19 @@ public final class PartFamilyTypes {
             // InvenSense MPU-6000/MPU-6050 Product Specification PS-MPU-6000A-00 Rev. 3.4: the two device names
             part("^MPU-60[05]0$", ComponentType.ACCELEROMETER,
                     "https://components101.com/sites/default/files/component_datasheet/MPU6050-DataSheet.pdf"),
+            // The unhyphenated spelling (MPU6050, MPU6000) is not a name the document prints and the decoder does not
+            // read it; it is claimed with no type so that no handler guesses one (the capacitor handler did)
+            new Rule("^MPU60[05]0$", null, null, false,
+                    "https://components101.com/sites/default/files/component_datasheet/MPU6050-DataSheet.pdf"),
             // --- connectors (S19) ---
             // JST XH, PH, SH, GH and ZH series pages: part number tables by circuit count
             // (https://www.jst-mfg.com/product/detail_e.php?series=277 XH, 199 PH, 231 SH, 105 GH, 287 ZH)
+            // An optional trailing "(LF)(SN)" is the form of the names the review reproduced (B4B-XH-A(LF)(SN)); the
+            // JST pages could not be read when this was written, so the suffix is typed, not decoded.
             part("^(?:XHP-\\d{1,2}|PHR-\\d{1,2}|ZHR-\\d{1,2}|SHR-\\d{2}V-S(?:-B)?|GHR-\\d{2}V-S"
                             + "|B\\d{1,2}B-(?:XH-(?:A|2|AM)|PH-(?:K-S|SM4-TB)|ZR(?:-3\\.4|-SM4-TF)?)"
                             + "|S\\d{1,2}B-(?:XH-(?:A|A-1)|PH-(?:K-S|SM4-TB)|ZR(?:-3\\.4|-SM2-TF|-SM4A-TF)?)"
-                            + "|BM\\d{2}B-(?:SRSS-TB|GHS-TBT)|SM\\d{2}B-(?:SRSS-TB|GHS-TB))$",
+                            + "|BM\\d{2}B-(?:SRSS-TB|GHS-TBT)|SM\\d{2}B-(?:SRSS-TB|GHS-TB))(?:\\(LF\\)\\(SN\\))?$",
                     ComponentType.CONNECTOR_JST, "https://www.jst-mfg.com/product/detail_e.php?series=277"),
             // Harwin M20-999 technical drawing / datasheet: M20-999 + positions + size/finish
             part("^M20-999\\d{4}$", ComponentType.CONNECTOR_HARWIN,

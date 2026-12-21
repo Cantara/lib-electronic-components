@@ -142,7 +142,10 @@ final class BroadcomPlcc2 {
         if (r == null) {
             return Decoded.EMPTY;
         }
-        StringBuilder variant = new StringBuilder();
+        // The device (x1 chip letter) is part of the variant: AV02-0198EN lists chip groups with different electrical
+        // characteristics (HSMH/S/D/Y/G: VF typ 2.0 V, max 2.6 V, thermal resistance 180; HSMC/J/L/A/E: 1.9 V, 2.4 V,
+        // 280), so HSMS and HSMC are different devices, not bins of one device, and must agree.
+        StringBuilder variant = new StringBuilder("device HSM" + x1);
         if (m.group(2).equals("1")) {
             variant.append("device configuration A101");
         }
@@ -173,7 +176,9 @@ final class BroadcomPlcc2 {
             return Decoded.EMPTY;
         }
         char x4 = m.group(4).charAt(0);
-        String variant = x4 == '0' ? null : "colour bin selection " + x4;
+        // ASMT-UxB4 is another device family than the HSMx-A10x (its DS101 states "Not designed for reverse bias
+        // operation"), and each x1 is its own device, so the device is part of the variant.
+        String variant = "device ASMT-U" + x1 + "B4" + (x4 == '0' ? "" : ", colour bin selection " + x4);
         return new Decoded(Optional.of("ASMT-U" + x1 + "B4"), Optional.of(colour),
                 Double.isNaN(nm) ? OptionalDouble.empty() : OptionalDouble.of(nm), Optional.of("PLCC-2"),
                 OptionalDouble.of(120), OptionalDouble.of(r[0]),

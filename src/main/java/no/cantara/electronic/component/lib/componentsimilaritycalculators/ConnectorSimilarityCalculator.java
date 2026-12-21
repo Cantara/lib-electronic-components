@@ -91,6 +91,12 @@ public class ConnectorSimilarityCalculator implements ComponentSimilarityCalcula
             score.add(metadata.getSpecConfig("plating"), both ? text(a.plating().orElse(null)) : null,
                     both ? text(b.plating().orElse(null)) : null);
         }
+        // Plating is directional for the Samtec TSW: its page (https://suddendocs.samtec.com/catalog_english/tsw_th.pdf)
+        // rates "-55 C to +125 C with Gold" and "-55 C to +105 C with Tin", so tin does not replace a gold part
+        // (gold may replace tin). The other series state no such rating.
+        boolean tinForGold = both && a.series().equals(b.series()) && a.series().filter("TSW"::equals).isPresent()
+                && a.plating().filter(p -> p.startsWith("Au")).isPresent() && b.plating().filter("Sn"::equals).isPresent();
+        score.holdBelowMinimumIf(tinForGold);
         score.holdBelowMinimumIf(both && !a.series().equals(b.series()));
         score.holdBelowMinimumIf(both && !a.vendor().equals(b.vendor()));
         score.holdBelowMinimumIf(both && !a.variant().equals(b.variant()));

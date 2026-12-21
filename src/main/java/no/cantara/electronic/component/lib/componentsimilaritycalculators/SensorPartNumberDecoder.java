@@ -266,7 +266,13 @@ public final class SensorPartNumberDecoder {
         }
         // Accuracy table: TMP117 +-0.1 deg C (-20 to 50), M +-0.15 (0 to 70), N +-0.25 (-55 to 125).
         double acc = grade.isEmpty() ? 0.1 : grade.equals("M") ? 0.15 : 0.25;
+        // The orderable addendum of the same document gives the operating temperature per grade: 0 to 85 C for the
+        // M grade (accuracy specified only over 0 to 70 and 0 to 85 C), -55 to 150 C for the plain and N rows.
+        // Accuracy figures of different spans are not comparable, so the M grade must not pass as a replacement
+        // for a part specified over the wider range (the directional temperature rule rejects it).
+        double tMin = grade.equals("M") ? 0 : -55;
+        double tMax = grade.equals("M") ? 85 : 150;
         return d("Texas Instruments", "TMP117", Measurand.TEMPERATURE, Interface.I2C,
-                pkg.equals("DRV") ? "WSON-6" : "DSBGA-6", acc, "TMP117" + grade, 1.8, 5.5, -55, 150, null, "");
+                pkg.equals("DRV") ? "WSON-6" : "DSBGA-6", acc, "TMP117" + grade, 1.8, 5.5, tMin, tMax, null, "");
     }
 }

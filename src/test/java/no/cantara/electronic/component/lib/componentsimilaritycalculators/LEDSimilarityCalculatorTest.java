@@ -199,9 +199,11 @@ class LEDSimilarityCalculatorTest {
 
     @Test
     void broadcomPlcc2ColourAndBrightness() {
-        // HSMx-A10x Device Selection Guide: red 626 nm, Iv min 4.5 mcd (HSMS-A100-J00J1) vs 71.5 mcd (HSMC-A100-Q00J1)
-        assertTrue(score("HSMS-A100-J00J1", "HSMC-A100-Q00J1") >= MIN, "brighter replacement accepted");
-        assertTrue(score("HSMC-A100-Q00J1", "HSMS-A100-J00J1") < MIN, "dimmer replacement not accepted");
+        // HSMx-A10x Device Selection Guide: red 626 nm, Iv min 4.5 mcd (J) vs 71.5 mcd (Q) of the same device HSMC
+        assertTrue(score("HSMC-A100-J00J1", "HSMC-A100-Q00J1") >= MIN, "brighter replacement accepted");
+        assertTrue(score("HSMC-A100-Q00J1", "HSMC-A100-J00J1") < MIN, "dimmer replacement not accepted");
+        // HSMS and HSMC are different chip groups (AV02-0198EN electrical characteristics), not bins of one device
+        assertTrue(score("HSMS-A100-J00J1", "HSMC-A100-Q00J1") < MIN, "another chip group is not a bin");
         assertEquals(0.0, score("HSMC-A100-Q00J1", "HSMJ-A100-Q00J1"), "red against red orange");
         assertEquals(0.0, score("HSMC-A100-Q00J1", "HSMN-A100-P00J1"), "red against blue");
         // another test current (J2) is another guarantee

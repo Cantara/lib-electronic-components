@@ -130,7 +130,7 @@ class LEDPartNumberDecoderTest {
         assertEquals(355, d.maxIvMcd().getAsDouble());
         assertTrue(d.variant().isPresent());
         // J2 = 10 mA test current is a different guarantee
-        assertEquals("10 mA test current", LEDPartNumberDecoder.decode("HSMD-A100-L00J2").variant().get());
+        assertEquals("device HSMD, 10 mA test current", LEDPartNumberDecoder.decode("HSMD-A100-L00J2").variant().get());
         assertEquals(ColourClass.BLUE, LEDPartNumberDecoder.decode("HSMN-A100-S4YJ1").colour().get());
         assertEquals(ColourClass.RED_ORANGE, LEDPartNumberDecoder.decode("HSMJ-A100-T40J1").colour().get());
     }
