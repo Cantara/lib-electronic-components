@@ -38,14 +38,21 @@ import java.util.TreeSet;
  * @param pads        number of numbered pads of the footprint, the tab not counted
  * @param pins        pin to function, in the order the document lists the pins
  * @param source      URL of the document the pin table or figure was read from
+ * @param adjustableOutput true for a regulator whose output voltage is set by an external divider; see {@link #adjustable()}
  */
 public record PinSignature(String domain, String function, String footprint, String packageName, int pads,
-                           Map<String, String> pins, String source) {
+                           Map<String, String> pins, String source, boolean adjustableOutput) {
 
     public static final String NC = "NC";
 
     public PinSignature {
         pins = Collections.unmodifiableMap(new LinkedHashMap<>(pins));
+    }
+
+    /** A signature whose adjustable-output flag follows the pins: true when a pin has the function {@code ADJ}. */
+    public PinSignature(String domain, String function, String footprint, String packageName, int pads,
+                        Map<String, String> pins, String source) {
+        this(domain, function, footprint, packageName, pads, pins, source, pins.containsValue("ADJ"));
     }
 
     /** The function of a pin, {@code NC} when the document does not list it. */
@@ -60,11 +67,12 @@ public record PinSignature(String domain, String function, String footprint, Str
 
     /**
      * True for a regulator with an adjust pin ({@code ADJ}: the output voltage is set by an external divider), false for a
-     * fixed-output part or a part without such a pin. The pin functions carry it: a fixed part lists {@code GND} (or
-     * {@code NC}) where the adjustable part of the same package lists {@code ADJ}.
+     * fixed-output part or a part without such a pin. Usually the pin functions carry it: a fixed part lists {@code GND}
+     * (or {@code NC}) where the adjustable part of the same package lists {@code ADJ}. Where the same pin is the feedback
+     * pin on every version (LM2596) the rule states the flag explicitly.
      */
     public boolean adjustable() {
-        return pins.containsValue("ADJ");
+        return adjustableOutput;
     }
 
     /** The distinct functions that are connected (every function but NC). */

@@ -45,6 +45,13 @@ public final class PinSignatures {
                 pins(pinSpec), source)));
     }
 
+    /** A regulator rule whose output is adjustable although no pin is called ADJ (a feedback pin on every version). */
+    private static void regAdjustable(String regex, String function, String footprint, String packageName, int pads,
+                                      String pinSpec, String source) {
+        RULES.add(new Rule(Pattern.compile(regex), new PinSignature("regulator", function, footprint, packageName, pads,
+                pins(pinSpec), source, true)));
+    }
+
     private static void reg(String regex, String function, String footprint, String packageName, int pads,
                             String pinSpec, String source) {
         rule(regex, "regulator", function, footprint, packageName, pads, pinSpec, source);
@@ -57,10 +64,10 @@ public final class PinSignatures {
 
     static {
         // =========================== Diodes Inc. LDOs (ordering code: family-VVPPG-packing) ===========================
-        // AP7333 300 mA LDO. Pin table: SOT23 IN1 OUT2 GND3; SOT23R GND1 OUT2 IN3. Ordering: SA = SOT23, SR = SOT23R.
+        // AP7333 300 mA LDO. Voltage codes as the ordering table lists them: 10 12 15 18 20 25 28 30 33. Pin table: SOT23 IN1 OUT2 GND3; SOT23R GND1 OUT2 IN3. Ordering: SA = SOT23, SR = SOT23R.
         String ap7333 = "https://www.diodes.com/assets/Datasheets/AP7333.pdf";
-        reg("^AP7333-\\d{2}SAG?(?:-\\d+)?$", POS, "SOT-23-3", "SOT23 (SA)", 3, "1:VIN 2:VOUT 3:GND", ap7333);
-        reg("^AP7333-\\d{2}SRG?(?:-\\d+)?$", POS, "SOT-23-3", "SOT23R (SR)", 3, "1:GND 2:VOUT 3:VIN", ap7333);
+        reg("^AP7333-(?:10|12|15|18|20|25|28|30|33)SAG?(?:-\\d+)?$", POS, "SOT-23-3", "SOT23 (SA)", 3, "1:VIN 2:VOUT 3:GND", ap7333);
+        reg("^AP7333-(?:10|12|15|18|20|25|28|30|33)SRG?(?:-\\d+)?$", POS, "SOT-23-3", "SOT23R (SR)", 3, "1:GND 2:VOUT 3:VIN", ap7333);
         // AP7313 300 mA LDO, same table as AP7333: SOT23 IN1 OUT2 GND3; SOT23R GND1 OUT2 IN3.
         String ap7313 = "https://www.diodes.com/assets/Datasheets/AP7313.pdf";
         reg("^AP7313-\\d{2}SAG?(?:-\\d+)?$", POS, "SOT-23-3", "SOT23 (SA)", 3, "1:VIN 2:VOUT 3:GND", ap7313);
@@ -114,9 +121,10 @@ public final class PinSignatures {
         reg("^AP7365-\\d{2}EVG?(?:-\\d+)?$", POS, "SOT-223", "SOT223 (EV)", 3, "1:GND 2:VOUT 3:VIN", ap7365);
         reg("^AP7365-\\d{2}SNG?(?:-\\d+)?$", POS, "U-DFN2020-6", "U-DFN2020-6 (SN)", 6,
                 "1:EN 2:GND 3:VIN 4:VOUT 5:NC 6:NC", ap7365);
-        // AP7311 150 mA LDO, fixed versions (the ordering code offers the W = SOT25 package only):
-        // SOT25 IN1 GND2 EN3 NC4 OUT5.
-        reg("^AP7311-\\d{2}(?:WG?(?:-\\d+)?)?$", POS, "SOT-23-5", "SOT25 (W)", 5, "1:VIN 2:GND 3:EN 4:NC 5:VOUT",
+        // AP7311 150 mA LDO, fixed versions: SOT25 IN1 GND2 EN3 NC4 OUT5. The ordering code prints the package letter in
+        // every device line (AP7311-XXWG-7, W = SOT25), so a code without it is not a code the document prints and has
+        // no signature, as for AP7335.
+        reg("^AP7311-\\d{2}WG?(?:-\\d+)?$", POS, "SOT-23-5", "SOT25 (W)", 5, "1:VIN 2:GND 3:EN 4:NC 5:VOUT",
                 "https://www.diodes.com/assets/Datasheets/AP7311.pdf");
         // AP7335 LDO, fixed versions in SOT25 (W): IN1 GND2 EN3 NC4 OUT5. A code without the package letter is not
         // matched because the ordering code has two packages (W, SN).
@@ -136,13 +144,13 @@ public final class PinSignatures {
         String tlv733p = "https://www.ti.com/lit/ds/symlink/tlv733p.pdf";
         reg("^TLV733\\d{2}PDBV[RT]$", POS, "SOT-23-5", "SOT-23 (DBV)", 5, "1:VIN 2:GND 3:EN 4:NC 5:VOUT", tlv733p);
         reg("^TLV733\\d{2}PDQN[RT]$", POS, "X2SON-4", "X2SON (DQN)", 4, "1:VOUT 2:GND 3:EN 4:VIN", tlv733p);
-        // MCP1700 250 mA LDO. Table 3-1: SOT-23 (TT) GND1 VOUT2 VIN3; SOT-89 (MB) GND1 VIN2 VOUT3; TO-92 (TO) GND1 VIN2 VOUT3;
+        // MCP1700 250 mA LDO. Voltage codes as the ordering lists print them: 1202 1802 2502 2802 2902 3002 3302 5002. Table 3-1: SOT-23 (TT) GND1 VOUT2 VIN3; SOT-89 (MB) GND1 VIN2 VOUT3; TO-92 (TO) GND1 VIN2 VOUT3;
         // 2x2 DFN-6 (MAY) VIN1 NC2 GND3 NC4 NC5 VOUT6 (EP not modelled).
         String mcp1700 = "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf";
-        reg("^MCP1700T?-\\d{4}[EI]/TT$", POS, "SOT-23-3", "SOT-23 (TT)", 3, "1:GND 2:VOUT 3:VIN", mcp1700);
-        reg("^MCP1700T?-\\d{4}[EI]/MB$", POS, "SOT-89-3", "SOT-89 (MB)", 3, "1:GND 2:VIN 3:VOUT", mcp1700);
-        reg("^MCP1700T?-\\d{4}[EI]/TO$", POS, "TO-92", "TO-92 (TO)", 3, "1:GND 2:VIN 3:VOUT", mcp1700);
-        reg("^MCP1700T?-\\d{4}[EI]/MAY$", POS, "DFN-6-2x2", "2x2 DFN-6 (MAY)", 6,
+        reg("^MCP1700T?-(?:1202|1802|2502|2802|2902|3002|3302|5002)[EI]/TT$", POS, "SOT-23-3", "SOT-23 (TT)", 3, "1:GND 2:VOUT 3:VIN", mcp1700);
+        reg("^MCP1700T?-(?:1202|1802|2502|2802|2902|3002|3302|5002)[EI]/MB$", POS, "SOT-89-3", "SOT-89 (MB)", 3, "1:GND 2:VIN 3:VOUT", mcp1700);
+        reg("^MCP1700T?-(?:1202|1802|2502|2802|2902|3002|3302|5002)[EI]/TO$", POS, "TO-92", "TO-92 (TO)", 3, "1:GND 2:VIN 3:VOUT", mcp1700);
+        reg("^MCP1700T?-(?:1202|1802|2502|2802|2902|3002|3302|5002)[EI]/MAY$", POS, "DFN-6-2x2", "2x2 DFN-6 (MAY)", 6,
                 "1:VIN 2:NC 3:GND 4:NC 5:NC 6:VOUT", mcp1700);
         // MIC5205 150 mA LDO, fixed version. Table 3-1: SOT-23-5 (YM5) IN1 GND2 EN3 BYP4 OUT5.
         reg("^MIC5205-\\d\\.\\dYM5(?:-TR)?$", POS, "SOT-23-5", "SOT-23-5 (YM5)", 5, "1:VIN 2:GND 3:EN 4:BYP 5:VOUT",
@@ -162,15 +170,16 @@ public final class PinSignatures {
         reg("^LD1117V(?:-DG)?$", POS, "TO-220", "TO-220 (V)", 3, "1:ADJ 2:VOUT 3:VIN TAB:VOUT", ld1117);
         // LM1117 (TI). Table 6-1: ADJ/GND (ground on the fixed option) 1; VOUT 2 and TAB (TO-252, TO-263, TO-220), 2 and 4
         // (SOT-223); VIN 3. Order codes: DT, IDT, DTX, IDTX = TO-252 (NDP); MP, IMP, MPX, IMPX = SOT-223 (DCY);
-        // T = TO-220 (NDE); S, SX = TO-263 (KTT).
+        // T = TO-220 (NDE); S, SX = TO-263 (KTT). Fixed-voltage codes are only the ones the ordering list prints per package:
+        // DT/DTX/MP/MPX 1.8 2.5 3.3 5.0; IDT/IDTX/IMP/IMPX 3.3 5.0; T 2.5 3.3 5.0; SX 3.3 5.0 (S, SX and the others add -ADJ).
         String lm1117 = "https://www.ti.com/lit/ds/symlink/lm1117.pdf";
-        reg("^LM1117I?DTX?-\\d\\.\\d(?:/NOPB)?$", POS, "TO-252", "TO-252 (NDP)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", lm1117);
+        reg("^LM1117(?:DTX?-(?:1\\.8|2\\.5|3\\.3|5\\.0)|IDTX?-(?:3\\.3|5\\.0))(?:/NOPB)?$", POS, "TO-252", "TO-252 (NDP)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", lm1117);
         reg("^LM1117I?DTX?-ADJ(?:/NOPB)?$", POS, "TO-252", "TO-252 (NDP)", 3, "1:ADJ 2:VOUT 3:VIN TAB:VOUT", lm1117);
-        reg("^LM1117I?MPX?-\\d\\.\\d(?:/NOPB)?$", POS, "SOT-223", "SOT-223 (DCY)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", lm1117);
+        reg("^LM1117(?:MPX?-(?:1\\.8|2\\.5|3\\.3|5\\.0)|IMPX?-(?:3\\.3|5\\.0))(?:/NOPB)?$", POS, "SOT-223", "SOT-223 (DCY)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", lm1117);
         reg("^LM1117I?MPX?-ADJ(?:/NOPB)?$", POS, "SOT-223", "SOT-223 (DCY)", 3, "1:ADJ 2:VOUT 3:VIN TAB:VOUT", lm1117);
-        reg("^LM1117T-\\d\\.\\d(?:/NOPB)?$", POS, "TO-220", "TO-220 (NDE)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", lm1117);
+        reg("^LM1117T-(?:2\\.5|3\\.3|5\\.0)(?:/NOPB)?$", POS, "TO-220", "TO-220 (NDE)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", lm1117);
         reg("^LM1117T-ADJ(?:/NOPB)?$", POS, "TO-220", "TO-220 (NDE)", 3, "1:ADJ 2:VOUT 3:VIN TAB:VOUT", lm1117);
-        reg("^LM1117SX?-\\d\\.\\d(?:/NOPB)?$", POS, "TO-263", "TO-263 (KTT)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", lm1117);
+        reg("^LM1117SX-(?:3\\.3|5\\.0)(?:/NOPB)?$", POS, "TO-263", "TO-263 (KTT)", 3, "1:GND 2:VOUT 3:VIN TAB:VOUT", lm1117);
         reg("^LM1117SX?-ADJ(?:/NOPB)?$", POS, "TO-263", "TO-263 (KTT)", 3, "1:ADJ 2:VOUT 3:VIN TAB:VOUT", lm1117);
         // LM317 (TI). Pin functions table: ADJUST 1; OUTPUT 2 and TAB; INPUT 3 (TO-220 KCS, TO-263 KTT, SOT-223 DCY).
         String lm317 = "https://www.ti.com/lit/ds/symlink/lm317.pdf";
@@ -183,9 +192,11 @@ public final class PinSignatures {
         // LD1117 figure drawn in the same orientation. Order codes (Table 27): L7805CV TO-220, L7805CDT-TR DPAK,
         // L7805CD2T-TR D2PAK.
         String l78 = "https://www.st.com/resource/en/datasheet/l78.pdf";
-        reg("^L78\\d{2}(?:A?[BC])V(?:-DG)?$", POS, "TO-220", "TO-220 (V)", 3, "1:VIN 2:GND 3:VOUT TAB:GND", l78);
-        reg("^L78\\d{2}(?:A?[BC])DT-TR$", POS, "TO-252", "DPAK (DT)", 3, "1:VIN 3:VOUT TAB:GND", l78);
-        reg("^L78\\d{2}(?:A?[BC])D2T-TR$", POS, "TO-263", "D2PAK (D2T)", 3, "1:VIN 3:VOUT TAB:GND", l78);
+        // Output voltages the document lists: 5, 6, 8, 8.5, 9, 12, 15, 18, 24 V (codes 05 06 08 85 09 12 15 18 24).
+        String L78V = "(?:05|06|08|85|09|12|15|18|24)";
+        reg("^L78" + L78V + "(?:A?[BC])V(?:-DG)?$", POS, "TO-220", "TO-220 (V)", 3, "1:VIN 2:GND 3:VOUT TAB:GND", l78);
+        reg("^L78" + L78V + "(?:A?[BC])DT-TR$", POS, "TO-252", "DPAK (DT)", 3, "1:VIN 3:VOUT TAB:GND", l78);
+        reg("^L78" + L78V + "(?:A?[BC])D2T-TR$", POS, "TO-263", "D2PAK (D2T)", 3, "1:VIN 3:VOUT TAB:GND", l78);
         // L79 (ST). Figure 2 (no pin numbers): TO-220 leads top to bottom OUT, IN, GND; tab IN. Positions from the bottom
         // as for L78. Order code L7905CV = TO-220.
         reg("^L79\\d{2}CV(?:-DG)?$", NEG, "TO-220", "TO-220 (V)", 3, "1:GND 2:VIN 3:VOUT TAB:VIN",
@@ -268,7 +279,8 @@ public final class PinSignatures {
                 "1:A 2:B 3:C 4:G2A 5:G2B 6:G1 7:Y7 8:GND 9:Y6 10:Y5 11:Y4 12:Y3 13:Y2 14:Y1 15:Y0 16:VCC",
                 "https://www.ti.com/lit/ds/symlink/sn74hc138.pdf");
         // 74HC595 shift register: QB1 QC2 QD3 QE4 QF5 QG6 QH7 GND8 QH'9 SRCLR10 SRCLK11 RCLK12 OE13 SER14 QA15 VCC16
-        // (VCC 16 is read from the pin figure; the pin table prints no number for VCC). Only D, N and PW are modelled.
+        // (VCC 16 is read from the pin figure; the pin table prints no number for VCC). D, N, NS and PW share the table
+        // ("D, N, NS, J, DB, or PW Package"); DB, DW, J and FK are not modelled.
         logic16("595", "SHIFTREG-8",
                 "1:QB 2:QC 3:QD 4:QE 5:QF 6:QG 7:QH 8:GND 9:QH' 10:SRCLR 11:SRCLK 12:RCLK 13:OE 14:SER 15:QA 16:VCC",
                 "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf");
@@ -277,7 +289,11 @@ public final class PinSignatures {
         // LM2596 (TI SNVS124G), Table 6-1: TO-263 (KTT, 5 pins) VIN1 OUTPUT2 (the switch node) GROUND3 FEEDBACK4 ON/OFF5.
         // The tab is not described in the pin table and is not modelled. Order codes: S, SX = TO-263.
         String lm2596 = "https://www.ti.com/lit/ds/symlink/lm2596.pdf";
-        reg("^LM2596SX?-(?:ADJ|\\d{1,2}(?:\\.\\d)?)(?:/NOPB)?$", "buck-regulator", "TO-263-5", "TO-263 (KTT)", 5,
+        // Fixed versions 3.3, 5.0 and 12 (Figure 9-10, internal divider) and the -ADJ version (Figure 9-13, external divider
+        // R1/R2 on the same feedback pin): same pins, but the adjustable part needs a divider, so the flag is explicit.
+        reg("^LM2596SX?-(?:3\\.3|5\\.0|12)(?:/NOPB)?$", "buck-regulator", "TO-263-5", "TO-263 (KTT)", 5,
+                "1:VIN 2:SW 3:GND 4:FB 5:ON/OFF", lm2596);
+        regAdjustable("^LM2596SX?-ADJ(?:/NOPB)?$", "buck-regulator", "TO-263-5", "TO-263 (KTT)", 5,
                 "1:VIN 2:SW 3:GND 4:FB 5:ON/OFF", lm2596);
         // TLV700 (TI SLVSA00E), Pin Functions: SOT (DDC) and SC70 (DCK) IN1 GND2 EN3 NC4 OUT5 (WSON-6 not modelled).
         String tlv700 = "https://www.ti.com/lit/ds/symlink/tlv700.pdf";
@@ -423,6 +439,8 @@ public final class PinSignatures {
         rule(base + "D[RT]?$", "logic", function, "SOIC-16", "SOIC (D)", 16, pinSpec, source);
         rule(base + "PW[RT]?$", "logic", function, "TSSOP-16", "TSSOP (PW)", 16, pinSpec, source);
         rule(base + "N$", "logic", function, "PDIP-16", "PDIP (N)", 16, pinSpec, source);
+        // SN74HC138 and SN74HC595 list NS (SO, 16 pins, 5.30 mm body) in the same pin table column as D, N and PW.
+        rule(base + "NS[RT]?$", "logic", function, "SO-16-5.3mm", "SO (NS)", 16, pinSpec, source);
     }
 
     /** The pin signature of a part number, empty when no document-backed rule covers it. */
