@@ -589,11 +589,11 @@ Scope = corpus MPNs whose `MPNUtils.getComponentType` has the stated base type. 
 
 | decoder | scope | MPNs in scope | decoded | empty |
 |---|---|---|---|---|
-| ResistorValueExtractor.ohms | base type RESISTOR | 477 | 424/477 (88.9%) | 53 |
-| ResistorValueExtractor.caseSize | base type RESISTOR | 477 | 378/477 (79.2%) | 99 |
+| ResistorValueExtractor.ohms | base type RESISTOR | 477 | 324/477 (67.9%) | 153 |
+| ResistorValueExtractor.caseSize | base type RESISTOR | 477 | 324/477 (67.9%) | 153 |
 | CapacitorPartNumberDecoder.decode | base type CAPACITOR | 808 | 468/808 (57.9%) | 340 |
 | MosfetPartNumberDecoder.decode | base type MOSFET | 215 | 76/215 (35.3%) | 139 |
-| ResistorValueExtractor.ohms | all corpus MPNs (false-positive view) | 6733 | 460/6733 (6.8%) | 6273 |
+| ResistorValueExtractor.ohms | all corpus MPNs (false-positive view) | 6733 | 361/6733 (5.4%) | 6372 |
 | CapacitorPartNumberDecoder.decode | all corpus MPNs (false-positive view) | 6733 | 474/6733 (7.0%) | 6259 |
 | MosfetPartNumberDecoder.decode | all corpus MPNs (false-positive view) | 6733 | 76/6733 (1.1%) | 6657 |
 

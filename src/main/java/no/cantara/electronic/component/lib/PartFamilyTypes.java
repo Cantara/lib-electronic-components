@@ -129,6 +129,10 @@ public final class PartFamilyTypes {
                     "https://www.st.com/resource/en/datasheet/bd135.pdf"),
             // onsemi BD135G/BD137G/BD139G: https://www.onsemi.com/pdf/datasheet/bd135-d.pdf
             // onsemi BD136/BD138/BD140: https://www.onsemi.com/pdf/datasheet/bd136-d.pdf
+            // onsemi TIP29/TIP30 (1 A), TIP31/TIP32 (3 A), TIP41/TIP42 (6 A) power transistors, TO-220; voltage class
+            // letter none/A/B/C, ordering suffix G: TIP31C, TIP41CG, TIP42
+            part("^TIP(?:29|30|31|32|41|42)[ABC]?G?(?![0-9A-Z])", ComponentType.TRANSISTOR,
+                    "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf"),
             // --- chip resistors ---
             // KOA RK73H/RK73B/RK73G/RN73H: series, size code, termination, packaging (TD, TE, TP, ...), value, tolerance
             part("^RK73H(?:1F|1H|1E|1J|2A|2B|2E|W3A2|W3A|W2H|2H|3A)[TG]T", ComponentType.RESISTOR,

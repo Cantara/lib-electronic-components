@@ -111,7 +111,25 @@ public class TransistorSimilarityCalculator implements ComponentSimilarityCalcul
                 String group1 = g1.substring(c1 + 1);
                 String group2 = g2.substring(c2 + 1);
                 score.holdBelowMinimumIf(!group1.equals(group2) && !"any".equals(group1));
+            } else {
+                // Two different type numbers (or gain schemes) have separate guaranteed hFE ranges (2N3903 50-150 and
+                // 2N3904 100-300 at 10 mA, https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf). No cited document
+                // gives two of them the same range, so the replacement does not keep the original's guaranteed gain.
+                score.holdBelowMinimumIf(!java.util.Objects.equals(g1, g2));
             }
+            // The low-noise types (BC549/BC550, BC849/BC850, BC859) are specified with a lower noise figure: a
+            // normal type does not replace a low-noise one. The other direction is accepted.
+            score.holdBelowMinimumIf(original.get().lowNoise() && !candidate.get().lowNoise());
+
+            // Lead order. TO-92 types from different makers and numbering schemes come with different pin orders
+            // (JEDEC 2N3904 EBC, Pro Electron BC337 CBE): a part whose pinout the cited documents do not state, or
+            // that differs, is not a drop-in. For other packages only a known difference holds the score.
+            Optional<String> pin1 = original.get().pinout();
+            Optional<String> pin2 = candidate.get().pinout();
+            boolean to92 = original.get().packageName().filter("TO-92"::equals).isPresent()
+                    && candidate.get().packageName().filter("TO-92"::equals).isPresent();
+            score.holdBelowMinimumIf(pin1.isPresent() && pin2.isPresent() ? !pin1.equals(pin2)
+                    : to92 && !original.get().type().equals(candidate.get().type()));
         }
 
         double similarity = score.result();

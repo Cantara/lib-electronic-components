@@ -446,7 +446,6 @@ class DiodePartNumberDecoderTest {
             "1N914TAP|SIGNAL|100|200||DO-35",
             "1N4733A-TR|ZENER|5.1||1300|DO-41",
             "1N4733A-TAP|ZENER|5.1||1300|DO-41",
-            "1N5231|ZENER|5.1||500|DO-35",
             "1N5231C|ZENER|5.1||500|DO-35",
             "1N5231B-TR|ZENER|5.1||500|DO-35",
             "BZX55C5V1-TR|ZENER|5.1||500|DO-35",
@@ -484,6 +483,8 @@ class DiodePartNumberDecoderTest {
             "1N5220B",
             "1N5268B",
             "1N5231D",
+            // the graded ordering code (B or C) is part of the number in the Vishay 1N5221 document
+            "1N5231",
             "BAT41",
             "BAT85",
             "BAT86",

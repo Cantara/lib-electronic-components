@@ -26,9 +26,8 @@ class ResistorValueExtractorTest {
             "RC0603FR-074K7L, 4700", "RC0603FR-07100RL, 100", "RC0603FR-070RL, 0", "RC0402JR-07100KL, 100000",
             // Panasonic ERJ
             "ERJ-3EKF1002V, 10000", "ERJ-3GEYJ103V, 10000", "ERJ-3EKF1003V, 100000", "ERJ-2RKF1001X, 1000",
-            // Panasonic low-resistance parts: the value starts with R (Panasonic's own example is ERJ2BWGR047X)
-            "ERJ2BWGR047X, 0.047", "ERJ-3BWFR020V, 0.02", "ERJ-8BWFR010V, 0.01", "ERJ-6BWFR100V, 0.1",
-            "ERJ-8RQFR102V, 0.102", "ERJ-3LWFR005V, 0.005", "ERJ-3RQFR22V, 0.22", "ERJ-3GEY0R00V, 0",
+            // Panasonic ERJ jumper (+-5 % document: R00 after the tolerance code 0) and a +-1 % value with R
+            "ERJ-3GEY0R00V, 0", "ERJ-3EKF1R00V, 1",
     })
     void decodes(String input, Double expectedOhms) {
         var result = ResistorValueExtractor.ohms(input);
@@ -46,7 +45,10 @@ class ResistorValueExtractorTest {
             // bare digits are never read as a value (case sizes, part number fragments, EIA codes without a vendor)
             "7805", "555", "1608", "0075", "103", "1002", "100", "000",
             // no digit, or milli
-            "R", "K", "M", "ROHM", "R2512", "10m", "10mΩ"})
+            "R", "K", "M", "ROHM", "R2512", "10m", "10mΩ",
+            // Panasonic low-resistance series (2BW, 3BW, 8BW, 6BW, 8RQ, 3LW, 3RQ) are in neither cited ERJ document
+            "ERJ2BWGR047X", "ERJ-3BWFR020V", "ERJ-8BWFR010V", "ERJ-6BWFR100V", "ERJ-8RQFR102V", "ERJ-3LWFR005V",
+            "ERJ-3RQFR22V"})
     void unreadableInputGivesEmpty(String input) {
         assertTrue(ResistorValueExtractor.ohms(input).isEmpty(), "gave a value for: " + input);
     }
@@ -54,7 +56,7 @@ class ResistorValueExtractorTest {
     @ParameterizedTest(name = "{0} is case size {1}")
     @CsvSource({
             "CRCW060310K0FKEA, 0603", "CRCW080549R9FKEA, 0805", "RC0402JR-07100KL, 0402", "RC0603FR-0710KL, 0603",
-            "ERJ-3EKF1002V, 0603", "ERJ2BWGR047X, 0402", "ERJ-6ENF1002V, 0805", "ERJ-8ENF1001V, 1206",
+            "ERJ-3EKF1002V, 0603", "ERJ-1GNF1002C, 0201", "ERJ-6ENF1002V, 0805", "ERJ-8ENF1001V, 1206",
     })
     void caseSize(String mpn, String size) {
         assertEquals(size, ResistorValueExtractor.caseSize(mpn).orElse(null), mpn);
@@ -63,7 +65,7 @@ class ResistorValueExtractorTest {
     @Test
     void caseSizeIsEmptyForUnknownFormats() {
         assertTrue(ResistorValueExtractor.caseSize("XYZ-1234").isEmpty());
-        assertTrue(ResistorValueExtractor.caseSize("ERJ-1GNF1002C").isEmpty()); // 0201 size code not decoded
+        assertTrue(ResistorValueExtractor.caseSize("ERJ2BWGR047X").isEmpty()); // series not in the ERJ documents
         assertTrue(ResistorValueExtractor.caseSize(null).isEmpty());
     }
 

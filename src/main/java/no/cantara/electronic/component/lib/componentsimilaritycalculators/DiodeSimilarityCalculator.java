@@ -106,6 +106,20 @@ public class DiodeSimilarityCalculator implements ComponentSimilarityCalculator 
                 both ? new SpecValue<>(original.packageName().get(), SpecUnit.NONE) : null,
                 both ? new SpecValue<>(candidate.packageName().get(), SpecUnit.NONE) : null);
 
+        if (both) {
+            // A zener's voltage tolerance grade is directional like a resistor's: a 5 % part does not replace a 2 %
+            // part (Vishay 1N5221, doc 85588: B = 5 %, C = 2 %; onsemi BZX84B "Tight Tolerance"). The tighter part
+            // replacing the looser one is accepted.
+            if (zeners) {
+                score.holdBelowMinimumIf(original.tolerancePercent().isEmpty() || candidate.tolerancePercent().isEmpty()
+                        || candidate.tolerancePercent().get() > original.tolerancePercent().get());
+            }
+            // Types of one family whose document gives different electrical limits are not interchangeable
+            // (BAT42 and BAT43 forward voltage, Vishay doc 85660)
+            score.holdBelowMinimumIf(original.ratingSet().isPresent() && candidate.ratingSet().isPresent()
+                    && !original.ratingSet().equals(candidate.ratingSet()));
+        }
+
         double similarity = score.result();
         logger.debug("Final similarity: {}", similarity);
         return similarity;

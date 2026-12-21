@@ -201,8 +201,9 @@ public final class PackagingSuffix {
                     "https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/PTN_SMD-Resistor-High-Precision-Series_(VISHAY).pdf (doc 60026 packaging table, single-lot codes not listed)"),
             new Rule("Susumu RG", "RG(?:0603|1005|1608|2012|3216)[VNPQR]-(?:\\d{3,4}|\\d+R\\d*|R\\d+)-[WBD]", List.of("-T5", "-T10"),
                     "https://rhopointcomponents.com/download/susumu-rg-series-datasheet (T5 = 5000, T10 = 10000 pieces)"),
-            new Rule("Walsin WR", "WR(?:10|12|08|06|04)[XW](?:\\d{3,4}|\\d+R\\d*|R\\d+)[FJ]", List.of("TL", "QL", "GL", "DL", "TLJ", "QLJ", "GLJ", "DLJ"),
-                    "https://www.farnell.com/datasheets/3744488.pdf (packaging T 7 inch, Q 10 inch, G 13 inch, D 7 inch 20k; L = Sn termination, J = AEC-Q200 marker)"),
+            new Rule("Walsin WR", "WR(?:10|12|08|06|04)[XW](?:\\d{3,4}|\\d+R\\d*|R\\d+)[FJ]", List.of("TL", "QL", "GL", "DL"),
+                    // The J (AEC-Q200 marker) variants are not listed: a grade code changes the part (PackagingRules policy)
+                    "https://www.farnell.com/datasheets/3744488.pdf (packaging T 7 inch, Q 10 inch, G 13 inch, D 7 inch 20k; L = Sn termination)"),
             new Rule("Kamaya RMC", "RMC(?:16S|16|10|18|14|12|01)-?(?:\\d{3,4}|\\d+R\\d*|R\\d+)[FGJ]", List.of("T", "TP", "TH", "B", "BA"),
                     "https://assets.sourcengine.com/datasheets/d93d5be0-ca8c-489f-97d4-a301ac83fd27.pdf (B bulk, T tape and reel, TP plastic, TH 2 mm pitch, BA bulk cartridge)")
             // ===== END passive vendors ====================================================================
@@ -229,7 +230,7 @@ public final class PackagingSuffix {
     );
 
 
-    private record Compiled(Pattern pattern, String replacement) {
+    private record Compiled(Pattern pattern, String replacement, String manufacturer) {
     }
 
     private static final List<Compiled> PATTERNS = allPatterns();
@@ -239,7 +240,8 @@ public final class PackagingSuffix {
         all.addAll(PackagingRules.RULES);
         all.addAll(LED_RULES);
         all.addAll(tiOrderableRules());
-        return all.stream().map(r -> new Compiled(r.pattern(), r.replacement())).toList();
+        // The manufacturer is the first word of the rule's family name ("onsemi 2N7002K" -> "onsemi")
+        return all.stream().map(r -> new Compiled(r.pattern(), r.replacement(), r.family().split(" ")[0])).toList();
     }
 
     /**
@@ -297,6 +299,24 @@ public final class PackagingSuffix {
             }
         }
         return rules;
+    }
+
+    /**
+     * The manufacturer whose rule drops a packaging suffix from this part number (the first word of the rule's
+     * family name, for example {@code onsemi}), or null when no rule matches. Two part numbers whose suffixes were
+     * dropped by rules of different manufacturers are not known to be one device, even when their bases are equal.
+     */
+    public static String ruleManufacturer(String mpn) {
+        if (mpn == null || mpn.length() > no.cantara.electronic.component.lib.MPNUtils.MAX_MPN_LENGTH) {
+            return null;
+        }
+        String s = mpn.trim().toUpperCase(Locale.ROOT);
+        for (Compiled c : PATTERNS) {
+            if (c.pattern().matcher(s).matches()) {
+                return c.manufacturer();
+            }
+        }
+        return null;
     }
 
     /**

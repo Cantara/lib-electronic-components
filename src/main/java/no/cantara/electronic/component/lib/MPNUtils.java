@@ -117,8 +117,15 @@ public class MPNUtils {
             return 0.0;
         }
 
-        // Exactly the same MPN
-        if (mpn1.equals(mpn2)) {
+        // Blank text is no part number and is never the same part (GatedSpecScore.sameText). Surrounding blanks
+        // and letter case do not make another part: the same text ignoring both is the same part, decoded or not.
+        // The strings are only trimmed, not upper-cased, because some handlers read mixed-case prefixes (SiR, ...).
+        if (mpn1.isBlank() || mpn2.isBlank()) {
+            return 0.0;
+        }
+        mpn1 = mpn1.trim();
+        mpn2 = mpn2.trim();
+        if (mpn1.equalsIgnoreCase(mpn2)) {
             return 1.0;
         }
 
@@ -133,7 +140,9 @@ public class MPNUtils {
         // PackagingSuffix) are one device, whether or not the library can detect the type of the family.
         String base1 = PackagingSuffix.base(mpn1);
         String base2 = PackagingSuffix.base(mpn2);
-        if ((!base1.equals(mpn1) || !base2.equals(mpn2)) && base1.equalsIgnoreCase(base2)) {
+        boolean packagingPair = (!base1.equals(mpn1) || !base2.equals(mpn2)) && base1.equalsIgnoreCase(base2);
+        boolean sameMaker = !packagingPair || sameRuleManufacturer(mpn1, base1, mpn2, base2);
+        if (packagingPair && sameMaker) {
             return 1.0;
         }
 
@@ -163,13 +172,33 @@ public class MPNUtils {
                 logger.trace("Similarity: {}", similarity);
                 // Trust the calculator's result, even if it's 0.0 (incompatible parts)
                 logger.debug("  Returning similarity: {}", similarity);
-                return similarity;
+                // A pair reduced to one base by the rules of two manufacturers is not known to be one device
+                return sameMaker ? similarity : Math.min(similarity, CROSS_MAKER_CAP);
             }
         }
         logger.trace("  Returning calculateDefaultSimilarity");
 
         // Default similarity calculation
-        return calculateDefaultSimilarity(mpn1, mpn2, type1, type2);
+        double defaultSimilarity = calculateDefaultSimilarity(mpn1, mpn2, type1, type2);
+        return sameMaker ? defaultSimilarity : Math.min(defaultSimilarity, CROSS_MAKER_CAP);
+    }
+
+    /**
+     * Two part numbers whose suffixes were both dropped by packaging rules are one device only when the rules are of
+     * the same manufacturer: a Diodes Inc. 2N7002K-7 and an onsemi 2N7002KT1G reduce to the same base, but neither
+     * ordering table says they are the same device. When only one of the two had a suffix dropped, the other is the
+     * bare base and the pair is one device.
+     */
+    /** Just below the 0.75 minimum of the replacement profile: "not a drop-in", never "equivalent". */
+    private static final double CROSS_MAKER_CAP = 0.74;
+
+    private static boolean sameRuleManufacturer(String mpn1, String base1, String mpn2, String base2) {
+        if (base1.equals(mpn1) || base2.equals(mpn2)) {
+            return true;
+        }
+        String m1 = PackagingSuffix.ruleManufacturer(mpn1);
+        String m2 = PackagingSuffix.ruleManufacturer(mpn2);
+        return m1 != null && m1.equals(m2);
     }
 
     private static double calculateDefaultSimilarity(String mpn1, String mpn2,

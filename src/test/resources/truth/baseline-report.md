@@ -21,7 +21,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | opamp | 354 | 148 | 206 | 54/206 | 72/148 | 43/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
 | resistor | 299 | 93 | 206 | 38/206 | 56/93 | 38/206 | 56/93 | 13/206 | 56/93 | 13/206 | 56/93 |
 | sensor | 45 | 16 | 29 | 13/29 | 16/16 | 13/29 | 16/16 | 0/29 | 16/16 | 0/29 | 16/16 |
-| transistor | 299 | 82 | 217 | 42/217 | 67/82 | 42/217 | 67/82 | 10/217 | 67/82 | 10/217 | 67/82 |
+| transistor | 299 | 82 | 217 | 58/217 | 67/82 | 58/217 | 67/82 | 26/217 | 67/82 | 26/217 | 67/82 |
 | voltage_regulator | 325 | 87 | 238 | 47/238 | 71/87 | 47/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
 | xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
 | xvendor-logic | 36 | 32 | 4 | 3/4 | 29/32 | 3/4 | 29/32 | 0/4 | 11/32 | 0/4 | 11/32 |
@@ -29,12 +29,12 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
 | xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
 | xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3389 | 910 | 2479 | 554/2479 | 639/910 | 540/2479 | 639/910 | 152/2479 | 611/910 | 143/2479 | 611/910 |
-| **ALL excluding easy-* and xvendor-*** | 2782 | 794 | 1988 | 540/1988 | 600/794 | 528/1988 | 600/794 | 151/1988 | 594/794 | 142/1988 | 594/794 |
+| **ALL** | 3389 | 910 | 2479 | 570/2479 | 639/910 | 556/2479 | 639/910 | 168/2479 | 611/910 | 159/2479 | 611/910 |
+| **ALL excluding easy-* and xvendor-*** | 2782 | 794 | 1988 | 556/1988 | 600/794 | 544/1988 | 600/794 | 167/1988 | 594/794 | 158/1988 | 594/794 |
 
 ## Misclassified at t=0.75
 
-451 of 3389 pairs.
+467 of 3389 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -335,11 +335,22 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | transistor | `BC546A,412` | `BC546A,116` | EQUIVALENT | 0.3200 | 341 | NXP BC846/BC546 series: packing table: bulk (-412) vs tape and reel (-116), same BC546A |
 | missed equivalent | transistor | `BCP56,115` | `BCP56,135` | EQUIVALENT | 0.0000 | 352 | NXP BC639;BCP56;BCX56 (80 V, 1 A NPN): packing table: 8 mm pitch 12 mm tape and reel, -115 vs -135 only changes reel quantity |
 | missed equivalent | transistor | `BCX56,115` | `BCX56,135` | EQUIVALENT | 0.0000 | 353 | NXP BC639;BCP56;BCX56 (80 V, 1 A NPN): packing table: SOT89 T1 reel, -115 vs -135 only reel quantity |
-| missed equivalent | transistor | `TIP31C-BP` | `TIP31C-BP-HF` | EQUIVALENT | 0.0000 | 414 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device, bulk packing |
-| missed equivalent | transistor | `TIP31A-BP` | `TIP31A-BP-HF` | EQUIVALENT | 0.0000 | 415 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device |
-| missed equivalent | transistor | `TIP41C-BP` | `TIP41C-BP-HF` | EQUIVALENT | 0.0000 | 420 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device, bulk packing |
-| missed equivalent | transistor | `TIP41A-BP` | `TIP41A-BP-HF` | EQUIVALENT | 0.0000 | 421 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device |
-| missed equivalent | transistor | `TIP42C-BP` | `TIP42C-BP-HF` | EQUIVALENT | 0.0000 | 423 | Micro Commercial (MCC) TIP42 series (PNP, IC -6 A): "-HF" suffix only adds halogen-free, same bulk device |
+| false equivalence | transistor | `TIP32` | `TIP32C` | NOT_EQUIVALENT | 0.9863 | 362 | differs: VCEO -40 V vs -100 V |
+| false equivalence | transistor | `TIP32A` | `TIP32C` | NOT_EQUIVALENT | 0.9863 | 363 | differs: VCEO -60 V vs -100 V |
+| false equivalence | transistor | `TIP32` | `TIP32B` | NOT_EQUIVALENT | 0.9863 | 364 | differs: VCEO -40 V vs -80 V |
+| false equivalence | transistor | `TIP32B` | `TIP32C` | NOT_EQUIVALENT | 0.9863 | 365 | differs: VCEO -80 V vs -100 V |
+| false equivalence | transistor | `TIP32A` | `TIP32B` | NOT_EQUIVALENT | 0.9863 | 366 | differs: VCEO -60 V vs -80 V |
+| false equivalence | transistor | `TIP31` | `TIP31A` | NOT_EQUIVALENT | 0.9863 | 411 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: VCEO 40 V vs 60 V |
+| false equivalence | transistor | `TIP31B` | `TIP31C` | NOT_EQUIVALENT | 0.9863 | 412 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: VCEO 80 V vs 100 V |
+| false equivalence | transistor | `TIP31A` | `TIP31C` | NOT_EQUIVALENT | 0.9863 | 413 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: VCEO 60 V vs 100 V |
+| missed equivalent | transistor | `TIP31C-BP` | `TIP31C-BP-HF` | EQUIVALENT | 0.3000 | 414 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device, bulk packing |
+| missed equivalent | transistor | `TIP31A-BP` | `TIP31A-BP-HF` | EQUIVALENT | 0.3000 | 415 | Micro Commercial (MCC) TIP31/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device |
+| false equivalence | transistor | `TIP41` | `TIP41A` | NOT_EQUIVALENT | 0.9863 | 417 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: VCEO 40 V vs 60 V |
+| false equivalence | transistor | `TIP41B` | `TIP41C` | NOT_EQUIVALENT | 0.9863 | 418 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: VCEO 80 V vs 100 V |
+| false equivalence | transistor | `TIP41A` | `TIP41C` | NOT_EQUIVALENT | 0.9863 | 419 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: VCEO 60 V vs 100 V |
+| missed equivalent | transistor | `TIP41C-BP` | `TIP41C-BP-HF` | EQUIVALENT | 0.3000 | 420 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device, bulk packing |
+| missed equivalent | transistor | `TIP41A-BP` | `TIP41A-BP-HF` | EQUIVALENT | 0.3000 | 421 | Micro Commercial (MCC) TIP41/A/B/C datasheet ratings and ordering information: "-HF" suffix only adds halogen-free; same device |
+| missed equivalent | transistor | `TIP42C-BP` | `TIP42C-BP-HF` | EQUIVALENT | 0.3000 | 423 | Micro Commercial (MCC) TIP42 series (PNP, IC -6 A): "-HF" suffix only adds halogen-free, same bulk device |
 | missed equivalent | transistor | `TIP122-BP` | `TIP122-BP-HF` | EQUIVALENT | 0.0000 | 424 | Micro Commercial (MCC) TIP122 (NPN Darlington 100 V 5 A, TO-220): "-HF" suffix only adds halogen-free; same device |
 | missed equivalent | voltage_regulator | `BD33IA5WEFJ-E2` | `BD33IA5WEFJ` | EQUIVALENT | 0.0000 | 441 | Rohm BDxxIA5WEFJ (0.5 A LDO, HTSOP-J8, output code table; mirror on docs.rs-online.com): ordering code ends -E2 = embossed tape reel; base type identical (HTSOP-J8, 3.3 V, 0.5 A) |
 | missed equivalent | voltage_regulator | `LT3083EDF#PBF` | `LT3083EDF#TRPBF` | EQUIVALENT | 0.0000 | 443 | Linear Technology LT3083 order information: lead free finish part vs the same part in tape and reel, same package/temperature |
@@ -359,6 +370,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | transistor | `BC547CBU` | `BC550CBU` | NOT_EQUIVALENT | 1.0000 | 115 | BC549/BC550 are low-noise types (noise figure spec) with VEBO 5 V; BC547 has VEBO 6 V and no noise figure limit; BC548 vs BC549 same VCEO 30 V |
 | false equivalence | transistor | `BC548CTA` | `BC549CTA` | NOT_EQUIVALENT | 1.0000 | 116 | BC549/BC550 are low-noise types (noise figure spec) with VEBO 5 V; BC547 has VEBO 6 V and no noise figure limit; BC548 vs BC549 same VCEO 30 V |
 | missed equivalent | transistor | `TIP42C` | `TIP42CTU` | EQUIVALENT | 0.0000 | 123 | onsemi/Fairchild TIP42C ordering table: same TO-220 PNP device, bulk vs rail only |
+| false equivalence | transistor | `TIP42` | `TIP42C` | NOT_EQUIVALENT | 0.9863 | 124 | Max ratings: PNP TIP42 VCEO -40 V vs TIP42C -100 V |
 | missed equivalent | voltage_regulator | `L7905CV` | `L7905CV-DG` | EQUIVALENT | 0.2800 | 28 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
 | missed equivalent | voltage_regulator | `L7912CV` | `L7912CV-DG` | EQUIVALENT | 0.2800 | 29 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
 | missed equivalent | voltage_regulator | `L7915CV` | `L7915CV-DG` | EQUIVALENT | 0.2800 | 30 | ST L79 Table 15 order codes: same TO-220 row (same negative output voltage and grade); only single-gauge vs dual-gauge column differs |
@@ -466,7 +478,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-logic | `74HC125PW,118` | `MC74HC125ADTR2G` | EQUIVALENT | 0.7400 | 165 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Nexperia 74HC125PW,118 listed as Direct replacement for onsemi MC74HC125ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC125D,652` | `MC74HC125ADR2G` | EQUIVALENT | 0.7400 | 166 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Nexperia 74HC125D,652 listed as Direct replacement for onsemi MC74HC125ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC125T14-13` | `MC74HC125ADTR2G` | EQUIVALENT | 0.7400 | 167 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Diodes Inc 74HC125T14-13 listed as Direct replacement for onsemi MC74HC125ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
-| false equivalence | resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9920 | 12 | Vishay CRCW: tolerance J=5%/N=200ppm vs F=1%/K=100ppm |
+| false equivalence | resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9763 | 12 | Vishay CRCW: tolerance J=5%/N=200ppm vs F=1%/K=100ppm |
 | false equivalence | resistor | `ERJ-3EKF1002V` | `ERJ-3RBD1002V` | NOT_EQUIVALENT | 0.9920 | 23 | Panasonic: tolerance F=1% (3EK) vs D=0.5% (3R series, TCR B=50ppm) |
 | false equivalence | resistor | `ERJ-3RBD1002V` | `ERJ-3RED1002V` | NOT_EQUIVALENT | 1.0000 | 24 | Panasonic ERJ3R: TCR code B=+-50ppm vs E=+-100ppm |
 | false equivalence | diode | `1N4001` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 64 | VRRM 50 V vs 400 V (ON Semi 1N4001/D maximum ratings) |
@@ -476,6 +488,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | diode | `1N4001` | `1N4007` | NOT_EQUIVALENT | 0.9857 | 68 | VRRM 50 V vs 1000 V (ON Semi 1N4001/D maximum ratings) |
 | false equivalence | diode | `1N5817` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 69 | VRRM 20 V vs 40 V |
 | false equivalence | diode | `1N5818` | `1N5819` | NOT_EQUIVALENT | 0.9857 | 70 | VRRM 30 V vs 40 V |
+| false equivalence | transistor | `TIP31AG` | `TIP31BG` | NOT_EQUIVALENT | 0.9863 | 159 | Vceo 60 V vs 80 V |
+| false equivalence | transistor | `TIP31BG` | `TIP31CG` | NOT_EQUIVALENT | 0.9863 | 160 | Vceo 80 V vs 100 V |
+| false equivalence | transistor | `TIP32G` | `TIP32AG` | NOT_EQUIVALENT | 0.9863 | 161 | Vceo 40 V vs 60 V |
+| false equivalence | transistor | `TIP31G` | `TIP31CG` | NOT_EQUIVALENT | 0.9863 | 162 | Vceo 40 V vs 100 V |
 | false equivalence | mosfet | `IRF510` | `IRF520` | NOT_EQUIVALENT | 0.9836 | 169 | both 100 V N-ch TO-220AB; Rds(on) 0.54 vs 0.27 ohm (IRF510 doc 91015) |
 | false equivalence | mosfet | `IRF520` | `IRF530` | NOT_EQUIVALENT | 0.9836 | 170 | Rds(on) 0.27 vs 0.16 ohm, both 100 V TO-220AB (IRF520 doc 91017) |
 | false equivalence | mosfet | `IRF530` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 171 | Rds(on) 0.16 vs 0.077 ohm, Qg 26 vs 72 nC (IRF530 doc 91019) |
@@ -492,7 +508,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-219/3389 pairs.
+241/3389 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -535,6 +551,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | diode | `1N5817` | `1N5818` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N5817-E3/54` | `1N5819-E3/54` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N5818-E3/73` | `1N5819-E3/73` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
+| diode | `BZX84C5V1LT1G` | `BZX84B5V1LT1G` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| diode | `BZX84C4V7LT1G` | `BZX84B4V7LT1G` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| diode | `BZX84C3V3LT1G` | `BZX84B3V3LT1G` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| diode | `BZX84C12LT1G` | `BZX84B12LT1G` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
 | led | `HLMP-4700-C0000` | `HLMP-4700-D0000` | NOT_EQUIVALENT | 0.9918 | 0.7400 |
 | led | `HLMP-4740-A0000` | `HLMP-4740-AB000` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
 | led | `VLMY1300-GS08` | `VLMY1301-GS08` | NOT_EQUIVALENT | 0.9918 | 0.7400 |
@@ -618,6 +638,17 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | transistor | `BC857B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC856B` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC857C` | `BC858B` | NOT_EQUIVALENT | 0.0000 | 0.7400 |
+| transistor | `TIP32` | `TIP32C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP32A` | `TIP32C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP32` | `TIP32B` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP32B` | `TIP32C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP32A` | `TIP32B` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP31` | `TIP31A` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP31B` | `TIP31C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP31A` | `TIP31C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP41` | `TIP41A` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP41B` | `TIP41C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP41A` | `TIP41C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | sensor | `LM35CZ` | `LM35DZ` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `LM35CAZ` | `LM35CZ` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `LM35AH` | `LM35CAH` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
@@ -625,7 +656,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | sensor | `TMP117MAIDRVR` | `TMP117NAIDRVR` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `SHT35-DIS-B2.5kS` | `SHT30-DIS-B2.5kS` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `TMP36FS` | `TMP36GS` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
-| transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
+| transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BD135` | `BD139` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | transistor | `BD135` | `BD135-16` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
 | transistor | `BD139` | `BD139-10` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
@@ -638,15 +669,18 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | transistor | `BC847BLT1G` | `BC848BLT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC847CLT1G` | `BC848CLT1G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC846ALT3G` | `BC847ALT3G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
-| transistor | `MPSA92G` | `MPSA93G` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
-| transistor | `MPSA92RL1G` | `MPSA93RLRMG` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
-| transistor | `MPSA92RLRA` | `MPSA93G` | NOT_EQUIVALENT | 0.0000 | 0.9425 |
+| transistor | `MPSA92G` | `MPSA93G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `MPSA92RL1G` | `MPSA93RLRMG` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `MPSA92RLRA` | `MPSA93G` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC546BTA` | `BC547BTA` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC547BTA` | `BC548BTA` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC549CTA` | `BC550CTA` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | transistor | `BC546ATA` | `BC547ATA` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC547CTA` | `BC548CTA` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC546BTA` | `BC548BTA` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `BC547CBU` | `BC550CBU` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| transistor | `BC548CTA` | `BC549CTA` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
+| transistor | `TIP42` | `TIP42C` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | xvendor-opamp | `LM358DR` | `LM358DR2G` | EQUIVALENT | 0.7400 | 0.6274 |
 | xvendor-opamp | `LM358DGKR` | `LM358DMR2G` | EQUIVALENT | 0.7400 | 0.5665 |
 | xvendor-opamp | `LM358APW` | `LM358ADR2G` | NOT_EQUIVALENT | 0.7400 | 0.5665 |
@@ -662,8 +696,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | `LM2904BIDR` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
 | xvendor-opamp | `LM2904BAIDR` | `LM2904VDR2G` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
 | xvendor-transistor | `BC857` | `BC857BLT1G` | NOT_EQUIVALENT | 0.9562 | 0.7400 |
-| resistor | `CRCW0603562RFKEA` | `CRCW0603562RJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
-| resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
+| resistor | `CRCW0603562RFKEA` | `CRCW0603562RJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9763 |
+| resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9763 | 0.0000 |
 | resistor | `RC0603FR-0756RL` | `RC0603JR-0756RL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | resistor | `ERJ-3EKF1002V` | `ERJ-3RBD1002V` | NOT_EQUIVALENT | 0.9920 | 0.0000 |
 | resistor | `ERJ-3EKF1002V` | `ERJ-3GEYJ103V` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
@@ -683,6 +717,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | transistor | `BC546` | `BC548` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC556` | `BC557` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
 | transistor | `BC557` | `BC558` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
+| transistor | `TIP31AG` | `TIP31BG` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP31BG` | `TIP31CG` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP32G` | `TIP32AG` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
+| transistor | `TIP31G` | `TIP31CG` | NOT_EQUIVALENT | 0.9863 | 0.0000 |
 | mosfet | `IRF510` | `IRF520` | NOT_EQUIVALENT | 0.9836 | 0.0000 |
 | mosfet | `IRF520` | `IRF530` | NOT_EQUIVALENT | 0.9836 | 0.0000 |
 | mosfet | `IRF530` | `IRF540` | NOT_EQUIVALENT | 0.9836 | 0.0000 |
@@ -696,9 +734,9 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | opamp | `LM358` | `LM2904` | NOT_EQUIVALENT | 0.3802 | 0.5665 |
 | opamp | `LM358P` | `LM2904P` | NOT_EQUIVALENT | 0.4411 | 0.6274 |
 | opamp | `LM358P` | `NE5532P` | NOT_EQUIVALENT | 0.6274 | 0.7400 |
-| resistor | `CRCW0805100KFKEA` | `CRCW0805100KJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
-| resistor | `CRCW1206100KFKEA` | `CRCW1206100KJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
-| resistor | `CRCW040210K0FKEA` | `CRCW040210K0JNEA` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
+| resistor | `CRCW0805100KFKEA` | `CRCW0805100KJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9763 |
+| resistor | `CRCW1206100KFKEA` | `CRCW1206100KJNEA` | NOT_EQUIVALENT | 0.0000 | 0.9763 |
+| resistor | `CRCW040210K0FKEA` | `CRCW040210K0JNEA` | NOT_EQUIVALENT | 0.0000 | 0.9763 |
 | resistor | `RC0603FR-07100KL` | `RC0603JR-07100KL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | resistor | `RC0603FR-0710KL` | `RC0603JR-0710KL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
 | resistor | `RC0603FR-07100RL` | `RC0603JR-07100RL` | NOT_EQUIVALENT | 0.0000 | 0.9920 |
@@ -731,7 +769,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | opamp | 0/206 | 0-2% | 72/148 | 41-57% |
 | resistor | 13/206 | 4-10% | 56/93 | 50-70% |
 | sensor | 0/29 | 0-12% | 16/16 | 81-100% |
-| transistor | 10/217 | 3-8% | 67/82 | 72-89% |
+| transistor | 26/217 | 8-17% | 67/82 | 72-89% |
 | voltage_regulator | 0/238 | 0-2% | 71/87 | 72-88% |
 | xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
 | xvendor-logic | 0/4 | 0-49% | 11/32 | 20-52% |
@@ -739,8 +777,8 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
 | xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
 | xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 152/2479 | 5-7% | 611/910 | 64-70% |
-| **ALL excluding easy-* and xvendor-*** | 151/1988 | 7-9% | 594/794 | 72-78% |
+| **ALL** | 168/2479 | 6-8% | 611/910 | 64-70% |
+| **ALL excluding easy-* and xvendor-*** | 167/1988 | 7-10% | 594/794 | 72-78% |
 
 ## Exceptions thrown by the library
 

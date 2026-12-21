@@ -127,11 +127,13 @@ class TransistorSimilarityCalculatorTest {
     class SameSeriesTests {
 
         @Test
-        @DisplayName("BC337 (800 mA) replaced by BC547 (100 mA) is 0.0; the other way the ratings are met")
+        @DisplayName("BC337 (800 mA) replaced by BC547 (100 mA) is 0.0; the other way the ratings are met but the hFE ranges differ")
         void sameFamily() {
             assertEquals(0.0, calculator.calculateSimilarity("BC337", "BC547", registry));
             double up = calculator.calculateSimilarity("BC547", "BC337", registry);
-            assertTrue(up >= HIGH_SIMILARITY && up < 1.0, "45 V and TO-92 on both, 800 mA covers 100 mA (got: " + up + ")");
+            // The ratings are met (45 V, TO-92 CBE on both, 800 mA covers 100 mA), but the BC546-550 and BC337-338
+            // datasheets give different hFE groups: held below the minimum, not a drop-in
+            assertTrue(up > 0.0 && up < 0.75, "different hFE groups (got: " + up + ")");
         }
 
         @Test

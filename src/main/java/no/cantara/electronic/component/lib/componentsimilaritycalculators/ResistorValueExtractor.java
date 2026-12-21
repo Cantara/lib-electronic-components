@@ -33,32 +33,96 @@ public final class ResistorValueExtractor {
 
     private static final String RKM = "(?:\\d+[RKM]\\d*|[RKM]\\d+)";
 
-    /** Vishay CRCW: CRCW + 4-digit case size + value (RKM code or 0000) + tolerance letter. */
+    /**
+     * Vishay CRCW e3 (doc 20035, "Part number and product description"): CRCW + 4-digit case size + value (RKM code
+     * or 0000) + tolerance (F = 1 %, J = 5 %, Z = jumper) + TCR (K = 100 ppm/K, N = 200 ppm/K, 0 = jumper) + packaging
+     * (EA, EC, ED, EE, EF, EG, EH, EI, EK). A tail the document does not list (HP, TA, XXJUNK) is not matched.
+     * https://www.vishay.com/docs/20035/dcrcwe3.pdf
+     */
     private static final Pattern VISHAY_CRCW =
-            Pattern.compile("^CRCW(\\d{4})(" + RKM + "|0000)(?<tol>[A-Z])");
+            Pattern.compile("^CRCW(\\d{4})(?:(?<val>" + RKM + ")(?<tol>[FJ])(?<tcr>[KN])|(?<jump>0000)Z0)E[ACDEFGHIK]$");
+    private static final Map<String, Double> VISHAY_TCR = Map.of("K", 100.0, "N", 200.0);
 
     /** Yageo RC: RC + case size + tolerance and packaging letters + dash + 2-digit reel code + value + suffix. */
     private static final Pattern YAGEO_RC =
             Pattern.compile("^RC(\\d{4})(?<tol>[A-Z])[A-Z]?-\\d{2}(" + RKM + ")[A-Z]*$");
 
     /**
-     * Panasonic ERJ: ERJ + size + series letters + 3 or 4 digit EIA code or RKM code + suffix letter.
-     * The series letters are matched lazily so that a value starting with R (ERJ2BWGR047X = 47 mohm)
-     * is not swallowed by them.
+     * Panasonic ERJ, only the series the two cited "Explanation of part numbers" documents print:
+     * https://docs.rs-online.com/7dc0/A700000015191638.pdf (precision, +-0.5 % and +-1 %) and
+     * https://www.farnell.com/datasheets/3928847.pdf (+-5 %). Layout: ERJ + series (size and power code) + letters
+     * + value + packaging (Y, U, C, X, V). The letters are, per document: +-0.5 % series 1R/2R/3R/6R: TCR code
+     * (H 1R/2R, K 2R, B 3R/6R, E 3R/6R) then D; +-1 % series: F; +-5 % series: J, with an optional Y marking code
+     * before it. A jumper has the series (optional Y) and the value 0R00. Any other series or letters (3BQ, 3RQ, 8RQ,
+     * 2BW, ...) are not in these documents: empty. The size is the inch size of the document's table.
      */
-    private static final Pattern PANASONIC_ERJ =
-            Pattern.compile("^ERJ-?(\\d{1,2}|P\\d{2})(?<series>[A-Z]{2,4}?)(" + RKM + "|\\d{3,4})[A-Z]?$");
+    private record ErjEntry(String series, String size, double tolerance, String letters) {
+    }
 
-    /** Panasonic ERJ size codes, from the datasheets (ERJ2 = 0402, ERJ3 = 0603, ERJ6 = 0805, ERJ8 = 1206). */
-    private static final Map<String, String> PANASONIC_SIZES =
-            Map.of("2", "0402", "3", "0603", "6", "0805", "8", "1206");
+    private static final List<ErjEntry> ERJ_ENTRIES = erjEntries();
 
-    /** Panasonic ERJ size codes whose "Explanation of part numbers" the two cited documents print (1, 2, 3, 6, 8, 12, 14). */
-    private static final java.util.Set<String> PANASONIC_TOLERANCE_SERIES =
-            java.util.Set.of("1", "2", "3", "6", "8", "12", "14");
+    private static List<ErjEntry> erjEntries() {
+        java.util.ArrayList<ErjEntry> out = new java.util.ArrayList<>();
+        // +-0.5 %: size code, TCR code, tolerance D
+        for (String[] e : new String[][] {{"1R", "0201", "HD"}, {"2R", "0402", "HD"}, {"2R", "0402", "KD"},
+                {"3R", "0603", "BD"}, {"3R", "0603", "ED"}, {"6R", "0805", "BD"}, {"6R", "0805", "ED"}}) {
+            out.add(new ErjEntry(e[0], e[1], 0.5, e[2]));
+        }
+        // +-1 %: series code, tolerance F
+        for (String[] e : new String[][] {{"XGN", "01005"}, {"1GN", "0201"}, {"1GJ", "0201"}, {"2RC", "0402"},
+                {"2RK", "0402"}, {"3EK", "0603"}, {"6EN", "0805"}, {"8EN", "1206"}, {"14N", "1210"},
+                {"12N", "1812"}, {"12S", "2010"}, {"1TN", "2512"}}) {
+            out.add(new ErjEntry(e[0], e[1], 1.0, "F"));
+        }
+        // +-5 %: series code, optional marking Y, tolerance J
+        for (String[] e : new String[][] {{"XGN", "01005"}, {"1GN", "0201"}, {"1GJ", "0201"}, {"2GE", "0402"},
+                {"3GE", "0603"}, {"6GE", "0805"}, {"8GE", "1206"}, {"14", "1210"}, {"12", "1812"}, {"12Z", "2010"},
+                {"1T", "2512"}}) {
+            out.add(new ErjEntry(e[0], e[1], 5.0, "J"));
+            out.add(new ErjEntry(e[0], e[1], 5.0, "YJ"));
+            // jumper: tolerance code 0 and value R00 of the +-5 % document
+            out.add(new ErjEntry(e[0], e[1], Double.NaN, ""));
+            out.add(new ErjEntry(e[0], e[1], Double.NaN, "Y"));
+        }
+        return List.copyOf(out);
+    }
+
+    /** One decoded ERJ number: inch size, tolerance (empty for a jumper) and the value code. */
+    private record Erj(String size, OptionalDouble tolerance, String value) {
+    }
+
+    private static final Pattern ERJ_VALUE_PRECISION = Pattern.compile("^(" + RKM + "|\\d{4})[YUCXV]?$");
+    private static final Pattern ERJ_VALUE_5PCT = Pattern.compile("^(" + RKM + "|\\d{3})[YUCXV]?$");
+    private static final Pattern ERJ_VALUE_JUMPER = Pattern.compile("^(0R00)[YUCXV]?$");
+
+    private static Optional<Erj> erj(String s) {
+        if (!s.startsWith("ERJ")) {
+            return Optional.empty();
+        }
+        String rest = s.substring(3);
+        if (rest.startsWith("-")) {
+            rest = rest.substring(1);
+        }
+        for (ErjEntry e : ERJ_ENTRIES) {
+            String prefix = e.series() + e.letters();
+            if (!rest.startsWith(prefix)) {
+                continue;
+            }
+            String tail = rest.substring(prefix.length());
+            boolean jumper = Double.isNaN(e.tolerance());
+            Pattern valuePattern = jumper ? ERJ_VALUE_JUMPER
+                    : e.tolerance() == 5.0 ? ERJ_VALUE_5PCT : ERJ_VALUE_PRECISION;
+            Matcher m = valuePattern.matcher(tail);
+            if (m.matches()) {
+                return Optional.of(new Erj(e.size(),
+                        jumper ? OptionalDouble.empty() : OptionalDouble.of(e.tolerance()), m.group(1)));
+            }
+        }
+        return Optional.empty();
+    }
+
     private static final Map<String, Double> VISHAY_TOLERANCE = Map.of("F", 1.0, "J", 5.0);
     private static final Map<String, Double> YAGEO_TOLERANCE = Map.of("F", 1.0, "J", 5.0);
-    private static final Map<String, Double> PANASONIC_TOLERANCE = Map.of("D", 0.5, "F", 1.0, "J", 5.0);
 
     /** A bare value: an RKM code with at least one digit, a leading R with at most three digits. */
     private static final Pattern BARE_RKM = Pattern.compile("^(?:\\d+[RKM]\\d*|R\\d{1,3}|[KM]\\d+)$");
@@ -178,9 +242,10 @@ public final class ResistorValueExtractor {
             Scheme.of("Stackpole RMCF/RMCP", "^RM(?:CF|CP)(?<size>0201|0402|0603|0805|1206|1210|2010|2512)(?<tol>[FJ])[TGB](?<val>" + VAL_RKM + ")$",
                     SAME, Map.of("F", 1.0, "J", 5.0), null),
 
-            // Walsin WR: size code, type code X or W, value, tolerance (P = jumper), packaging, termination L, special J.
+            // Walsin WR: size code, type code X or W, value, tolerance (P = jumper), packaging, termination L, special J
+            // (J = automotive grade AEC-Q200 compliant, read from the same document's part number table).
             // https://www.farnell.com/datasheets/3744488.pdf (Walsin WR_J_V05, a distributor copy of the Walsin sheet)
-            Scheme.of("Walsin WR", "^WR(?<size>10|12|08|06|04)[XW](?<val>\\d{3,4}|\\d+R\\d*|R\\d+)(?<tol>[FJP])[TQGD]LJ?$",
+            Scheme.of("Walsin WR", "^WR(?<size>10|12|08|06|04)[XW](?<val>\\d{3,4}|\\d+R\\d*|R\\d+)(?<tol>[FJP])[TQGD]L(?<auto>J)?$",
                     Map.of("10", "1210", "12", "1206", "08", "0805", "06", "0603", "04", "0402"),
                     Map.of("F", 1.0, "J", 5.0), null),
 
@@ -241,16 +306,16 @@ public final class ResistorValueExtractor {
             return OptionalDouble.empty();
         }
         Matcher m = VISHAY_CRCW.matcher(s);
-        if (m.find()) {
-            return decode(m.group(2));
+        if (m.matches()) {
+            return decode(m.group("val") != null ? m.group("val") : m.group("jump"));
         }
         m = YAGEO_RC.matcher(s);
         if (m.matches()) {
             return decode(m.group(3));
         }
-        m = PANASONIC_ERJ.matcher(s);
-        if (m.matches()) {
-            return decode(m.group(3));
+        Optional<Erj> erj = erj(s);
+        if (erj.isPresent()) {
+            return decode(erj.get().value());
         }
         if (BARE_RKM.matcher(s).matches()) {
             return decode(s);
@@ -274,9 +339,9 @@ public final class ResistorValueExtractor {
      *       https://www.vishay.com/docs/20035/dcrcwe3.pdf, "Part numbering" (tolerance column).</li>
      *   <li>Yageo RC, first letter after the size: F = 1 %, J = 5 %.
      *       https://izoteh.perm.ru/GoodsRes/110715_6447.pdf, "Yageo ordering code" (1) TOLERANCE.</li>
-     *   <li>Panasonic ERJ, last series letter before the value: D = 0.5 % (ERJ 1R/2R/3R/6R), F = 1 %
-     *       (ERJ 1GN/2RK/3EK/6EN/14N/12N ...), J = 5 % (ERJ 1GJ/2GE/3GE/6GE ...). Only for the size codes of
-     *       the series the two documents explain ({@link #PANASONIC_TOLERANCE_SERIES}).
+     *   <li>Panasonic ERJ: D = 0.5 % (series 1R/2R/3R/6R), F = 1 % (XGN, 1GN, 1GJ, 2RC, 2RK, 3EK, 6EN, 8EN, 14N, 12N,
+     *       12S, 1TN), J = 5 % (XGN, 1GN, 1GJ, 2GE, 3GE, 6GE, 8GE, 14, 12, 12Z, 1T); only for those series and letter
+     *       combinations ({@link #ERJ_ENTRIES}). A jumper has none.
      *       https://docs.rs-online.com/7dc0/A700000015191638.pdf (D, F) and
      *       https://www.farnell.com/datasheets/3928847.pdf (J), "Explanation of part numbers".</li>
      * </ul>
@@ -286,18 +351,23 @@ public final class ResistorValueExtractor {
         if (s == null) {
             return OptionalDouble.empty();
         }
+        // A 0 ohm jumper has no tolerance, whatever letter its part number carries
+        OptionalDouble value = ohms(input);
+        if (value.isPresent() && value.getAsDouble() == 0.0) {
+            return OptionalDouble.empty();
+        }
         Matcher m = VISHAY_CRCW.matcher(s);
-        if (m.find()) {
-            return lookup(VISHAY_TOLERANCE, m.group("tol"));
+        if (m.matches()) {
+            // The jumper (0000, Z) has no tolerance
+            return m.group("tol") == null ? OptionalDouble.empty() : lookup(VISHAY_TOLERANCE, m.group("tol"));
         }
         m = YAGEO_RC.matcher(s);
         if (m.matches()) {
             return lookup(YAGEO_TOLERANCE, m.group("tol"));
         }
-        m = PANASONIC_ERJ.matcher(s);
-        if (m.matches() && PANASONIC_TOLERANCE_SERIES.contains(m.group(1))) {
-            String series = m.group("series");
-            return lookup(PANASONIC_TOLERANCE, series.substring(series.length() - 1));
+        Optional<Erj> erj = erj(s);
+        if (erj.isPresent()) {
+            return erj.get().tolerance();
         }
         for (Scheme scheme : SCHEMES) {
             m = scheme.pattern().matcher(s);
@@ -310,13 +380,17 @@ public final class ResistorValueExtractor {
 
     /**
      * Temperature coefficient (the largest deviation) in ppm per kelvin, from the TCR code of the part number, or
-     * empty. Only the vendors whose numbering document lists a TCR code are read (see {@link #SCHEMES}); the
-     * existing Vishay CRCW, Yageo RC and Panasonic ERJ schemes carry none, so they are empty.
+     * empty. Only the vendors whose numbering document lists a TCR code are read (see {@link #SCHEMES} and Vishay
+     * CRCW: K = 100, N = 200 ppm/K, doc 20035); the Yageo RC and Panasonic ERJ schemes carry none, so they are empty.
      */
     public static OptionalDouble tcrPpm(String input) {
         String s = clean(input);
         if (s == null) {
             return OptionalDouble.empty();
+        }
+        Matcher crcw = VISHAY_CRCW.matcher(s);
+        if (crcw.matches()) {
+            return crcw.group("tcr") == null ? OptionalDouble.empty() : lookup(VISHAY_TCR, crcw.group("tcr"));
         }
         for (Scheme scheme : SCHEMES) {
             Matcher m = scheme.pattern().matcher(s);
@@ -353,6 +427,25 @@ public final class ResistorValueExtractor {
         return Optional.empty();
     }
 
+    /**
+     * True for a Walsin WR part number with the trailing J, which the Walsin document defines as "Automotive grade
+     * AEC Q200 compliant" (https://www.farnell.com/datasheets/3744488.pdf, part number table). No other scheme read
+     * here carries an automotive grade code, so this is false for every other part number.
+     */
+    public static boolean automotiveGrade(String input) {
+        String s = clean(input);
+        if (s == null) {
+            return false;
+        }
+        for (Scheme scheme : SCHEMES) {
+            Matcher m = scheme.pattern().matcher(s);
+            if (m.matches()) {
+                return Scheme.has(m, "auto") && m.group("auto") != null;
+            }
+        }
+        return false;
+    }
+
     /** Imperial case size (0402, 0603, ...) from a recognised part number, or empty. */
     public static Optional<String> caseSize(String input) {
         String s = clean(input);
@@ -360,16 +453,16 @@ public final class ResistorValueExtractor {
             return Optional.empty();
         }
         Matcher m = VISHAY_CRCW.matcher(s);
-        if (m.find()) {
+        if (m.matches()) {
             return Optional.of(m.group(1));
         }
         m = YAGEO_RC.matcher(s);
         if (m.matches()) {
             return Optional.of(m.group(1));
         }
-        m = PANASONIC_ERJ.matcher(s);
-        if (m.matches()) {
-            return Optional.ofNullable(PANASONIC_SIZES.get(m.group(1)));
+        Optional<Erj> erj = erj(s);
+        if (erj.isPresent()) {
+            return Optional.of(erj.get().size());
         }
         for (Scheme scheme : SCHEMES) {
             m = scheme.pattern().matcher(s);
@@ -386,8 +479,8 @@ public final class ResistorValueExtractor {
             return null;
         }
         String trimmed = input.trim();
-        if (trimmed.matches(".*\\dm.*")) {
-            return null; // lower-case m after a digit is milli, not mega; upper-casing it would give mega
+        if (trimmed.matches("\\d[\\d.]*m\\d*(?:ohms?|\u03a9)?")) {
+            return null; // a bare value with a lower-case m after a digit is milli, not mega; upper-casing would give mega
         }
         String s = trimmed.toUpperCase(java.util.Locale.ROOT).replace("Ω", "").replace("OHMS", "").replace("OHM", "").replaceAll("\\s+", "");
         return s.isEmpty() ? null : s;
@@ -407,6 +500,11 @@ public final class ResistorValueExtractor {
             return OptionalDouble.of(Double.parseDouble(whole + "." + fraction) * multiplier);
         }
         if (EIA_CODE.matcher(code).matches()) {
+            // Multiplier digits 0 to 6 are the ones the documents print (Vishay MRS doc 28724: 0 = 10^0 ... 6 = 10^6);
+            // 7, 8 and 9 mean 10^-3 to 10^-1 in some schemes and are not defined in others: empty, not 10^7 to 10^9.
+            if (code.charAt(code.length() - 1) > '6') {
+                return OptionalDouble.empty();
+            }
             int mantissaDigits = code.length() - 1;
             double mantissa = Double.parseDouble(code.substring(0, mantissaDigits));
             return OptionalDouble.of(mantissa * Math.pow(10, code.charAt(mantissaDigits) - '0'));
