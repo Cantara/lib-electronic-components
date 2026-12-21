@@ -39,12 +39,12 @@ class OpAmpPartNumberDecoderTest {
     @Test
     @DisplayName("TI SLOS068AB (lm358.pdf): family comparison, 5.3 and the orderable table")
     void ti358() {
-        assertDevice("LM358P", 2, "BIPOLAR", 3, 30, 0.7, 0, 70, "PDIP-8");
-        assertDevice("LM358DR", 2, "BIPOLAR", 3, 30, 0.7, 0, 70, "SOIC-8");
-        assertDevice("LM358PWR", 2, "BIPOLAR", 3, 30, 0.7, 0, 70, "TSSOP-8");
+        assertDevice("LM358P", 2, null, 3, 30, 0.7, 0, 70, "PDIP-8");
+        assertDevice("LM358DR", 2, null, 3, 30, 0.7, 0, 70, "SOIC-8");
+        assertDevice("LM358PWR", 2, null, 3, 30, 0.7, 0, 70, "TSSOP-8");
         assertDevice("LM358BIDR", 2, null, 3, 36, 1.2, -40, 85, "SOIC-8");
         assertDevice("LM358BAIDDFR", 2, null, 3, 36, 1.2, -40, 85, "SOT-23-THIN-8");
-        assertDevice("LM258P", 2, "BIPOLAR", 3, 30, 0.7, -25, 85, "PDIP-8");
+        assertDevice("LM258P", 2, null, 3, 30, 0.7, -25, 85, "PDIP-8");
         assertDevice("LM2904P", 2, null, 3, 26, 0.7, -40, 125, "PDIP-8");
         assertDevice("LM2904VQDR", 2, null, 3, 30, 0.7, -40, 125, "SOIC-8");
         assertDevice("LM2904BIDR", 2, null, 3, 36, 1.2, -40, 125, "SOIC-8");
@@ -54,10 +54,10 @@ class OpAmpPartNumberDecoderTest {
     @Test
     @DisplayName("TI SLOS066AE (lm324.pdf): quad devices")
     void ti324() {
-        assertDevice("LM324N", 4, "BIPOLAR", 3, 30, null, 0, 70, "PDIP-14");
-        assertDevice("LM324DR", 4, "BIPOLAR", 3, 30, null, 0, 70, "SOIC-14");
+        assertDevice("LM324N", 4, null, 3, 30, null, 0, 70, "PDIP-14");
+        assertDevice("LM324DR", 4, null, 3, 30, null, 0, 70, "SOIC-14");
         assertDevice("LM324BIDR", 4, null, 3, 36, 1.2, -40, 85, "SOIC-14");
-        assertDevice("LM224N", 4, "BIPOLAR", 3, 30, null, -25, 85, "PDIP-14");
+        assertDevice("LM224N", 4, null, 3, 30, null, -25, 85, "PDIP-14");
         assertDevice("LM2902DR", 4, null, 3, 26, null, -40, 125, "SOIC-14");
     }
 

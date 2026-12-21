@@ -109,6 +109,12 @@ class VoltageRegulatorHostilePairTest {
             "LM2596T-5.0/NOPB   | LM2596SX-5.0/NOPB  | TO-220-5 vs TO-263-5",
             "LM2596T-5.0/NOPB   | LM2576T-5.0/NOPB   | 150 kHz LM2596 vs 52 kHz LM2576",
             "LM2576T-5.0/NOPB   | LM2576HVT-5.0/NOPB | LM2576 vs the 60 V input LM2576HV",
+            "AMS1117-3.3        | LM1117MPX-3.3/NOPB | different vendors, no document states the fixed parts interchangeable",
+            "LM1117MPX-3.3/NOPB | AMS1117-3.3        | different vendors, no document states the fixed parts interchangeable",
+            "AMS1117-3.3        | LD1117S33TR        | different vendors, no document states the fixed parts interchangeable",
+            "LM1117MPX-3.3/NOPB | LD1117S33TR        | different vendors, no document states the fixed parts interchangeable",
+            "LM1117T-3.3/NOPB   | LD1117V33          | different vendors, no document states the fixed parts interchangeable",
+            "LM1117DT-3.3/NOPB  | AMS1117CD-3.3      | different vendors, no document states the fixed parts interchangeable",
             "MC7805CTG          | LM7805CT/NOPB      | MC7805CTG is a 4 % part, TO-220: the pair must be high, see equivalence test",
     })
     void otherPackageGradeCurrentOrFamilyIsBelowMinimum(String original, String candidate, String why) {
@@ -133,6 +139,11 @@ class VoltageRegulatorHostilePairTest {
             "LM317TG            | LM317LZ            | no cited document lists LM317LZ",
             "LM1117MP-3.3/NOPB  | LM1117MP-1.2/NOPB  | TI lists no 1.2 V LM1117",
             "AMS1117-3.3        | AMS1117-1.2        | AMS lists no 1.2 V part",
+            "LM2940IMP-5.0/NOPB | LM2940CMP-5.0/NOPB | the LM2940 document lists only LM2940IMP for SOT-223",
+            "LM2937ET-5.0/NOPB  | LM2937IT-5.0/NOPB  | the LM2937 document lists only LM2937ET for TO-220",
+            "LM1117T-3.3/NOPB   | LM1117IS-3.3/NOPB  | lm1117.pdf lists no LM1117IS",
+            "LM7805CT/NOPB      | LM7815S/NOPB       | lm340.pdf lists no LM7815S",
+            "MC7805CTG          | MC7809CDTRKG       | mc7800-d.pdf lists no MC7809CDT",
     })
     void unknownAgainstKnownIsZero(String original, String candidate, String why) {
         assertEquals(0.0, direct(original, candidate), 1e-9, "direct: " + why);
@@ -174,7 +185,7 @@ class VoltageRegulatorHostilePairTest {
             "LM317KCS           | LM317TG            | TI vs onsemi: TO-220, 0..125 C, 1.5 A",
             "AP2112K-3.3TRG1    | AP2112K-3.3        | Diodes: ordering suffix only",
             "L78L05ACZ          | L78L05ACZ-AP       | ST: bag vs ammopack",
-            "L78L05ACD13TR      | L78L05ACD-TR       | ST: reel size only (SO-8)",
+            "L78L05ACZ-AP        | L78L05ACZTR        | ST: ammopack vs tape and reel (TO-92)",
     })
     void sameSpecScoresHigh(String original, String candidate, String why) {
         double d = direct(original, candidate);
@@ -185,19 +196,30 @@ class VoltageRegulatorHostilePairTest {
     }
 
     @ParameterizedTest(name = "{0} == {1}")
-    @DisplayName("Routed: the type detector knows LM340, LM1117, AMS1117 and LD1117 (PartFamilyTypes), so MPNUtils gives the calculator's answer")
+    @DisplayName("Routed: the type detector knows LM340 and LM1117 (PartFamilyTypes), so MPNUtils gives the calculator's answer")
     @CsvSource(delimiter = '|', value = {
             "LM7805CT/NOPB      | LM340T-5.0/NOPB    | LM340 is typed from the TI LM340 datasheet",
             "LM1117MP-3.3/NOPB  | LM1117MPX-3.3/NOPB | LM1117 is typed from the TI LM1117 datasheet",
-            "LM1117MP-3.3/NOPB  | AMS1117-3.3        | LM1117 and AMS1117 are typed",
-            "AMS1117-3.3        | LD1117S33TR        | AMS1117 and LD1117 are typed",
-            "LD1117DT33TR       | AMS1117CD-3.3      | LD1117 and AMS1117 are typed",
     })
     void typeDetectorRoutesThesePairs(String original, String candidate, String why) {
         assertTrue(direct(original, candidate) >= MINIMUM, "direct: " + why);
         // Before PartFamilyTypes, ComponentTypeDetector.determineComponentType gave null for these part numbers
         // and MPNUtils answered 0.0 whatever the calculator said.
         assertTrue(MPNUtils.calculateSimilarity(original, candidate) >= MINIMUM, "MPNUtils: " + why);
+    }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @DisplayName("Routed: LM1117, AMS1117 and LD1117 are typed, and the three vendors' parts are held below the minimum, not 0.0")
+    @CsvSource(delimiter = '|', value = {
+            "LM1117MP-3.3/NOPB  | AMS1117-3.3",
+            "AMS1117-3.3        | LD1117S33TR",
+            "LD1117DT33TR       | AMS1117CD-3.3",
+    })
+    void typedVendorsOf1117AreHeldNotZero(String original, String candidate) {
+        double d = direct(original, candidate);
+        assertTrue(d > 0.0 && d < MINIMUM, "direct " + d);
+        double f = MPNUtils.calculateSimilarity(original, candidate);
+        assertTrue(f > 0.0 && f < MINIMUM, "MPNUtils " + f);
     }
 
     @Test

@@ -61,14 +61,14 @@ class VoltageRegulatorPartNumberDecoderTest {
             // Texas Instruments LM340 / LM7805 family (lm340.pdf package option addendum)
             "LM7805CT/NOPB; 78xx|LINEAR FIXED|POSITIVE|5.0|1.0|TO-220|0..125|standard",
             "LM7812SX/NOPB; 78xx|LINEAR FIXED|POSITIVE|12.0|1.0|TO-263|0..125|standard",
-            "LM7815MP; 78xx|LINEAR FIXED|POSITIVE|15.0|1.0|SOT-223|0..125|standard",
+            "LM7815CT; 78xx|LINEAR FIXED|POSITIVE|15.0|1.0|TO-220|0..125|standard",
             "LM340AT-5.0/NOPB; 78xx|LINEAR FIXED|POSITIVE|5.0|1.0|TO-220|0..125|2%",
             "LM340S-12/NOPB; 78xx|LINEAR FIXED|POSITIVE|12.0|1.0|TO-263|0..125|standard",
             "LM7805; 78xx|LINEAR FIXED|POSITIVE|5.0|1.0|-|-|-",
             // STMicroelectronics L78L (l78l.pdf Table 29)
             "L78L05ACZ; 78Lxx|LINEAR FIXED|POSITIVE|5.0|0.1|TO-92|0..125|4%",
             "L78L05ABD13TR; 78Lxx|LINEAR FIXED|POSITIVE|5.0|0.1|SO-8|-40..125|4%",
-            "L78L12CZ; 78Lxx|LINEAR FIXED|POSITIVE|12.0|0.1|TO-92|0..125|8%",
+            "L78L05CZ; 78Lxx|LINEAR FIXED|POSITIVE|5.0|0.1|TO-92|0..125|8%",
             "L78L33ACUTR; 78Lxx|LINEAR FIXED|POSITIVE|3.3|0.1|SOT-89|0..125|4%",
             // LM317 / LM337: onsemi lm317-d.pdf, Texas Instruments lm317.pdf and lm337.pdf
             "LM317TG; LM317|LINEAR ADJUSTABLE|POSITIVE|-|1.5|TO-220|0..125|-",
@@ -79,28 +79,28 @@ class VoltageRegulatorPartNumberDecoderTest {
             "LM337KCSE3; LM337|LINEAR ADJUSTABLE|NEGATIVE|-|1.5|TO-220|0..125|-",
             "LM337KVURG3; LM337|LINEAR ADJUSTABLE|NEGATIVE|-|1.5|TO-252|0..125|-",
             // 800 mA 1117 family: TI lm1117.pdf, AMS1117 datasheet, ST ld1117.pdf
-            "LM1117MPX-3.3/NOPB; 1117|LINEAR FIXED|POSITIVE|3.3|0.8|SOT-223|0..125|-",
-            "LM1117IDT-ADJ/NOPB; 1117|LINEAR ADJUSTABLE|POSITIVE|-|0.8|TO-252|-40..125|-",
-            "LM1117T-5.0/NOPB; 1117|LINEAR FIXED|POSITIVE|5.0|0.8|TO-220|0..125|-",
-            "LM1117LD-1.8/NOPB; 1117|LINEAR FIXED|POSITIVE|1.8|0.8|WSON-8|0..125|-",
-            "LM1117-3.3; 1117|LINEAR FIXED|POSITIVE|3.3|0.8|-|-|-",
-            "AMS1117-3.3; 1117|LINEAR FIXED|POSITIVE|3.3|0.8|SOT-223|0..125|-",
-            "AMS1117-2.85; 1117|LINEAR FIXED|POSITIVE|2.85|0.8|SOT-223|0..125|-",
-            "AMS1117CD-5.0; 1117|LINEAR FIXED|POSITIVE|5.0|0.8|TO-252|0..125|-",
-            "AMS1117; 1117|LINEAR ADJUSTABLE|POSITIVE|-|0.8|SOT-223|0..125|-",
-            "AMS1117CD; 1117|LINEAR ADJUSTABLE|POSITIVE|-|0.8|TO-252|0..125|-",
-            "LD1117S33TR; 1117|LINEAR FIXED|POSITIVE|3.3|0.8|SOT-223|0..125|-",
-            "LD1117V33C; 1117|LINEAR FIXED|POSITIVE|3.3|0.8|TO-220|-40..125|-",
-            "LD1117DT12TR; 1117|LINEAR FIXED|POSITIVE|1.2|0.8|TO-252|0..125|-",
-            "LD1117D33TR; 1117|LINEAR FIXED|POSITIVE|3.3|0.8|SO-8|0..125|-",
-            "LD1117V50-DG; 1117|LINEAR FIXED|POSITIVE|5.0|0.8|TO-220|0..125|-",
-            "LD1117STR; 1117|LINEAR ADJUSTABLE|POSITIVE|-|0.8|SOT-223|0..125|-",
+            "LM1117MPX-3.3/NOPB; LM1117|LINEAR FIXED|POSITIVE|3.3|0.8|SOT-223|0..125|-",
+            "LM1117IDT-ADJ/NOPB; LM1117|LINEAR ADJUSTABLE|POSITIVE|-|0.8|TO-252|-40..125|-",
+            "LM1117T-5.0/NOPB; LM1117|LINEAR FIXED|POSITIVE|5.0|0.8|TO-220|0..125|-",
+            "LM1117LD-1.8/NOPB; LM1117|LINEAR FIXED|POSITIVE|1.8|0.8|WSON-8|0..125|-",
+            "LM1117-3.3; LM1117|LINEAR FIXED|POSITIVE|3.3|0.8|-|-|-",
+            "AMS1117-3.3; AMS1117|LINEAR FIXED|POSITIVE|3.3|0.8|SOT-223|0..125|-",
+            "AMS1117-2.85; AMS1117|LINEAR FIXED|POSITIVE|2.85|0.8|SOT-223|0..125|-",
+            "AMS1117CD-5.0; AMS1117|LINEAR FIXED|POSITIVE|5.0|0.8|TO-252|0..125|-",
+            "AMS1117; AMS1117|LINEAR ADJUSTABLE|POSITIVE|-|0.8|SOT-223|0..125|-",
+            "AMS1117CD; AMS1117|LINEAR ADJUSTABLE|POSITIVE|-|0.8|TO-252|0..125|-",
+            "LD1117S33TR; LD1117|LINEAR FIXED|POSITIVE|3.3|0.8|SOT-223|0..125|-",
+            "LD1117V33C; LD1117|LINEAR FIXED|POSITIVE|3.3|0.8|TO-220|-40..125|-",
+            "LD1117DT12TR; LD1117|LINEAR FIXED|POSITIVE|1.2|0.8|TO-252|0..125|-",
+            "LD1117D33TR; LD1117|LINEAR FIXED|POSITIVE|3.3|0.8|SO-8|0..125|-",
+            "LD1117V50-DG; LD1117|LINEAR FIXED|POSITIVE|5.0|0.8|TO-220|0..125|-",
+            "LD1117STR; LD1117|LINEAR ADJUSTABLE|POSITIVE|-|0.8|SOT-223|0..125|-",
             // TI LM2940 (1 A) and LM2937 (500 mA)
             "LM2940CT-5.0/NOPB; LM2940|LINEAR FIXED|POSITIVE|5.0|1.0|TO-220|0..125|-",
-            "LM2940IMP-12/NOPB; LM2940|LINEAR FIXED|POSITIVE|12.0|1.0|SOT-223|-40..125|-",
+            "LM2940IMP-12/NOPB; LM2940|LINEAR FIXED|POSITIVE|12.0|1.0|SOT-223|-40..85|-",
             "LM2940S-5.0/NOPB; LM2940|LINEAR FIXED|POSITIVE|5.0|1.0|TO-263|-40..125|-",
             "LM2937ET-3.3/NOPB; LM2937|LINEAR FIXED|POSITIVE|3.3|0.5|TO-220|-40..125|-",
-            "LM2937IMPX-10/NOPB; LM2937|LINEAR FIXED|POSITIVE|10.0|0.5|SOT-223|-40..125|-",
+            "LM2937IMPX-10/NOPB; LM2937|LINEAR FIXED|POSITIVE|10.0|0.5|SOT-223|-40..85|-",
             // Diodes Incorporated AP2112 (600 mA)
             "AP2112K-3.3TRG1; AP2112|LINEAR FIXED|POSITIVE|3.3|0.6|SOT-25|-40..85|-",
             "AP2112M-1.8TRG1; AP2112|LINEAR FIXED|POSITIVE|1.8|0.6|SO-8|-40..85|-",
@@ -131,6 +131,10 @@ class VoltageRegulatorPartNumberDecoderTest {
             "TPS73233DBVR", "TLV70033DBVR",
             "LM2596-5.0", "LM2596S-6.0", "MP1584EN",
             "LM7905", "L7905CV",   // no negative-series document for these names
+            // combinations of grade, package and voltage that the ordering tables do not print
+            "LM2940CMP-5.0", "LM2937IT-5.0", "LM1117IS-3.3", "LM340AMP-5.0", "LM7815S", "LM7812MP",
+            "LM2576HVT-3.3", "MC7809CDT", "MC7824AECD2T", "L7885ABV", "L7818ABV", "L7809CDT", "L78L10ABZ",
+            "L78L18ABZ", "L78L05CU",
             "", "   ", "LM358", "NE555"})
     void unknownDecodesToNothing(String mpn) {
         assertTrue(VoltageRegulatorPartNumberDecoder.decode(mpn).isEmpty(), mpn);
@@ -142,7 +146,7 @@ class VoltageRegulatorPartNumberDecoderTest {
         assertTrue(VoltageRegulatorPartNumberDecoder.decode(null).isEmpty());
         assertEquals(fmt(VoltageRegulatorPartNumberDecoder.decode("MC7805CTG")),
                 fmt(VoltageRegulatorPartNumberDecoder.decode("  mc7805ctg ")));
-        assertEquals("1117|LINEAR FIXED|POSITIVE|3.3|0.8|SOT-223|0..125|-",
+        assertEquals("LM1117|LINEAR FIXED|POSITIVE|3.3|0.8|SOT-223|0..125|-",
                 fmt(VoltageRegulatorPartNumberDecoder.decode("lm1117mp-3.3/nopb")));
     }
 }

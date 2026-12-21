@@ -87,6 +87,24 @@ class LogicICPartNumberDecoderTest {
         assertEquals(packageName, d.packageName().orElse(null), mpn);
     }
 
+    @ParameterizedTest(name = "{0}: function {1}")
+    @CsvSource({
+            // the example of SLYB236 ("SN74 ABT H 16 2 224 A DGG R"), the 16-bit options and the 4000-family numbers
+            "SN74ABTH162224ADGGR, 162224",
+            "SN74ABT162244DGGR,   162244",
+            "SN74ABT162245DGGR,   162245",
+            "CD74HC40103E,        40103",
+            "CD74HC40105E,        40105",
+            "MC74HC4051ADR2G,     4051",
+            "MC74HC4053ADR2G,     4053",
+            "MC74HC4066ADR2G,     4066",
+            "MC74LCX16245DTR2G,   16245",
+            "CD74HC4051M96,       4051",
+    })
+    void longFunctionNumbersAreNotTruncated(String mpn, String function) {
+        assertEquals(function, LogicICPartNumberDecoder.decode(mpn).function().orElse(null), mpn);
+    }
+
     @Test
     @DisplayName("A bare name states no package; a letter after it is unreadable")
     void bareNames() {

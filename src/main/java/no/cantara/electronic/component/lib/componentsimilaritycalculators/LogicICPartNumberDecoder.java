@@ -116,12 +116,12 @@ final class LogicICPartNumberDecoder {
     private static final Map<String, String> ONSEMI_PACKAGES = Map.of("D", "SOIC", "DW", "SOIC-WIDE", "DT", "TSSOP");
 
     private static final Pattern TI_SN = Pattern.compile("^SN(54|74)(" + TI_FAMILY_RE + ")?" + FEATURE_RE
-            + "(1G|2G|3G)?(\\d{2,5})([A-C])?(.*)$");
+            + "(1G|2G|3G)?(\\d{2,6})([A-C])?(.*)$");
     private static final Pattern BARE = Pattern.compile("^(54|74)(" + TI_FAMILY_RE + ")?" + FEATURE_RE
-            + "(1G|2G|3G)?(\\d{2,5})([A-C])?(.*)$");
-    private static final Pattern CD74 = Pattern.compile("^CD74(HCT|HC)(\\d{2,4})([A-C])?(.*)$");
+            + "(1G|2G|3G)?(\\d{2,6})([A-C])?(.*)$");
+    private static final Pattern CD74 = Pattern.compile("^CD74(HCT|HC)(\\d{2,5})([A-C])?(.*)$");
     private static final Pattern CD4000 = Pattern.compile("^CD(4\\d{3,4})(UB|B)(.*)$");
-    private static final Pattern ONSEMI = Pattern.compile("^MC(74)(VHCT|VHC|HCT|HC|LCX|ACT|AC)(\\d{2,3})(A)?(.*)$");
+    private static final Pattern ONSEMI = Pattern.compile("^MC(74)(VHCT|VHC|HCT|HC|LCX|ACT|AC)(\\d{2,5})(A)?(.*)$");
     private static final Pattern ONSEMI_4000 = Pattern.compile("^MC14(017|040|051|052|053|093)B(.*)$");
 
     private static final Pattern TI_SN_REST;
@@ -210,6 +210,9 @@ final class LogicICPartNumberDecoder {
 
     private static Decoded build(String maker, String series, String grade, String technology, String function,
                                  String revision, String tail, Pattern rest, Map<String, String> packages) {
+        if (!tail.isEmpty() && Character.isDigit(tail.charAt(0))) {
+            return Decoded.EMPTY;   // more digits than the function-number field holds: never a truncated function
+        }
         PackageState state;
         Optional<String> pkg = Optional.empty();
         String letters = tail;

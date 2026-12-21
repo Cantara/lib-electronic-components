@@ -101,23 +101,24 @@ public final class OpAmpPartNumberDecoder {
     // TI SLOS068AB, "Family Comparison" (supply voltage, gain bandwidth product), 5.3 Recommended Operating
     // Conditions, and the Package Option Addendum for the orderables:
     // https://www.ti.com/lit/ds/symlink/lm358.pdf
-    // The input stage of LM158/LM258/LM358(A) is stated in the ST datasheet of the same device names ("the input PNP
-    // transistor"): https://www.st.com/resource/en/datasheet/lm158.pdf
-    // The TI document does not state the input stage of the B versions or of LM2904: empty.
+    // The TI document does not state the input stage of any of these devices (its text has no "PNP" or "bipolar"):
+    // empty. The ST datasheet of the same device names ("input PNP transistor",
+    // https://www.st.com/resource/en/datasheet/lm158.pdf) describes ST's devices and is not carried over to the
+    // TI or onsemi orderables.
     // The TI table gives LM258 -25 to 85 C in the family table and the orderables, -20 to 85 C in 5.3; the orderable
     // rows (and the onsemi ordering table) say -25.
     private static final Map<String, Orderable> TI_358 = table(OpAmpOrderables.LM358);
     private static final Map<String, Device> DEV_358 = new HashMap<>();
 
     static {
-        DEV_358.put("LM358", d("LM358", "", 2, BIPOLAR, 3, 30, 0.7));
-        DEV_358.put("LM358A", d("LM358", "A", 2, BIPOLAR, 3, 30, 0.7));
+        DEV_358.put("LM358", d("LM358", "", 2, null, 3, 30, 0.7));
+        DEV_358.put("LM358A", d("LM358", "A", 2, null, 3, 30, 0.7));
         DEV_358.put("LM358B", d("LM358", "B", 2, null, 3, 36, 1.2));
         DEV_358.put("LM358BA", d("LM358", "BA", 2, null, 3, 36, 1.2));
-        DEV_358.put("LM258", d("LM258", "", 2, BIPOLAR, 3, 30, 0.7));
-        DEV_358.put("LM258A", d("LM258", "A", 2, BIPOLAR, 3, 30, 0.7));
-        DEV_358.put("LM158", d("LM158", "", 2, BIPOLAR, 3, 30, 0.7));
-        DEV_358.put("LM158A", d("LM158", "A", 2, BIPOLAR, 3, 30, 0.7));
+        DEV_358.put("LM258", d("LM258", "", 2, null, 3, 30, 0.7));
+        DEV_358.put("LM258A", d("LM258", "A", 2, null, 3, 30, 0.7));
+        DEV_358.put("LM158", d("LM158", "", 2, null, 3, 30, 0.7));
+        DEV_358.put("LM158A", d("LM158", "A", 2, null, 3, 30, 0.7));
         DEV_358.put("LM2904", d("LM2904", "", 2, null, 3, 26, 0.7));
         DEV_358.put("LM2904V", d("LM2904", "V", 2, null, 3, 30, 0.7));
         DEV_358.put("LM2904AV", d("LM2904", "AV", 2, null, 3, 30, 0.7));
@@ -128,22 +129,22 @@ public final class OpAmpPartNumberDecoder {
     // ------------------------------------------------------------------ TI LM124/LM224/LM324/LM2902 (quad)
     // TI SLOS066AE, "Related Products" specification table (supply voltage, temperature), 6.3 Recommended Operating
     // Conditions and the Package Option Addendum: https://www.ti.com/lit/ds/symlink/lm324.pdf
-    // Input stage of LM124/LM224/LM324(A): the ST datasheet of the same device names ("input PNP transistor"):
-    // https://www.st.com/resource/en/datasheet/lm324.pdf
+    // The TI document states no input stage for any of these devices: empty (the ST datasheet of the same names,
+    // https://www.st.com/resource/en/datasheet/lm324.pdf, describes ST's devices and is not carried over).
     // The K, KA, KV and KAV versions state supply ranges that depend on the version letter in a note: not decoded.
     // Gain bandwidth of the non-B devices is stated for VCC = +-15 V only in a separate table: left empty.
     private static final Map<String, Orderable> TI_324 = table(OpAmpOrderables.LM324);
     private static final Map<String, Device> DEV_324 = new HashMap<>();
 
     static {
-        DEV_324.put("LM324", d("LM324", "", 4, BIPOLAR, 3, 30, NA));
-        DEV_324.put("LM324A", d("LM324", "A", 4, BIPOLAR, 3, 30, NA));
+        DEV_324.put("LM324", d("LM324", "", 4, null, 3, 30, NA));
+        DEV_324.put("LM324A", d("LM324", "A", 4, null, 3, 30, NA));
         DEV_324.put("LM324B", d("LM324", "B", 4, null, 3, 36, 1.2));
         DEV_324.put("LM324BA", d("LM324", "BA", 4, null, 3, 36, 1.2));
-        DEV_324.put("LM224", d("LM224", "", 4, BIPOLAR, 3, 30, NA));
-        DEV_324.put("LM224A", d("LM224", "A", 4, BIPOLAR, 3, 30, NA));
-        DEV_324.put("LM124", d("LM124", "", 4, BIPOLAR, 3, 30, NA));
-        DEV_324.put("LM124A", d("LM124", "A", 4, BIPOLAR, 3, 30, NA));
+        DEV_324.put("LM224", d("LM224", "", 4, null, 3, 30, NA));
+        DEV_324.put("LM224A", d("LM224", "A", 4, null, 3, 30, NA));
+        DEV_324.put("LM124", d("LM124", "", 4, null, 3, 30, NA));
+        DEV_324.put("LM124A", d("LM124", "A", 4, null, 3, 30, NA));
         DEV_324.put("LM2902", d("LM2902", "", 4, null, 3, 26, NA));
         DEV_324.put("LM2902B", d("LM2902", "B", 4, null, 3, 36, 1.2));
         DEV_324.put("LM2902BA", d("LM2902", "BA", 4, null, 3, 36, 1.2));

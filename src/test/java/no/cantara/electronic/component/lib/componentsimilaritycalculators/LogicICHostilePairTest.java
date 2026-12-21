@@ -94,6 +94,24 @@ class LogicICHostilePairTest {
     }
 
     @Test
+    @DisplayName("Long function numbers are read whole: 4051 / 4053, 40103 / 40105, 162244 / 162245 are different functions")
+    void longFunctionNumbers() {
+        assertEquals(0.0, direct("SN74ABT162244DGGR", "SN74ABT162245DGGR"), 1e-9);
+        assertEquals(0.0, direct("SN74ABT162245DGGR", "SN74ABT162244DGGR"), 1e-9);
+        assertEquals(0.0, direct("74ABT162244", "74ABT162245"), 1e-9);
+        assertEquals(0.0, direct("CD74HC40103E", "CD74HC40105E"), 1e-9);
+        assertEquals(0.0, direct("MC74HC4051ADR2G", "MC74HC4053ADR2G"), 1e-9);
+        assertEquals(0.0, direct("MC74HC4066ADR2G", "MC74HC4051ADR2G"), 1e-9);
+    }
+
+    @Test
+    @DisplayName("The same long function number from two makers is the same function (4051 at onsemi and TI)")
+    void sameLongFunctionAcrossMakers() {
+        assertTrue(direct("MC74HC4051ADR2G", "CD74HC4051M96") > 0.0);
+        assertTrue(direct("CD74HC4051M96", "MC74HC4051ADR2G") > 0.0);
+    }
+
+    @Test
     @DisplayName("CD4011B / CD4001B: NAND against NOR")
     void cd4000Function() {
         assertZeroBothWays("CD4011BE", "CD4001BE");
