@@ -122,6 +122,20 @@ class OpAmpPartNumberDecoderTest {
     }
 
     @Test
+    @DisplayName("MCP600x: only the orderable forms DS20001733L lists decode")
+    void mcp600xOrderableForms() {
+        assertDevice("MCP6001T-I/LT", 1, "CMOS", 1.8, 6.0, 1.0, -40, 85, "SC-70-5");
+        assertDevice("MCP6002T-I/MS", 2, "CMOS", 1.8, 6.0, 1.0, -40, 85, "MSOP-8");
+        assertDevice("MCP6002T-E/MC", 2, "CMOS", 1.8, 6.0, 1.0, -40, 125, "DFN-8");
+        assertDevice("MCP6004T-I/SL", 4, "CMOS", 1.8, 6.0, 1.0, -40, 85, "SOIC-14");
+        assertDevice("MCP6004-I/P", 4, "CMOS", 1.8, 6.0, 1.0, -40, 85, "PDIP-14");
+        for (String mpn : List.of("MCP6001-I/OT",      // the single is listed only as MCP6001T
+                "MCP6002T-I/P", "MCP6004T-I/P")) {      // tape and reel is not listed for PDIP
+            assertTrue(d(mpn).isEmpty(), mpn + " must not decode: " + d(mpn));
+        }
+    }
+
+    @Test
     @DisplayName("Part numbers no cited document describes are empty")
     void undecoded() {
         for (String mpn : List.of("MC1458P", "RC4558P", "MC3403P", "OP27GP", "OP37GS", "OPA2134PA", "OPA340NA",

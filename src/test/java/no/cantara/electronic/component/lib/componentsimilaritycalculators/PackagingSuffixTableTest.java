@@ -45,6 +45,8 @@ class PackagingSuffixTableTest {
             "M24256-BWMN6P, M24256-BWMN6TP",
             // Microchip: T before the temperature range
             "MCP6002-I/SN, MCP6002T-I/SN",
+            "MCP6002-I/MS, MCP6002T-I/MS",
+            "MCP6004-I/SL, MCP6004T-I/SL",
             "93AA46B-I/SN, 93AA46BT-I/SN",
             // GigaDevice
             "GD25Q64CSIG, GD25Q64CSIGR",
@@ -85,6 +87,8 @@ class PackagingSuffixTableTest {
             "GD25Q64CSIG, GD25Q64CSIS",                 // S = green plus SRP1 is a function code
             "GD25Q64CSIG, GD25Q64CSJG",                 // I and J are temperature ranges
             "MCP6001-I/OT, MCP6001RT-I/OT",             // R is a pinout variant, not packaging
+            "MCP6001T-I/OT, MCP6001-I/OT",              // T is part of the orderable MCP6001T code (DS20001733L)
+            "MCP6002-I/P, MCP6002T-I/P",                // tape and reel is not listed for PDIP
             "MCP6002-I/SN, MCP6002-E/SN",               // temperature grade
             "T491A475K010AT, T491A475K016AT7280",       // voltage differs
             "TPSB107M004R0200, TPSB107M004H0200",       // H = tin lead is a finish with other content

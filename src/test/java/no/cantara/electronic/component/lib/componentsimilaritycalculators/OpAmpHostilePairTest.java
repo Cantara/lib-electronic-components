@@ -183,6 +183,17 @@ class OpAmpHostilePairTest {
     }
 
     @Test
+    @DisplayName("MCP6001T-I/OT keeps its T through the calculator and decodes (DS20001733L: orderable code is MCP6001T)")
+    void mcp6001tSurvivesPackagingStrip() {
+        assertEquals("MCP6001T-I/OT", PackagingSuffix.base("MCP6001T-I/OT"));
+        assertEquals("MCP6002-I/SN", PackagingSuffix.base("MCP6002T-I/SN"));
+        assertEquals("MCP6002T-I/P", PackagingSuffix.base("MCP6002T-I/P"));
+        double d = direct("OP07CP", "MCP6001T-I/OT");
+        assertTrue(d > 0.0, "OP07CP -> MCP6001T-I/OT must still be scored, was " + d);
+        assertEquals(1.0, direct("MCP6001T-I/OT", "MCP6001T-I/OT"), 1e-9);
+    }
+
+    @Test
     @DisplayName("MCP6002-I / MCP6002-E: -40 to 85 C against -40 to 125 C (Microchip DS20001733L)")
     void mcp6002Temperature() {
         assertRejectedBothWays("MCP6002-I/SN", "MCP6002-E/SN");

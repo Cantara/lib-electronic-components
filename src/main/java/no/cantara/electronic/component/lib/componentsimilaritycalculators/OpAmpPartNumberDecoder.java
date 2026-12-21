@@ -205,6 +205,12 @@ public final class OpAmpPartNumberDecoder {
     // Product Identification System (I = -40 to +85 C, E = -40 to +125 C, packages per device, T = tape and reel):
     // https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf
     private static final Pattern MCP = Pattern.compile("^MCP(6001|6002|6004)(T)?-([IE])/([A-Z]{1,2})$");
+    // Orderable forms the Product Identification System lists: MCP6001 only as MCP6001T (LT, OT); MCP6002 as MS, MC, P, SN
+    // and MCP6002T as MS, MC, SN; MCP6004 as P, SL, ST and MCP6004T as SL, ST. Anything else is not an orderable code.
+    private static final java.util.Set<String> MCP_ORDERABLE = java.util.Set.of(
+            "6001/T/LT", "6001/T/OT",
+            "6002//MS", "6002//MC", "6002//P", "6002//SN", "6002/T/MS", "6002/T/MC", "6002/T/SN",
+            "6004//P", "6004//SL", "6004//ST", "6004/T/SL", "6004/T/ST");
     private static final Map<String, String> MCP_PACKAGES = Map.of(
             "6001/LT", "SC-70-5", "6001/OT", "SOT-23-5",
             "6002/MS", "MSOP-8", "6002/MC", "DFN-8", "6002/P", "PDIP-8", "6002/SN", "SOIC-8",
@@ -468,7 +474,8 @@ public final class OpAmpPartNumberDecoder {
             return null;
         }
         String pkg = MCP_PACKAGES.get(m.group(1) + "/" + m.group(4));
-        if (pkg == null) {
+        String form = m.group(1) + "/" + (m.group(2) == null ? "" : "T") + "/" + m.group(4);
+        if (pkg == null || !MCP_ORDERABLE.contains(form)) {
             return Decoded.EMPTY;
         }
         int channels = switch (m.group(1)) {
