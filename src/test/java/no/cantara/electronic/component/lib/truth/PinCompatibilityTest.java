@@ -87,8 +87,8 @@ class PinCompatibilityTest {
 
         assertEquals(DISAGREEMENTS.keySet(), disagreeLines, "the set of rows where model and human label differ changed");
         assertEquals(166, rows.size());
-        assertEquals(164, covered, "rows where both parts have a signature");
-        assertEquals(141, agree, "covered rows where the model class equals the human class");
+        assertEquals(163, covered, "rows where both parts have a signature");
+        assertEquals(140, agree, "covered rows where the model class equals the human class");
     }
 
     @Test

@@ -118,7 +118,14 @@ public final class NetlistCheck {
             String fo = o.functionAt(k);
             String fs = s.functionAt(k);
             if (TAB.equals(k)) {
-                out.add(new PinVerdict(k, "", fo, fs, State.NOT_APPLICABLE, "design has no tab pad"));
+                if (fo.equals(fs)) {
+                    out.add(new PinVerdict(k, "", fo, fs, State.NOT_APPLICABLE,
+                            "design has no tab pad, both documents give the tab the same function"));
+                } else {
+                    out.add(new PinVerdict(k, "", fo, fs, State.UNKNOWN,
+                            "design has no tab pad and the tab differs (" + fo + " vs " + fs
+                                    + "; a silent document compares as not connected)"));
+                }
             } else if (PinSignature.NC.equals(fo) && PinSignature.NC.equals(fs)) {
                 continue;
             } else {

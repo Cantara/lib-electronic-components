@@ -190,6 +190,28 @@ class NetlistCheckTest {
     }
 
     @Test
+    void designWithoutTabPadIsUnknownWhenTheTabsDiffer() {
+        // SOT-223 on both, pins 1 GND 2 VOUT 3 VIN on both; AP7365 (EV) is silent on the tab, LD1117 says VOUT
+        NetlistResult r = NetlistCheck.check("AP7365-33EVG-13", "LD1117S33TR",
+                pads("1=GND_TEST", "2=VOUT_TEST", "3=VIN_TEST"));
+        assertEquals(State.UNKNOWN, at(r, "TAB").state());
+        assertEquals(Overall.UNKNOWN, r.overall());
+        // the reverse direction too
+        NetlistResult back = NetlistCheck.check("LD1117S33TR", "AP7365-33EVG-13",
+                pads("1=GND_TEST", "2=VOUT_TEST", "3=VIN_TEST"));
+        assertEquals(State.UNKNOWN, at(back, "TAB").state());
+        assertEquals(Overall.UNKNOWN, back.overall());
+    }
+
+    @Test
+    void lm2596FixedAgainstAdjustableIsNotPinCompatible() {
+        List<PadRecord> p = pads("1=VIN_TEST", "2=SW_TEST", "3=GND_TEST", "4=FB_TEST", "5=ONOFF_TEST");
+        assertEquals(Overall.NOT_PIN_COMPATIBLE, NetlistCheck.check("LM2596S-5.0", "LM2596S-ADJ", p).overall());
+        assertEquals(Overall.NOT_PIN_COMPATIBLE, NetlistCheck.check("LM2596S-ADJ/NOPB", "LM2596SX-12/NOPB", p).overall());
+        assertEquals(Overall.PIN_COMPATIBLE, NetlistCheck.check("LM2596S-5.0", "LM2596SX-3.3", p).overall());
+    }
+
+    @Test
     void tabDescribedByOneDocumentOnlyIsUnknownNotIncompatible() {
         java.util.Map<String, String> withTab = new java.util.LinkedHashMap<>();
         withTab.put("1", "GND");

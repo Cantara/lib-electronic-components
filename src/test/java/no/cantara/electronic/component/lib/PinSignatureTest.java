@@ -56,7 +56,7 @@ class PinSignatureTest {
         pins("AP7365-30WG-7", "SOT-23-5", "1:VIN 2:GND 3:EN 4:NC 5:VOUT");
         pins("AP7365-33YG-13", "SOT-89-3", "1:VOUT 2:GND 3:VIN");
         pins("AP7365-33YRG-13", "SOT-89-3", "1:GND 2:VIN 3:VOUT");
-        pins("AP7311-30", "SOT-23-5", "1:VIN 2:GND 3:EN 4:NC 5:VOUT");
+        pins("AP7311-30WG-7", "SOT-23-5", "1:VIN 2:GND 3:EN 4:NC 5:VOUT");
         pins("AP7343-30W5-7", "SOT-23-5", "1:VIN 2:GND 3:EN 4:NC 5:VOUT");
     }
 
@@ -195,7 +195,52 @@ class PinSignatureTest {
         assertFalse(sig("LD1117V33").adjustable());
         assertFalse(sig("L7805CV").adjustable());
         assertFalse(sig("AMS1117CD-3.3").adjustable());
-        assertFalse(sig("LM2596S-ADJ/NOPB").adjustable(), "LM2596 uses its feedback pin on every version");
+        assertTrue(sig("LM2596S-ADJ/NOPB").adjustable(), "LM2596 -ADJ is adjustable although its pin is called FB");
+        assertTrue(sig("LM2596SX-ADJ/NOPB").adjustable());
+        assertFalse(sig("LM2596S-5.0/NOPB").adjustable());
+        assertFalse(sig("LM2596SX-12/NOPB").adjustable());
+    }
+
+    @Test
+    void lm2596FixedAgainstAdjustableIsClassD() {
+        assertEquals(PinCompatibility.PinClass.D, PinCompatibility.classify("LM2596S-5.0", "LM2596S-ADJ").pinClass());
+        assertEquals(PinCompatibility.PinClass.D,
+                PinCompatibility.classify("LM2596S-ADJ/NOPB", "LM2596SX-12/NOPB").pinClass());
+        assertEquals(PinCompatibility.PinClass.A, PinCompatibility.classify("LM2596S-5.0", "LM2596SX-3.3").pinClass());
+    }
+
+    @Test
+    void ordersCodesMustUseTheVoltageCodesTheDocumentsList() {
+        // AP7333 ordering table: 10 12 15 18 20 25 28 30 33
+        assertTrue(PinSignatures.lookup("AP7333-00SA").isEmpty());
+        assertTrue(PinSignatures.lookup("AP7333-99SRG-7").isEmpty());
+        assertTrue(PinSignatures.lookup("AP7333-33SAG-7").isPresent());
+        // ST L78: 5 6 8 8.5 9 12 15 18 24 V
+        assertTrue(PinSignatures.lookup("L7800CV").isEmpty());
+        assertTrue(PinSignatures.lookup("L7899CV").isEmpty());
+        assertTrue(PinSignatures.lookup("L7885CV").isPresent());
+        // TI LM1117 ordering list
+        assertTrue(PinSignatures.lookup("LM1117MP-9.9").isEmpty());
+        assertTrue(PinSignatures.lookup("LM1117T-1.8").isEmpty(), "T lists 2.5, 3.3 and 5.0 only");
+        assertTrue(PinSignatures.lookup("LM1117IMP-1.8").isEmpty(), "IMP lists 3.3 and 5.0 only");
+        assertTrue(PinSignatures.lookup("LM1117MPX-1.8").isPresent());
+        // Microchip MCP1700 ordering lists: 1202 1802 2502 2802 2902 3002 3302 5002
+        assertTrue(PinSignatures.lookup("MCP1700T-0000E/TT").isEmpty());
+        assertTrue(PinSignatures.lookup("MCP1700T-3302E/TT").isPresent());
+        // TI LM2596: 3.3, 5.0, 12 and ADJ
+        assertTrue(PinSignatures.lookup("LM2596S-99.9").isEmpty());
+        assertTrue(PinSignatures.lookup("LM2596S-33").isEmpty());
+        assertTrue(PinSignatures.lookup("LM2596S-12.5").isEmpty());
+    }
+
+    @Test
+    void sixteenPinLogicInTheSoNsPackageIsCoveredWhereTheDocumentListsIt() {
+        // SN74HC138 and SN74HC595 data sheets: "D, N, NS, PW" share one pin table; NS = SO, 16 pins
+        pins("SN74HC138NSR", "SO-16-5.3mm",
+                "1:A 2:B 3:C 4:G2A 5:G2B 6:G1 7:Y7 8:GND 9:Y6 10:Y5 11:Y4 12:Y3 13:Y2 14:Y1 15:Y0 16:VCC");
+        pins("SN74HC595NSR", "SO-16-5.3mm",
+                "1:QB 2:QC 3:QD 4:QE 5:QF 6:QG 7:QH 8:GND 9:QH' 10:SRCLR 11:SRCLK 12:RCLK 13:OE 14:SER 15:QA 16:VCC");
+        assertEquals(PinCompatibility.PinClass.C, PinCompatibility.classify("SN74HC595D", "SN74HC595NSR").pinClass());
     }
 
     @Test
@@ -247,6 +292,8 @@ class PinSignatureTest {
         assertTrue(PinSignatures.lookup("LM358XYZ").isEmpty());
         // fixed-voltage code without the package letter where the ordering code has two packages
         assertTrue(PinSignatures.lookup("AP7335-30").isEmpty());
+        // AP7311: the ordering code prints the W package letter in every device line, so a code without it has no rule
+        assertTrue(PinSignatures.lookup("AP7311-30").isEmpty());
         // an automotive Q variant, a package not in the table and a SOT-223 AMS1117 (tab not described) have no rule
         assertTrue(PinSignatures.lookup("BAT54Q-7-F").isEmpty());
         assertTrue(PinSignatures.lookup("MMBT3904-3-F").isEmpty());
@@ -283,7 +330,7 @@ class PinSignatureTest {
                 "L7805CD2T-TR", "L7805CV", "L7905CV", "MCP6001T-I/OT", "MCP6001RT-I/OT", "MCP6001UT-E/OT", "LM358DR",
                 "LM358PWR", "LM358PSR", "LM358P", "LM358DGKR", "LM358BAIDR", "LM324NSR", "LM324N", "LM324BAIDR", "TL072CPSR",
                 "TL072CPWR", "TL074CN", "NE5532PSR", "NE5532DR", "SN74HC00D", "SN74HC00DR", "SN74HC00NSR", "SN74HC595N",
-                "SN74HC138PWR", "2N7000", "2N7002", "BSS138", "2N3904", "BC337-25",
+                "SN74HC138PWR", "SN74HC138NSR", "SN74HC595NSR", "LM2596S-ADJ/NOPB", "LM2596SX-12", "2N7000", "2N7002", "BSS138", "2N3904", "BC337-25",
                 "BAT54-7-F", "BAT54A-7-F", "BAT54C-13-F", "BAT54S-7-F-N", "BAS40-7-F", "BAS40-04-7-F", "BAS40-05-7-F",
                 "BAS40-06-7-F", "BAV99-7-F", "BAV70-7-F", "BAW56-7-F", "MMBT3904-7-F", "MMBT3906-7-F", "MMBT2222A-7-F",
                 "MMBT5551-7-F", "DMG2301L-7", "DMN3404L-7", "AO3400A", "IRF540PbF", "IRF540NPbF", "IRFZ44PbF", "IRLZ44PbF",
