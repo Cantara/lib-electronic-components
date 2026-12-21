@@ -38,11 +38,8 @@ class PackagingSuffixResourceTest {
 
     @Test
     void missingFileDegradesToNoTiRulesNotADeadLibrary() throws Exception {
-        List<URL> urls = new ArrayList<>();
-        for (String e : System.getProperty("java.class.path").split(File.pathSeparator)) {
-            urls.add(new File(e).toURI().toURL());
-        }
-        try (HidingLoader cl = new HidingLoader(urls.toArray(URL[]::new))) {
+        URL[] urls = TestClassPath.urls();
+        try (HidingLoader cl = new HidingLoader(urls)) {
             assertNull(cl.getResourceAsStream("/ti-orderable-packaging.tsv".substring(1)));
             Class<?> mpn = cl.loadClass("no.cantara.electronic.component.lib.MPNUtils");
             Method sim = mpn.getMethod("calculateSimilarity", String.class, String.class);

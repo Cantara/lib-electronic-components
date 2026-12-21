@@ -32,10 +32,7 @@ class FreshJvmStateConcurrencyTest {
 
     @Test
     void firstConcurrentUseDoesNotThrow() throws Exception {
-        List<URL> urls = new ArrayList<>();
-        for (String e : System.getProperty("java.class.path").split(File.pathSeparator)) {
-            urls.add(new File(e).toURI().toURL());
-        }
+        URL[] urls = TestClassPath.urls();
         List<String> mpns = Files.readAllLines(Path.of(
                 getClass().getResource("/golden/corpus-mpns.txt").toURI()), StandardCharsets.UTF_8)
                 .stream().filter(s -> !s.isBlank()).limit(600).toList();
@@ -43,7 +40,7 @@ class FreshJvmStateConcurrencyTest {
         ConcurrentLinkedQueue<Throwable> failures = new ConcurrentLinkedQueue<>();
         for (int round = 0; round < ROUNDS; round++) {
             // parent = platform loader: nothing of the library or slf4j is shared between rounds
-            try (URLClassLoader cl = new URLClassLoader(urls.toArray(URL[]::new),
+            try (URLClassLoader cl = new URLClassLoader(urls,
                     ClassLoader.getPlatformClassLoader())) {
                 Method sim = cl.loadClass("no.cantara.electronic.component.lib.MPNUtils")
                         .getMethod("calculateSimilarity", String.class, String.class);
