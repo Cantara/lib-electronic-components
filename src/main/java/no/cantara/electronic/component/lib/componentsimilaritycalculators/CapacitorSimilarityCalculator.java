@@ -39,12 +39,12 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
             return 0.0;
         }
 
-        mpn1 = PackagingSuffix.base(mpn1);
-        mpn2 = PackagingSuffix.base(mpn2);
-
         logger.debug("Comparing capacitors: {} and {}", mpn1, mpn2);
 
-        if (GatedSpecScore.sameText(mpn1, mpn2)) {
+        // The same part number after documented packaging suffixes is the same part. The decoder still reads the
+        // full strings, because several vendors put the packaging code inside the number it decodes (Samsung CL,
+        // Kyocera AVX MLCC, Vishay 293D).
+        if (GatedSpecScore.sameText(PackagingSuffix.base(mpn1), PackagingSuffix.base(mpn2))) {
             return GatedSpecScore.SAME_PART;
         }
 
@@ -69,6 +69,15 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
             return UndecodedPartScore.score(mpn1, mpn2);
         }
 
+        // Both values are read exactly from the numbering documents, so two different values are two different
+        // parts: the 5 % tolerance rule of the metadata, meant for measured values, must not make 22 pF and 24 pF
+        // the same part (same guard as the resistor calculator).
+        if (spec1.farads().isPresent() && spec2.farads().isPresent()
+                && Math.abs(spec1.farads().getAsDouble() - spec2.farads().getAsDouble())
+                   > 1e-9 * Math.max(Math.abs(spec1.farads().getAsDouble()), Math.abs(spec2.farads().getAsDouble()))) {
+            return 0.0;
+        }
+
         boolean sizes = spec1.size().isPresent() && spec2.size().isPresent();
         boolean farads = spec1.farads().isPresent() && spec2.farads().isPresent();
         boolean volts = spec1.volts().isPresent() && spec2.volts().isPresent();
@@ -85,6 +94,9 @@ public class CapacitorSimilarityCalculator implements ComponentSimilarityCalcula
         score.add(metadata.getSpecConfig("voltage"),
                 volts ? new SpecValue<>(spec1.volts().getAsDouble(), SpecUnit.VOLTS) : null,
                 volts ? new SpecValue<>(spec2.volts().getAsDouble(), SpecUnit.VOLTS) : null);
+        // A rating below the original's is not a replacement, however small the gap (the metadata rule would
+        // let up to 10 % low through as marginal).
+        score.holdBelowMinimumIf(volts && spec2.volts().getAsDouble() < spec1.volts().getAsDouble());
         score.add(metadata.getSpecConfig("dielectric"),
                 dielectrics ? new SpecValue<>(spec1.dielectric().get(), SpecUnit.NONE) : null,
                 dielectrics ? new SpecValue<>(spec2.dielectric().get(), SpecUnit.NONE) : null);

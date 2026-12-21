@@ -245,4 +245,41 @@ class CapacitorSimilarityCalculatorTest {
             assertTrue(similarity >= 0.0, "Should calculate similarity for 0805 packages");
         }
     }
+
+    @Nested
+    @DisplayName("Review 26.12.20 capacitor fixes")
+    class ReviewFixes {
+        private double sim(String a, String b) {
+            return calculator.calculateSimilarity(a, b, registry);
+        }
+
+        @Test
+        void differentDecodedCapacitanceIsNoReplacement() {
+            assertEquals(0.0, sim("GRM1555C1H5R0CA01D", "GRM1555C1H5R1CA01D"));
+            assertEquals(0.0, sim("GRM1555C1H220JA01D", "GRM1555C1H240JA01D"));
+            assertEquals(0.0, sim("C0603C220J5GACTU", "C0603C240J5GACTU"));
+        }
+
+        @Test
+        void lowerVoltageRatingIsNoReplacementButHigherIs() {
+            // Murata 2H = 500 V, 2W = 450 V
+            assertTrue(sim("GRM31BR72H103KW03L", "GRM31BR72W103KW03L") < 0.75);
+            assertTrue(sim("GRM31BR72W103KW03L", "GRM31BR72H103KW03L") >= 0.75);
+        }
+
+        @Test
+        void samsungAvxAnd293dAreDecodedInTheSimilarityPath() {
+            assertTrue(sim("GRM188R71H104KA93D", "CL10B104KB8NNNC") >= 0.75);
+            assertTrue(sim("CL10B104KB8NNNC", "C0603C104K5RACTU") >= 0.75);
+            assertTrue(sim("06035C104KAT2A", "C0603C104K5RACTU") >= 0.75);
+            assertEquals(0.0, sim("CL10B104KB8NNNC", "CL10B105KB8NNNC"));
+            assertTrue(sim("293D106X9016B2TE3", "T491B106K016AT") >= 0.75);
+        }
+
+        @Test
+        void avxX7rPairsAreDecodedAndPackagingStillSamePart() {
+            assertEquals(0.0, sim("08055C104KAT2A", "08055C103KAT2A"));
+            assertEquals(1.0, sim("08055C104KAT2A", "08055C104KAT4A"));
+        }
+    }
 }
