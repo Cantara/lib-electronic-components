@@ -27,7 +27,8 @@ import java.util.Optional;
  *       device whose input stage no document states count as equal (the same device is the same device).</li>
  *   <li>supplyRange (HIGH): the candidate's supply range must cover the original's.</li>
  *   <li>temperature (HIGH): the specified temperature range must be the same: a different grade is a different part.</li>
- *   <li>package (MEDIUM): must be equal; two known packages that differ keep the score below the profile minimum,
+ *   <li>package (MEDIUM): must be equal; two packages that differ, or a package that one part number does not name (a bare LM358), keep the score
+ *       below the profile minimum,
  *       and so do a different series (not shown interchangeable by a document), a different version or
  *       qualification letter (offset grade, automotive), and gain-bandwidth products more than a factor 2 apart.</li>
  * </ul>
@@ -117,7 +118,9 @@ public class OpAmpSimilarityCalculator implements ComponentSimilarityCalculator 
                 packages ? text(candidate.packageName().get()) : null);
 
         // Differences the spec rules above do not see
-        score.holdBelowMinimumIf(packages && !original.packageName().equals(candidate.packageName()));
+        // A part number that names no package (a bare LM358) is no verified replacement for, or original of, a part
+        // in a package: unreadable is held, as in the regulator calculator.
+        score.holdBelowMinimumIf(!original.packageName().equals(candidate.packageName()));
         score.holdBelowMinimumIf(!original.series().equals(candidate.series()));
         score.holdBelowMinimumIf(!original.grade().equals(candidate.grade()));
         score.holdBelowMinimumIf(!original.qualification().equals(candidate.qualification()));

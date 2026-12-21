@@ -202,5 +202,13 @@ class OpAmpSimilarityCalculatorTest {
             double same = calculator.calculateSimilarity("LM358P", "LM358P", registry);
             assertTrue(bare < same, "bare " + bare + " same " + same);
         }
+
+        @Test
+        @DisplayName("A bare device name is held below the minimum against an orderable of that device, both ways")
+        void bareNameAgainstOrderableIsHeld() {
+            assertTrue(calculator.calculateSimilarity("LM358", "LM358P", registry) < MINIMUM);
+            assertTrue(calculator.calculateSimilarity("LM358P", "LM358", registry) < MINIMUM);
+            assertTrue(calculator.calculateSimilarity("TL072", "TL072CP", registry) < MINIMUM);
+        }
     }
 }

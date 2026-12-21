@@ -126,7 +126,7 @@ class OpAmpHostilePairTest {
     // ---------------------------------------------------------------- input stage
 
     @Test
-    @DisplayName("LM358 / TL072: PNP bipolar input (ST lm158.pdf) against FET input (TI tl072.pdf title)")
+    @DisplayName("LM358 / TL072: input stage unstated by TI lm358.pdf against FET input (TI tl072.pdf title)")
     void bipolarVersusFetInput() {
         assertRejectedBothWays("LM358P", "TL072CP");
         assertRejectedBothWays("LM324N", "TL074CN");

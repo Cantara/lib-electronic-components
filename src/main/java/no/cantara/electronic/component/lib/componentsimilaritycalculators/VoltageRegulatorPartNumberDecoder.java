@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.OptionalDouble;
 import java.util.function.Function;
 import java.util.regex.Matcher;
@@ -23,9 +24,12 @@ import java.util.regex.Pattern;
  *
  * <p>The fields: {@code series} is the equivalence group a datasheet family belongs to. Three vendors print a 78xx
  * 1 A series (onsemi MC78, ST L78, TI LM78/LM340), with the same output voltages, pinout and the same package
- * names, so they share the series {@code 78xx}; the three 800 mA 1117 families (TI LM1117, AMS1117, ST LD1117)
- * share {@code 1117} (the AMS and ST documents call them pin compatible with the other three-terminal 1117
- * regulators). Every other family is its own series. {@code amps} is the output current class the document
+ * names, so they share the series {@code 78xx}. The three 800 mA 1117 families (TI LM1117, AMS1117, ST LD1117) are
+ * three series ({@code LM1117}, {@code AMS1117}, {@code LD1117}): no document read states that the fixed parts of
+ * the three vendors are interchangeable (the AMS1117 document says only "pin compatible with other three-terminal
+ * SCSI regulators", the LD1117 document that the adjustable LD1117 is pin to pin compatible with "the other
+ * standard" adjustable regulators, the LM1117 document names no other vendor), and their reference tolerance,
+ * dropout and quiescent current limits differ. Every other family is its own series. {@code amps} is the output current class the document
  * names: for the 78xx and 79xx series it is the 1.0 A they are tested at (the TI and ST documents also say
  * "up to 1.5 A with adequate heat sinking", onsemi "in excess of 1.0 A"; one number is used so that vendors are
  * comparable). {@code volts} is the nominal output voltage as a magnitude (empty for an adjustable part; the sign
@@ -33,6 +37,12 @@ import java.util.regex.Pattern;
  * them (a bare {@code LM7805} names no package). Package names are the common outline: D2PAK (onsemi, ST) and
  * DDPAK (TI) are written {@code TO-263}, DPAK is written {@code TO-252} (the TI, ST and AMS documents print both
  * names for the same outline).</p>
+ *
+ * <p>Where a document prints a table of ordering codes, only the names of that table decode
+ * ({@link VoltageRegulatorOrderables}, one block per document): the grammar crosses every voltage with every grade
+ * and package letter, and a combination no document prints (LM2940CMP-5.0, LM7815S, MC7809CDT) is unknown, not a
+ * part. A bare device name (MC7805, LM7805) names no grade or package and decodes for the voltages its document
+ * has an electrical characteristics table for.</p>
  *
  * <p>The packaging, tape-and-reel and Pb-free codes of the onsemi, ST L78/L78L and Diodes tables are removed by
  * {@link PackagingSuffix} first (each rule cites its table); the TI orderable codes {@code X} (reel size) and
@@ -94,16 +104,39 @@ public final class VoltageRegulatorPartNumberDecoder {
     private static final String SOT223 = "SOT-223";
     private static final String COMMERCIAL = "0..125";
     private static final String EXTENDED = "-40..125";
+    private static final String SOT223_RANGE = "-40..85";
     private static final String STANDARD = "standard";
 
     /** A regex over the normalised part number and the function that turns a match into fields. */
-    private record Rule(Pattern pattern, Function<Matcher, Decoded> decoder) {
+    private record Rule(Pattern pattern, Function<Matcher, Decoded> decoder, Set<String> listed,
+                        Pattern removable) {
+        /**
+         * True when the matched part number is printed in the ordering table of its document: a rule without a
+         * table accepts every match; with a table, only a name in it (after the grammar's own optional codes are
+         * taken off), or a bare device name that carries no grade, package or voltage code to check.
+         */
+        boolean accepts(String normalised) {
+            if (listed == null) {
+                return true;
+            }
+            String key = removable == null ? normalised : removable.matcher(normalised).replaceFirst("");
+            return listed.contains(key) || BARE_NAME.matcher(normalised).matches();
+        }
     }
+
+    /** A device name with no grade, package or voltage code after the type number (MC7805, L7812, LM7805). */
+    private static final Pattern BARE_NAME = Pattern.compile("^(?:MC78|MC79|L78L?|LM78)\\d\\d$");
 
     private static final List<Rule> RULES = new ArrayList<>();
 
     private static void rule(String regex, Function<Matcher, Decoded> decoder) {
-        RULES.add(new Rule(Pattern.compile("^" + regex + "$"), decoder));
+        RULES.add(new Rule(Pattern.compile("^" + regex + "$"), decoder, null, null));
+    }
+
+    /** A rule whose names must be listed in the ordering table of its document ({@code removable}: optional codes). */
+    private static void rule(String regex, Set<String> listed, String removable, Function<Matcher, Decoded> decoder) {
+        RULES.add(new Rule(Pattern.compile("^" + regex + "$"), decoder, listed,
+                removable == null ? null : Pattern.compile(removable)));
     }
 
     private static Decoded linearFixed(String series, Polarity polarity, double volts, double amps,
@@ -138,7 +171,7 @@ public final class VoltageRegulatorPartNumberDecoder {
         // 5.0 8.0 9.0 12 15 18 24 V. Package suffix T = TO-220 (case 221AB), D2T = D2PAK (case 936), DT = DPAK.
         // B = TJ -40..125 C, C = TJ 0..125 C (the table's temperature column); A = the 2 % version, AE = another
         // tolerance option the document names (1.5 %), no A = the standard 4 % version.
-        rule("MC78(05|08|09|12|15|18|24)(?:(AE|A)?([BC])(T|D2T|DT))?", m -> {
+        rule("MC78(05|08|09|12|15|18|24)(?:(AE|A)?([BC])(T|D2T|DT))?", VoltageRegulatorOrderables.MC7800, null, m -> {
             boolean graded = m.group(3) != null;
             String tolerance = !graded ? null : m.group(2) == null ? STANDARD : m.group(2).equals("A") ? "2%" : "AE";
             return linearFixed("78xx", Polarity.POSITIVE, xx(m.group(1)), 1.0,
@@ -147,7 +180,7 @@ public final class VoltageRegulatorPartNumberDecoder {
         });
         // ---- onsemi MC7900 (ordering table of mc7900-d.pdf): -5.0 -6.0 -12 -15 -18 V, T = TO-220, D2T = D2PAK,
         // A = the 2 % version (others 4 %), B = -40..125 C, C = 0..125 C.
-        rule("MC79(05|06|12|15|18)(?:(A)?([BC])(T|D2T))?", m -> {
+        rule("MC79(05|06|12|15|18)(?:(A)?([BC])(T|D2T))?", VoltageRegulatorOrderables.MC7900, null, m -> {
             boolean graded = m.group(3) != null;
             return linearFixed("79xx", Polarity.NEGATIVE, xx(m.group(1)), 1.0,
                     graded ? ONSEMI_PACKAGE.get(m.group(4)) : null,
@@ -158,7 +191,7 @@ public final class VoltageRegulatorPartNumberDecoder {
         // C = TJ 0..125 C, AC = 0..125 C 2 %, AB = -40..125 C 2 % ("TJ = 0 to 125 C (L7805AC), -40 to 125 C (L7805AB)").
         // V = TO-220 (V-DG: the dual gauge lead frame of the same TO-220 column), DT = DPAK, D2T = D2PAK,
         // P = TO-220FP; -TR (tape and reel) is dropped by PackagingSuffix.
-        rule("L78(05|06|08|85|09|12|15|18|24)(?:(AB|AC|C)(V|V-DG|DT|D2T|P)?)?", m -> {
+        rule("L78(05|06|08|85|09|12|15|18|24)(?:(AB|AC|C)(V|V-DG|DT|D2T|P)?)?", VoltageRegulatorOrderables.L78, null, m -> {
             String grade = m.group(2);
             String pkg = m.group(3) == null ? null : switch (m.group(3)) {
                 case "V", "V-DG" -> TO220;
@@ -174,7 +207,7 @@ public final class VoltageRegulatorPartNumberDecoder {
         // S = DDPAK/TO-263 (KTT), SX = the same in tape and reel, MP / MPX = SOT-223 (DCY); every listed part is
         // 0..125 C. /NOPB is the lead-free orderable. The LM340 names (LM340T-5.0, LM340AT-5.0, LM340S-12,
         // LM340MP-5.0) are the same devices; the A version is the 2 % one.
-        rule("LM78(05|12|15)(?:(CT|SX|S|MPX|MP)(?:/NOPB)?)?", m -> {
+        rule("LM78(05|12|15)(?:(CT|SX|S|MPX|MP)(?:/NOPB)?)?", VoltageRegulatorOrderables.LM78, "/NOPB$", m -> {
             String code = m.group(2);
             String pkg = code == null ? null : switch (code) {
                 case "CT" -> TO220;
@@ -184,7 +217,7 @@ public final class VoltageRegulatorPartNumberDecoder {
             return linearFixed("78xx", Polarity.POSITIVE, xx(m.group(1)), 1.0, pkg,
                     code == null ? null : COMMERCIAL, code == null ? null : STANDARD);
         });
-        rule("LM340(A)?(T|SX|S|MPX|MP)-(5\\.0|12|15)(?:/NOPB)?", m -> {
+        rule("LM340(A)?(T|SX|S|MPX|MP)-(5\\.0|12|15)(?:/NOPB)?", VoltageRegulatorOrderables.LM340, "/NOPB$", m -> {
             String pkg = switch (m.group(2)) {
                 case "T" -> TO220;
                 case "S", "SX" -> TO263;
@@ -196,7 +229,7 @@ public final class VoltageRegulatorPartNumberDecoder {
         // ---- STMicroelectronics L78L (Table 29 of l78l.pdf): 3.3 5 6 8 9 10 12 15 18 24 V, 100 mA.
         // D / D13 = SO-8, Z = TO-92, U = SOT-89; AC / C = 0..125 C, AB = -40..125 C ("for L78LxxAB -40 to 125");
         // A versions +-4 %, C version +-8 %.
-        rule("L78L(33|05|06|08|09|10|12|15|18|24)(?:(AB|AC|C)(D13|D|Z|U))?", m -> {
+        rule("L78L(33|05|06|08|09|10|12|15|18|24)(?:(AB|AC|C)(D13|D|Z|U))?", VoltageRegulatorOrderables.L78L, null, m -> {
             String grade = m.group(2);
             String pkg = m.group(3) == null ? null : switch (m.group(3)) {
                 case "Z" -> "TO-92";
@@ -231,7 +264,7 @@ public final class VoltageRegulatorPartNumberDecoder {
         // ---- Texas Instruments LM1117 (orderable addendum of lm1117.pdf): 1.8 2.5 3.3 5.0 V and ADJ, 800 mA.
         // DT(X) = TO-252 (NDP), MP(X) = SOT-223 (DCY), LD(X) = WSON (NGN), S(X) = DDPAK/TO-263 (KTT), T = TO-220
         // (NDE); I = -40..125 C, otherwise 0..125 C. The bare device name LM1117-3.3 names no package.
-        rule("LM1117(?:(I)?(DTX|DT|MPX|MP|LDX|LD|SX|S|T))?-(1\\.8|2\\.5|3\\.3|5\\.0|ADJ)(?:/NOPB)?", m -> {
+        rule("LM1117(?:(I)?(DTX|DT|MPX|MP|LDX|LD|SX|S|T))?-(1\\.8|2\\.5|3\\.3|5\\.0|ADJ)(?:/NOPB)?", VoltageRegulatorOrderables.LM1117, "/NOPB$", m -> {
             String code = m.group(2);
             String pkg = code == null ? null : switch (code) {
                 case "DT", "DTX" -> TO252;
@@ -241,17 +274,17 @@ public final class VoltageRegulatorPartNumberDecoder {
                 default -> TO220;
             };
             String temp = code == null ? null : m.group(1) != null ? EXTENDED : COMMERCIAL;
-            return fixedOrAdjustable1117(m.group(3), pkg, temp);
+            return fixedOrAdjustable1117("LM1117", m.group(3), pkg, temp);
         });
         // ---- AMS1117 (ordering information of the AMS1117 datasheet): AMS1117 and AMS1117-x = SOT-223, AMS1117CD
         // and AMS1117CD-x = TO-252; x = 1.5 1.8 2.5 2.85 3.3 5.0 V; no voltage = the adjustable version; 0..125 C.
         rule("AMS1117(CD)?(?:-(1\\.5|1\\.8|2\\.5|2\\.85|3\\.3|5\\.0))?", m ->
-                fixedOrAdjustable1117(m.group(2), m.group(1) == null ? SOT223 : TO252, COMMERCIAL));
+                fixedOrAdjustable1117("AMS1117", m.group(2), m.group(1) == null ? SOT223 : TO252, COMMERCIAL));
         // ---- STMicroelectronics LD1117 (Table 26 order codes of ld1117.pdf): S = SOT-223, D = SO-8, DT = DPAK,
         // V = TO-220 (-DG dual gauge); 12 18 25 33 50 = 1.2 1.8 2.5 3.3 5.0 V, no digits = adjustable;
         // C = the -40..125 C version, otherwise 0..125 C ("for C version -40 to +125, for standard version 0 to +125");
         // TR = tape and reel, -R likewise (LD1117SC-R).
-        rule("LD1117(DT|S|D|V)(12|18|25|33|50)?(C)?(?:-DG|TR|-R)?", m -> {
+        rule("LD1117(DT|S|D|V)(12|18|25|33|50)?(C)?(?:-DG|TR|-R)?", VoltageRegulatorOrderables.LD1117, "(?:-DG|TR|-R)$", m -> {
             String pkg = switch (m.group(1)) {
                 case "S" -> SOT223;
                 case "D" -> "SO-8";
@@ -265,30 +298,33 @@ public final class VoltageRegulatorPartNumberDecoder {
                 case "33" -> "3.3";
                 default -> "5.0";
             };
-            return fixedOrAdjustable1117(v, pkg, m.group(3) != null ? EXTENDED : COMMERCIAL);
+            return fixedOrAdjustable1117("LD1117", v, pkg, m.group(3) != null ? EXTENDED : COMMERCIAL);
         });
         // ---- Texas Instruments LM2940 (orderable addendum of lm2940-n.pdf), 1 A. C = 0..125 C (CT, CS, CSX);
-        // the others (T, S, SX, IMP, IMPX, LD) are -40..125 C. T = TO-220, S / SX = DDPAK/TO-263, MP / MPX =
-        // SOT-223, LD = WSON. Voltages 5.0 8.0 9.0 10 12 15 V.
-        rule("LM2940(C|I)?(T|SX|S|MPX|MP|LDX|LD)-(5\\.0|8\\.0|9\\.0|10(?:\\.0)?|12(?:\\.0)?|15)(?:/NOPB)?", m -> {
+        // T, S, SX and LD are -40..125 C; the SOT-223 parts IMP / IMPX (package DCY) are -40..85 C (section 6.3
+        // "LM2940-N DCY -40 85" and the operating temperature column of every IMP row of the addendum).
+        // T = TO-220, S / SX = DDPAK/TO-263, MP / MPX = SOT-223, LD = WSON. Voltages 5.0 8.0 9.0 10 12 15 V.
+        rule("LM2940(C|I)?(T|SX|S|MPX|MP|LDX|LD)-(5\\.0|8\\.0|9\\.0|10(?:\\.0)?|12(?:\\.0)?|15)(?:/NOPB)?", VoltageRegulatorOrderables.LM2940, "/NOPB$", m -> {
             String pkg = switch (m.group(2)) {
                 case "T" -> TO220;
                 case "S", "SX" -> TO263;
                 case "MP", "MPX" -> SOT223;
                 default -> "WSON-8";
             };
-            return linearFixed("LM2940", Polarity.POSITIVE, Double.parseDouble(m.group(3)), 1.0, pkg,
-                    "C".equals(m.group(1)) ? COMMERCIAL : EXTENDED, null);
+            String temp = "C".equals(m.group(1)) ? COMMERCIAL : pkg.equals(SOT223) ? SOT223_RANGE : EXTENDED;
+            return linearFixed("LM2940", Polarity.POSITIVE, Double.parseDouble(m.group(3)), 1.0, pkg, temp, null);
         });
-        // ---- Texas Instruments LM2937 (orderable addendum of lm2937.pdf), 500 mA, all listed parts -40..125 C:
-        // ET = TO-220, ES / ESX = DDPAK/TO-263, IMP / IMPX = SOT-223; 2.5 3.3 5.0 8.0 10 12 15 V.
-        rule("LM2937(E|I)(T|SX|S|MPX|MP)-(2\\.5|3\\.3|5\\.0|8\\.0|10|12|15)(?:/NOPB)?", m -> {
+        // ---- Texas Instruments LM2937 (orderable addendum of lm2937.pdf), 500 mA: ET = TO-220 and ES / ESX =
+        // DDPAK/TO-263 are -40..125 C, IMP / IMPX = SOT-223 (DCY) is -40..85 C (section 6.3 "LM2937IMP (DCY) -40 85");
+        // 2.5 3.3 5.0 8.0 10 12 15 V.
+        rule("LM2937(E|I)(T|SX|S|MPX|MP)-(2\\.5|3\\.3|5\\.0|8\\.0|10|12|15)(?:/NOPB)?", VoltageRegulatorOrderables.LM2937, "/NOPB$", m -> {
             String pkg = switch (m.group(2)) {
                 case "T" -> TO220;
                 case "S", "SX" -> TO263;
                 default -> SOT223;
             };
-            return linearFixed("LM2937", Polarity.POSITIVE, Double.parseDouble(m.group(3)), 0.5, pkg, EXTENDED, null);
+            return linearFixed("LM2937", Polarity.POSITIVE, Double.parseDouble(m.group(3)), 0.5, pkg,
+                    pkg.equals(SOT223) ? SOT223_RANGE : EXTENDED, null);
         });
         // ---- Diodes Incorporated AP2112 (ordering information of AP2112.pdf), 600 mA, -40..85 C: K = SOT-25,
         // M = SO-8, R5 and R5A = two SOT-89-5 variants (their marking differs); 1.2 1.8 2.5 2.6 3.3 V;
@@ -310,18 +346,18 @@ public final class VoltageRegulatorPartNumberDecoder {
                         m.group(1).equals("T") ? "TO-220-5" : "TO-263-5", EXTENDED));
         // ---- Texas Instruments LM2576 / LM2576HV (orderable addendum of lm2576.pdf): 52 kHz 3 A step-down
         // switching regulator, 3.3 5.0 12 15 V and ADJ (HV = the 60 V input version, a series of its own).
-        rule("LM2576(HV)?(T|SX|S)-(3\\.3|5\\.0|12|15|ADJ)(?:/NOPB)?", m ->
+        rule("LM2576(HV)?(T|SX|S)-(3\\.3|5\\.0|12|15|ADJ)(?:/NOPB)?", VoltageRegulatorOrderables.LM2576, "/NOPB$", m ->
                 buck(m.group(1) == null ? "LM2576" : "LM2576HV",
                         m.group(3).equals("ADJ") ? Kind.ADJUSTABLE : Kind.FIXED,
                         m.group(3).equals("ADJ") ? 0 : Double.parseDouble(m.group(3)), 3.0,
                         m.group(2).equals("T") ? "TO-220-5" : "TO-263-5", EXTENDED));
     }
 
-    private static Decoded fixedOrAdjustable1117(String volts, String pkg, String temp) {
+    private static Decoded fixedOrAdjustable1117(String series, String volts, String pkg, String temp) {
         if (volts == null || volts.equals("ADJ")) {
-            return adjustable("1117", Topology.LINEAR, Polarity.POSITIVE, 0.8, pkg, temp);
+            return adjustable(series, Topology.LINEAR, Polarity.POSITIVE, 0.8, pkg, temp);
         }
-        return linearFixed("1117", Polarity.POSITIVE, Double.parseDouble(volts), 0.8, pkg, temp, null);
+        return linearFixed(series, Polarity.POSITIVE, Double.parseDouble(volts), 0.8, pkg, temp, null);
     }
 
     private VoltageRegulatorPartNumberDecoder() {
@@ -343,7 +379,7 @@ public final class VoltageRegulatorPartNumberDecoder {
         normalised = normalised.trim().toUpperCase(Locale.ROOT);
         for (Rule rule : RULES) {
             Matcher m = rule.pattern().matcher(normalised);
-            if (m.matches()) {
+            if (m.matches() && rule.accepts(normalised)) {
                 return rule.decoder().apply(m);
             }
         }
