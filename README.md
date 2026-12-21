@@ -69,7 +69,10 @@ labelled equivalent or not equivalent, each row with a source document, split in
 by source document, plus a golden-master test that pins what the library answers. Numbers for the 26.12.20 release are in
 [CHANGELOG.md](CHANGELOG.md), measured at threshold 0.75 on the hard rows of that set (development / held-out): false
 equivalences 151/1,988 and 48/865, recall 594/794 and 173/338. They are measurements on the repository's own set, not on
-real BOMs, and the held-out part is not an independent test. Confirmed limits (counts re-run on the 26.12.20 tree; details
+real BOMs, and the held-out part is not an independent test. After the review fixes (#217 to #221) and the move of the
+93 shared-document rows from the held-out to the development set (see `src/test/resources/truth/README.md`), the same
+measurement gives 159/1,994 and 53/859 false equivalences and 600/794 and 175/338 recall (development / held-out); these
+are not comparable one to one with the 26.12.20 figures because both sets changed. Confirmed limits (counts re-run on the 26.12.20 tree; details
 in the CHANGELOG, "Corrections"):
 - Held-out contamination: 332 of the 1,203 hard held-out rows cite a document that `src/main` also cites. Recall on those
   rows is 94/114; on the other 224 held-out equivalents it is 79/224 (35%). Read the 35%, not the pooled 173/338, as the

@@ -23,6 +23,10 @@ Fixes from the independent review of the 26.12.20 tag (PRs #217 to #221). Every 
 - Expect lower scores, not higher: unlisted regulator names, different capacitances, lower-voltage capacitors, looser zener grades, cross-vendor 1117 pairs and several transistor pairs now score 0.0 or are held at 0.74. Held-out recall for regulators may fall; it was not measured.
 - Typing TIP29 to TIP42 as transistors adds one-way "false equivalences" in the development set (transistor false equivalence at 0.75: 10/217 to 26/217, recall unchanged 67/82): a higher-voltage part replacing a lower one scores 0.986 while the symmetric labels say not equivalent, the same artefact as BD135 to BD139. On the held-out set transistor false equivalence at 0.75 went 7/82 to 11/82 with recall unchanged (aggregates only; measured against baselines taken in other worktrees, not a clean main run).
 
+### Changed
+
+- **Truth set (this change).** The two truth-set validators that were report-only now fail the build. To make the data pass, 93 held-out rows whose normalised source document is also a development document (the onsemi cross-reference tool and one JST detail page) were moved to the matching development files, and one held-out row whose pair is already in the development set was dropped; no labels were changed. `heldout-xvendor.tsv` no longer exists (all 88 of its rows were on the shared document), so the held-out set has no cross-vendor rows. Measured at threshold 0.75 on the hard rows after #217 to #221 and this move (development / held-out): false equivalences 159/1,994 and 53/859, recall 600/794 and 175/338. Not comparable one to one with the 26.12.20 figures, because the sets changed.
+
 ### Not fixed
 
 - MCP600x accepted forms are still too broad: narrowing needs a `PackagingSuffix` change (it strips the T before decoding).

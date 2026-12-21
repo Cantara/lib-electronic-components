@@ -171,11 +171,9 @@ class TruthSetTest {
     }
 
     /**
-     * The split must be by normalised document and no pair may be in both sets. The exact-string check in
-     * {@link #heldOutSetIsSplitByDocumentAndReportedSeparately} fails the build; these two checks are report-only
-     * because the current data does not pass them (counts only, no row content). The owner decides whether to move
-     * rows or to accept "one search page = one document" for the onsemi cross-reference tool and the JST detail page.
-     * Set {@code -Dtruth.strict=true} (or TRUTH_STRICT=1) to make them fail.
+     * The split must be by normalised document and no pair may be in both sets. Both checks fail the build (counts
+     * only, no row content). A new source document that a development row already cites must go to the development
+     * files, not the held-out files.
      */
     @Test
     void normalisedDocumentSplitAndCrossSetPairsAreChecked() throws IOException {
@@ -184,15 +182,8 @@ class TruthSetTest {
         int docs = TruthSetReport.sharedDocumentsNormalized(dev, held).size();
         long rows = TruthSetReport.rowsOnSharedDocuments(dev, held);
         int pairs = TruthSetReport.sharedPairs(dev, held).size();
-        boolean strict = "1".equals(System.getenv("TRUTH_STRICT")) || Boolean.getBoolean("truth.strict");
         String msg = "dev/held-out overlap after URL normalisation (query and fragment dropped): " + docs
                 + " documents covering " + rows + " held-out rows; pairs present in both sets (either order): " + pairs;
-        if (docs == 0 && pairs == 0) {
-            return;
-        }
-        if (strict) {
-            fail(msg);
-        }
-        System.out.println("TRUTH WARNING (report-only until the owner decides): " + msg);
+        assertTrue(docs == 0 && pairs == 0, msg);
     }
 }
