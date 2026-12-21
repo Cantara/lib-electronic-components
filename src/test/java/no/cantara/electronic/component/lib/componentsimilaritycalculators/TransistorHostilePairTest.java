@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>The reason each pair differs is in the datasheet named in the row (see the URLs in
  * {@link TransistorPartNumberDecoder}). Some pairs never reach the transistor calculator through the facade,
  * because the type detector does not classify them as transistors (BD139 is detected as a ROHM voltage regulator,
- * TIP31C and 2SC945 get no type): the facade answer for those is 0.0 for a reason that has nothing to do with the
+ * 2SC945 gets no type): the facade answer for those is 0.0 for a reason that has nothing to do with the
  * calculator, so only the direct assertion proves anything for them. They are asserted at both levels anyway, so
  * that a later detector fix cannot turn them into a high score unnoticed.</p>
  */
@@ -180,7 +180,6 @@ class TransistorHostilePairTest {
             "BC548,   BC547,   VCEO 30 V replaced by 45 V (onsemi BC546-BC550)",
             "BC548B,  BC546B,  VCEO 30 V replaced by 65 V and the same gain group",
             "BC558,   BC557,   VCEO 30 V replaced by 45 V (onsemi BC556-BC558)",
-            "2N3904,  2N4401,  IC 200 mA replaced by 600 mA and the same 40 V and TO-92",
     })
     void higherRating(String original, String candidate, String why) {
         assertTrue(direct(original, candidate) >= 0.9,

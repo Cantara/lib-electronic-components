@@ -119,6 +119,9 @@ public class ResistorSimilarityCalculator implements ComponentSimilarityCalculat
             score.holdBelowMinimumIf(tcr2.getAsDouble() > tcr1.getAsDouble());
         }
 
+        // An automotive grade (AEC-Q200) original is not replaced by a part that is not read as automotive grade
+        score.holdBelowMinimumIf(ResistorValueExtractor.automotiveGrade(mpn1) && !ResistorValueExtractor.automotiveGrade(mpn2));
+
         double similarity = score.result();
         logger.debug("Resistor similarity: {}", similarity);
         return similarity;

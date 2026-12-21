@@ -11,6 +11,12 @@ import java.util.Set;
 public class ComponentTypeDetector {
     private static final Logger logger = LoggerFactory.getLogger(ComponentTypeDetector.class);
 
+    private static final String LOGIC_FAMILIES =
+            "ABT|ACT|AC|AHCT|AHC|ALB|ALS|ALVC|ALVT|AS|AUC|AUP|AVC|AXC|BCT|FB|FCT|F|GTLP|GTL|HCS|HCT|HC|HSTL|LS|LVC|LVT|LV|S";
+
+    private static final java.util.regex.Pattern LOGIC_74 = java.util.regex.Pattern.compile(
+            "^74(?:" + LOGIC_FAMILIES + ")?H?(?:\\d{0,5}|\\dG\\d{2})(?![0-9]).*");
+
     /**
      * Determines the specific ComponentType for an MPN.
      *
@@ -29,13 +35,15 @@ public class ComponentTypeDetector {
         ComponentManufacturer manufacturer = ComponentManufacturer.fromMPN(mpn);
         logger.debug("Found manufacturer: {}", manufacturer.getName());
 
-        // Special case for 78xx and 79xx series - always voltage regulator
-        if (mpn.matches("^(?:LM|MC)?(?:78|79)\\d{2}.*")) {
+        // Special case for 78xx and 79xx series - always voltage regulator. Only the documented shape: 78/79, the
+        // two digits of the output voltage, then the end of the number or a letter (7805, LM7805CT, MC7912CT). A
+        // longer digit run is another family (connector 78171-0002, 794617-4).
+        if (mpn.matches("^(?:LM|MC)?(?:78|79)\\d{2}(?:[A-Z].*)?$")) {
             return ComponentType.VOLTAGE_REGULATOR_LINEAR_TI;
         }
 
         // Special case for LM317 - always voltage regulator
-        if (mpn.matches("^LM317.*")) {
+        if (mpn.matches("^LM317(?![0-9]).*")) {
             return ComponentType.VOLTAGE_REGULATOR_LINEAR_TI;
         }
 
@@ -46,8 +54,10 @@ public class ComponentTypeDetector {
             return familyRule.detectorType();
         }
 
-        // Special case for 74-series logic ICs - always identify as generic IC
-        if (mpn.matches("^74.*")) {
+        // Special case for 74-series logic ICs - always identify as generic IC. Only the documented shape: 74, an
+        // optional family letter group of the TI family list (TI "Interpreting TI Logic part numbers"), and up to 5
+        // function digits or the single-gate form 1G08. Longer digit runs (Wuerth 744043100) are other parts.
+        if (LOGIC_74.matcher(mpn).matches()) {
             return ComponentType.IC;
         }
 
@@ -72,7 +82,7 @@ public class ComponentTypeDetector {
         // Collect every matching type, then choose by rule (not by the order the set happens to iterate in)
         ComponentType matchedType = mostSpecific(matchedTypes(mpn, manufacturer, handler));
         // If we matched LOGIC_IC for a 74-series, return IC instead
-        if (matchedType == ComponentType.LOGIC_IC && mpn.matches("^74.*")) {
+        if (matchedType == ComponentType.LOGIC_IC && LOGIC_74.matcher(mpn).matches()) {
             return ComponentType.IC;
         }
 

@@ -92,6 +92,10 @@ public final class GoldenMasterCapture {
     public static final String BOM_JSON = "bom-json.txt";
     public static final List<String> FILES = List.of(PURE, CURSOR, PAIRS, HANDLERS, BOM_JSON);
 
+    /** Mirrors the 74-series special case of {@code ComponentTypeDetector}: family letters and up to 5 function digits. */
+    private static final java.util.regex.Pattern LOGIC_74 = java.util.regex.Pattern.compile(
+            "^74(?:ABT|ACT|AC|AHCT|AHC|ALB|ALS|ALVC|ALVT|AS|AUC|AUP|AVC|AXC|BCT|FB|FCT|F|GTLP|GTL|HCS|HCT|HC|HSTL|LS|LVC|LVT|LV|S)?H?(?:\\d{0,5}|\\dG\\d{2})(?![0-9]).*");
+
     private static final String CORPUS = "/golden/corpus-mpns.txt";
     private static final String CORPUS_PAIRS = "/golden/corpus-pairs.txt";
 
@@ -402,13 +406,13 @@ public final class GoldenMasterCapture {
                 return null;
             }
             ComponentManufacturer mf = ComponentManufacturer.fromMPN(x);
-            if (x.matches("^(?:LM|MC)?(?:78|79)\\d{2}.*") || x.matches("^LM317.*")) {
+            if (x.matches("^(?:LM|MC)?(?:78|79)\\d{2}(?:[A-Z].*)?$") || x.matches("^LM317(?![0-9]).*")) {
                 return ComponentType.VOLTAGE_REGULATOR_LINEAR_TI;
             }
             if (PartFamilyTypes.detectorTypeOf(x) != null) {
                 return PartFamilyTypes.detectorTypeOf(x);
             }
-            if (x.matches("^74.*")) {
+            if (LOGIC_74.matcher(x).matches()) {
                 return ComponentType.IC;
             }
             if (x.startsWith("LM358")) {
@@ -423,7 +427,7 @@ public final class GoldenMasterCapture {
                 }
             }
             ComponentType t = mostSpecific(matched(x));
-            return t == ComponentType.LOGIC_IC && x.matches("^74.*") ? ComponentType.IC : t;
+            return t == ComponentType.LOGIC_IC && LOGIC_74.matcher(x).matches() ? ComponentType.IC : t;
         }
 
         /**
@@ -448,7 +452,7 @@ public final class GoldenMasterCapture {
                 return res;
             }
             ComponentManufacturer mf = ComponentManufacturer.fromMPN(x);
-            if (x.matches("^(?:LM|MC)?(?:78|79)\\d{2}.*") || x.matches("^LM317.*")) {
+            if (x.matches("^(?:LM|MC)?(?:78|79)\\d{2}(?:[A-Z].*)?$") || x.matches("^LM317(?![0-9]).*")) {
                 res.add(ComponentType.VOLTAGE_REGULATOR_LINEAR_TI);
                 return res;
             }
@@ -456,7 +460,7 @@ public final class GoldenMasterCapture {
                 res.add(PartFamilyTypes.detectorTypeOf(x));
                 return res;
             }
-            if (x.matches("^74.*")) {
+            if (LOGIC_74.matcher(x).matches()) {
                 res.add(ComponentType.IC);
                 return res;
             }
@@ -475,7 +479,7 @@ public final class GoldenMasterCapture {
                 return res;
             }
             for (ComponentType t : foldResults(matched)) {
-                res.add(t == ComponentType.LOGIC_IC && x.matches("^74.*") ? ComponentType.IC : t);
+                res.add(t == ComponentType.LOGIC_IC && LOGIC_74.matcher(x).matches() ? ComponentType.IC : t);
             }
             return res;
         }

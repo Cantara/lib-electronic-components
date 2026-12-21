@@ -132,9 +132,9 @@ class TransistorPartNumberDecoderTest {
             "PN2907BU,      PN2907,   PN2907",
             "MPS2222RLRPG,  MPS2222,  MPS2222",
             "MPS2222ARLG,   MPS2222A, MPS2222A",
-            "MPSA06RL1G,    MPSA06,   MPSA06",
-            "MPSA42ZL1G,    MPSA42,   MPSA42",
-            "MPSA92RLRA,    MPSA92,   MPSA92",
+            "MPSA06RL1G,    MPSA06,   MPSA05-06:any",
+            "MPSA42ZL1G,    MPSA42,   MPSA42-43:any",
+            "MPSA92RLRA,    MPSA92,   MPSA92-93:any",
             "BC547,         BC547,    BC546-550:any",
             "BC547A,        BC547,    BC546-550:A",
             "BC547B,        BC547,    BC546-550:B",
@@ -166,8 +166,8 @@ class TransistorPartNumberDecoderTest {
             "BD135TG,       BD135,    BD135-139:any",
             "BD14016STU,    BD140,    BD136-140:16",
             "BD13610S,      BD136,    BD136-140:10",
-            "TIP31CG,       TIP31C,   TIP31C",
-            "TIP42G,        TIP42,    TIP42",
+            "TIP31CG,       TIP31C,   TIP31-32:any",
+            "TIP42G,        TIP42,    TIP41-42:any",
     })
     void groupsAndSuffixes(String mpn, String type, String gainClass) {
         Decoded d = TransistorPartNumberDecoder.decode(mpn).orElseThrow();

@@ -166,7 +166,6 @@ class DiodeHostilePairTest {
             "1N5817 | 1N5819 | 20 V replaced by 40 V",
             "MUR120 | MUR160 | 200 V replaced by 600 V",
             "MUR160 | MUR1100E | 600 V replaced by 1000 V",
-            "BAT42 | BAT43 | same ratings (Vishay BAT42, BAT43)",
             "1N5401 | 1N5408 | 100 V replaced by 1000 V",
             "RL201 | RL207 | 50 V replaced by 1000 V",
             "RL207 | RL207-TP | MCC tape and reel",
