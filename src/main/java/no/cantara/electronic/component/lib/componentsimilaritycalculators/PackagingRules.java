@@ -96,10 +96,13 @@ final class PackagingRules {
                     "https://www.st.com/resource/en/datasheet/m24256-bw.pdf"),
 
             // ---- Microchip: product identification system, "Tape & Reel: T" sits before the temperature range ----
-            // (MCP6001R/U are pinout variants and keep their letter: only the plain device + T is dropped)
-            new Rule("Microchip MCP6002/4", "MCP600[24]", List.of("T"), "-[IE]/[A-Z]{1,2}",
+            // DS20001733L lists tape and reel only for these device/package pairs: MCP6002T with SOIC (SN), MSOP (MS)
+            // and DFN (MC) (examples f, g), MCP6004T with SL and ST (examples e, f); PDIP is not listed as tape and reel.
+            // MCP6001 is orderable only as MCP6001T (SC-70, SOT-23): its T is part of the orderable code, not a packaging
+            // code, so there is deliberately no rule for it. MCP6001R/U keep their letters (pinout variants).
+            new Rule("Microchip MCP6002", "MCP6002", List.of("T"), "-[IE]/(?:SN|MS|MC)",
                     "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"),
-            new Rule("Microchip MCP6001", "MCP6001", List.of("T"), "-[IE]/[A-Z]{1,2}",
+            new Rule("Microchip MCP6004", "MCP6004", List.of("T"), "-[IE]/(?:SL|ST)",
                     "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf"),
             new Rule("Microchip 93xx46", "93(?:AA|LC|C)46[ABC]", List.of("T"), "-[IE]/[A-Z]{1,2}",
                     "https://ww1.microchip.com/downloads/en/DeviceDoc/21749F.pdf"),
