@@ -10,31 +10,31 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | rows | EQUIVALENT | NOT_EQUIVALENT | false-equiv t=0.50 | recall t=0.50 | false-equiv t=0.70 | recall t=0.70 | false-equiv t=0.75 | recall t=0.75 | false-equiv t=0.90 | recall t=0.90 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| capacitor | 215 | 70 | 145 | 53/145 | 54/70 | 53/145 | 54/70 | 16/145 | 54/70 | 16/145 | 54/70 |
-| connector | 32 | 1 | 31 | 8/31 | 1/1 | 8/31 | 1/1 | 1/31 | 1/1 | 1/31 | 1/1 |
+| capacitor | 215 | 70 | 145 | 57/145 | 54/70 | 57/145 | 54/70 | 20/145 | 54/70 | 20/145 | 54/70 |
+| connector | 38 | 1 | 37 | 10/37 | 1/1 | 10/37 | 1/1 | 0/37 | 1/1 | 0/37 | 1/1 |
 | diode | 211 | 49 | 162 | 51/162 | 43/49 | 51/162 | 43/49 | 45/162 | 43/49 | 36/162 | 43/49 |
 | easy-cross-type | 440 | 0 | 440 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 | 0/440 | 0/0 |
-| led | 315 | 47 | 268 | 47/268 | 42/47 | 46/268 | 42/47 | 18/268 | 42/47 | 18/268 | 42/47 |
+| led | 315 | 47 | 268 | 47/268 | 42/47 | 46/268 | 42/47 | 7/268 | 33/47 | 7/268 | 33/47 |
 | logic | 276 | 112 | 164 | 125/164 | 102/112 | 125/164 | 102/112 | 0/164 | 96/112 | 0/164 | 96/112 |
 | memory | 198 | 47 | 151 | 57/151 | 38/47 | 57/151 | 38/47 | 43/151 | 38/47 | 43/151 | 38/47 |
 | mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
-| opamp | 354 | 148 | 206 | 54/206 | 72/148 | 43/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
+| opamp | 354 | 148 | 206 | 54/206 | 72/148 | 40/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
 | resistor | 299 | 93 | 206 | 38/206 | 56/93 | 38/206 | 56/93 | 13/206 | 56/93 | 13/206 | 56/93 |
 | sensor | 45 | 16 | 29 | 13/29 | 16/16 | 13/29 | 16/16 | 0/29 | 16/16 | 0/29 | 16/16 |
 | transistor | 299 | 82 | 217 | 58/217 | 67/82 | 58/217 | 67/82 | 26/217 | 67/82 | 26/217 | 67/82 |
 | voltage_regulator | 325 | 87 | 238 | 47/238 | 71/87 | 47/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
-| xvendor-diode | 26 | 19 | 7 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 | 0/7 | 5/19 |
-| xvendor-logic | 36 | 32 | 4 | 3/4 | 29/32 | 3/4 | 29/32 | 0/4 | 11/32 | 0/4 | 11/32 |
+| xvendor-diode | 55 | 41 | 14 | 0/14 | 5/41 | 0/14 | 5/41 | 0/14 | 5/41 | 0/14 | 5/41 |
+| xvendor-logic | 53 | 46 | 7 | 5/7 | 42/46 | 5/7 | 42/46 | 0/7 | 15/46 | 0/7 | 15/46 |
 | xvendor-mosfet | 1 | 1 | 0 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 |
-| xvendor-opamp | 61 | 36 | 25 | 10/25 | 4/36 | 8/25 | 4/36 | 0/25 | 0/36 | 0/25 | 0/36 |
-| xvendor-transistor | 28 | 18 | 10 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 | 1/10 | 1/18 |
-| xvendor-voltage_regulator | 15 | 10 | 5 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 | 0/5 | 0/10 |
-| **ALL** | 3389 | 910 | 2479 | 570/2479 | 639/910 | 556/2479 | 639/910 | 168/2479 | 611/910 | 159/2479 | 611/910 |
-| **ALL excluding easy-* and xvendor-*** | 2782 | 794 | 1988 | 556/1988 | 600/794 | 544/1988 | 600/794 | 167/1988 | 594/794 | 158/1988 | 594/794 |
+| xvendor-opamp | 69 | 40 | 29 | 10/29 | 4/40 | 8/29 | 4/40 | 0/29 | 0/40 | 0/29 | 0/40 |
+| xvendor-transistor | 34 | 23 | 11 | 1/11 | 3/23 | 1/11 | 3/23 | 1/11 | 3/23 | 1/11 | 3/23 |
+| xvendor-voltage_regulator | 42 | 28 | 14 | 1/14 | 2/28 | 1/14 | 2/28 | 0/14 | 2/28 | 0/14 | 2/28 |
+| **ALL** | 3482 | 973 | 2509 | 579/2509 | 656/973 | 562/2509 | 656/973 | 160/2509 | 610/973 | 151/2509 | 610/973 |
+| **ALL excluding easy-* and xvendor-*** | 2788 | 794 | 1994 | 562/1994 | 600/794 | 547/1994 | 600/794 | 159/1994 | 585/794 | 150/1994 | 585/794 |
 
 ## Misclassified at t=0.75
 
-467 of 3389 pairs.
+523 of 3482 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -50,6 +50,10 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | capacitor | `T491D226K025AT` | `T491D226K035AT` | NOT_EQUIVALENT | 0.9874 | 66 | KEMET T491: rated voltage 025=25V vs 035=35V |
 | false equivalence | capacitor | `T491D106K020AT` | `T491D106K025AT` | NOT_EQUIVALENT | 0.9874 | 67 | KEMET T491: rated voltage 020=20V vs 025=25V |
 | false equivalence | capacitor | `T491A226K006AT` | `T491A226K010AT` | NOT_EQUIVALENT | 0.9874 | 69 | KEMET T491: rated voltage 006=6.3V vs 010=10V |
+| false equivalence | capacitor | `08055C103MAT2A` | `08055C103KAT2A` | NOT_EQUIVALENT | 0.9975 | 90 | AVX X7R: tolerance M=20% vs K=10% |
+| false equivalence | capacitor | `08055C103KAT2A` | `08055C103JAT2A` | NOT_EQUIVALENT | 0.9975 | 91 | AVX X7R: tolerance K=10% vs J=5% |
+| false equivalence | capacitor | `08055C103MAT2A` | `08051C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 93 | AVX X7R: voltage code 5=50V vs 1=100V |
+| false equivalence | capacitor | `08055C103MAT2A` | `08057C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 98 | AVX X7R: voltage code 5=50V vs 7=500V |
 | missed equivalent | capacitor | `08053G104ZAT2A` | `08053G104ZAT4A` | EQUIVALENT | 0.3714 | 99 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
 | missed equivalent | capacitor | `06033G104ZAT2A` | `06033G104ZAT4A` | EQUIVALENT | 0.0000 | 100 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
 | missed equivalent | capacitor | `08055G104ZAT2A` | `08055G104ZAT4A` | EQUIVALENT | 0.3714 | 101 | AVX Y5V ordering: only packaging digit differs (2 = 7in reel vs 4 = 13in reel); same size, voltage, dielectric, capacitance, tolerance |
@@ -69,7 +73,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | capacitor | `UHE1C102MHD6` | `UHE1E102MHD6` | NOT_EQUIVALENT | 0.9874 | 144 | Nichicon UHE: rated voltage code 1C=16V vs 1E=25V |
 | false equivalence | capacitor | `UHE0J102MPD` | `UHE1A102MPD` | NOT_EQUIVALENT | 0.9874 | 148 | Nichicon UHE: rated voltage code 0J=6.3V vs 1A=10V |
 | false equivalence | capacitor | `UHE1C471MPD6` | `UHE1E471MPD6` | NOT_EQUIVALENT | 0.9874 | 151 | Nichicon UHE: rated voltage code 1C=16V vs 1E=25V |
-| false equivalence | connector | `TSW-105-07-L-S` | `TSW-105-07-T-S` | NOT_EQUIVALENT | 0.9928 | 30 | Samtec TSW page: plating -L gold on post against -T matte tin: the page gives different operating temperature ranges for gold and tin |
 | false equivalence | diode | `1N4001` | `1N4002` | NOT_EQUIVALENT | 0.9857 | 3 | VRRM 50 V vs 100 V (Vishay 1N4001 maximum ratings) |
 | false equivalence | diode | `1N4003` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 4 | VRRM 200 V vs 400 V (Vishay 1N4001 maximum ratings) |
 | false equivalence | diode | `1N4004` | `1N4005` | NOT_EQUIVALENT | 0.9857 | 5 | VRRM 400 V vs 600 V (Vishay 1N4001 maximum ratings) |
@@ -113,20 +116,18 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | false equivalence | led | `HLMP-4740-A0000` | `HLMP-4740-AB000` | NOT_EQUIVALENT | 1.0000 | 102 | Broadcom HLMP datasheet: max Iv bin B (Iv max 3.2 mcd) vs no maximum limit |
 | false equivalence | led | `VLMY1300-GS08` | `VLMY1301-GS08` | NOT_EQUIVALENT | 0.9918 | 108 | Vishay VLM1300 parts table: yellow 584.5-597 nm, Iv min 28 mcd, AlInGaP vs yellow 584.5-597 nm, Iv min 71 mcd, AlInGaP |
 | false equivalence | led | `C503B-RAS-CY0B0AA2` | `C503B-RAS-CY0Z0AA2` | NOT_EQUIVALENT | 1.0000 | 149 | Cree C503B order code table: same color/angle/package but Iv range 5860-23500 mcd vs 5860-12000 mcd |
-| false equivalence | led | `C503B-ACN-CX0Z0252` | `C503B-ACN-CX0Y0342` | NOT_EQUIVALENT | 1.0000 | 150 | Cree C503B order code table: same color/angle/package but Iv range 4180-12000 mcd vs 4180-8200 mcd |
-| false equivalence | led | `C503B-ABN-CW0Z0252` | `C503B-ABN-CW0X0342` | NOT_EQUIVALENT | 1.0000 | 151 | Cree C503B order code table: same color/angle/package but Iv range 3000-12000 mcd vs 3000-5860 mcd |
-| false equivalence | led | `C503B-ACS-CX0Z0342` | `C503B-ACS-CX0Y0252` | NOT_EQUIVALENT | 1.0000 | 152 | Cree C503B order code table: same color/angle/package but Iv range 4180-12000 mcd vs 4180-8200 mcd |
 | false equivalence | led | `C503B-RBS-CW0Z0AA2` | `C503B-RBS-CW0X0AA2` | NOT_EQUIVALENT | 1.0000 | 153 | Cree C503B order code table: same color/angle/package but Iv range 3000-12000 mcd vs 3000-5860 mcd |
 | false equivalence | led | `C503B-RBN-CW0Z0AA1` | `C503B-RBN-CW0X0AA1` | NOT_EQUIVALENT | 1.0000 | 154 | Cree C503B order code table: same color/angle/package but Iv range 3000-12000 mcd vs 3000-5860 mcd |
-| false equivalence | led | `C503B-ACN-CX0Z0252` | `C503B-ACN-CX0Z0342` | NOT_EQUIVALENT | 1.0000 | 157 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
-| false equivalence | led | `C503B-ACS-CX0Y0252` | `C503B-ACS-CX0Y0342` | NOT_EQUIVALENT | 1.0000 | 158 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
-| false equivalence | led | `C503B-ACN-CY0Z0252` | `C503B-ACN-CY0Z0342` | NOT_EQUIVALENT | 1.0000 | 159 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
-| false equivalence | led | `C503B-ACS-CX0Y0251` | `C503B-ACS-CX0Y0341` | NOT_EQUIVALENT | 1.0000 | 160 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
-| false equivalence | led | `C503B-ACS-CY0Z0252` | `C503B-ACS-CY0Z0342` | NOT_EQUIVALENT | 1.0000 | 161 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
-| false equivalence | led | `C503B-ACS-CX0Z0251` | `C503B-ACS-CX0Z0341` | NOT_EQUIVALENT | 1.0000 | 162 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
-| false equivalence | led | `C503B-ACS-CY0Z0251` | `C503B-ACS-CY0Z0341` | NOT_EQUIVALENT | 1.0000 | 163 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
-| false equivalence | led | `C503B-ACN-CX0Z0251` | `C503B-ACN-CX0Z0341` | NOT_EQUIVALENT | 1.0000 | 164 | Cree C503B order code table: same Iv range but dominant wavelength bins A2-A5 (584-596 nm) vs A3-A4 (587-593 nm) |
 | false equivalence | led | `C503B-RBS-CW0Z0AA1` | `C503B-RBS-CX0Y0AA1` | NOT_EQUIVALENT | 0.9918 | 166 | Cree C503B red order code table: same 23 degree viewing angle and package; Iv range 3000-12000 mcd vs 4180-8200 mcd (a different selection; replacing CW0Z by the narrower CX0Y is acceptable one way, the labels are symmetric) |
+| missed equivalent | led | `XPEBWT-P1-0000-008Z7` | `XPEBWT-P1-0000-008E7` | EQUIVALENT | 0.7400 | 224 | Cree XP-E2 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 3000 K and minimum flux 73.9 lm, same series and spec letters; only the chromaticity kit differs (Z7 vs E7) |
+| missed equivalent | led | `XPEBWT-L1-0000-00C50` | `XPEBWT-L1-0000-00C51` | EQUIVALENT | 0.7400 | 234 | Cree XP-E2 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 6200 K and minimum flux 100 lm, same series and spec letters; only the chromaticity kit differs (50 vs 51) |
+| missed equivalent | led | `XPEBWT-L1-0000-00FE5` | `XPEBWT-L1-0000-00FZ5` | EQUIVALENT | 0.7400 | 235 | Cree XP-E2 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 4000 K and minimum flux 122 lm, same series and spec letters; only the chromaticity kit differs (E5 vs Z5) |
+| missed equivalent | led | `XPEBWT-P1-0000-006Z8` | `XPEBWT-P1-0000-006E8` | EQUIVALENT | 0.7400 | 236 | Cree XP-E2 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 2700 K and minimum flux 62 lm, same series and spec letters; only the chromaticity kit differs (Z8 vs E8) |
+| missed equivalent | led | `XPGDWT-B1-0000-00K8E` | `XPGDWT-B1-0000-00KE8` | EQUIVALENT | 0.7400 | 241 | Cree XP-G3 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 2700 K and minimum flux 156 lm, same series and spec letters; only the chromaticity kit differs (8E vs E8) |
+| missed equivalent | led | `XPGDWT-BS-0000-00NDV` | `XPGDWT-BS-0000-00N50` | EQUIVALENT | 0.7400 | 247 | Cree XP-G3 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 6000 K and minimum flux 180 lm, same series and spec letters; only the chromaticity kit differs (DV vs 50) |
+| missed equivalent | led | `XPGDWT-BS-0000-00L4E` | `XPGDWT-BS-0000-00LE4` | EQUIVALENT | 0.7400 | 248 | Cree XP-G3 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 4500 K and minimum flux 164 lm, same series and spec letters; only the chromaticity kit differs (4E vs E4) |
+| missed equivalent | led | `XMLBWT-00-0000-000PT3050` | `XMLBWT-00-0000-000PT3051` | EQUIVALENT | 0.7400 | 251 | Cree XM-L2 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 6200 K and minimum flux 220 lm, same series and spec letters; only the chromaticity kit differs (50 vs 51) |
+| missed equivalent | led | `XMLBWT-00-0000-0000T5051` | `XMLBWT-00-0000-0000T5050` | EQUIVALENT | 0.7400 | 256 | Cree XM-L2 order code table: spec-derived (Cree does not state the pair interchangeable): both rows list 6200 K and minimum flux 260 lm, same series and spec letters; only the chromaticity kit differs (51 vs 50) |
 | missed equivalent | logic | `MC14017B` | `CD4017B` | EQUIVALENT | 0.0000 | 205 | onsemi MC14017B feature list states "Pin-for-Pin Replacement for CD4017B" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14040B` | `CD4040B` | EQUIVALENT | 0.0000 | 208 | onsemi MC14040B feature list states "Pin-for-Pin Replacement for CD4040B" (cross-vendor, same function and pinout) |
 | missed equivalent | logic | `MC14051B` | `CD4051B` | EQUIVALENT | 0.0000 | 212 | onsemi MC14051B feature list states "Pin-for-Pin Replacement for CD4051, CD4052, and CD4053" (cross-vendor, same function and pinout) |
@@ -478,6 +479,61 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | xvendor-logic | `74HC125PW,118` | `MC74HC125ADTR2G` | EQUIVALENT | 0.7400 | 165 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Nexperia 74HC125PW,118 listed as Direct replacement for onsemi MC74HC125ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC125D,652` | `MC74HC125ADR2G` | EQUIVALENT | 0.7400 | 166 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Nexperia 74HC125D,652 listed as Direct replacement for onsemi MC74HC125ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | missed equivalent | xvendor-logic | `74HC125T14-13` | `MC74HC125ADTR2G` | EQUIVALENT | 0.7400 | 167 | onsemi cross-reference tool, search "74HC125" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC125): Diodes Inc 74HC125T14-13 listed as Direct replacement for onsemi MC74HC125ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317MQDCYR` | `LM317MBSTT3G` | EQUIVALENT | 0.2000 | 169 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317MQDCYR listed as Direct replacement for onsemi LM317MBSTT3G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317LD13TR-E` | `LM317LBDR2G` | EQUIVALENT | 0.2154 | 170 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): ST LM317LD13TR-E listed as Direct replacement for onsemi LM317LBDR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317LZ` | `LM317LZG` | EQUIVALENT | 0.3500 | 171 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): ST LM317LZ listed as Direct replacement for onsemi LM317LZG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317LD13TR` | `LM317LDR2G` | EQUIVALENT | 0.2545 | 172 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): ST LM317LD13TR listed as Direct replacement for onsemi LM317LDR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317KC` | `LM317TG` | EQUIVALENT | 0.0000 | 173 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317KC listed as Direct replacement for onsemi LM317TG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317MDT` | `LM317MDTG` | EQUIVALENT | 0.3556 | 174 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): ST LM317MDT listed as Direct replacement for onsemi LM317MDTG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317LCLPR` | `LM317LZRAG` | EQUIVALENT | 0.2400 | 175 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317LCLPR listed as Direct replacement for onsemi LM317LZRAG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317MDCY` | `LM317MBSTT3G` | EQUIVALENT | 0.2000 | 176 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317MDCY listed as Direct replacement for onsemi LM317MBSTT3G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317LCD` | `LM317LDR2G` | EQUIVALENT | 0.2400 | 177 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317LCD listed as Direct replacement for onsemi LM317LDR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317MDT-TR` | `LM317MDTRKG` | EQUIVALENT | 0.2909 | 178 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): ST LM317MDT-TR listed as Direct replacement for onsemi LM317MDTRKG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317LIDR` | `LM317LBDR2G` | EQUIVALENT | 0.2909 | 180 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317LIDR listed as Direct replacement for onsemi LM317LBDR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317LZ/NOPB` | `LM317LBZG` | EQUIVALENT | 0.2000 | 181 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317LZ/NOPB listed as Direct replacement for onsemi LM317LBZG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317S/NOPB` | `LM317D2TR4G` | EQUIVALENT | 0.0000 | 182 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317S/NOPB listed as Direct replacement for onsemi LM317D2TR4G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317T/NOPB` | `LM317TG` | EQUIVALENT | 0.0000 | 183 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317T/NOPB listed as Direct replacement for onsemi LM317TG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM317AT` | `LM317BTG` | EQUIVALENT | 0.0000 | 184 | onsemi cross-reference tool, search "LM317" (page https://www.onsemi.com/products/product-services/cross-references?search=LM317): TI LM317AT listed as Direct replacement for onsemi LM317BTG with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54,235` | `BAT54LT1G` | EQUIVALENT | 0.2222 | 195 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Nexperia BAT54,235 listed as Direct replacement for onsemi BAT54LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54W,115` | `BAT54WT1G` | EQUIVALENT | 0.2800 | 196 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Nexperia BAT54W,115 listed as Direct replacement for onsemi BAT54WT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54CQ-7-F` | `SBAT54CLT1G` | EQUIVALENT | 0.0000 | 197 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Diodes Inc BAT54CQ-7-F listed as Direct replacement for onsemi SBAT54CLT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54C-E3-08` | `BAT54CLT1G` | EQUIVALENT | 0.2000 | 198 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Vishay BAT54C-E3-08 listed as Direct replacement for onsemi BAT54CLT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54SQ-7-F` | `SBAT54SLT1G` | EQUIVALENT | 0.0000 | 199 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Diodes Inc BAT54SQ-7-F listed as Direct replacement for onsemi SBAT54SLT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54` | `BAT54LT1G` | EQUIVALENT | 0.0000 | 200 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): PANJIT BAT54 listed as Direct replacement for onsemi BAT54LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54CW` | `BAT54CWT1G` | EQUIVALENT | 0.2800 | 201 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): PANJIT BAT54CW listed as Direct replacement for onsemi BAT54CWT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54S-HE3-08` | `BAT54SLT1G` | EQUIVALENT | 0.0000 | 202 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Vishay BAT54S-HE3-08 listed as Direct replacement for onsemi BAT54SLT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54CWT-TP` | `BAT54CWT1G` | EQUIVALENT | 0.2909 | 203 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Micro Commercial BAT54CWT-TP listed as Direct replacement for onsemi BAT54CWT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54CFILM` | `BAT54CLT1G` | EQUIVALENT | 0.2400 | 204 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): ST BAT54CFILM listed as Direct replacement for onsemi BAT54CLT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54APBF` | `BAT54ALT1G` | EQUIVALENT | 0.2400 | 205 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Infineon BAT54APBF listed as Direct replacement for onsemi BAT54ALT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `TBAT54S,LM` | `BAT54SLT1G` | EQUIVALENT | 0.0000 | 206 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): Toshiba TBAT54S,LM listed as Direct replacement for onsemi BAT54SLT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAT54S,215` | `BAT54SLT1G` | EQUIVALENT | 0.0000 | 207 | onsemi cross-reference tool, search "BAT54" (page https://www.onsemi.com/products/product-services/cross-references?search=BAT54): NXP BAT54S,215 listed as Direct replacement for onsemi BAT54SLT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM393ADT` | `LM393DR2G` | EQUIVALENT | 0.3000 | 213 | onsemi cross-reference tool, search "LM393" (page https://www.onsemi.com/products/product-services/cross-references?search=LM393): ST LM393ADT listed as Direct replacement for onsemi LM393DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM393M` | `LM393DR2G` | EQUIVALENT | 0.3333 | 214 | onsemi cross-reference tool, search "LM393" (page https://www.onsemi.com/products/product-services/cross-references?search=LM393): TI LM393M listed as Direct replacement for onsemi LM393DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM393MX` | `LM393DR2G` | EQUIVALENT | 0.2857 | 215 | onsemi cross-reference tool, search "LM393" (page https://www.onsemi.com/products/product-services/cross-references?search=LM393): TI LM393MX listed as Direct replacement for onsemi LM393DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-opamp | `LM393ADRG4` | `LM393DR2G` | EQUIVALENT | 0.2400 | 216 | onsemi cross-reference tool, search "LM393" (page https://www.onsemi.com/products/product-services/cross-references?search=LM393): TI LM393ADRG4 listed as Direct replacement for onsemi LM393DR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `74HC245D,652` | `MC74HC245ADWR2G` | EQUIVALENT | 0.7400 | 219 | onsemi cross-reference tool, search "74HC245" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC245): Nexperia 74HC245D,652 listed as Direct replacement for onsemi MC74HC245ADWR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `74HC245PW` | `MC74HC245ADTR2G` | EQUIVALENT | 0.7400 | 220 | onsemi cross-reference tool, search "74HC245" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC245): Nexperia 74HC245PW listed as Direct replacement for onsemi MC74HC245ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAV99-TP` | `BAV99LT1G` | EQUIVALENT | 0.0000 | 223 | onsemi cross-reference tool, search "BAV99" (page https://www.onsemi.com/products/product-services/cross-references?search=BAV99): Micro Commercial BAV99-TP listed as Direct replacement for onsemi BAV99LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAV99-7-F` | `BAV99LT1G` | EQUIVALENT | 0.0000 | 224 | onsemi cross-reference tool, search "BAV99" (page https://www.onsemi.com/products/product-services/cross-references?search=BAV99): Diodes Inc BAV99-7-F listed as Direct replacement for onsemi BAV99LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAV99,235` | `BAV99LT1G` | EQUIVALENT | 0.0000 | 225 | onsemi cross-reference tool, search "BAV99" (page https://www.onsemi.com/products/product-services/cross-references?search=BAV99): Nexperia BAV99,235 listed as Direct replacement for onsemi BAV99LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAV99-13-F` | `BAV99LT1G` | EQUIVALENT | 0.0000 | 226 | onsemi cross-reference tool, search "BAV99" (page https://www.onsemi.com/products/product-services/cross-references?search=BAV99): Diodes Inc BAV99-13-F listed as Direct replacement for onsemi BAV99LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAV99-AU` | `SBAV99LT1G` | EQUIVALENT | 0.0000 | 227 | onsemi cross-reference tool, search "BAV99" (page https://www.onsemi.com/products/product-services/cross-references?search=BAV99): PANJIT BAV99-AU listed as Direct replacement for onsemi SBAV99LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAV99E6706HTSA1` | `SBAV99LT1G` | EQUIVALENT | 0.0000 | 228 | onsemi cross-reference tool, search "BAV99" (page https://www.onsemi.com/products/product-services/cross-references?search=BAV99): Infineon BAV99E6706HTSA1 listed as Direct replacement for onsemi SBAV99LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `BAV99-E3-08` | `SBAV99LT1G` | EQUIVALENT | 0.0000 | 229 | onsemi cross-reference tool, search "BAV99" (page https://www.onsemi.com/products/product-services/cross-references?search=BAV99): Vishay BAV99-E3-08 listed as Direct replacement for onsemi SBAV99LT1G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-voltage_regulator | `LM1117MPX-3.3/NOPB` | `NCP1117ST33T3G` | EQUIVALENT | 0.0000 | 232 | onsemi cross-reference tool, search "LM1117" (page https://www.onsemi.com/products/product-services/cross-references?search=LM1117): TI LM1117MPX-3.3/NOPB listed as Direct replacement for onsemi NCP1117ST33T3G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `SN74HC04IPWRG4Q1` | `MC74HC04ADTR2G-Q` | EQUIVALENT | 0.7400 | 235 | onsemi cross-reference tool, search "74HC04" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC04): TI SN74HC04IPWRG4Q1 listed as Direct replacement for onsemi MC74HC04ADTR2G-Q with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `74HC04PW,118` | `MC74HC04ADTR2G` | EQUIVALENT | 0.7400 | 236 | onsemi cross-reference tool, search "74HC04" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC04): Nexperia 74HC04PW,118 listed as Direct replacement for onsemi MC74HC04ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `74HC04D,652` | `MC74HC04ADR2G` | EQUIVALENT | 0.7400 | 237 | onsemi cross-reference tool, search "74HC04" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC04): Nexperia 74HC04D,652 listed as Direct replacement for onsemi MC74HC04ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `74HC04T14-13` | `MC74HC04ADTR2G` | EQUIVALENT | 0.7400 | 238 | onsemi cross-reference tool, search "74HC04" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC04): Diodes Inc 74HC04T14-13 listed as Direct replacement for onsemi MC74HC04ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `74HC138D,653` | `MC74HC138ADR2G` | EQUIVALENT | 0.7400 | 241 | onsemi cross-reference tool, search "74HC138" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC138): Nexperia 74HC138D,653 listed as Direct replacement for onsemi MC74HC138ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `SN74HC138DR/BKN` | `MC74HC138ADR2G` | EQUIVALENT | 0.7400 | 242 | onsemi cross-reference tool, search "74HC138" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC138): TI SN74HC138DR/BKN listed as Direct replacement for onsemi MC74HC138ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-transistor | `BC337-16` | `BC33716BU` | EQUIVALENT | 0.0000 | 245 | onsemi cross-reference tool, search "BC337" (page https://www.onsemi.com/products/product-services/cross-references?search=BC337): Toshiba BC337-16 listed as Direct replacement for onsemi BC33716BU with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-transistor | `BC337-16` | `BC33740BU` | EQUIVALENT | 0.0000 | 246 | onsemi cross-reference tool, search "BC337" (page https://www.onsemi.com/products/product-services/cross-references?search=BC337): Diotec BC337-16 listed as Direct replacement for onsemi BC33740BU with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-transistor | `BC337-25BK` | `BC33725BU` | EQUIVALENT | 0.3200 | 247 | onsemi cross-reference tool, search "BC337" (page https://www.onsemi.com/products/product-services/cross-references?search=BC337): Diotec BC337-25BK listed as Direct replacement for onsemi BC33725BU with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `1N4733A-TR` | `1N4733ATR` | EQUIVALENT | 0.0000 | 249 | onsemi cross-reference tool, search "1N4733" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4733): Vishay 1N4733A-TR listed as Direct replacement for onsemi 1N4733ATR with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-diode | `1N4733A,113` | `1N4733ATR` | EQUIVALENT | 0.2545 | 250 | onsemi cross-reference tool, search "1N4733" (page https://www.onsemi.com/products/product-services/cross-references?search=1N4733): Nexperia 1N4733A,113 listed as Direct replacement for onsemi 1N4733ATR with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `M74HC165RM13TR` | `MC74HC165ADR2G` | EQUIVALENT | 0.0000 | 254 | onsemi cross-reference tool, search "74HC165" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC165): ST M74HC165RM13TR listed as Direct replacement for onsemi MC74HC165ADR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
+| missed equivalent | xvendor-logic | `74HC165PW,112` | `MC74HC165ADTR2G` | EQUIVALENT | 0.7400 | 255 | onsemi cross-reference tool, search "74HC165" (page https://www.onsemi.com/products/product-services/cross-references?search=74HC165): Nexperia 74HC165PW,112 listed as Direct replacement for onsemi MC74HC165ADTR2G with Pinout=Yes, Package=Yes, Electrical=Direct |
 | false equivalence | resistor | `CRCW0805562RJNEA` | `CRCW0805562RFKEA` | NOT_EQUIVALENT | 0.9763 | 12 | Vishay CRCW: tolerance J=5%/N=200ppm vs F=1%/K=100ppm |
 | false equivalence | resistor | `ERJ-3EKF1002V` | `ERJ-3RBD1002V` | NOT_EQUIVALENT | 0.9920 | 23 | Panasonic: tolerance F=1% (3EK) vs D=0.5% (3R series, TCR B=50ppm) |
 | false equivalence | resistor | `ERJ-3RBD1002V` | `ERJ-3RED1002V` | NOT_EQUIVALENT | 1.0000 | 24 | Panasonic ERJ3R: TCR code B=+-50ppm vs E=+-100ppm |
@@ -508,7 +564,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-241/3389 pairs.
+238/3482 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -532,10 +588,18 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | capacitor | `T491D106K020AT` | `T491D106K025AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | capacitor | `T491C475K050AT` | `T491C475K025AT` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
 | capacitor | `T491A226K006AT` | `T491A226K010AT` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `08055C103MAT2A` | `08055C103KAT2A` | NOT_EQUIVALENT | 0.9975 | 0.7400 |
+| capacitor | `08055C103KAT2A` | `08055C103JAT2A` | NOT_EQUIVALENT | 0.9975 | 0.7400 |
+| capacitor | `08055C103MAT2A` | `08053C103MAT2A` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `08055C103MAT2A` | `08051C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| capacitor | `08053C104KAT2A` | `0805YC104KAT2A` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `06033C104KAT2A` | `0603ZC104KAT2A` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
+| capacitor | `08055C103MAT2A` | `08057C103MAT2A` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | capacitor | `UHE1C102MHD6` | `UHE1E102MHD6` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | capacitor | `UHE0J102MPD` | `UHE1A102MPD` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
 | capacitor | `UHE1J471MHD6` | `UHE1H471MHD6` | NOT_EQUIVALENT | 0.0000 | 0.9874 |
 | capacitor | `UHE1C471MPD6` | `UHE1E471MPD6` | NOT_EQUIVALENT | 0.9874 | 0.0000 |
+| connector | `TSW-105-07-L-S` | `TSW-105-07-T-S` | NOT_EQUIVALENT | 0.7400 | 0.9928 |
 | diode | `1N4001` | `1N4002` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4003` | `1N4004` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
 | diode | `1N4004` | `1N4005` | NOT_EQUIVALENT | 0.9857 | 0.0000 |
@@ -559,28 +623,18 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | led | `HLMP-4740-A0000` | `HLMP-4740-AB000` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
 | led | `VLMY1300-GS08` | `VLMY1301-GS08` | NOT_EQUIVALENT | 0.9918 | 0.7400 |
 | led | `C503B-RAS-CY0B0AA2` | `C503B-RAS-CY0Z0AA2` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
-| led | `C503B-ACN-CX0Z0252` | `C503B-ACN-CX0Y0342` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
-| led | `C503B-ABN-CW0Z0252` | `C503B-ABN-CW0X0342` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
-| led | `C503B-ACS-CX0Z0342` | `C503B-ACS-CX0Y0252` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
 | led | `C503B-RBS-CW0Z0AA2` | `C503B-RBS-CW0X0AA2` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
 | led | `C503B-RBN-CW0Z0AA1` | `C503B-RBN-CW0X0AA1` | NOT_EQUIVALENT | 1.0000 | 0.7400 |
 | led | `C503B-RBS-CW0Z0AA1` | `C503B-RBS-CX0Y0AA1` | NOT_EQUIVALENT | 0.9918 | 0.7400 |
-| led | `HSMZ-A100-T70J1` | `HSMC-A100-Q00J1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
-| led | `HSML-A100-Q00J1` | `HSMD-A100-J00J1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `HSMJ-A100-R40J1` | `HSMJ-A100-Q00J1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `ASMT-URB4-YV302` | `ASMT-URB4-YU802` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XPEBWT-P1-0000-008Z7` | `XPEBWT-P1-0000-007Z7` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
-| led | `XPEBWT-P1-0000-008Z7` | `XPEBWT-P1-0000-007E7` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XPEBWT-L1-0000-00FE1` | `XPEBWT-L1-0000-00EE1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XPEBWT-L1-0000-00FE1` | `XPEBWT-L1-0000-00CE1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XPEBWT-L1-0000-00FE1` | `XPEBWT-L1-0000-00DE1` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XPEBWT-01-0000-00HF4` | `XPEBWT-01-0000-00GF4` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XPGDWT-B1-0000-00K8E` | `XPGDWT-B1-0000-00J8E` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
-| led | `XPGDWT-B1-0000-00K8E` | `XPGDWT-B1-0000-00JE8` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
-| led | `XPGDWT-BS-0000-00NDV` | `XPGDWT-BS-0000-00K50` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
-| led | `XPGDWT-BS-0000-00NDV` | `XPGDWT-BS-0000-00M50` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XPGDWT-BS-0000-00NDV` | `XPGDWT-BS-0000-00MDV` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
-| led | `XMLBWT-00-0000-000PT3050` | `XMLBWT-00-0000-000PT2051` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XMLBWT-00-0000-000PT3050` | `XMLBWT-00-0000-000PT2050` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | led | `XMLBWT-00-0000-0000U30E2` | `XMLBWT-00-0000-0000U20E2` | NOT_EQUIVALENT | 0.7400 | 0.9918 |
 | memory | `24AA02` | `24LC02B` | NOT_EQUIVALENT | 0.7400 | 0.9562 |
@@ -653,7 +707,6 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | sensor | `LM35CAZ` | `LM35CZ` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `LM35AH` | `LM35CAH` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `TMP117AIDRVR` | `TMP117MAIDRVR` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
-| sensor | `TMP117MAIDRVR` | `TMP117NAIDRVR` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `SHT35-DIS-B2.5kS` | `SHT30-DIS-B2.5kS` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | sensor | `TMP36FS` | `TMP36GS` | NOT_EQUIVALENT | 0.7400 | 1.0000 |
 | transistor | `MPSA42` | `MPSA43` | NOT_EQUIVALENT | 0.0000 | 0.9863 |
@@ -758,11 +811,11 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 | type | false-equivalence | interval | recall | interval |
 |---|---|---|---|---|
-| capacitor | 16/145 | 7-17% | 54/70 | 66-85% |
-| connector | 1/31 | 1-16% | 1/1 | 21-100% |
+| capacitor | 20/145 | 9-20% | 54/70 | 66-85% |
+| connector | 0/37 | 0-9% | 1/1 | 21-100% |
 | diode | 45/162 | 21-35% | 43/49 | 76-94% |
 | easy-cross-type | 0/440 | 0-1% | 0/0 | n/a |
-| led | 18/268 | 4-10% | 42/47 | 77-95% |
+| led | 7/268 | 1-5% | 33/47 | 56-81% |
 | logic | 0/164 | 0-2% | 96/112 | 78-91% |
 | memory | 43/151 | 22-36% | 38/47 | 67-90% |
 | mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
@@ -771,14 +824,14 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | sensor | 0/29 | 0-12% | 16/16 | 81-100% |
 | transistor | 26/217 | 8-17% | 67/82 | 72-89% |
 | voltage_regulator | 0/238 | 0-2% | 71/87 | 72-88% |
-| xvendor-diode | 0/7 | 0-35% | 5/19 | 12-49% |
-| xvendor-logic | 0/4 | 0-49% | 11/32 | 20-52% |
+| xvendor-diode | 0/14 | 0-22% | 5/41 | 5-26% |
+| xvendor-logic | 0/7 | 0-35% | 15/46 | 21-47% |
 | xvendor-mosfet | 0/0 | n/a | 0/1 | 0-79% |
-| xvendor-opamp | 0/25 | 0-13% | 0/36 | 0-10% |
-| xvendor-transistor | 1/10 | 2-40% | 1/18 | 1-26% |
-| xvendor-voltage_regulator | 0/5 | 0-43% | 0/10 | 0-28% |
-| **ALL** | 168/2479 | 6-8% | 611/910 | 64-70% |
-| **ALL excluding easy-* and xvendor-*** | 167/1988 | 7-10% | 594/794 | 72-78% |
+| xvendor-opamp | 0/29 | 0-12% | 0/40 | 0-9% |
+| xvendor-transistor | 1/11 | 2-38% | 3/23 | 5-32% |
+| xvendor-voltage_regulator | 0/14 | 0-22% | 2/28 | 2-23% |
+| **ALL** | 160/2509 | 5-7% | 610/973 | 60-66% |
+| **ALL excluding easy-* and xvendor-*** | 159/1994 | 7-9% | 585/794 | 71-77% |
 
 ## Exceptions thrown by the library
 
