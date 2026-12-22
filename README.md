@@ -222,6 +222,7 @@ similarity = MPNUtils.calculateSimilarity("GRM188R71H104KA93D", "GRM188R71H105KA
 // Identify manufacturer from MPN
 ComponentManufacturer mfr1 = MPNUtils.getManufacturer("STM32F103C8T6");  // STMicroelectronics
 ComponentManufacturer mfr2 = MPNUtils.getManufacturer("ATMEGA328P-PU");  // Atmel
+// Numbers that several makers sell name no maker: MPNUtils.getManufacturer("1N4148") is UNKNOWN
 ComponentManufacturer mfr3 = MPNUtils.getManufacturer("GRM188R71H104KA93D");  // Murata
 
 // Check if MPN is from specific manufacturer

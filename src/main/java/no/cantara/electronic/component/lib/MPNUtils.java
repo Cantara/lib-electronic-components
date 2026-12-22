@@ -248,7 +248,23 @@ public class MPNUtils {
         if (mpn == null || mpn.isEmpty()) {
             return ComponentManufacturer.UNKNOWN;
         }
-        return ComponentManufacturer.fromMPN(normalize(mpn));
+        String normalised = normalize(mpn);
+        // A number that many manufacturers sell does not say who made the part (see MultiSourceNumbers).
+        if (MultiSourceNumbers.isMultiSource(normalised)) {
+            return ComponentManufacturer.UNKNOWN;
+        }
+        // A manufacturer's own numbering document, anchored on the whole documented structure.
+        java.util.Optional<ComponentManufacturer> documented = ManufacturerNumberingRules.positiveFor(normalised);
+        if (documented.isPresent()) {
+            return documented.get();
+        }
+        // Shapes where the prefix guess was measured to be wrong: name no one.
+        if (ManufacturerNumberingRules.isUnattributed(normalised)) {
+            return ComponentManufacturer.UNKNOWN;
+        }
+        // Otherwise the prefix guess. It selects the decoding family; for a part that several makers sell it is
+        // not a statement about who made it.
+        return ComponentManufacturer.fromMPN(normalised);
     }
 
     /**

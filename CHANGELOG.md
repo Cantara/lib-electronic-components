@@ -55,6 +55,14 @@ For detailed technical notes, implementation patterns, bug analyses, and learnin
   - Text around a value (`10K, 0402`, `4.7uF 16V`) is still no value, as before.
   - Found while lib-pcb read component values from board files. `ComponentValueNumericTest` is the first test of
     `standardize` and covers each case.
+- **`MPNUtils.getManufacturer` no longer guesses a maker from the prefix for numbers that many makers sell.** 1N and 2N (JEDEC), 2SA/2SB/2SC/2SD (JIS), BC8xx (Pro Electron), MMBT/PN/P2N 2222 2907 3904 3906, BSS138, BSS123, BSS84, BS170, BAT54, BAS16, BAV99, BAV70, LM317, LM324, LM339, LM358, NE555, TL431, TL072, TL082, TIP120, TIP125 and SMAJ now answer `UNKNOWN` (1N4148 used to be VISHAY, LM317 TI, MMBT3904 GOOD_ARK, BSS138 INFINEON). Each rule names the datasheets or registry it was read from (`MultiSourceNumbers`).
+- **Wrong prefix guesses now answer `UNKNOWN`** for Yageo-style `CC0402...` MLCC numbers (were TI), `MCP...` (were ON_SEMI), `SMBJ`/`SMCJ` (were JST), purely numeric connector numbers (were JINLING, AVX, MOLEX), BAT/BAS/BAV numbers (default VISHAY), and TDK-style `C1005X5R...` numbers (were KEMET). `ManufacturerNumberingRules` records what each was checked against.
+- **Numbers a maker's own document defines now name that maker:** Vishay Siliconix `-T1-E3/-GE3/-BE3` (was SILICON_LABS), Vishay ILD2xx optocouplers and NTCS0402E3 thermistors, Osram SFH (was SEOUL_SEMI), ST LD1117 and LSM303C, SiTime SiT (was SILICON_LABS), Renesas AT25DF/SF/XE/SL/QL (was MICROCHIP), Allegro A13xx/A39xx/A49xx with the -T suffix (was KEMET), TI LP2985, LP5907, TCA9548A, TPD2E001, ADS1115, KEMET X7R `C1206C106M4RACTU`, JST contacts `SXH-001T-P0.6`, Bourns PEC11R.
+
+### Migration
+
+- `getManufacturer` answers `UNKNOWN` more often. `ComponentManufacturer.fromMPN` is unchanged: it selects the decoding family that type detection, package, series and similarity depend on, so 1N4001 still decodes DO-41 and still scores against 1N4002. Code that treated `fromMPN` as "who made it" for these numbers should call `getManufacturer`.
+- Golden master: 372 rows changed, all in the `mfr` column; no other column changed.
 
 ## [26.12.22] - 2026-12-21
 
