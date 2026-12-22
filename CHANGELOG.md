@@ -8,6 +8,22 @@ For detailed technical notes, implementation patterns, bug analyses, and learnin
 
 ## [Unreleased]
 
+### Fixed
+
+- **Value texts (`ComponentValueStandardizer.standardize`, `ParametricSearch`).**
+  - `standardize(value, type)` now reads the letter as the decimal point in either case: `4k7` and `2r2` (only
+    `4K7` was read), and `4u7`, `4n7`, `2p2` and `4µ7` for capacitance and inductance (not read before).
+  - It reads the micro sign U+00B5 as well as the Greek mu U+03BC.
+  - A unit or letter that is not the type's gives no value. Before, `100nF` asked for as a resistor was 100 nano-ohm,
+    and `4u7` as a resistor is now no value either.
+  - A call without a type reads the number with no unit. Before, it threw a `NullPointerException`, which
+    `ParametricSearch` swallowed.
+  - `ParametricSearch` reads `4k7` as 4.7k; before, it took 4k and dropped the 7, so a `>= 4.5k` filter missed a
+    4k7 part.
+  - Text around a value (`10K, 0402`, `4.7uF 16V`) is still no value, as before.
+  - Found while lib-pcb read component values from board files. `ComponentValueNumericTest` is the first test of
+    `standardize` and covers each case.
+
 ## [26.12.22] - 2026-12-21
 
 Fixes from the independent review of the 26.12.20 tag (PRs #217 to #224); the corrections to the evaluation claims are under 26.12.21 below. Every fix has a test and, where scores changed, the changed golden-master rows were inspected one by one; the PR bodies list them. Maven was not run by the author; the CI result of each PR is the check. Several fixes make scores lower or stricter, so consumer tests that pin the old scores can fail (see Migration).
