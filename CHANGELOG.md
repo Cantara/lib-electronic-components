@@ -8,6 +8,17 @@ For detailed technical notes, implementation patterns, bug analyses, and learnin
 
 ## [Unreleased]
 
+### Fixed
+
+- **`MPNUtils.getManufacturer` no longer guesses a maker from the prefix for numbers that many makers sell.** 1N and 2N (JEDEC), 2SA/2SB/2SC/2SD (JIS), BC8xx (Pro Electron), MMBT/PN/P2N 2222 2907 3904 3906, BSS138, BSS123, BSS84, BS170, BAT54, BAS16, BAV99, BAV70, LM317, LM324, LM339, LM358, NE555, TL431, TL072, TL082, TIP120, TIP125 and SMAJ now answer `UNKNOWN` (1N4148 used to be VISHAY, LM317 TI, MMBT3904 GOOD_ARK, BSS138 INFINEON). Each rule names the datasheets or registry it was read from (`MultiSourceNumbers`).
+- **Wrong prefix guesses now answer `UNKNOWN`** for Yageo-style `CC0402...` MLCC numbers (were TI), `MCP...` (were ON_SEMI), `SMBJ`/`SMCJ` (were JST), purely numeric connector numbers (were JINLING, AVX, MOLEX), BAT/BAS/BAV numbers (default VISHAY), and TDK-style `C1005X5R...` numbers (were KEMET). `ManufacturerNumberingRules` records what each was checked against.
+- **Numbers a maker's own document defines now name that maker:** Vishay Siliconix `-T1-E3/-GE3/-BE3` (was SILICON_LABS), Vishay ILD2xx optocouplers and NTCS0402E3 thermistors, Osram SFH (was SEOUL_SEMI), ST LD1117 and LSM303C, SiTime SiT (was SILICON_LABS), Renesas AT25DF/SF/XE/SL/QL (was MICROCHIP), Allegro A13xx/A39xx/A49xx with the -T suffix (was KEMET), TI LP2985, LP5907, TCA9548A, TPD2E001, ADS1115, KEMET X7R `C1206C106M4RACTU`, JST contacts `SXH-001T-P0.6`, Bourns PEC11R.
+
+### Migration
+
+- `getManufacturer` answers `UNKNOWN` more often. `ComponentManufacturer.fromMPN` is unchanged: it selects the decoding family that type detection, package, series and similarity depend on, so 1N4001 still decodes DO-41 and still scores against 1N4002. Code that treated `fromMPN` as "who made it" for these numbers should call `getManufacturer`.
+- Golden master: 372 rows changed, all in the `mfr` column; no other column changed.
+
 ## [26.12.22] - 2026-12-21
 
 Fixes from the independent review of the 26.12.20 tag (PRs #217 to #224); the corrections to the evaluation claims are under 26.12.21 below. Every fix has a test and, where scores changed, the changed golden-master rows were inspected one by one; the PR bodies list them. Maven was not run by the author; the CI result of each PR is the check. Several fixes make scores lower or stricter, so consumer tests that pin the old scores can fail (see Migration).
