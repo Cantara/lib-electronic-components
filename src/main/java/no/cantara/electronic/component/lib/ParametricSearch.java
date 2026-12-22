@@ -287,6 +287,13 @@ public class ParametricSearch {
             // Continue to prefix parsing
         }
 
+        // The letter as the decimal point (4k7, 2R2, 4u7): the pattern below would read 4k7 as 4k, so the
+        // standardizer reads it
+        if (cleaned.matches("^\\d+[RrKkMGpnuμµ]\\d+$")) {
+            ComponentValueStandardizer.StandardizedValue standardized = VALUE_STANDARDIZER.standardize(cleaned, null);
+            return standardized.isValid() ? standardized.value() : null;
+        }
+
         // Try to extract number and prefix
         Pattern valuePattern = Pattern.compile("^([\\d.]+)([pnuµmkKMG])?.*$");
         Matcher matcher = valuePattern.matcher(cleaned);
