@@ -8,6 +8,38 @@ For detailed technical notes, implementation patterns, bug analyses, and learnin
 
 ## [Unreleased]
 
+### Added
+
+- **Regulator families (`VoltageRegulatorPartNumberDecoder`).** Each family is read from its manufacturer's ordering
+  document, fetched and read for this change. Only names printed there decode.
+  - **TI LDOs:** `TLV758P` (500 mA, adjustable), `TLV755P` (500 mA), `TPS731` (150 mA), `TLV733P` (300 mA) and
+    `TLV700` (200 mA), from each package option addendum and device nomenclature table. Voltage codes: two digits
+    = d.d V, three = d.dd V, `01` = adjustable where the table says so. All are -40..125 C.
+  - **TI buck:** `TLV62569` (2 A, adjustable). Its power good version `TLV62569P` is a series of its own.
+  - **Diodes Incorporated `AP2127`** (300 mA, -40..85 C), with a `PackagingSuffix` rule for `TRG1` (the table's tape
+    and reel and green codes).
+  - **onsemi `NCP115A` and `NCP115C`** (300 mA, normal and slow slew rate, -40..85 C).
+  - **What does not decode:** names the tables do not print stay unknown, e.g. `TLV75533PDCKR`, `TLV70033DBVR`,
+    `TLV62569PDBVR` (the P version is printed in DRL only), the automotive `TLV73312PQDRVRQ1`, `TPS73233DBVR`, and
+    `NCP115AMX330` without its shipping code.
+  - **Package names:** the 5-pin SOT-23 is written `SOT-25`, as the AP2112 document names it. TLV755P's DYD, a SOT-23
+    with a thermal pad, is a package of its own.
+- **Types (`PartFamilyTypes`).** The six TI families were untyped, so any pair of them scored 0.0. They are now typed
+  `VOLTAGE_REGULATOR_LINEAR_TI` / `VOLTAGE_REGULATOR_SWITCHING_TI`. The rules match the family name, the voltage
+  digits and what follows them, because TI's voltage digits follow the family name directly.
+- **Scores:**
+  - another quantity or a named suffix of the same device: 1.0;
+  - another voltage: 0.0;
+  - another package, series, slew rate or the power good variant: held at 0.74.
+- **Found by:** lib-pcb's board test plan, which reads regulators from board files. These are the regulator families
+  most used on its corpus of open-source boards that this library did not decode.
+- **Tests:** `VoltageRegulatorNewFamiliesTest` (45 cases). 10 development and 8 held-out truth rows, split by
+  document; 26 TLV755P rows were already in the development set. 200 golden-master pairs appended, with no existing
+  row changed. Development set, voltage_regulator, at 0.75: recall 76/92 (was 71/87), false equivalence 0/243.
+- **Truth baseline:** the regenerated `baseline-report.md` also records an op-amp change that main's committed report
+  had not caught up with: `MCP6001-I/OT` against `MCP6001T-I/OT` is now a missed equivalent, from #224, which made
+  `MCP6001-I/OT` decode empty. Unchanged main gives the same line.
+
 ### Fixed
 
 - **Value texts (`ComponentValueStandardizer.standardize`, `ParametricSearch`).**

@@ -236,3 +236,14 @@ voltage_regulator	LD1086V-DG	LD1086D2TTR	NOT_EQUIVALENT	https://www.st.com/resou
 voltage_regulator	LD1086DTTR	LD1086PUR	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/ld1086.pdf	ST LD1086 Table 18: same output (3.3 V or ADJ), different package column (TO-220, D2PAK, D2PAK/A, DPAK, DFN8)
 voltage_regulator	LD1086DTTR	LD1086DT33TR	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/ld1086.pdf	ST LD1086 Table 18: adjustable version vs fixed 3.3 V in the same package column
 voltage_regulator	LD1086V-DG	LD1086V33-DG	NOT_EQUIVALENT	https://www.st.com/resource/en/datasheet/ld1086.pdf	ST LD1086 Table 18: adjustable version vs fixed 3.3 V in the same package column
+# TI TLV758P/TLV755P/TPS731/TLV733P/TLV700/TLV62569, Diodes AP2127, onsemi NCP115 (decoded in this change): the TLV755P, TLV733P, NCP115 and TLV62569 documents feed this file only
+voltage_regulator	TLV75533PDBVR	TLV75533PDBVT	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv755p.pdf	TI TLV755P Device Nomenclature: z is the package quantity (R reel, T tape); same device, voltage and DBV package in the addendum
+voltage_regulator	TLV75533PDQNR	TLV75533PDQNRM3	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv755p.pdf	TI TLV755P Device Nomenclature: M3 designates devices that only use the latest manufacturing flow; same voltage and DQN package rows
+voltage_regulator	TLV73333PDBVR	TLV73333PDBVT	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv733p.pdf	TI TLV733P Device Nomenclature: z is the package quantity (R reel, T tape); same voltage and DBV rows
+voltage_regulator	TLV73312PDQNR	TLV73312PDQNR3	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv733p.pdf	TI TLV733P Device Nomenclature: (3) indicates an alternative tape and reel orientation; same voltage and DQN rows
+voltage_regulator	TLV73333PDBVR	TLV73330PDBVR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv733p.pdf	TI TLV733P Device Nomenclature: xx(x) is the nominal output voltage; 3.3 V vs 3.0 V
+voltage_regulator	TLV733285PDBVR	TLV73328PDBVR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv733p.pdf	TI TLV733P Device Nomenclature: three digits 285 = 2.85 V, two digits 28 = 2.8 V
+voltage_regulator	NCP115AMX120TCG	NCP115AMX180TCG	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/ncp115-d.pdf	onsemi NCP115 ordering information XDFN4: voltage option 1.2 V vs 1.8 V
+voltage_regulator	NCP115AMX330TCG	NCP115ASN330T2G	NOT_EQUIVALENT	https://www.onsemi.com/pdf/datasheet/ncp115-d.pdf	onsemi NCP115 ordering information: XDFN4 vs TSOP-5 package
+voltage_regulator	TLV62569DBVR	TLV62569DBVT	EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv62569.pdf	TI TLV62569 package option addendum: same SOT-23 (DBV) 5-pin device, 3000 large reel vs 250 small reel
+voltage_regulator	TLV62569DBVR	TLV62569DRLR	NOT_EQUIVALENT	https://www.ti.com/lit/ds/symlink/tlv62569.pdf	TI TLV62569 package option addendum: SOT-23 (DBV) 5 pins vs SOT-5X3 (DRL) 6 pins

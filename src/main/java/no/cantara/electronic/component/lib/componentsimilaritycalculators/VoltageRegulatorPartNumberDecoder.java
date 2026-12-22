@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
  * {@code 7805} (no manufacturer prints one), {@code LM7809} (Texas Instruments prints none and has deleted the
  * LM7808), the automotive {@code NCV78xx} parts (separate qualified devices), {@code LM337T} (the documents read
  * print {@code LM337KCSE3}, not a T package) and every family whose document was not readable
- * (Microchip MCP1700 and MCP1702, TPS7xxxx, TLV7xx, MP1584: undecoded).</p>
+ * (Microchip MCP1700 and MCP1702, MP1584, and the TPS7 and TLV7 families not listed below: undecoded).</p>
  *
  * <p>The fields: {@code series} is the equivalence group a datasheet family belongs to. Three vendors print a 78xx
  * 1 A series (onsemi MC78, ST L78, TI LM78/LM340), with the same output voltages, pinout and the same package
@@ -66,6 +66,14 @@ import java.util.regex.Pattern;
  *   <li>Texas Instruments LM2576: https://www.ti.com/lit/ds/symlink/lm2576.pdf</li>
  *   <li>Advanced Monolithic Systems AMS1117: https://files.waveshare.com/upload/b/b8/AMS1117-datasheet.pdf</li>
  *   <li>Diodes Incorporated AP2112: https://www.diodes.com/assets/Datasheets/AP2112.pdf</li>
+ *   <li>Diodes Incorporated AP2127: https://www.diodes.com/assets/Datasheets/AP2127.pdf</li>
+ *   <li>onsemi NCP115: https://www.onsemi.com/pdf/datasheet/ncp115-d.pdf</li>
+ *   <li>Texas Instruments TLV758P: https://www.ti.com/lit/ds/symlink/tlv758p.pdf</li>
+ *   <li>Texas Instruments TLV755P: https://www.ti.com/lit/ds/symlink/tlv755p.pdf</li>
+ *   <li>Texas Instruments TPS731: https://www.ti.com/lit/ds/symlink/tps731.pdf</li>
+ *   <li>Texas Instruments TLV733P: https://www.ti.com/lit/ds/symlink/tlv733p.pdf</li>
+ *   <li>Texas Instruments TLV700: https://www.ti.com/lit/ds/symlink/tlv700.pdf</li>
+ *   <li>Texas Instruments TLV62569: https://www.ti.com/lit/ds/symlink/tlv62569.pdf</li>
  * </ul>
  */
 public final class VoltageRegulatorPartNumberDecoder {
@@ -351,6 +359,88 @@ public final class VoltageRegulatorPartNumberDecoder {
                         m.group(3).equals("ADJ") ? Kind.ADJUSTABLE : Kind.FIXED,
                         m.group(3).equals("ADJ") ? 0 : Double.parseDouble(m.group(3)), 3.0,
                         m.group(2).equals("T") ? "TO-220-5" : "TO-263-5", EXTENDED));
+    }
+
+    // ---- Texas Instruments LDOs and the TLV62569 buck converter (S-regulators-2). The voltage code follows the
+    // "Device Nomenclature" table of each document: two digits for a voltage with 100 mV resolution, three otherwise
+    // (28 = 2.8 V, 125 = 1.25 V); 01 = the adjustable version where the table says so (TLV758P, TPS731). After the
+    // package designator come the quantity letter (R = reel, T = tape; J = the jumbo reel the TLV758P addendum prints)
+    // and the suffixes the tables name: M3 = the latest manufacturing flow (TLV755P, TPS731), 3 = the alternative
+    // tape orientation (TLV733P). They are removed only to look the name up in the addendum (a name decodes only
+    // when it, or its device and package, is printed there: TI_REMOVABLE); G4 and R1G4 rows are printed and decode,
+    // but no table explains G4, so it is not a packaging code. Packages: DBV = SOT-23 (5 pins), written SOT-25 as
+    // the AP2112 document names the same outline; DYD = the 5-pin SOT-23 with a thermal pad (TLV755P: "SOT-23-5
+    // (DYD) with thermal" pad, a footprint of its own), DQN = X2SON (4), DRV = WSON (6, 2 x 2 mm),
+    // DSE = WSON (6, 1.5 x 1.5 mm), DCK = SC70 (5), DRL = SOT-5X3 (6). Operating junction temperature -40..125 C
+    // in every document's recommended operating conditions.
+    private static final String TI_REMOVABLE = "(?:[RTJ](?:M3|G4|1G4|3)?)$";
+    private static final Map<String, String> TI_PACKAGE = Map.of("DBV", "SOT-25", "DYD", "SOT-25 thermal pad (DYD)",
+            "DQN", "X2SON-4", "DRV", "WSON-6 (DRV)", "DSE", "WSON-6 (DSE)", "DCK", "SC70-5", "DRL", "SOT-5X3-6");
+
+    /** The names of an addendum with the quantity letter and the named suffixes taken off (TI_REMOVABLE). */
+    private static Set<String> tiBases(Set<String> printed) {
+        Pattern removable = Pattern.compile(TI_REMOVABLE);
+        Set<String> out = new java.util.HashSet<>(printed);
+        printed.forEach(n -> out.add(removable.matcher(n).replaceFirst("")));
+        return Set.copyOf(out);
+    }
+
+    /** A TI voltage code: 2 digits = d.d V, 3 digits = d.dd V; null for 01 (adjustable) when the table says so. */
+    private static String tiVolts(String code, boolean adjustable01) {
+        if (adjustable01 && code.equals("01")) {
+            return null;
+        }
+        return code.charAt(0) + "." + code.substring(1);
+    }
+
+    private static Decoded tiLdo(String series, String code, boolean adjustable01, double amps, String pkgCode) {
+        String v = tiVolts(code, adjustable01);
+        String pkg = TI_PACKAGE.get(pkgCode);
+        return v == null ? adjustable(series, Topology.LINEAR, Polarity.POSITIVE, amps, pkg, EXTENDED)
+                : linearFixed(series, Polarity.POSITIVE, Double.parseDouble(v), amps, pkg, EXTENDED, null);
+    }
+
+    static {
+        // TLV758P (tlv758p.pdf): 500 mA, adjustable only (01), "TLV758 xx(x)Pyyyz"; DBV, DRV.
+        rule("TLV758(01)P(DBV|DRV)(?:[RTJ](?:G4)?)?", tiBases(VoltageRegulatorOrderables.TLV758P), TI_REMOVABLE,
+                m -> tiLdo("TLV758P", m.group(1), true, 0.5, m.group(2)));
+        // TLV755P (tlv755p.pdf): 500 mA, fixed, "TLV755xx(x)Pyyyz(M3)"; DBV, DQN, DRV, DYD.
+        rule("TLV755(\\d{2,3})P(DBV|DQN|DRV|DYD)(?:[RT](?:M3|G4)?)?", tiBases(VoltageRegulatorOrderables.TLV755P),
+                TI_REMOVABLE, m -> tiLdo("TLV755P", m.group(1), false, 0.5, m.group(2)));
+        // TPS731 (tps731.pdf): 150 mA, "TPS731xx yyy z (M3)", xx = 01 adjustable (Table 8-1); DBV.
+        rule("TPS731(\\d{2,3})(DBV)(?:[RT](?:M3|G4|1G4)?)?", tiBases(VoltageRegulatorOrderables.TPS731),
+                TI_REMOVABLE, m -> tiLdo("TPS731", m.group(1), true, 0.15, m.group(2)));
+        // TLV733P (tlv733p.pdf): 300 mA, fixed, "TLV733xx(x)Pyyyz(3)"; DBV, DQN.
+        rule("TLV733(\\d{2,3})P(DBV|DQN)(?:[RT](?:3|G4)?)?", tiBases(VoltageRegulatorOrderables.TLV733P),
+                TI_REMOVABLE, m -> tiLdo("TLV733P", m.group(1), false, 0.3, m.group(2)));
+        // TLV700 (tlv700.pdf): 200 mA, fixed, "TLV700xx yyyz" (no P); DCK, DSE.
+        rule("TLV700(\\d{2})(DCK|DSE)(?:[RT](?:G4)?)?", tiBases(VoltageRegulatorOrderables.TLV700),
+                TI_REMOVABLE, m -> tiLdo("TLV700", m.group(1), false, 0.2, m.group(2)));
+        // TLV62569 (tlv62569.pdf): 2 A synchronous buck, output adjustable from 0.6 V; the P versions have the
+        // power good output (a pin of their own: a series of its own); DBV, DRL.
+        rule("TLV62569(P)?(DBV|DRL)(?:[RT](?:G4)?)?", tiBases(VoltageRegulatorOrderables.TLV62569), TI_REMOVABLE,
+                m -> buck(m.group(1) == null ? "TLV62569" : "TLV62569P", Kind.ADJUSTABLE, 0, 2.0,
+                        TI_PACKAGE.get(m.group(2)), EXTENDED));
+        // ---- Diodes Incorporated AP2127 (ordering information of AP2127.pdf), 300 mA, -40..85 C: N = SOT-23,
+        // N3 = SOT-23-3, K = SOT-23-5, R = SOT-89; ADJ and 1.0 to 4.75 V; TRG1 is dropped by PackagingSuffix.
+        rule("AP2127(N3|N|K|R)-(ADJ|\\d\\.\\d{1,2})", VoltageRegulatorOrderables.AP2127, null, m -> {
+            String pkg = switch (m.group(1)) {
+                case "N" -> "SOT-23";
+                case "N3" -> "SOT-23-3";
+                case "K" -> "SOT-25";   // the table's SOT-23-5, the outline the AP2112 document calls SOT-25
+                default -> "SOT-89";
+            };
+            return m.group(2).equals("ADJ") ? adjustable("AP2127", Topology.LINEAR, Polarity.POSITIVE, 0.3, pkg, "-40..85")
+                    : linearFixed("AP2127", Polarity.POSITIVE, Double.parseDouble(m.group(2)), 0.3, pkg, "-40..85", null);
+        });
+        // ---- onsemi NCP115 (ordering information of ncp115-d.pdf), 300 mA with active discharge: A = normal and
+        // C = slow slew rate (two descriptions in the table: two series), MX = XDFN4, SN = TSOP-5; three voltage
+        // digits (105 = 1.05 V); electrical characteristics for -40..85 C. The T1G / T2G / TBG / TCG endings are
+        // part of the printed names.
+        rule("NCP115(A|C)(MX|SN)(\\d{3})(T1G|T2G|TBG|TCG)", VoltageRegulatorOrderables.NCP115, null, m ->
+                linearFixed("NCP115" + m.group(1), Polarity.POSITIVE,
+                        Double.parseDouble(m.group(3).charAt(0) + "." + m.group(3).substring(1)), 0.3,
+                        m.group(2).equals("MX") ? "XDFN4" : "TSOP-5", "-40..85", null));
     }
 
     private static Decoded fixedOrAdjustable1117(String series, String volts, String pkg, String temp) {
