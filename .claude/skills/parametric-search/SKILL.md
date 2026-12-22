@@ -205,6 +205,10 @@ public List<BOMEntry> findObsoleteHighValueParts(BOM bom) {
 - **Unit prefixes**: `m` = milli, `M` = mega (case matters!)
 - **k/K**: Both work for kilo
 - **String values**: Case-insensitive (`X7R` matches `x7r`)
+- **The letter as the decimal point** (`4k7`, `2R2`, `4u7`): read through `ComponentValueStandardizer.standardize`
+  (either case). Before the fix in [Unreleased], the prefix pattern read `4k7` as 4k and dropped the 7.
+- **`standardize(value, type)`**: a unit or letter that is not the type's gives no value (`100nF` as a resistor);
+  text around the value (`10K, 0402`) gives no value; `type` may be null (number only, no unit).
 
 ### 2. Missing Specs
 

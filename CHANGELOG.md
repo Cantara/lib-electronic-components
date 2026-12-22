@@ -8,8 +8,53 @@ For detailed technical notes, implementation patterns, bug analyses, and learnin
 
 ## [Unreleased]
 
+### Added
+
+- **Regulator families (`VoltageRegulatorPartNumberDecoder`).** Each family is read from its manufacturer's ordering
+  document, fetched and read for this change. Only names printed there decode.
+  - **TI LDOs:** `TLV758P` (500 mA, adjustable), `TLV755P` (500 mA), `TPS731` (150 mA), `TLV733P` (300 mA) and
+    `TLV700` (200 mA), from each package option addendum and device nomenclature table. Voltage codes: two digits
+    = d.d V, three = d.dd V, `01` = adjustable where the table says so. All are -40..125 C.
+  - **TI buck:** `TLV62569` (2 A, adjustable). Its power good version `TLV62569P` is a series of its own.
+  - **Diodes Incorporated `AP2127`** (300 mA, -40..85 C), with a `PackagingSuffix` rule for `TRG1` (the table's tape
+    and reel and green codes).
+  - **onsemi `NCP115A` and `NCP115C`** (300 mA, normal and slow slew rate, -40..85 C).
+  - **What does not decode:** names the tables do not print stay unknown, e.g. `TLV75533PDCKR`, `TLV70033DBVR`,
+    `TLV62569PDBVR` (the P version is printed in DRL only), the automotive `TLV73312PQDRVRQ1`, `TPS73233DBVR`, and
+    `NCP115AMX330` without its shipping code.
+  - **Package names:** the 5-pin SOT-23 is written `SOT-25`, as the AP2112 document names it. TLV755P's DYD, a SOT-23
+    with a thermal pad, is a package of its own.
+- **Types (`PartFamilyTypes`).** The six TI families were untyped, so any pair of them scored 0.0. They are now typed
+  `VOLTAGE_REGULATOR_LINEAR_TI` / `VOLTAGE_REGULATOR_SWITCHING_TI`. The rules match the family name, the voltage
+  digits and what follows them, because TI's voltage digits follow the family name directly.
+- **Scores:**
+  - another quantity or a named suffix of the same device: 1.0;
+  - another voltage: 0.0;
+  - another package, series, slew rate or the power good variant: held at 0.74.
+- **Found by:** lib-pcb's board test plan, which reads regulators from board files. These are the regulator families
+  most used on its corpus of open-source boards that this library did not decode.
+- **Tests:** `VoltageRegulatorNewFamiliesTest` (45 cases). 10 development and 8 held-out truth rows, split by
+  document; 26 TLV755P rows were already in the development set. 200 golden-master pairs appended, with no existing
+  row changed. Development set, voltage_regulator, at 0.75: recall 76/92 (was 71/87), false equivalence 0/243.
+- **Truth baseline:** the regenerated `baseline-report.md` also records an op-amp change that main's committed report
+  had not caught up with: `MCP6001-I/OT` against `MCP6001T-I/OT` is now a missed equivalent, from #224, which made
+  `MCP6001-I/OT` decode empty. Unchanged main gives the same line.
+
 ### Fixed
 
+- **Value texts (`ComponentValueStandardizer.standardize`, `ParametricSearch`).**
+  - `standardize(value, type)` now reads the letter as the decimal point in either case: `4k7` and `2r2` (only
+    `4K7` was read), and `4u7`, `4n7`, `2p2` and `4µ7` for capacitance and inductance (not read before).
+  - It reads the micro sign U+00B5 as well as the Greek mu U+03BC.
+  - A unit or letter that is not the type's gives no value. Before, `100nF` asked for as a resistor was 100 nano-ohm,
+    and `4u7` as a resistor is now no value either.
+  - A call without a type reads the number with no unit. Before, it threw a `NullPointerException`, which
+    `ParametricSearch` swallowed.
+  - `ParametricSearch` reads `4k7` as 4.7k; before, it took 4k and dropped the 7, so a `>= 4.5k` filter missed a
+    4k7 part.
+  - Text around a value (`10K, 0402`, `4.7uF 16V`) is still no value, as before.
+  - Found while lib-pcb read component values from board files. `ComponentValueNumericTest` is the first test of
+    `standardize` and covers each case.
 - **`MPNUtils.getManufacturer` no longer guesses a maker from the prefix for numbers that many makers sell.** 1N and 2N (JEDEC), 2SA/2SB/2SC/2SD (JIS), BC8xx (Pro Electron), MMBT/PN/P2N 2222 2907 3904 3906, BSS138, BSS123, BSS84, BS170, BAT54, BAS16, BAV99, BAV70, LM317, LM324, LM339, LM358, NE555, TL431, TL072, TL082, TIP120, TIP125 and SMAJ now answer `UNKNOWN` (1N4148 used to be VISHAY, LM317 TI, MMBT3904 GOOD_ARK, BSS138 INFINEON). Each rule names the datasheets or registry it was read from (`MultiSourceNumbers`).
 - **Wrong prefix guesses now answer `UNKNOWN`** for Yageo-style `CC0402...` MLCC numbers (were TI), `MCP...` (were ON_SEMI), `SMBJ`/`SMCJ` (were JST), purely numeric connector numbers (were JINLING, AVX, MOLEX), BAT/BAS/BAV numbers (default VISHAY), and TDK-style `C1005X5R...` numbers (were KEMET). `ManufacturerNumberingRules` records what each was checked against.
 - **Numbers a maker's own document defines now name that maker:** Vishay Siliconix `-T1-E3/-GE3/-BE3` (was SILICON_LABS), Vishay ILD2xx optocouplers and NTCS0402E3 thermistors, Osram SFH (was SEOUL_SEMI), ST LD1117 and LSM303C, SiTime SiT (was SILICON_LABS), Renesas AT25DF/SF/XE/SL/QL (was MICROCHIP), Allegro A13xx/A39xx/A49xx with the -T suffix (was KEMET), TI LP2985, LP5907, TCA9548A, TPD2E001, ADS1115, KEMET X7R `C1206C106M4RACTU`, JST contacts `SXH-001T-P0.6`, Bourns PEC11R.

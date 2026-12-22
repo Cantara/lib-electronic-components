@@ -13,9 +13,10 @@ import java.util.HashMap;
 public class ComponentValueStandardizer {
     private static final Logger logger = LoggerFactory.getLogger(ComponentValueStandardizer.class);
     // Value format patterns
-    private static final Pattern STANDARD_NOTATION = Pattern.compile("^(\\d*\\.?\\d+)([pnuμmkKMG])?([FΩH])?$");
+    private static final Pattern STANDARD_NOTATION = Pattern.compile("^(\\d*\\.?\\d+)([pnuμµmkKMG])?([FΩH])?$");
     private static final Pattern ENGINEERING_NOTATION = Pattern.compile("^(\\d*\\.?\\d+)[Ee]([+-]?\\d+)([FΩH])?$");
-    private static final Pattern SHORTENED_NOTATION = Pattern.compile("^(\\d+)([RKMG])(\\d+)?$");
+    /** The letter is the decimal point: 4K7, 4k7, 2R2, 1M5 (resistance); 4u7, 4n7, 2p2, 4µ7 (capacitance, inductance). */
+    private static final Pattern SHORTENED_NOTATION = Pattern.compile("^(\\d+)([RrKkMGpnuμµ])(\\d+)?$");
     private static final Pattern VALUE_WITH_TOLERANCE = Pattern.compile("^(\\d*\\.?\\d+)([pnuμmkKMG])?([FΩH])?\\s*(±?\\d+%)?$");
     private static final Pattern VALUE_PATTERN = Pattern.compile("^(\\d*\\.?\\d+)([pnuµmkKMG])?([FΩV])?$");
 
@@ -26,7 +27,8 @@ public class ComponentValueStandardizer {
         MULTIPLIERS.put("p", new BigDecimal("0.000000000001"));  // pico
         MULTIPLIERS.put("n", new BigDecimal("0.000000001"));     // nano
         MULTIPLIERS.put("u", new BigDecimal("0.000001"));        // micro
-        MULTIPLIERS.put("μ", new BigDecimal("0.000001"));        // micro (alternative)
+        MULTIPLIERS.put("μ", new BigDecimal("0.000001"));        // micro (Greek mu, U+03BC)
+        MULTIPLIERS.put("µ", new BigDecimal("0.000001"));        // micro (micro sign, U+00B5)
         MULTIPLIERS.put("m", new BigDecimal("0.001"));           // milli
         MULTIPLIERS.put("k", new BigDecimal("1000"));            // kilo
         MULTIPLIERS.put("K", new BigDecimal("1000"));            // kilo (alternative)
@@ -53,14 +55,18 @@ public class ComponentValueStandardizer {
         // Try different notation patterns
         StandardizedValue result = tryStandardNotation(value);
         if (result == null) result = tryEngineeringNotation(value);
-        if (result == null) result = tryShortenedNotation(value);
+        if (result == null) result = tryShortenedNotation(value, type);
 
         if (result == null) {
             return new StandardizedValue(BigDecimal.ZERO, "", 0, false);
         }
 
-        // Add appropriate unit based on component type
+        // A unit in the text that is not the type's (100nF asked for as a resistor) is no value of that type
         String unit = determineUnit(type);
+        String stated = result.unit();
+        if (stated != null && !stated.isEmpty() && !unit.isEmpty() && !stated.equals(unit)) {
+            return new StandardizedValue(BigDecimal.ZERO, "", 0, false);
+        }
         return new StandardizedValue(result.value(), unit, result.tolerance(), true);
     }
 
@@ -105,7 +111,7 @@ public class ComponentValueStandardizer {
         }
     }
 
-    private StandardizedValue tryShortenedNotation(String value) {
+    private StandardizedValue tryShortenedNotation(String value, ComponentType type) {
         Matcher matcher = SHORTENED_NOTATION.matcher(value);
         if (!matcher.matches()) return null;
 
@@ -113,6 +119,17 @@ public class ComponentValueStandardizer {
             String baseValue = matcher.group(1);
             String multiplier = matcher.group(2);
             String decimal = matcher.group(3);
+            // R and K are resistance letters, p, n, u and µ capacitance or inductance letters: a letter that is not the
+            // type's is no value of that type (4u7 asked for as a resistor). M is mega for resistance only; m is milli.
+            ComponentType base = type == null ? null : type.getBaseType();
+            boolean resistance = "RrKkMG".contains(multiplier);
+            if (base == ComponentType.RESISTOR && !resistance
+                    || (base == ComponentType.CAPACITOR || base == ComponentType.INDUCTOR) && resistance) {
+                return null;
+            }
+            if (multiplier.equals("r")) {
+                multiplier = "R";
+            }
 
             BigDecimal numericValue = new BigDecimal(baseValue);
 
@@ -141,6 +158,9 @@ public class ComponentValueStandardizer {
     }
 
     private String determineUnit(ComponentType type) {
+        if (type == null) {
+            return "";   // no type: the number alone (ParametricSearch asks without one)
+        }
         ComponentType baseType = type.getBaseType();
         return switch (baseType) {
             case RESISTOR -> "Ω";
