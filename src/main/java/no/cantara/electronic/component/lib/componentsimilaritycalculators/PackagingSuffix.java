@@ -127,6 +127,10 @@ public final class PackagingSuffix {
             // Diodes Incorporated AP2112 ordering information: TR = tape and reel, G1 = green; every listed part ends TRG1
             new Rule("Diodes AP2112", "AP2112(?:K|M|R5A|R5)-(?:1\\.2|1\\.8|2\\.5|2\\.6|3\\.3)", List.of("TRG1"),
                     "https://www.diodes.com/assets/Datasheets/AP2112.pdf"),
+            // Diodes Incorporated AP2127 ordering information: TR = tape and reel, G1 = green (its "Packing" and
+            // "RoHS/Green" columns); every listed part ends TRG1
+            new Rule("Diodes AP2127", "AP2127(?:N3|N|K|R)-(?:ADJ|1\\.0|1\\.2|1\\.5|1\\.8|2\\.5|2\\.8|3\\.0|3\\.3|4\\.2|4\\.75)",
+                    List.of("TRG1"), "https://www.diodes.com/assets/Datasheets/AP2127.pdf"),
 
             // Texas Instruments op-amps (S16). TI's "Package Option Addendum" lists both an orderable and the same
             // orderable with E4 or G4 appended. The code is dropped only for the orderables whose two rows, both

@@ -1,6 +1,6 @@
 ---
 name: similarity-regulator
-description: Use when working with voltage regulator similarity - VoltageRegulatorPartNumberDecoder (78xx/79xx, LM317/LM337, 1117 family, LM2940/LM2937, AP2112, LM2596/LM2576), GatedSpecScore gates, PackagingSuffix rules, truth rows for regulators.
+description: Use when working with voltage regulator similarity - VoltageRegulatorPartNumberDecoder (78xx/79xx, LM317/LM337, 1117 family, LM2940/LM2937, AP2112, AP2127, NCP115, TI TLV758P/TLV755P/TPS731/TLV733P/TLV700/TLV62569, LM2596/LM2576), GatedSpecScore gates, PackagingSuffix rules, truth rows for regulators.
 ---
 
 # Voltage Regulator Similarity Skill
@@ -25,14 +25,26 @@ next to each rule in the decoder). Anything else is `Decoded.EMPTY`: unknown, ne
 | `LM2940` (1 A), `LM2937` (500 mA) | TI | lm2940-n, lm2937 |
 | `AP2112` (600 mA) | Diodes Inc | AP2112 |
 | `LM2596`, `LM2576`, `LM2576HV` (3 A buck) | TI | lm2596, lm2576 |
+| `TLV758P` (500 mA, adjustable), `TLV755P` (500 mA), `TPS731` (150 mA), `TLV733P` (300 mA), `TLV700` (200 mA) | TI | tlv758p, tlv755p, tps731, tlv733p, tlv700 |
+| `TLV62569`, `TLV62569P` (2 A buck, adjustable; P = power good) | TI | tlv62569 |
+| `AP2127` (300 mA) | Diodes Inc | AP2127 |
+| `NCP115A`, `NCP115C` (300 mA; normal and slow slew rate) | onsemi | ncp115-d |
+
+TI LDO voltage codes follow each Device Nomenclature table: two digits = d.d V, three = d.dd V (`185` = 1.85 V,
+`075` = 0.75 V), `01` = adjustable where the table says so (TLV758P, TPS731). A name decodes only when it, or its device
+and package with the quantity letter (R, T, J) and the named suffixes (M3, the TLV733P orientation `3`) removed, is in
+the package option addendum (`VoltageRegulatorOrderables`). G4 rows are printed and decode, but no table explains G4,
+so it is not a packaging code. The 5-pin SOT-23 is written `SOT-25` (TI DBV, AP2127 K), as the AP2112 document names
+it; TLV755P DYD (with a thermal pad) is a package of its own. NCP115's T1G/T2G/TBG/TCG endings are printed names the
+table does not explain.
 
 Fields: series, topology (LINEAR / BUCK), kind (FIXED / ADJUSTABLE), polarity, volts (empty for adjustable), amps
 (current class), package (`TO-220`, `TO-263` = D2PAK/DDPAK, `TO-252` = DPAK, `SOT-223` ...), temperature range, tolerance
 class. A bare `LM7805` gives series, voltage, polarity and current but no package or grade.
 
 Not decoded (unknown, documents not read or not readable): bare `7805`/`7812`/`7905`, `LM7808`, `LM7809`, `LM79xx`,
-`LM338`, `LM350`, `LM317T` variants not in a table (`LM317LZ`), `NCV78xx`, Microchip `MCP1700/1702`, `TPS7xxxx`,
-`TLV7xx`, `MP1584`, `AMS1117-ADJ`.
+`LM338`, `LM350`, `LM317T` variants not in a table (`LM317LZ`), `NCV78xx`, Microchip `MCP1700/1702`, the TPS7 and
+TLV7 families not in the table above (`TPS732`, `TLV702`, the automotive `Q1` parts), `MP1584`, `AMS1117-ADJ`.
 
 ## Scoring (all through `GatedSpecScore`)
 

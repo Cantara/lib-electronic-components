@@ -18,23 +18,23 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | logic | 276 | 112 | 164 | 125/164 | 102/112 | 125/164 | 102/112 | 0/164 | 96/112 | 0/164 | 96/112 |
 | memory | 198 | 47 | 151 | 57/151 | 38/47 | 57/151 | 38/47 | 43/151 | 38/47 | 43/151 | 38/47 |
 | mosfet | 213 | 42 | 171 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 | 5/171 | 38/42 |
-| opamp | 354 | 148 | 206 | 54/206 | 72/148 | 40/206 | 72/148 | 0/206 | 72/148 | 0/206 | 72/148 |
+| opamp | 354 | 148 | 206 | 54/206 | 71/148 | 40/206 | 71/148 | 0/206 | 71/148 | 0/206 | 71/148 |
 | resistor | 299 | 93 | 206 | 38/206 | 56/93 | 38/206 | 56/93 | 13/206 | 56/93 | 13/206 | 56/93 |
 | sensor | 45 | 16 | 29 | 13/29 | 16/16 | 13/29 | 16/16 | 0/29 | 16/16 | 0/29 | 16/16 |
 | transistor | 299 | 82 | 217 | 58/217 | 67/82 | 58/217 | 67/82 | 26/217 | 67/82 | 26/217 | 67/82 |
-| voltage_regulator | 325 | 87 | 238 | 47/238 | 71/87 | 47/238 | 71/87 | 0/238 | 71/87 | 0/238 | 71/87 |
+| voltage_regulator | 335 | 92 | 243 | 55/243 | 76/92 | 55/243 | 76/92 | 0/243 | 76/92 | 0/243 | 76/92 |
 | xvendor-diode | 55 | 41 | 14 | 0/14 | 5/41 | 0/14 | 5/41 | 0/14 | 5/41 | 0/14 | 5/41 |
 | xvendor-logic | 53 | 46 | 7 | 5/7 | 42/46 | 5/7 | 42/46 | 0/7 | 15/46 | 0/7 | 15/46 |
 | xvendor-mosfet | 1 | 1 | 0 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 | 0/0 | 0/1 |
 | xvendor-opamp | 69 | 40 | 29 | 10/29 | 4/40 | 8/29 | 4/40 | 0/29 | 0/40 | 0/29 | 0/40 |
 | xvendor-transistor | 34 | 23 | 11 | 1/11 | 3/23 | 1/11 | 3/23 | 1/11 | 3/23 | 1/11 | 3/23 |
 | xvendor-voltage_regulator | 42 | 28 | 14 | 1/14 | 2/28 | 1/14 | 2/28 | 0/14 | 2/28 | 0/14 | 2/28 |
-| **ALL** | 3482 | 973 | 2509 | 579/2509 | 656/973 | 562/2509 | 656/973 | 160/2509 | 610/973 | 151/2509 | 610/973 |
-| **ALL excluding easy-* and xvendor-*** | 2788 | 794 | 1994 | 562/1994 | 600/794 | 547/1994 | 600/794 | 159/1994 | 585/794 | 150/1994 | 585/794 |
+| **ALL** | 3492 | 978 | 2514 | 587/2514 | 660/978 | 570/2514 | 660/978 | 160/2514 | 614/978 | 151/2514 | 614/978 |
+| **ALL excluding easy-* and xvendor-*** | 2798 | 799 | 1999 | 570/1999 | 604/799 | 555/1999 | 604/799 | 159/1999 | 589/799 | 150/1999 | 589/799 |
 
 ## Misclassified at t=0.75
 
-523 of 3482 pairs.
+524 of 3492 pairs.
 
 | error kind | type | A | B | label | score | line | reason (from the label source) |
 |---|---|---|---|---|---|---|---|
@@ -182,6 +182,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | missed equivalent | opamp | `LM211P` | `LM211PE4` | EQUIVALENT | 0.3000 | 86 | TI SLCS007 orderable addendum: both PDIP(P) 8, tube of 50, -40 to 85C; only the E4 suffix differs |
 | missed equivalent | opamp | `OP07DP` | `OP07DPE4` | EQUIVALENT | 0.0000 | 99 | TI SLOS099 orderable addendum: both PDIP(P) 8, tube of 50, 0 to 70C, marking OP07DP; only the E4 suffix differs |
 | missed equivalent | opamp | `OP-07DPS` | `OP-07DPSR` | EQUIVALENT | 0.0000 | 101 | TI SLOS099 orderable addendum: both SO(PS) 8, 0 to 70C, marking OP-07D; tube of 80 vs 2000 T&R is the only difference |
+| missed equivalent | opamp | `MCP6001-I/OT` | `MCP6001T-I/OT` | EQUIVALENT | 0.0000 | 116 | Microchip DS20001733 product identification system: T = tape and reel only; 5-lead SOT-23, industrial |
 | missed equivalent | opamp | `LM2904D` | `LM2904DT` | EQUIVALENT | 0.3500 | 143 | ST LM2904 order codes: both SO8, -40 to 125C, marking 2904; tube vs tape and reel is the only difference |
 | missed equivalent | opamp | `LM393D` | `LM393DT` | EQUIVALENT | 0.3429 | 149 | ST LM193/LM293/LM393 ordering table: both SO8, 0 to 70C, marking 393; tube vs tape and reel is the only difference |
 | missed equivalent | opamp | `LM293D` | `LM293DT` | EQUIVALENT | 0.3429 | 150 | ST LM193/LM293/LM393 ordering table: both SO8, -40 to 105C, marking 293; tube vs tape and reel is the only difference |
@@ -564,7 +565,7 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 
 ## Asymmetric scores (score(A,B) != score(B,A))
 
-238/3482 pairs.
+238/3492 pairs.
 
 | type | A | B | label | score(A,B) | score(B,A) |
 |---|---|---|---|---|---|
@@ -819,19 +820,19 @@ Measurement of `MPNUtils.calculateSimilarity(a, b)` against `truth-pairs.tsv`. N
 | logic | 0/164 | 0-2% | 96/112 | 78-91% |
 | memory | 43/151 | 22-36% | 38/47 | 67-90% |
 | mosfet | 5/171 | 1-7% | 38/42 | 78-96% |
-| opamp | 0/206 | 0-2% | 72/148 | 41-57% |
+| opamp | 0/206 | 0-2% | 71/148 | 40-56% |
 | resistor | 13/206 | 4-10% | 56/93 | 50-70% |
 | sensor | 0/29 | 0-12% | 16/16 | 81-100% |
 | transistor | 26/217 | 8-17% | 67/82 | 72-89% |
-| voltage_regulator | 0/238 | 0-2% | 71/87 | 72-88% |
+| voltage_regulator | 0/243 | 0-2% | 76/92 | 74-89% |
 | xvendor-diode | 0/14 | 0-22% | 5/41 | 5-26% |
 | xvendor-logic | 0/7 | 0-35% | 15/46 | 21-47% |
 | xvendor-mosfet | 0/0 | n/a | 0/1 | 0-79% |
 | xvendor-opamp | 0/29 | 0-12% | 0/40 | 0-9% |
 | xvendor-transistor | 1/11 | 2-38% | 3/23 | 5-32% |
 | xvendor-voltage_regulator | 0/14 | 0-22% | 2/28 | 2-23% |
-| **ALL** | 160/2509 | 5-7% | 610/973 | 60-66% |
-| **ALL excluding easy-* and xvendor-*** | 159/1994 | 7-9% | 585/794 | 71-77% |
+| **ALL** | 160/2514 | 5-7% | 614/978 | 60-66% |
+| **ALL excluding easy-* and xvendor-*** | 159/1999 | 7-9% | 589/799 | 71-77% |
 
 ## Exceptions thrown by the library
 

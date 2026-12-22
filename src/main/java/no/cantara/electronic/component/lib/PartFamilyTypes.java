@@ -96,6 +96,27 @@ public final class PartFamilyTypes {
             // LM2596 SIMPLE SWITCHER 3 A step-down: LM2596S-5.0, LM2596T-ADJ, LM2596SX-12
             analog("^LM2596(?![0-9])", ComponentType.VOLTAGE_REGULATOR_SWITCHING_TI,
                     "https://www.ti.com/lit/ds/symlink/lm2596.pdf"),
+            // --- TI LDOs whose voltage digits follow the family name directly (TPS73101, TLV75533P): the rule is the
+            // family name, the voltage digits and what follows them in the document's nomenclature table ---
+            // TLV758P 500 mA adjustable LDO: TLV75801PDBVR, TLV75801PDRVT
+            analog("^TLV758\\d{2}P", ComponentType.VOLTAGE_REGULATOR_LINEAR_TI,
+                    "https://www.ti.com/lit/ds/symlink/tlv758p.pdf"),
+            // TLV755P 500 mA LDO: TLV75533PDBVR, TLV755185PDQNR
+            analog("^TLV755\\d{2,3}P", ComponentType.VOLTAGE_REGULATOR_LINEAR_TI,
+                    "https://www.ti.com/lit/ds/symlink/tlv755p.pdf"),
+            // TPS731 150 mA LDO: TPS73101DBVR, TPS731125DBVR
+            analog("^TPS731\\d{2,3}DBV", ComponentType.VOLTAGE_REGULATOR_LINEAR_TI,
+                    "https://www.ti.com/lit/ds/symlink/tps731.pdf"),
+            // TLV733P 300 mA LDO: TLV73333PDBVR, TLV733285PDQNR
+            analog("^TLV733\\d{2,3}P", ComponentType.VOLTAGE_REGULATOR_LINEAR_TI,
+                    "https://www.ti.com/lit/ds/symlink/tlv733p.pdf"),
+            // TLV700 200 mA LDO: TLV70033DCKR, TLV70018DSET
+            analog("^TLV700\\d{2}(?:DCK|DSE)", ComponentType.VOLTAGE_REGULATOR_LINEAR_TI,
+                    "https://www.ti.com/lit/ds/symlink/tlv700.pdf"),
+            // --- switching regulator, TI ---
+            // TLV62569 2 A synchronous step-down: TLV62569DBVR, TLV62569PDRLR
+            analog("^TLV62569(?![0-9])", ComponentType.VOLTAGE_REGULATOR_SWITCHING_TI,
+                    "https://www.ti.com/lit/ds/symlink/tlv62569.pdf"),
             // --- linear regulators, other vendors ---
             // AMS1117 1 A LDO (Advanced Monolithic Systems): AMS1117-3.3, AMS1117CD-3.3
             analog("^AMS1117(?![0-9])", ComponentType.VOLTAGE_REGULATOR,
